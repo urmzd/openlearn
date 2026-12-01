@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.32.1 (2026-12-01)
+
+### Refactoring
+
+- **packs**: move languide back to its own repository (#71) ([06011d9](https://github.com/urmzd/openlearn/commit/06011d9932c31ce4a0854de5c98cbdf659e8e7c0))
+
+[Full Changelog](https://github.com/urmzd/openlearn/compare/v0.32.0...v0.32.1)
+
+
 ## 0.32.0 (2026-12-01)
 
 ### Features
