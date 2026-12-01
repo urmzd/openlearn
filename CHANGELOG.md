@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.32.0 (2026-12-01)
+
+### Features
+
+- **languide**: add Arabic, French, Mandarin, Russian, and Tajik and Persian guides (#68) ([d7c4d92](https://github.com/urmzd/openlearn/commit/d7c4d921e49f8244060685e03f93694b97c837f4))
+
+[Full Changelog](https://github.com/urmzd/openlearn/compare/v0.31.0...v0.32.0)
+
+
 ## 0.31.0 (2026-11-26)
 
 ### Features
