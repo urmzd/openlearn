@@ -94,6 +94,8 @@ Second, **Noam** with $d = 16$, $w = 4$, $f = 1$, so $d^{-1/2} = 0.25$:
 
 The first update learns at 0.03125, and the peak falls exactly at the last warmup update.
 
+![The Noam rate for d = 16, w = 4 and f = 1: it rises to the peak 0.125 at update 3, the last warmup update, and decays as the inverse square root, 0.0625 at update 15.](figures/noam-schedule.svg)
+
 ## Designing the API
 
 ```python

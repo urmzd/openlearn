@@ -70,6 +70,8 @@ With $d = 4$ and $b = 10000$, the ladder is $\omega = (10000^0, 10000^{-1/2}) = 
 
 Now check the shift on pair 0 with $k = 1$. Applying $R(-1)$ to $(\sin 1, \cos 1) = (0.841471, 0.540302)$ gives $(0.841471 \cos 1 + 0.540302 \sin 1,\; -0.841471 \sin 1 + 0.540302 \cos 1) = (0.454649 + 0.454649,\; -0.708073 + 0.291927) = (0.909297, -0.416147)$, which is the $p = 2$ row.
 
+![Pair 0 of the sinusoidal table at positions 0 to 5 walks around the circle 1 radian per step, so a shift by 1 is a rotation by 1; pair 1, with ω = 0.01, barely moves.](figures/sinusoid-pair-rotation.svg)
+
 ## Designing the API
 
 ```python

@@ -67,6 +67,8 @@ $$h' = (1 - z)\, n + z\, h = \tfrac12 h .$$
 
 From $h_0 = 0$ the encoder outputs 0 everywhere, whatever the source tokens. Let `bridge.weight` be 0 and `bridge.bias` $= (0.5, -0.5, 1, 0)$. Then $s_0 = \tanh(0.5, -0.5, 1, 0) = (0.462117, -0.462117, 0.761594, 0)$. Each decoder step halves it: $s_1 = (0.231059, -0.231059, 0.380797, 0)$, $s_2 = (0.115529, -0.115529, 0.190399, 0)$. With `out.weight` the first two rows of the identity and no bias, logits$_1 = (0.231059, -0.231059)$ and logits$_2 = (0.115529, -0.115529)$, whatever the target tokens.
 
+![The zero-weights encoder-decoder: the encoder outputs 0, the bridge bias sets s₀ = (0.462117, −0.462117, 0.761594, 0), each decoder step halves the state, and the output layer reads its first two entries as logits.](diagrams/zero-weight-seq2seq.svg)
+
 The example fixes the path encoder, bridge, decoder cell, output layer. Drop the bridge and the logits are zero. A correct solution reproduces these numbers exactly.
 
 ## Designing the API

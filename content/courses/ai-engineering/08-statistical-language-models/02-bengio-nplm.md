@@ -88,6 +88,8 @@ $$y = b + W x + U \tanh 1 = (1.761594,\ 0.5,\ -1.761594).$$
 
 The reversed window (c, a) has $x = (-1, 1)$, hidden pre-activation $-1$, and logits $(-1.761594, 0.5, 1.761594)$: the mirror image. The order matters. Without the direct path only $b + U \tanh 1 = (0.761594, 0.5, -0.761594)$ remains.
 
+![The logits of the window (a, c), (1.76, 0.5, −1.76), are the mirror image of those of (c, a); without the direct path, (a, c) gives only (0.76, 0.5, −0.76).](figures/nplm-window-logits.svg)
+
 Next, probabilities and loss. $e^{y} = (5.821711, 1.648721, 0.171771)$ with sum $7.642203$, so $p = (0.761784, 0.215739, 0.022477)$. With target `a` the loss is $-\ln 0.761784 = 0.272092$ nats.
 
 Finally, the gradient at the output bias. $\partial \mathcal{L} / \partial y = p - \mathrm{onehot}(a) = (-0.238216, 0.215739, 0.022477)$, and since $y = b + \dots$, that is exactly the gradient of $b$. One layer down, the hidden unit receives $\sum_v (p_v - \mathrm{onehot}_v) U_v = -0.238216 - 0.022477 = -0.260692$; times $1 - \tanh^2 1 = 0.419974$ that gives $-0.109484$ at the pre-activation. From there $H$, and through both paths $C[a]$ and $C[c]$, receive their shares. $C[b]$ was not in the window, so its gradient is exactly 0.

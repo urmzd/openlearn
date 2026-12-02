@@ -65,6 +65,8 @@ Take the stream $0, 1, \dots, 19$, $B = 2$ lanes, and $k = 3$. Then $L = 10$: la
 
 The state after reading `0 1 2` starts the read of `3 4 5`: lane 0 continues itself. Tokens 9 and 19 are only targets. With interleaved lanes (`reshape(L, B).T`), lane 0 would be $0, 2, 4, \dots$ and the state would carry across text that is not contiguous. A correct `tbptt_batches` returns exactly these three windows.
 
+![The stream 0 to 19 as two contiguous lanes with k = 3: windows 0, 1 and 2 each feed three inputs and read four tokens, and tokens 9 and 19 are only targets.](figures/tbptt-lanes.svg)
+
 ## Designing the interface
 
 The module's public surface:

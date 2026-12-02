@@ -73,6 +73,8 @@ Take $d = 2$, the `dot` score, $h = (1, 0)$, and keys $k_1 = (1, 0)$, $k_2 = (0,
 4. With $W_c = [I \; I]$ (so $W_c [c ; h] = c + h$): $\tilde h = \tanh(1.731059, 0.268941) = (0.939181, 0.262640)$.
 5. With $W_c = [I \; 0]$ instead, $\tilde h = \tanh(c) = (\tanh 0.731059, \tanh 0.268941)$: the context half is the first $d$ columns.
 
+![The dot score in the plane: h = (1, 0) weights k₁ by 0.7311 and k₂ by 0.2689, the padded k₃ gets nothing, the context is (0.731, 0.269), and the attentional state is (0.939, 0.263).](figures/luong-dot-context.svg)
+
 A correct solution reproduces steps 1 to 4 exactly and gives $\tanh(c)$ in step 5. Note that the scores in step 1 are exactly $(1, 0, 2)$; a scaled score would give different weights.
 
 ## Designing the API

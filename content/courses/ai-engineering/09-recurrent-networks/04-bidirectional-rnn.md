@@ -53,6 +53,8 @@ Take $T = 3$ and three sequences with lengths $\ell = [3, 1, 2]$: "abc", "d", "e
 
 The permutations are $\pi_0 = [2, 1, 0]$, $\pi_1 = [0, 1, 2]$ (a one-token sequence is its own reverse, and both padding steps stay), and $\pi_2 = [1, 0, 2]$. As a $[T, B]$ array, `reversal_index([3, 1, 2], 3)` $= [[2, 0, 1], [1, 1, 0], [0, 2, 2]]$, and the reversed batch reads "cba", "d..", "fe.". `x[::-1]` would read "cba", "..d", ".fe".
 
+![The padded batch abc, d, ef as a T by B grid, the batch reversed inside each length by reversal_index, and x[::-1], which moves d, e and f into padding positions.](figures/bidirectional-reversal.svg)
+
 To see the whole layer at work, take as both modules a running sum: output $t$ is the sum of the inputs up to $t$, 0 past the length. For the sequence $[1, 2, 3]$ the forward half is the prefix sums $[1, 3, 6]$. The backward module reads $[3, 2, 1]$, outputs $[3, 5, 6]$, and reversing that back gives $[6, 5, 3]$: the suffix sums, so position $t$ holds the sum from $t$ to the end. For a second sequence $[4]$ padded with two 99s, both halves are $[4, 0, 0]$: the 99s never enter.
 
 A correct solution must reproduce both of these exactly.

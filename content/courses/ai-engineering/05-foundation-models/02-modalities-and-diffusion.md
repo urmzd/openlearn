@@ -29,6 +29,8 @@ Several refinements made diffusion practical at scale. **Latent diffusion**, as 
 
 The architecture then converged with the LLM stack. **DiT** (Diffusion Transformer) replaces the U-Net with a transformer over latent patch tokens, conditioning on the timestep or class through **adaptive LayerNorm (adaLN-zero)**, and it scales the way LLMs do. **Flow matching**, or rectified flow, replaces the noisy DDPM chain: it learns a **velocity field** $v_\theta(x_t, t)$ along the straight path $x_t = (1 - t)x_0 + t x_1$, with loss $\mathbb{E}\lVert v_\theta - (x_1 - x_0) \rVert^2$, giving fewer, straighter sampling steps. Stable Diffusion 3, Flux.1, and Lumina use it. **MMDiT** (multimodal DiT) keeps separate text and image token streams joined by attention, as in SD3 and Flux.
 
+![Signal and noise coefficients: DDPM's linear schedule over T = 1000 steps gives curves, while flow matching's 1 − t and t are straight lines.](figures/noise-schedules.svg)
+
 Diffusion dominates image, video, and audio generation, and because its architecture (a transformer trained with flow matching) is converging with the LLM stack, the two families increasingly share infrastructure.
 
 ## Summary

@@ -81,6 +81,8 @@ Let $h$ = "the cat sat on the mat" and $r$ = "the cat is on the mat". Both have 
 
 So the statistics are $[6, 6, 5, 3, 1, 0, 6, 5, 4, 3]$ and $\mathrm{BLEU} = 100 \cdot (\tfrac{5}{6} \cdot \tfrac{3}{5} \cdot \tfrac{1}{4} \cdot \tfrac{1}{6})^{1/4} = 100 \cdot (1/48)^{1/4} = 37.991784$.
 
+![The clipped n-gram precisions 5/6, 3/5, 1/4 and the smoothed 1/6, whose geometric mean 0.3799 is BLEU 37.99.](figures/bleu-precisions.svg)
+
 ### chrF
 
 Let $h$ = "cat" and $r$ = "cats". Per order:

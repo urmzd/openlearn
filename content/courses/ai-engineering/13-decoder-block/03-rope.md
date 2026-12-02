@@ -63,6 +63,8 @@ In the **interleaved layout**, pair 0 is $(x_0, x_1) = (1, 0)$, giving $(0.54030
 
 The same two rotations act on different entries.
 
+![The two RoPE layouts on x = (1, 0, 0, 1): half pairs entries 0 with 2 and 1 with 3, interleaved pairs 0 with 1 and 2 with 3, so the same two rotations land on different entries.](figures/rope-layouts.svg)
+
 ## The interface
 
 ```python

@@ -73,6 +73,8 @@ Now add label smoothing to the same row 0, with $\varepsilon = 0.3$. Each class 
 
 Both gradients sum to zero, as every softmax gradient must. The walkthrough below traces both examples through the code.
 
+![Row 0 with target 2: the softmax p = (1/6, 1/3, 1/2) against the one-hot target and the smoothed target q = (0.1, 0.1, 0.8), and the two gradients p − e₂ = (1/6, 1/3, −1/2) and p − q = (1/15, 7/30, −3/10).](figures/cross-entropy-gradients.svg)
+
 ## Designing the API
 
 ```python

@@ -81,6 +81,8 @@ The byte tokenizer gives 12 tokens, one per byte. Bytes per token is $12 / 12 = 
 
 Now the char tokenizer trained on `["naïve"]`. Its vocabulary is `<unk>`, `a`, `e`, `n`, `v`, `ï`. The text encodes to `n a ï v e <unk> <unk> a <unk> <unk>`, because the space, `c`, `f`, and `é` were never seen: 10 tokens. Bytes per token is $12 / 10 = 1.2$. For fertility, `naïve` is 5 tokens and `café` is `<unk> a <unk> <unk>`, 4 tokens, so $(5 + 4) / 2 = 4.5$. The fallbacks are the four `<unk>`, so the rate is $4 / 10 = 0.4$.
 
+![naïve café tokenized two ways over its 12 bytes: the byte tokenizer makes 12 tokens with 4 fallback bytes, and the char tokenizer trained on naïve makes 10 tokens with 4 <unk>.](figures/byte-and-char-tokens.svg)
+
 Finally, bits per byte. Suppose a model pays $12 \ln 2$ nats for this text, 12 bits over 12 bytes. Through the byte tokenizer that is $\ln 2$ nats per token, 1 bit per token, and $1 / 1.0 = 1$ bit per byte. Through the char tokenizer the same total is spread over 10 tokens: 1.2 bits per token, and $1.2 / 1.2 = 1$ bit per byte. Different loss per token, the same bits per byte.
 
 ## Designing the API

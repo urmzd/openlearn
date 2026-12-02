@@ -1,0 +1,27 @@
+# The lesson's one-unit LSTM step: x = 1, h = 0, c = 0.5, with the gate
+# values, the additive cell update, and the gradient carried back to c.
+# Render: uv run --group figures python scripts/figures/d2.py --fonts DIR lstm-cell-step.d2
+
+direction: down
+
+x: "x = 1, previous h = 0" {class: soft}
+z: "pre-activations\nz = (0, ln 3, ln 2, ln 3)"
+i: "input\ni = σ(0)\n= 0.5"
+f: "forget\nf = σ(ln 3)\n= 0.75"
+g: "candidate\ng = tanh(ln 2)\n= 0.6"
+o: "output\no = σ(ln 3)\n= 0.75"
+cprev: "previous\ncell c = 0.5" {class: muted}
+c: "new cell c\n= 0.75 · 0.5 + 0.5 · 0.6\n= 0.675" {class: accent}
+h: "new h\n= 0.75 · tanh(0.675)\n= 0.441194" {class: highlight}
+
+x -> z
+z -> i
+z -> f
+z -> g
+z -> o
+cprev -> c: "× f, added\ngradient back\n0.367847"
+f -> c
+i -> c: "i × g"
+g -> c
+c -> h: "tanh"
+o -> h: "× o"

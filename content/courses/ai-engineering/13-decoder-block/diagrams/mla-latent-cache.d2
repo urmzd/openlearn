@@ -1,0 +1,30 @@
+# What multi-head latent attention caches: the normed latent and one rotated
+# rope key per token. Per-head keys and values are rebuilt from the latent,
+# or skipped entirely by weight absorption.
+# The cache holds r + d_r numbers per token per layer.
+# Render: uv run --group figures python scripts/figures/d2.py --fonts DIR mla-latent-cache.d2
+
+direction: down
+
+x: "token x at position t"
+down: "kv_a_proj_with_mqa"
+norm: "kv_a_layernorm"
+rot: "rotate by position t"
+cache: "cache" {
+  class: boundary
+  c: "latent c\nr numbers" {class: highlight}
+  kr: "rope key\nd_r numbers,\nshared by every head" {class: highlight}
+}
+up: "kv_b_proj, split per head"
+kv: "nope key and value\nof every head:\nrebuilt, never cached" {class: muted}
+attn: "attention" {class: accent}
+
+x -> down
+down -> norm: "first r outputs"
+down -> rot: "last d_r outputs"
+norm -> cache.c
+rot -> cache.kr
+cache.c -> up
+up -> kv
+kv -> attn
+cache.kr -> attn

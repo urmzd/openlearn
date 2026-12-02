@@ -65,6 +65,8 @@ Take four tokens $x = (5, 6, 7, 8)$, and suppose `mlm_mask` picked positions 1 a
 
 So $\hat x = (5, 6, 7, 2)$ and $y = (0, 0, 0, 1)$. Position 1 was masked, but the sample is the original token, so it is not replaced.
 
+![One ELECTRA step: the generator samples at the masked positions 1 and 3, position 1 draws the original, so only position 3 is replaced, and the discriminator learns the labels (0, 0, 0, 1).](diagrams/electra-step.svg)
+
 With all discriminator logits 0, each token's BCE is $\ln 2$ and $L_D = \ln 2 = 0.693147$. With logits $(-2, -2, -2, 2)$ every call is right, and each token pays $\ln(1 + e^{-2}) = 0.126928$, which is also the mean.
 
 ## Designing the interface

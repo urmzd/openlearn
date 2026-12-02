@@ -66,6 +66,8 @@ Make every size 1 ($D_q = D_k = A = 1$), with $W = U = v = 1$ and $b = 0$. Take 
 3. Softmax: $e^0 = 1$, $e^{0.761594} = 2.141688$, $e^{-\infty} = 0$; the sum is $3.141688$, so $a = (0.318300, 0.681700, 0)$.
 4. Context: $c = 0.318300 \cdot 0 + 0.681700 \cdot 1 + 0 \cdot 2 = 0.681700$.
 
+![Additive attention with a padded third key: the scores are 0, 0.762 and 0.964, the mask removes the largest, and the weights 0.3183, 0.6817 and 0 give the context 0.6817.](figures/bahdanau-masked-weights.svg)
+
 The padded key, the biggest value in the row, contributes nothing. A correct solution reproduces these numbers to float32 tolerance.
 
 ## Designing the API
