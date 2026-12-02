@@ -116,6 +116,8 @@ With the rules in place, you can work one envelope, one transfer, and one hand-o
 
 Bytes moved: $(2 - 1 + 1) \cdot 172 = 344$. The ack says `blocks_received = 2`, `blocks_deduped = 1`.
 
+![The 9-token transfer: block 0 is cached on D and travels as its hash only, while block 1 and the one-token tail each travel as a 172-byte envelope.](figures/kv-transfer-dedup-bytes.svg)
+
 **The hand-off.** Seed 77 at temperature 0.9: P draws $u_1$ for the first token and reports `rng_draws_consumed = 1`. D's generator starts at `stream(77, sample)` advanced by one `uniform_f64`, so its first draw is $u_2$, the draw a unified engine would use for token 2.
 
 ## Designing the interface

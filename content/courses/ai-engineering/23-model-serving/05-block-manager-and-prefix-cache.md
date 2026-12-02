@@ -58,6 +58,8 @@ Take blocks of $B = 4$, an 8-block pool, and either cache.
 
 **D** = $5, 6, 7, 8, \dots$. Its first block holds the same tokens as A's second, but $\mathrm{FNV}(0 \,\|\, 5, 6, 7, 8) \ne h_1$, and the radix tree has no root edge starting with 5. There is no hit, correctly.
 
+![Requests A to D in blocks of 4 tokens: B reads 8 cached tokens, C reads 4 and recomputes its last block, and D gets no hit.](figures/prefix-cache-block-hits.svg)
+
 ## Designing the interface
 
 The public surface is small, because most of the work is the `BlockSpace` implementation:

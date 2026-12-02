@@ -297,5 +297,131 @@ def context_skip_packing(c):
     return fig
 
 
+# ---------- 23 model serving: endpoint, runner, prefix cache, disaggregation ----------
+
+
+@figure("23-model-serving", "safetensors-data-offset")
+def safetensors_data_offset(c):
+    fig, ax = canvas(2.5)
+    bare(ax)
+    ax.set_xlim(0, 10)
+    ax.set_ylim(0, 4.2)
+    top, h = 2.9, 0.9
+    cell(ax, 0, top, 1.1, h, c, "soft", "N = 120", size=9.5)
+    cell(ax, 1.1, top, 2.3, h, c, "plain", "JSON header\n113 + 7 bytes", size=9.5)
+    cell(ax, 3.4, top, 6.6, h, c, "green", "", size=9.5)
+    note(ax, r"data buffer: $256 \times 256$ f32", (8.0, top + h / 2), color=c.paper, size=9.5)
+    for x, label, ha in ((0, "0", "left"), (1.1, "8", "center"), (3.4, "128", "center"),
+                         (10, "262,272", "right")):
+        ax.plot([x, x], [top - 0.12, top], color=c.muted, lw=0.8)
+        note(ax, label, (x, top - 0.16), ha=ha, va="top", color=c.muted, size=9)
+    # W[97,98] sits 38% of the way into the data buffer
+    mark = 3.4 + 6.6 * 99720 / 262144
+    ax.plot([mark, mark], [top, top + h], color=c.gold, lw=2.2)
+    good = (5.3, 0.1, 4.7, 1.45)
+    bad = (0, 0.1, 4.7, 1.45)
+    guide(ax, [mark, mark], [top - 0.55, good[1] + good[3]], c)
+    cell(ax, *good, c, "gold", "128 + 99,720 = 99,848\nW[97, 98] = 2.0", size=9.5)
+    cell(ax, *bad, c, "idle", "99,720 from the file start\nW[97, 66] = 0", size=9.5)
+    return fig
+
+
+@figure("23-model-serving", "sampler-topk-topp-walk")
+def sampler_topk_topp_walk(c):
+    fig, ax = canvas(2.9)
+    bare(ax)
+    ax.set_xlim(0, 7.1)
+    ax.set_ylim(-0.3, 4.6)
+    x0, w = 2.05, 0.92
+    probs = [0.054, 0.397, 0.146, 0.397, 0.007]
+    rows = (
+        (3.2, "softmax", [f"{p:.2f}" for p in probs], ["plain"] * 5),
+        (2.3, "top-k 3", ["", "0.42", "0.16", "0.42", ""],
+         ["idle", "soft", "soft", "soft", "idle"]),
+        (1.4, "top-p 0.8", ["", "0.50", "", "0.50", ""],
+         ["idle", "green", "idle", "green", "idle"]),
+    )
+    for i in range(5):
+        note(ax, f"id {i}", (x0 + i + w / 2, 4.1), color=c.muted, size=9.5)
+    for y, label, texts, kinds in rows:
+        note(ax, label, (x0 - 0.15, y + 0.35), ha="right", size=9.5)
+        for i, (text, kind) in enumerate(zip(texts, kinds)):
+            cell(ax, x0 + i, y, w, 0.7, c, kind, text, size=9.5)
+    # the cumulative walk over the kept ids, in ascending id order
+    left, span, y = x0, 5 - (1 - w), 0.2
+    note(ax, "walk ids", (x0 - 0.15, y + 0.3), ha="right", size=9.5)
+    cell(ax, left, y, span / 2, 0.6, c, "soft", "id 1", size=9.5)
+    cell(ax, left + span / 2, y, span / 2, 0.6, c, "green", "id 3", size=9.5)
+    u = left + span * 0.80209
+    ax.plot([u, u], [y - 0.12, y + 0.72], color=c.gold, lw=2.4, solid_capstyle="butt")
+    note(ax, "u = 0.802", (u, y - 0.14), ha="center", va="top", size=9.5)
+    note(ax, "0", (left, y - 0.14), ha="center", va="top", color=c.muted, size=9)
+    note(ax, "1", (left + span, y - 0.14), ha="center", va="top", color=c.muted, size=9)
+    return fig
+
+
+@figure("23-model-serving", "prefix-cache-block-hits")
+def prefix_cache_block_hits(c):
+    fig, ax = canvas(2.75)
+    bare(ax)
+    ax.set_xlim(0, 16.6)
+    ax.set_ylim(-1.2, 5.0)
+    x0, step, w = 1.0, 4.3, 0.9
+    # (name, tokens, cached tokens); D continues past its first block
+    rows = (
+        ("A", list(range(1, 11)), 0),
+        ("B", list(range(1, 9)) + [99, 98, 97], 8),
+        ("C", list(range(1, 9)), 4),
+        ("D", [5, 6, 7, 8], 0),
+    )
+    for b in range(3):
+        note(ax, f"block {b}", (x0 + b * step + 2, 4.55), color=c.muted, size=9)
+    for r, (name, tokens, cached) in enumerate(rows):
+        y = 3.4 - r * 1.05
+        note(ax, name, (x0 - 0.35, y + 0.4), ha="right", size=10)
+        for j, t in enumerate(tokens):
+            x = x0 + (j // 4) * step + j % 4
+            kind = "gold" if j < cached else "green"
+            cell(ax, x, y, w, 0.8, c, kind, str(t), size=9)
+        if name == "D":
+            note(ax, "...", (x0 + step + 0.3, y + 0.4), ha="left", color=c.muted, size=10)
+        note(ax, f"{cached} cached", (x0 + 2 * step + 4.3, y + 0.4), ha="left", size=9.5)
+    for k, (kind, label) in enumerate((("gold", "read from the cache"),
+                                       ("green", "computed by prefill"))):
+        x = x0 + k * 7.2
+        cell(ax, x, -1.0, 0.9, 0.55, c, kind)
+        note(ax, label, (x + 1.2, -0.72), ha="left", size=9.5)
+    return fig
+
+
+@figure("23-model-serving", "kv-transfer-dedup-bytes")
+def kv_transfer_dedup_bytes(c):
+    fig, ax = canvas(2.7)
+    bare(ax)
+    ax.set_xlim(0, 15.4)
+    ax.set_ylim(-0.9, 5.0)
+    x0, step = 2.4, 4.4
+    heads = ("$h_0$", "$h_1$", "tail: hash 0")
+    on_d = (("gold", "cached"), ("idle", "missing"), ("idle", "not asked"))
+    sent = (("plain", "hash only, 0 B"), ("green", "172 B"), ("green", "172 B"))
+    labels = ((3.35, "prompt"), (2.15, "on D"), (0.95, "pushed"))
+    for y, label in labels:
+        note(ax, label, (x0 - 0.3, y + 0.4), ha="right", size=9.5)
+    for b in range(3):
+        x = x0 + b * step
+        note(ax, heads[b], (x + 2, 4.55), color=c.muted, size=9.5)
+        for s in range(4):
+            pos = 4 * b + s
+            if pos < 9:
+                cell(ax, x + s, 3.35, 0.9, 0.8, c, "soft", str(pos), size=9)
+            else:
+                cell(ax, x + s, 3.35, 0.9, 0.8, c, "idle")
+        cell(ax, x, 2.15, 3.9, 0.8, c, on_d[b][0], on_d[b][1], size=9.5)
+        cell(ax, x, 0.95, 3.9, 0.8, c, sent[b][0], sent[b][1], size=9.5)
+    note(ax, r"$(2 - 1 + 1) \cdot 172 = 344$ bytes on the wire", (x0 + 1.5 * step - 0.25, 0.25),
+         va="top", size=9.5)
+    return fig
+
+
 if __name__ == "__main__":
     raise SystemExit(BOOK.main(__doc__.split("\n\n")[0]))
