@@ -1,0 +1,20 @@
+# The KV format v1 to v2 rollout: readers first, then writers, with v1
+# readable through the rollback window.
+# Render: uv run --group figures python scripts/figures/d2.py --fonts DIR readers-first.d2
+
+vars: {
+  d2-config: {
+    layout-engine: elk
+  }
+}
+
+direction: down
+
+s1: "1. Ship readers that accept v1 and v2\nwriters still emit v1" { class: soft }
+s2: "2. Every reader advertises v2 support"
+s3: "3. Deploy writers that emit v2" { class: accent }
+s4: "4. Keep v1 readable\nthrough the rollback window" { class: highlight }
+s5: "5. Track the format version by peer\nuntil the last v1 consumer is gone"
+
+s1 -> s2 -> s3 -> s4 -> s5
+s4 -> s2: "rollback: disable v2 writes" { style.stroke-dash: 4 }

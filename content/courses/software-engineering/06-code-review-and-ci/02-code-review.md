@@ -30,6 +30,8 @@ Knowing what to look for is half of it; the other half is an order of work that 
 5. **Look for what is not in the diff.** A new field must be maintained on every path that should touch it; a new lock rule must hold in every method; a new exported name is new API.
 6. **Write findings, then the verdict.** The verdict follows from the most severe finding.
 
+![A pull request passes the CI gate, then the reviewer works the six steps of the loop and returns approve, comment or request changes, which sends it back to the author.](diagrams/review-flow.svg)
+
 ## Severity and the shape of a finding
 
 A finding is evidence, not an opinion. Its severity says what must happen before merge, and it should follow from the consequence, not from how strongly you feel:

@@ -1,0 +1,33 @@
+# Tracer bullet against prototype, with the API gateway example of the lesson.
+# Render: uv run --group figures python scripts/figures/d2.py --fonts DIR tracer-bullet.d2
+
+vars: {
+  d2-config: {
+    layout-engine: elk
+  }
+}
+
+direction: down
+
+tracer: "Tracer bullet: kept" {
+  class: boundary
+  label.near: top-left
+  style.font-size: 18
+  route: "One route" { class: accent }
+  auth: "Real auth"
+  logging: "Real logging"
+  deploy: "Real deployment"
+  route -> auth -> logging -> deploy
+}
+
+prototype: "Prototype: thrown away" {
+  class: boundary
+  label.near: top-left
+  style.font-size: 18
+  script: "Latency\nscript" { class: muted }
+  bin: "Discarded" { class: muted }
+  script -> bin
+}
+
+build: "Next routes build\non the same slice" { class: soft }
+tracer.deploy -> build

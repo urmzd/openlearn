@@ -1,0 +1,17 @@
+# The STAR shape for a behavioral answer; most of the time goes to Action.
+# Render: uv run --group figures python scripts/figures/d2.py --fonts DIR star.d2
+
+vars: {
+  d2-config: {
+    layout-engine: elk
+  }
+}
+
+direction: down
+
+s: "Situation\nset the scene, 1-2 sentences" { class: muted }
+t: "Task\nyour specific responsibility"
+a: "Action\nwhat you did: most time here" { class: accent }
+r: "Result\na number, and what you learned" { class: highlight }
+
+s -> t -> a -> r

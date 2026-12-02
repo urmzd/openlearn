@@ -73,6 +73,8 @@ A - Action: What did YOU do? (Most time here, be specific)
 R - Result: Quantifiable outcome + what you learned
 ```
 
+![The STAR answer shape: Situation in one or two sentences, your Task, the Action you took with most of the time, and a Result with a number and what you learned.](diagrams/star.svg)
+
 Four Amazon-specific habits make the difference. Say "I," not "we," because the interviewer wants your contribution. Include specific metrics: "$2M saved," "latency reduced 40%," "99.95% to 99.99%." Prepare follow-up depth for questions like "What would you do differently?" and "What was the biggest risk?" And map each story to two or three principles, since interviewers assign credit by principle and a single story can earn it for several.
 
 ### Questions to expect

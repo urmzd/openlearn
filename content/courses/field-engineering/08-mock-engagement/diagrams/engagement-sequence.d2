@@ -1,0 +1,23 @@
+# The mock engagement: seven artifacts in order for Northstar, the evidence
+# each one draws on, and the capstone that repeats the sequence for Lexa.
+# Render: uv run --group figures python scripts/figures/d2.py --fonts DIR engagement-sequence.d2
+
+vars: {
+  d2-config: {
+    layout-engine: elk
+  }
+}
+
+direction: down
+
+a1: "1. Discovery record"
+a2: "2. Qualification and sizing\nfrom capacity arithmetic"
+a3: "3. Performance test protocol\nfrom load reports"
+a4: "4. POC plan"
+a5: "5. Migration plan"
+a6: "6. Security questionnaire\nfrom threat model and SBOMs"
+a7: "7. Operational handoff"
+cap: "8. Capstone: Lexa,\neleven artifacts" { class: accent }
+
+a1 -> a2 -> a3 -> a4 -> a5 -> a6 -> a7
+a7 -> cap: "same sequence,\nnew customer" { style.stroke-dash: 4 }

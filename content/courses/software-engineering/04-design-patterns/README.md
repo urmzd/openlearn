@@ -39,11 +39,15 @@ def fetch(url): ...
 
 Read the stack carefully, because order is behavior. Decorators apply bottom-up, so `@cache` wraps `fetch` first and `@retry(3)` wraps the cached function. A call goes through the retry loop, then the cache, then (on a miss) the network. The comment in the listing names the layers from the outside in.
 
+![A call to fetch(url) enters the @retry(3) loop, then the @cache lookup, and reaches the network only on a cache miss.](diagrams/decorator-stack.svg)
+
 The decorator is the single most useful pattern in platform code, because retries, caching, logging, tracing, auth, rate-limiting, and metrics are all **cross-cutting concerns**: each can be a decorator, kept out of the business logic. In durable execution systems such as Temporal and DBOS, the `@workflow`, `@activity`, and `@step` decorators turn a plain function into a durable, retried, observable unit (see [Durable Orchestration & Workers](../../systems/07-durable-orchestration/)). Frameworks are full of them: route handlers (`@app.get`), `@property`, `@lru_cache`, gRPC interceptors (the decorator's RPC cousin), and PyTorch hooks. Its close relatives are **middleware**, a decorator over a request and response, and the **proxy**, a decorator that controls access.
 
 ## The facade: one simple interface over a complex subsystem
 
 Where the decorator adds behavior around one thing, the facade hides the coordination of many. It puts a single, intention-revealing entry point in front of a subsystem with many moving parts. Callers depend on the facade, not the internals, so the internals can change freely: one door, many rooms.
+
+![A caller uses one call, client.generate(prompt), which hides tokenization, scheduling, the KV cache, batching, sampling and detokenization.](diagrams/facade.svg)
 
 You use facades constantly. In an inference SDK, `client.generate(prompt)` hides tokenization, scheduling, the KV cache, batching, sampling, and detokenization (see [LLM Systems](../../ai-engineering/20-inference-engines/) in *AI Engineering*). A platform's public API might offer one `embed(texts)` over model loading, batching, normalization, and the vector store (see [Training & Frameworks](../../ai-engineering/16-training-frameworks/)). `vllm.LLM(...)` and Hugging Face's `pipeline(...)` are facades over enormous subsystems, and so is most of a good SDK. The facade's relatives are the **adapter**, which makes an incompatible interface fit, and the **gateway**, a facade over a remote system or a set of services.
 

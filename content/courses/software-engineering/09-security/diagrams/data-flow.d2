@@ -1,0 +1,42 @@
+# The threat model's data-flow diagram: four trust boundaries (gold) where the
+# privilege of data changes, and the stores that hang off them.
+# Render: uv run --group figures python scripts/figures/d2.py --fonts DIR data-flow.d2
+
+vars: {
+  d2-config: {
+    layout-engine: elk
+  }
+}
+
+direction: down
+
+client: "Internet\nclient" { class: muted }
+tls: "TLS/auth\nboundary" { class: highlight }
+gateway: "Go gateway" { class: accent }
+svc: "Service identity\nboundary" { class: highlight }
+engine: "Rust engine" { class: accent }
+
+operator: "Operator" { class: muted }
+admin: "Admin auth\nboundary" { class: highlight }
+control: "Route control\nplane"
+
+agent: "Agent"
+allow: "Tool allowlist" { class: highlight }
+tools: "External tools" { class: muted }
+
+keys: "Tenant/key DB" { shape: cylinder }
+ledger: "Usage ledger" { shape: cylinder }
+models: "Model files" { shape: cylinder }
+
+client -> tls -> gateway -> svc -> engine
+operator -> admin -> control
+agent -> allow -> tools
+
+tls -> keys
+gateway -> ledger
+engine -> models
+admin -> keys
+control -> ledger
+
+# Invisible: place the agent path under the ledger so the figure fits a phone.
+ledger -> agent: { style.opacity: 0 }

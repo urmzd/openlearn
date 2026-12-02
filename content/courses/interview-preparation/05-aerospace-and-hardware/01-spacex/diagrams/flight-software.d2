@@ -1,0 +1,25 @@
+# Flight software as a control loop with safety systems around its stages.
+# Render: uv run --group figures python scripts/figures/d2.py --fonts DIR flight-software.d2
+
+vars: {
+  d2-config: {
+    layout-engine: elk
+  }
+}
+
+direction: down
+
+sensors: "Sensors" { class: muted }
+estimator: "State estimator" { class: accent }
+guidance: "Guidance" { class: accent }
+control: "Control" { class: accent }
+actuators: "Actuators" { class: muted }
+
+redundancy: "Redundancy:\nvoting (TMR)" { class: soft }
+mission: "Mission logic:\nautonomous abort" { class: highlight }
+safety: "Safety system:\nhardware limits" { class: soft }
+
+sensors -> estimator -> guidance -> control -> actuators
+estimator -> redundancy
+guidance -> mission
+control -> safety

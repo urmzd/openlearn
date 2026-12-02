@@ -1,0 +1,18 @@
+# Relaying a research finding: four layers, each for a different audience,
+# with the speculative decoding example of the lesson.
+# Render: uv run --group figures python scripts/figures/d2.py --fonts DIR relay-layers.d2
+
+vars: {
+  d2-config: {
+    layout-engine: elk
+  }
+}
+
+direction: down
+
+finding: "Finding, for their MLE\nacceptance rate 0.35, not 0.7" { class: soft }
+consequence: "Consequence, for their eng lead\nTPOT gain about 10%, not 2x"
+decision: "Decision, for the decision maker\nspeculative decoding off at peak" { class: accent }
+plan: "Plan change, for everyone\nhypothesis row updated, risk logged" { class: highlight }
+
+finding -> consequence -> decision -> plan

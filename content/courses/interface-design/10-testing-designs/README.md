@@ -74,6 +74,8 @@ where $L$ is the proportion of problems that a single participant reveals. Acros
 | 5 | $1 - 0.69^5 = 84\%$ |
 | 8 | $1 - 0.69^8 = 95\%$ |
 
+![With L = 0.31, 1, 3, 5 and 8 participants find 31%, 67%, 84% and 95% of problems; with L = 0.1, five participants find 41%.](figures/problems-found.svg)
+
 This is the source of the advice to test with five people. The curve flattens: the sixth participant mostly shows you problems you have already seen. The more useful reading is about rounds. Fifteen participants in one round find nearly everything in a design you will then change. Three rounds of five, with fixes between, test three designs.
 
 Check the assumption before you rely on the number. $L = 0.31$ is an average. If each person reveals only a tenth of the problems, as can happen in a large or varied product, then $L = 0.1$ and five participants find $1 - 0.9^5 = 41\%$. The model also assumes one kind of user. Fernhill's patients and its receptionist do different tasks and need separate rounds. And five participants support statements about what problems exist. They do not support percentages: "four of five failed" is a reason to fix the problem, not an estimate that 80% of all patients would fail.
@@ -175,6 +177,8 @@ n \approx \frac{16 \times 0.4 \times 0.6}{0.05^2} = \frac{3.84}{0.0025} = 1536
 $$
 
 About 1,500 started bookings in each group, 3,000 in total. Fernhill has about 180 appointments a week, so this experiment would take months, and a single clinic should not run it. That is a real and common conclusion. Small products cannot detect small effects. They learn from usability tests and from large before-and-after changes, and they save experiments for changes big enough to see. The formula also shows why: halving $\delta$ quadruples $n$.
+
+![At a 40% baseline, detecting 5 points needs 1,536 users per group and detecting 2.5 points needs 6,144.](figures/ab-sample-size.svg)
 
 ### Reading a result
 

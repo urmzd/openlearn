@@ -1,0 +1,25 @@
+# One story, one state, and the three things it is at once.
+# Render: uv run --group figures python scripts/figures/d2.py --fonts DIR story-uses.d2
+
+vars: {
+  d2-config: {
+    layout-engine: elk
+  }
+}
+
+direction: down
+
+cell: "State matrix cell:\nslot list, empty" { class: muted }
+story: "Story: Slot list,\nno times this week" { class: accent }
+
+dev: "Development\nenvironment"
+docs: "Documentation"
+test: "Test case"
+
+checks: "Smoke, interaction,\naccessibility, visual" { class: soft }
+
+cell -> story
+story -> dev
+story -> docs
+story -> test
+test -> checks

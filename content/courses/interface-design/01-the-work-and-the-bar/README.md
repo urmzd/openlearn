@@ -63,6 +63,8 @@ This book uses $300,000 a year as a marker because it is roughly what the senior
 | Meta product designer, IC5 | Senior | About $320,000 | About $214,000 |
 | Google product designer, L6 | Staff | About $454,000 | About $243,000 |
 
+![Average total pay by level: about $259,000 for Meta IC4, $315,000 for Google L5, $320,000 for Meta IC5 and $454,000 for Google L6, with the base salary shown where it was checked and a line at $300,000.](figures/pay-by-level.svg)
+
 Read these numbers with four cautions. First, **total compensation** is base salary plus stock plus bonus; at these levels roughly a third is stock, whose value moves with the share price. Second, the data is self-reported by people who chose to report, and it skews toward expensive cities. Third, different snapshots of the same page differed by tens of thousands of dollars during this check. Fourth, these are a small number of employers at the top of the market; most design jobs, including most good ones, pay less.
 
 The useful conclusion is structural. The pay step from mid to senior lines up with the step from "given a feature" to "given a problem." Nobody is paid $300,000 for drawing screens faster. They are paid for being trusted with an ambiguous problem and for being right about it often enough, with evidence.

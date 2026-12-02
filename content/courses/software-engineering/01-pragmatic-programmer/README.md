@@ -46,6 +46,8 @@ Attitude tells you to care. The next set of principles tells you what to care ab
 
 **Tracer bullets** are thin vertical slices that work end to end. They are not prototypes; they are real code, minimal but complete, and you build on them. **Prototypes** are throwaway code to explore an idea; unlike tracer bullets, they get discarded. The difference is easiest to see in an example. Suppose you are building a new API gateway. A tracer bullet would be one real endpoint, with real auth, real logging, and real deployment, but only one route. A prototype would be a script that tests latency between services and then gets thrown away. Reach for tracer bullets when starting a new project or major feature.
 
+![A tracer bullet is one real route through real auth, logging and deployment that the next routes build on; a prototype latency script is thrown away.](diagrams/tracer-bullet.svg)
+
 **Estimation** closes the approach: learn to give estimates in ranges, and track your estimates against actuals to calibrate.
 
 ## The basic tools

@@ -1,0 +1,35 @@
+# The repository's CI gate: one commit-msg hook runs on the laptop and in CI,
+# two parallel jobs, and branch protection that turns the report into a gate.
+# Render: uv run --group figures python scripts/figures/d2.py --fonts DIR ci-gate.d2
+
+vars: {
+  d2-config: {
+    layout-engine: elk
+  }
+}
+
+direction: down
+
+commit: "git commit" { class: accent }
+hook: ".githooks/commit-msg\nlocal, advisory" { class: soft }
+push: "push or pull request"
+
+workflow: "ci.yml: parallel jobs" {
+  class: boundary
+  label.near: top-left
+  style.font-size: 18
+  lint: "commit-lint\nhook on new commits"
+  tests: "native-tests\nprimers build"
+}
+
+protect: "Branch protection" { class: highlight }
+merge: "Merge into main" { class: soft }
+blocked: "Merge refused" { class: muted }
+
+commit -> hook
+hook -> push: "exit 0"
+push -> workflow.lint
+push -> workflow.tests
+workflow -> protect
+protect -> merge: "both pass"
+protect -> blocked: "a job fails"

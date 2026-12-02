@@ -78,6 +78,8 @@ Internet client -> [TLS/auth boundary] -> Go gateway -> [service identity bounda
 Operator -> [admin auth boundary] -> route control plane      Agent -> [tool allowlist] -> external tools
 ```
 
+![Data-flow diagram with four trust boundaries: TLS/auth before the Go gateway, service identity before the Rust engine, admin auth before the route control plane, and the tool allowlist before external tools.](diagrams/data-flow.svg)
+
 There are four boundaries, and each sits exactly where privilege changes. The public edge takes an anonymous internet caller to an authenticated tenant. At the gateway-to-engine hop, the engine trusts the identity the gateway asserts. The admin edge is where operators gain the power to change routing for everyone. The tool edge is where an agent's decision reaches systems outside ours. The stores hang off the processes that own them, so a threat to a store is analysed through the flow that reaches it rather than in isolation.
 
 ### Assets

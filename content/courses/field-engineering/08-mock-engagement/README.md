@@ -4,6 +4,8 @@ A field engineer sells and delivers a system they understand to the bottom. The 
 
 The engagement itself is the same for any platform; what changes is how much you can prove. The chapter follows one mock customer, Northstar Commerce, through seven artifacts in order: discovery notes, a qualification and sizing, a performance test protocol, a POC plan, a migration plan, a security questionnaire, and an operational handoff. Each section walks through a model answer, explains why each part is there, and names the alternatives it rejects. The numbers come from your own tools: capacity arithmetic from [Counting: parameters, FLOPs, KV bytes, and memory plans](../../mathematics/11-discrete-math-1/01-counting-params-flops-kv-bytes.md) in *Mathematics*, load reports from the [open-loop load generator](../../ai-engineering/23-model-serving/11-load-generator.md) in *AI Engineering*, and the threat model and SBOMs from the [STRIDE threat model](../../software-engineering/09-security/01-threat-model-stride.md) and [SBOM and supply chain](../../software-engineering/09-security/02-sbom-and-supply-chain.md) sections of *Software Engineering*. The chapter closes with a capstone that applies the whole sequence to a second customer, Lexa.
 
+![The seven artifacts in order, from the discovery record to the operational handoff, followed by the capstone that repeats the sequence for Lexa.](diagrams/engagement-sequence.svg)
+
 > **Learning objectives**
 > - Produce each artifact of an engagement, from discovery notes to a handoff, with a check that someone else can apply.
 > - Tie every claim in those artifacts to evidence, and mark estimates and open items with owners.

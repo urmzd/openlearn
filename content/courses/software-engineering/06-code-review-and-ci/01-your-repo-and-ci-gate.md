@@ -59,6 +59,8 @@ The cheapest place to reject a bad message is on the author's laptop, before the
 
 By default hooks live in `.git/hooks/`, which git does not track, so a hook kept there is lost on the next clone. Keep it tracked in `.githooks/` instead and point git at it once per clone with `git config core.hooksPath .githooks`. Even then, a local hook is advisory: `git commit --no-verify` skips it, and a fresh clone has no `core.hooksPath`. That is why CI runs the same file again.
 
+![A commit passes the local commit-msg hook, the push starts commit-lint and native-tests in parallel, and branch protection merges only when both pass.](diagrams/ci-gate.svg)
+
 ## Which commits a push brings
 
 For CI to re-run the hook, it needs to know which commits are new. `git rev-list A..B` lists the commits reachable from `B` that are not reachable from `A`. On a push, that is the commits between the old tip `github.event.before` and the new tip `github.sha`; on a pull request, those between the base and the head.
@@ -97,6 +99,8 @@ The near misses are more instructive. Each of the following headers breaks exact
 | `feat: ` | empty description |
 
 Now a push. The branch is `A - B - C` on the server, and a push adds `D - E` on top. GitHub sets `before = C` and `sha = E`; `git rev-list C..E` lists `E` and `D`, and the commit-lint job runs the hook on both messages. Had this been the branch's first push, `before` would be 40 zeros and the job would lint `A` through `E`.
+
+![On a push with before = C and sha = E, only D and E are linted; on a first push, before is 40 zeros and A through E are linted.](figures/push-range.svg)
 
 The workflow has two jobs, and it helps to fix their ids and responsibilities before writing them:
 

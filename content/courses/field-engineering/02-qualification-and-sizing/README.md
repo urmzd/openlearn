@@ -67,6 +67,8 @@ at ~40% of FP8 peak per GPU (~0.8 PFLOP/s): ~10 GPUs of pure compute
 
 Without prefix caching, prefill alone would be 14 PFLOP/s, nearly double the fleet. **Prefix caching is the largest single lever in this workload**, and it is fragile. Confirm the shared prefix is byte-identical across requests: a timestamp or user name at the top of the system prompt destroys it.
 
+![With the prefix cache, prefill 5.6 plus decode 2.1 gives 7.7 PFLOP/s, about 10 GPUs; without it, prefill 14 plus decode 2.1 gives 16.1 PFLOP/s, about 20 GPUs.](figures/prefill-compute.svg)
+
 ### Step 3: concurrency from Little's law
 
 Little's law says the number of requests in the system, $L$, equals the arrival rate times the time each request spends in the system. Time in system is TTFT plus 300 output tokens at the TPOT target:
@@ -101,6 +103,8 @@ step time ~16-20 ms, plus interleaved prefill chunks -> TPOT ~25-35 ms
 ```
 
 So about 200 sequences per TP4 replica fit under the 40 ms TPOT target, and $625 / 200$ gives 3 to 4 replicas at peak.
+
+![At 200 sequences on a TP4 replica, weight reads take 7.5 ms and KV reads 8 ms, compute takes 9 ms in parallel, a step takes 16 to 20 ms, and TPOT lands at 25 to 35 ms under the 40 ms target.](figures/decode-step.svg)
 
 ### Step 6: the TTFT check
 

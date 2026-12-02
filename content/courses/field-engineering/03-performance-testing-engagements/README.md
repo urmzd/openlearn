@@ -55,6 +55,8 @@ A **closed loop** keeps $N$ requests in flight and sends a new one whenever one 
 
 An **open loop** sends requests on a schedule (Poisson at a target rate, or burstier) regardless of completions. It shows what users see when traffic does not wait for the server. Use it to **prove the SLO**, with `--request-rate` and `--burstiness`, or `loadgen.py --rate` or `--sweep`. The short version: use closed loop to find saturation and open loop to prove the SLO, because closed-loop latency hides queueing.
 
+![In a closed loop the client keeps N requests in flight and a completion releases the next; in an open loop a schedule sends on time and the queue grows when the server slows.](diagrams/load-models.svg)
+
 **Replay** of a real traffic hour adds realistic burstiness and length mix. Run it last, as confirmation.
 
 Put together, a standard engagement runs four experiments:

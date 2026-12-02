@@ -44,6 +44,8 @@ color.slate.900 <--|--   color.text.primary
                    +---  color.accent (dark theme)
 ```
 
+![button.primary.background points at color.accent, which points at color.teal.700 in the light theme and color.teal.300 in the dark theme; color.text.primary points at color.slate.900.](diagrams/token-tiers.svg)
+
 - A **primitive token** names a raw value with no meaning attached: `color.teal.700`, `space.4`. Primitives are the full palette and scale. Screens never use them directly.
 - A **semantic token** names a purpose and points at a primitive: `color.accent`, `color.text.secondary`, `space.inset.card`. This is the tier that designs and components use, and the tier a theme changes.
 - A **component token** names one decision in one component and points at a semantic token: `button.primary.background`. Add this tier only when a component needs to vary on its own. Many systems never need more than a few.

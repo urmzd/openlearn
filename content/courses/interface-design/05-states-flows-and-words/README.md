@@ -140,6 +140,8 @@ Reminder text  -->  Appointment details  -->  Choose new time  -->  Confirm chan
                      +-- link expired --> "This appointment has passed" + Book a new one
 ```
 
+![The rescheduling flow from the reminder text to Done, with branches for an expired link, a cancel with undo, going back, no times this week, and a slot taken while confirming.](diagrams/reschedule-flow.svg)
+
 Four checks apply to any flow.
 
 1. **Every screen has a way forward and a way back**, and going back loses nothing.
