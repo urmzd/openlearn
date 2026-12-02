@@ -82,6 +82,8 @@ packages:
       - outputs/openlearn-systems.zip
       - outputs/openlearn-field-engineering.pdf
       - outputs/openlearn-field-engineering.zip
+      - outputs/openlearn-interface-design.pdf
+      - outputs/openlearn-interface-design.zip
       - outputs/openlearn-interview-preparation.pdf
       - outputs/openlearn-interview-preparation.zip
       - outputs/openlearn-computer-science.pdf
