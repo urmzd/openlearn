@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.38.0 (2026-12-02)
+
+### Features
+
+- **figures**: a teaching figure in each guide lesson (#83) ([d127296](https://github.com/urmzd/openlearn/commit/d127296559bb0b49a6bd5574d9e6538952da8872))
+- **ai-engineering**: a figure for each lesson of chapters 4 to 13 (#87) ([9f05ac5](https://github.com/urmzd/openlearn/commit/9f05ac57126e332054070805c68926e7ef5d7c09))
+- **ai-engineering**: add lesson figures to chapters 14 to 19, 21, 22, the capstones and book maps (#86) ([a13dbc7](https://github.com/urmzd/openlearn/commit/a13dbc7f6e7d12467cba45c315543224f6d1570b))
+- **systems**: a teaching figure in each lesson (#85) ([f2bc61f](https://github.com/urmzd/openlearn/commit/f2bc61fbe127ba487b2fcbdfbe4c72388e10c6ee))
+- **ai-engineering**: lesson figures for chapter 20 and chapters 23 to 38 (#84) ([8407a71](https://github.com/urmzd/openlearn/commit/8407a719d6bfe49a66bc134c896c45eee5cab6bc))
+
+### Bug Fixes
+
+- **web**: let a too-wide inline formula scroll on a phone (#89) ([da5da75](https://github.com/urmzd/openlearn/commit/da5da75f3d4b5e7ffaab549a09b75b47567caa05))
+
+[Full Changelog](https://github.com/urmzd/openlearn/compare/v0.37.1...v0.38.0)
+
+
 ## 0.37.1 (2026-12-02)
 
 ### Bug Fixes
