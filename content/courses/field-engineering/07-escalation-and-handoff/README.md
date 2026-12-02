@@ -112,6 +112,8 @@ Research and performance findings arrive as mechanisms, for example "the specula
 | **Decision** | Keep speculative decoding off at peak; test a draft fine-tuned on their domain next quarter, or accept current TPOT | Their decision maker |
 | **What changes in the plan** | Hypothesis row updated; no change to cost; new risk logged | Everyone, in the next notes |
 
+![A finding for the customer MLE becomes a consequence for their engineering lead, a decision for their decision maker, and a plan change for everyone.](diagrams/relay-layers.svg)
+
 Four rules keep the relay safe. Translate rather than forward: a research thread pasted into a customer channel leaks internal context and confuses the reader. State what was measured and what was not, and carry any "not confirmed" marker through. Ask research before sharing anything unpublished, and never use another customer's data or name as evidence. Finally, close the loop internally by telling research what the customer decided, so the pattern counts toward their priorities. Practice relaying a technical finding at two levels: one sentence for the customer's VP and one paragraph for their engineer.
 
 ## Where this leads

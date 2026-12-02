@@ -60,6 +60,8 @@ The measurement protocol itself is five numbered rules:
 4. Three repeats per condition, each run and the median reported, spread included, invalidated runs kept with the reason.
 5. Stop if the error rate exceeds 2% for two consecutive minutes, memory reaches 90% of the limit, or customer operations asks.
 
+![Offered load ramps to peak over 10 minutes, holds for a 20-minute steady window that alone decides the verdict, and stops for a 5-minute drain.](figures/run-shape.svg)
+
 Then comes a line that keeps the protocol honest:
 
 > The 2% stop limit is a proposed safety guard for the test, not an agreed success threshold. [...] A report that lacks those approvals is exploratory only.
