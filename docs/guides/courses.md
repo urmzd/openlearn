@@ -114,22 +114,45 @@ The Markdown references only the light file:
 
 GitHub, the PDF, and the source packs show that file. The web reader looks for a tracked `name-dark.svg` beside it. When it finds one, `apps/web/scripts/figures.mjs` publishes both images, and `img.figure-light` and `img.figure-dark` in `apps/web/src/styles/custom.css` show one for each theme. An SVG with no dark file is published as before.
 
-`scripts/figures/mathematics.py` draws every figure of the Mathematics book. Labels use Instrument Sans (SIL Open Font License), which is not committed. Download it once, then draw all figures again:
+Every figure uses the reader's palette and face, from one module, `scripts/figures/brand.py`. Pick the tool by what the figure shows:
+
+| The figure shows | Tool | Source |
+| --- | --- | --- |
+| A quantity: a plot, a curve, a grid of cells | matplotlib | `scripts/figures/<book>.py`, which imports `brand.py` |
+| Parts and how they connect: services, queues, data flow | D2 | `name.d2` beside the lesson, rendered by `scripts/figures/d2.py` |
+| A short sequence or state chart inside the prose | Mermaid | a ` ```mermaid ` block in the lesson |
+
+Labels use Instrument Sans (SIL Open Font License), which is not committed. Download it once, then draw the figures:
 
 ```bash
 mkdir -p /tmp/instrument-sans
 base=https://raw.githubusercontent.com/google/fonts/main/ofl/instrumentsans
 curl -fsSL -o '/tmp/instrument-sans/InstrumentSans[wdth,wght].ttf' "$base/InstrumentSans%5Bwdth%2Cwght%5D.ttf"
 curl -fsSL -o '/tmp/instrument-sans/InstrumentSans-Italic[wdth,wght].ttf' "$base/InstrumentSans-Italic%5Bwdth%2Cwght%5D.ttf"
-uv run --group figures python scripts/figures/mathematics.py --fonts /tmp/instrument-sans
+export OPENLEARN_FIGURE_FONTS=/tmp/instrument-sans
+uv run --group figures python scripts/figures/mathematics.py   # one book's plots
+uv run --group figures python scripts/figures/d2.py            # every D2 diagram
 ```
 
-The script prints the font file it used and stops if the font is missing, so a figure never falls back to another face. Add `--only name` to draw one figure. A second run with no code change writes the same bytes.
+A book script stops if the font is missing, so a figure never falls back to another face. Add `--only name` to draw one figure. A second run with no code change writes the same bytes. To start a script for another book, copy the top of `mathematics.py`: it makes a `Book`, registers each figure with `@figure(folder, name)`, and calls `BOOK.main()`.
+
+A D2 source holds structure, not colour. Give a shape a role with `class:` and `d2.py` supplies the colours for both themes:
+
+| Role | Use it for | Drawn as |
+| --- | --- | --- |
+| `accent` (also `person`, `system`) | The subject of the diagram | Green box |
+| `soft` (also `gpu`, `control`) | A secondary emphasis | Pale green box, green outline |
+| `highlight` (also `queue`, `topic`, `comm`) | What moves between parts | Gold box |
+| `muted` (also `external`, `idle`, `free`) | Outside the system, idle or free | Dashed outline, muted text |
+| `boundary` (also `group`) | A group or a system boundary | Dashed outline, no fill |
+| none | Everything else | Plain card |
+
+`scripts/check_diagrams.sh` fails when a D2 source has a colour, or when its light or dark SVG is missing or older than the source. Mermaid blocks take the same palette at reading time, and again when the reader switches theme. The PDF build reads `scripts/figures/mermaid.json`, which `uv run python scripts/figures/brand.py` writes.
 
 Rules for a figure:
 
 - Use the numbers and names of the text beside it.
-- Use only the reader palette: ink, muted, rule, green, and gold. The script holds the same values as the `--book-*` tokens in `apps/web/src/styles/custom.css`.
+- Use only the reader palette: ink, muted, rule, green, and gold. `brand.py` holds the same values as the `--book-*` tokens in `apps/web/src/styles/custom.css`.
 - Put no title in the figure. The lesson heading is the title.
 - Place the image after the paragraph that introduces the idea.
 - Look at both files before you commit. `rsvg-convert -w 360 -b white name.svg -o /tmp/name.png` shows the figure at phone width.

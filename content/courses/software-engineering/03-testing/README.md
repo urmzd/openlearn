@@ -25,9 +25,6 @@ graph TD
     INT["Integration / Medium<br/>some · real dependencies via fakes/containers"]
     UNIT["Unit / Small<br/>many · fast · isolated · deterministic"]
     UNIT --> INT --> E2E
-    style UNIT fill:#1168bd,color:#fff
-    style INT fill:#438dd5,color:#fff
-    style E2E fill:#85bbf0,color:#000
 ```
 
 Small (unit) tests have no I/O, no clock, and no network; they take milliseconds, run on every save, and should be most of your tests. Medium (integration) tests use real dependencies through fakes or [Testcontainers](https://testcontainers.com/) (a real Kafka or Postgres in Docker) and take seconds. Large (end-to-end) tests exercise the whole system; they take minutes and are flaky by nature, so keep few of them and treat flakes as bugs.

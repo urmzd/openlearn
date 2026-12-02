@@ -19,14 +19,72 @@ function el(tag, className, text) {
 	return node;
 }
 
+// Mermaid takes hex colours, so each reader token is resolved through a
+// canvas. The map matches mermaid_theme() in scripts/figures/brand.py.
+function resolve(css) {
+	const ctx = document.createElement('canvas').getContext('2d');
+	ctx.fillStyle = css;
+	ctx.fillRect(0, 0, 1, 1);
+	const [r, g, b] = ctx.getImageData(0, 0, 1, 1).data;
+	return `#${[r, g, b].map((v) => v.toString(16).padStart(2, '0')).join('')}`;
+}
+
+function mermaidTheme() {
+	const probe = document.createElement('span');
+	document.body.append(probe);
+	const token = (expression) => {
+		probe.style.color = expression;
+		return resolve(getComputedStyle(probe).color);
+	};
+	const c = {
+		ink: token('var(--book-ink)'), paper: token('var(--book-paper)'), card: token('var(--book-card)'),
+		panel: token('var(--book-panel)'), line: token('var(--book-muted)'), green: token('var(--book-green)'),
+		greenLow: token('color-mix(in oklab, var(--book-green) 16%, var(--book-paper))'), gold: token('var(--book-gold)'),
+		onGold: token('oklch(0.2 0.04 87)'),
+	};
+	probe.remove();
+	return {
+		fontFamily: getComputedStyle(document.body).fontFamily,
+		background: c.paper, primaryColor: c.card, primaryTextColor: c.ink, primaryBorderColor: c.line,
+		secondaryColor: c.greenLow, secondaryTextColor: c.ink, secondaryBorderColor: c.green,
+		tertiaryColor: c.panel, tertiaryTextColor: c.ink, tertiaryBorderColor: c.line,
+		lineColor: c.line, textColor: c.ink, mainBkg: c.card, nodeBorder: c.line, clusterBkg: c.panel, clusterBorder: c.line,
+		titleColor: c.ink, edgeLabelBackground: c.paper, noteBkgColor: c.gold, noteTextColor: c.onGold, noteBorderColor: c.gold,
+		actorBkg: c.card, actorBorder: c.line, actorTextColor: c.ink, signalColor: c.ink, signalTextColor: c.ink,
+		labelBoxBkgColor: c.card, labelBoxBorderColor: c.line, labelTextColor: c.ink,
+		activationBkgColor: c.greenLow, activationBorderColor: c.green,
+	};
+}
+
+async function drawDiagrams(blocks) {
+	try {
+		const { default: mermaid } = await import('mermaid');
+		mermaid.initialize({ startOnLoad: false, securityLevel: 'strict', theme: 'base', themeVariables: mermaidTheme() });
+		await mermaid.run({ nodes: blocks });
+	} catch { /* The diagram's source stays readable if rendering fails. */ }
+}
+
+// A theme switch draws every diagram again from its source.
+let watching = false;
+function redrawOnThemeChange() {
+	if (watching) return;
+	watching = true;
+	new MutationObserver(() => {
+		const blocks = [...document.querySelectorAll('pre.mermaid[data-source]')];
+		for (const block of blocks) {
+			block.textContent = block.dataset.source;
+			block.removeAttribute('data-processed');
+		}
+		if (blocks.length) drawDiagrams(blocks);
+	}).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+}
+
 async function diagrams(root) {
 	const blocks = [...root.querySelectorAll('pre.mermaid:not([data-processed])')];
 	if (!blocks.length) return;
-	try {
-		const { default: mermaid } = await import('mermaid');
-		mermaid.initialize({ startOnLoad: false, securityLevel: 'strict', theme: document.documentElement.dataset.theme === 'dark' ? 'dark' : 'neutral' });
-		await mermaid.run({ nodes: blocks });
-	} catch { /* The diagram's source stays readable if rendering fails. */ }
+	for (const block of blocks) block.dataset.source ??= block.textContent;
+	redrawOnThemeChange();
+	await drawDiagrams(blocks);
 }
 
 export function enhance(root) {

@@ -1,5 +1,5 @@
 # Disaggregated prefill/decode (DistServe, Splitwise, Dynamo, llm-d).
-# Render: d2 disaggregated-serving.d2 disaggregated-serving.svg
+# Render: uv run --group figures python scripts/figures/d2.py --fonts DIR disaggregated-serving.d2
 # Question this diagram answers: where does each phase run, and what crosses
 # the wire between them?
 
@@ -8,24 +8,22 @@ direction: right
 classes: {
   person: {
     shape: person
-    style: { fill: "#08427b"; font-color: "#ffffff"; stroke: "#052e56"; bold: true }
+    style: { bold: true }
   }
   container: {
-    style: { fill: "#438dd5"; font-color: "#ffffff"; stroke: "#2e6295"; border-radius: 8 }
+    style: { border-radius: 8 }
   }
   gpu: {
-    style: { fill: "#76b900"; font-color: "#000000"; stroke: "#4f7c00"; border-radius: 4 }
+    style: { border-radius: 4 }
   }
   comm: {
     shape: hexagon
-    style: { fill: "#d56b43"; font-color: "#ffffff"; stroke: "#95492e" }
   }
   store: {
     shape: cylinder
-    style: { fill: "#438dd5"; font-color: "#ffffff"; stroke: "#2e6295" }
   }
   group: {
-    style: { stroke: "#2e6295"; stroke-dash: 4; fill: "transparent"; bold: true }
+    style: { stroke-dash: 4; fill: "transparent"; bold: true }
   }
 }
 

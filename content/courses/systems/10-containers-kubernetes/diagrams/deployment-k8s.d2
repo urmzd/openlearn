@@ -1,27 +1,27 @@
 # C4 "Deployment" view -- how Streamflow containers map onto Kubernetes.
-# Render: d2 deployment-k8s.d2 deployment-k8s.svg
+# Render: uv run --group figures python scripts/figures/d2.py --fonts DIR deployment-k8s.d2
 # This is the bridge from the logical container view to the operational reality
 # taught in topic 04 (Kubernetes) and topic 05 (workers / Kafka).
 
 direction: down
 
 classes: {
-  node: { style: { fill: "#eef4fb"; stroke: "#2e6295"; border-radius: 8 } }
-  pod: { style: { fill: "#438dd5"; font-color: "#ffffff"; stroke: "#2e6295"; border-radius: 8 } }
-  ctrl: { style: { fill: "#1168bd"; font-color: "#ffffff"; stroke: "#0b4884"; border-radius: 8; bold: true } }
-  ext: { style: { fill: "#999999"; font-color: "#ffffff"; stroke: "#6b6b6b"; border-radius: 8 } }
-  sts: { shape: cylinder; style: { fill: "#438dd5"; font-color: "#ffffff"; stroke: "#2e6295" } }
+  node: { style: { border-radius: 8 } }
+  pod: { style: { border-radius: 8 } }
+  ctrl: { style: { border-radius: 8; bold: true } }
+  ext: { style: { border-radius: 8 } }
+  sts: { shape: cylinder; }
 }
 
 internet: "Internet" { class: ext }
 
 cluster: "Kubernetes Cluster" {
-  style: { stroke: "#326ce5"; stroke-dash: 3; fill: "transparent"; bold: true }
+  style: { stroke-dash: 3; fill: "transparent"; bold: true }
 
   cp: "Control Plane\n\napi-server + scheduler + controller-manager.\nReconciles actual state -> desired state in a loop." { class: ctrl }
 
   ns: "namespace: streamflow" {
-    style: { stroke: "#326ce5"; fill: "transparent" }
+    style: { fill: "transparent" }
 
     ingress: "Ingress / LB Service" { class: pod }
 

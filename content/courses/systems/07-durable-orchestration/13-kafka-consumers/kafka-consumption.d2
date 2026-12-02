@@ -1,6 +1,6 @@
 # Kafka consumption model -- partitions, consumer groups, and the competing-
 # consumers pattern that bounds worker parallelism.
-# Render: d2 kafka-consumption.d2 kafka-consumption.svg
+# Render: uv run --group figures python scripts/figures/d2.py --fonts DIR kafka-consumption.d2
 # Key invariant: within one group, each partition is owned by exactly one
 # consumer. Parallelism is capped at the partition count -- adding a worker
 # beyond that leaves it idle.
@@ -8,13 +8,13 @@
 direction: right
 
 classes: {
-  partition: { shape: queue; style: { fill: "#d56b43"; font-color: "#ffffff"; stroke: "#95492e" } }
-  consumer: { style: { fill: "#438dd5"; font-color: "#ffffff"; stroke: "#2e6295"; border-radius: 8 } }
-  idle: { style: { fill: "#cfcfcf"; font-color: "#444444"; stroke: "#8a8a8a"; border-radius: 8; stroke-dash: 3 } }
+  partition: { shape: queue; }
+  consumer: { style: { border-radius: 8 } }
+  idle: { style: { border-radius: 8; stroke-dash: 3 } }
 }
 
 topic: "Topic: orders (4 partitions)" {
-  style: { stroke: "#95492e"; fill: "transparent"; bold: true }
+  style: { fill: "transparent"; bold: true }
   p0: "partition 0" { class: partition }
   p1: "partition 1" { class: partition }
   p2: "partition 2" { class: partition }
@@ -22,7 +22,7 @@ topic: "Topic: orders (4 partitions)" {
 }
 
 group: "Consumer group: order-workers" {
-  style: { stroke: "#2e6295"; fill: "transparent"; bold: true }
+  style: { fill: "transparent"; bold: true }
   c0: "worker-0" { class: consumer }
   c1: "worker-1" { class: consumer }
   c2: "worker-2" { class: consumer }
@@ -31,7 +31,7 @@ group: "Consumer group: order-workers" {
 }
 
 analytics: "Consumer group: analytics\n(independent offsets, reads same data)" {
-  style: { stroke: "#2e6295"; fill: "transparent" }
+  style: { fill: "transparent" }
   a0: "analytics-0" { class: consumer }
 }
 
