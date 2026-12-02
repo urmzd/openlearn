@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.37.1 (2026-12-02)
+
+### Bug Fixes
+
+- **web**: display math and readable figures on a phone (#82) ([cad07cb](https://github.com/urmzd/openlearn/commit/cad07cb5a7e68a439ad01ffd1d96cc7e9ee82284))
+
+[Full Changelog](https://github.com/urmzd/openlearn/compare/v0.37.0...v0.37.1)
+
+
 ## 0.37.0 (2026-12-02)
 
 ### Features
