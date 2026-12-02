@@ -1,0 +1,28 @@
+# First-match usage policy: rules in file order, cheap checks first, the
+# classifier rule last; a dependency failure is 503, never an allow.
+# Render: uv run --group figures python scripts/figures/d2.py --fonts DIR policy-rules.d2
+
+direction: down
+
+req: "Request\nprincipal, model, max_tokens" { class: person }
+
+model: "Model or tenant\nrule matches?" { shape: diamond; class: plain }
+cap: "max_tokens over\nthe cap of 1024?" { shape: diamond; class: plain }
+embed: "Embed the prompt\nengine /v1/embeddings"
+head: "Linear head: logits [0, 2]\np(unsafe) = 0.881" { class: soft }
+thresh: "p(unsafe)\nat least 0.9?" { shape: diamond; class: plain }
+
+deny: "451 usage_policy\nrule id, audit-logged" { class: highlight }
+down: "503: embeddings\nunavailable" { class: muted }
+allow: "Allow: next stage" { class: accent }
+
+req -> model
+model -> deny: "yes"
+model -> cap: "no"
+cap -> deny: "yes: 2048"
+cap -> embed: "no"
+embed -> head
+embed -> down: "service fails"
+head -> thresh
+thresh -> deny: "yes"
+thresh -> allow: "no: 0.881 < 0.9"

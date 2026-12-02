@@ -1,0 +1,22 @@
+# The evaluation harness: one shared world, a private session per attempt,
+# replay before grading, and a checker with no model in it.
+# Render: uv run --group figures python scripts/figures/d2.py --fonts DIR eval-harness.d2
+
+direction: down
+
+world: "Shared world\nloaded once, never mutated" { shape: cylinder }
+session: "Private session per attempt\nwrites stay in the layer" { class: soft }
+agent: "Agent under test\nsampled, own seed" { class: accent }
+record: "Record\ncalls, results, write images, final rows" { class: highlight }
+replay: "Replay against a fresh session" { shape: diamond; class: plain }
+ungraded: "Evidence: ungraded\nnever a pass" { class: muted }
+checker: "Checker: R in delta, delta in A,\nplus trace criteria"
+grade: "Grade: passed or failed" { class: accent }
+
+world -> session: "reads fall through"
+session -> agent: "tools"
+agent -> record
+record -> replay
+replay -> ungraded: "does not match"
+replay -> checker: "matches"
+checker -> grade

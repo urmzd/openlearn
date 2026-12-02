@@ -128,6 +128,8 @@ Finally, **MMR** with $\lambda = 0.5$, query $q = (0.8, 0.6)$, and candidates $c
 
 Pure relevance would order $c_1, c_0, c_2$; MMR moves the near-copy $c_0$ to last.
 
+![The MMR example in the plane: query q = (0.8, 0.6); c1 = (0.96, 0.28) is picked first for relevance 0.936, c2 = (0, 1) second, and c0 = (1, 0), a near-copy of c1, last.](figures/mmr-picks.svg)
+
 ## Designing the API
 
 The package API, grouped by file:

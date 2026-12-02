@@ -1,0 +1,31 @@
+# The RAG pipeline: documents are indexed once; each query is encoded with
+# the same encoder and meets them at retrieval.
+# Render: uv run --group figures python scripts/figures/d2.py --fonts DIR rag-pipeline.d2
+
+direction: down
+
+docs: "Documents" { class: external }
+query: "Query" { class: person }
+
+ingest: "Ingest" {
+  class: boundary
+  chunk: "chunk"
+  encode_d: "encode (embed)"
+  index: "index" { shape: cylinder }
+  chunk -> encode_d -> index
+}
+
+serve: "At query time" {
+  class: boundary
+  encode_q: "encode (embed)\nsame encoder"
+  retrieve: "retrieve" { class: accent }
+  rerank: "rerank"
+  assemble: "assemble context"
+  generate: "generate"
+  cite: "cite" { class: highlight }
+  encode_q -> retrieve -> rerank -> assemble -> generate -> cite
+}
+
+docs -> ingest.chunk
+query -> serve.encode_q
+ingest.index -> serve.retrieve

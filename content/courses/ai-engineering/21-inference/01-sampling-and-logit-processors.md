@@ -92,6 +92,8 @@ The spec's own example makes all of this concrete: $V = 5$, $x = [1, 3, 2, 3, -1
 
 `process_logits` returns $[-\infty, 3, -\infty, 3, -\infty]$ and `sampling_distribution` returns $[0, 0.5, 0, 0.5, 0]$. Notice that the logprob of id 3 is the same whether or not top-k and top-p ran: it was fixed at step 3.
 
+![The worked example's probabilities over ids 0 to 4: softmax of all five gives 0.05, 0.40, 0.15, 0.40, 0.01; top-k 3 keeps ids 1, 2, 3 at 0.42, 0.16, 0.42; top-p 0.8 keeps ids 1 and 3 at 0.5 each, and u = 0.802 draws id 3.](figures/sampling-pipeline.svg)
+
 ## Designing the API
 
 The interface exposes the pipeline's intermediate views as separate functions, so tests and later sections can observe each one.

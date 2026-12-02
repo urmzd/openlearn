@@ -104,6 +104,8 @@ why = "Nobody recorded a license, so all rights are reserved until someone finds
 
 Now suppose the corpus config claims `allowed_uses = ["train", "eval"]` for `wiki-mini`. The verifier reads its ledger row, finds `CC-BY-SA-3.0` allowed for `eval` only, and fails verification with exit 65: the config claims a use the policy does not grant. The fix is in the config (`allowed_uses = ["eval"]`), not in the allowlist.
 
+![The worked example: poems, wiki-mini and forum get ledger rows with CC0-1.0, CC-BY-SA-3.0 and NOASSERTION; the allowlist grants CC0 train and eval, CC-BY-SA eval only, and refuses NOASSERTION; a config that claims train for wiki-mini fails with exit 65.](diagrams/ledger-check.svg)
+
 ## The two files
 
 That example shows the shape of the solution. It is two files, one for people and one for programs.

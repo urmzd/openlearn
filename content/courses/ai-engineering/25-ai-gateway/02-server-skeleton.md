@@ -42,6 +42,8 @@ Composing middlewares $m_1, \dots, m_k$ around $h$ gives $m_1(m_2(\cdots m_k(h))
 
 Put in one line: `requestid -> otel -> recover -> authn -> policy -> ratelimit -> cache -> route -> proxy -> meter`. A request is named, traced, and protected from panics before anything can reject it, authenticated before anything reads its key, and limited before the cache can answer it. The final `proxy -> meter` orders when stages finish their work: the meter wraps the proxy and records after it returns. Every stage is optional except the proxy: a `nil` slot is skipped, and a missing proxy answers 503 `no_capacity`.
 
+![The chain from the client down: requestid, otel, recover, authn, policy, ratelimit, cache and route, then proxy inside meter; recover can answer 500, authn 401, policy 451, ratelimit 429, and a cache hit answers itself; the proxy streams from the engine and the meter writes a ledger row after it returns.](diagrams/middleware-chain.svg)
+
 The `recover` stage needs a closer look, because Go already has an answer to panics and it is the wrong one here. Go's `net/http` recovers a handler panic by closing the connection, which a client sees as a network error. The `recover` stage instead answers 500 with `{"error": {..., "type": "server_error", "code": "internal_error"}}` and logs the stack with the request id, so the process keeps serving. If the response already started (a stream is half sent), the status line is gone, so the stage writes nothing more. A handler that panics with `http.ErrAbortHandler` is asking for the connection to be dropped, so that one is re-panicked.
 
 ## Request id and internal headers

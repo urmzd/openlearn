@@ -19,11 +19,7 @@ This chapter assumes the encoders and embeddings of [Training & Frameworks](../1
 
 Every production RAG system is a specialization of one diagram. Documents flow through ingest into an index; queries are encoded with the same encoder; the two meet at retrieval:
 
-```
-ingest → chunk → encode (embed) → index ──┐
-                                          ├─ retrieve → rerank → assemble context → generate → cite
-query ──────────── encode (embed) ────────┘
-```
+![The RAG pipeline: documents are chunked, encoded and indexed once; a query is encoded with the same encoder, and the two meet at retrieve, followed by rerank, assemble context, generate and cite.](diagrams/rag-pipeline.svg)
 
 The rest of this introduction walks the stages in order, starting with the model that maps text to vectors.
 

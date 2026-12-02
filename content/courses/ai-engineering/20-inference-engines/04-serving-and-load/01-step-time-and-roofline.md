@@ -35,6 +35,8 @@ $$\text{tok/s per sequence} \le \frac{\text{BW} \times \text{MBU}}{W/N + \text{c
 
 For Llama-3.1-8B in BF16 on one H100, the weights alone give $3.35 \times 10^{12} / 16.06 \times 10^9 \approx 209$ tok/s, and about 202 tok/s with a 4k-token KV history. Real engines reach an **MBU** of 60 to 85%. Decode is a bandwidth problem and prefill is a compute problem: a decode step reads every weight once to produce one token per sequence.
 
+![Roofline of an H100: attainable throughput rises with arithmetic intensity at 3.35 TB/s until the BF16 roof of 989 TFLOP/s at about 295 FLOP per byte; decode at batch 1 sits at intensity 1, far below it, and a 2048-token prefill sits on the roof.](figures/roofline-h100.svg)
+
 **Batching** is what rescues decode, and it is the whole economic engine of an inference cloud. Increasing $B$ adds only KV bytes per step, because the weights are shared, so aggregate tokens per second rise almost linearly until one of three things happens: the KV reads dominate, KV memory runs out, or $B$ approaches $I^*$ and decode turns compute-bound. Note that attention itself never batches. Each sequence reads its own KV, so attention's intensity stays around 1, raised to the group size by GQA.
 
 **Mixture-of-experts** models complicate the picture. Their per-token FLOPs scale with **active** parameters, but at large batch nearly every expert is touched each step, so bytes per step trend toward **total** parameters. MoE is cheap at high batch and expensive at batch 1.

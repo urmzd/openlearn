@@ -36,6 +36,8 @@ The same agent was run two ways over the same ten questions: *raw*, with one que
 | Frontier model, raw | 9/10 | 9/10 | 3998 ms | $0.0113 |
 | Frontier model, grounded | 10/10 | **10/10** | 3820 ms | $0.0202 |
 
+![Correct answers of 10 against cost per query: the open 120B model moves from 8 raw at 0.0012 USD to 10 grounded at 0.0014 USD, and the frontier model from 9 raw at 0.0113 USD to 10 grounded at 0.0202 USD, about 15 times the open model's cost.](figures/grounding-cost-accuracy.svg)
+
 There are two readings, and the second matters more. First, grounding is what closes the gap: the open model gains two questions and gets *faster*, because it stops burning attempts on guessed column names. Second, the benchmark flatters the raw configurations. These questions ran against a well-known public sample schema that both models have partly memorized, and the raw runs lean on that memory, which a private customer schema will not provide. The honest conclusion is not "raw is nearly as good" but "this benchmark cannot tell you how bad raw is."
 
 That second point is the transferable one: know which part of your benchmark your system is cheating on. A public dataset measures capability and leaks memorization at the same time, and only the ablation exposes which one you measured. The economic conclusion holds regardless. A grounded open model matched a grounded frontier model on accuracy at about 1/15 the cost per query.
@@ -76,6 +78,8 @@ A prompt saying "read only" is a preference. A classifier that refuses to execut
 | `SELECT`-only database role | Refuses writes at the engine | **No** |
 
 The database role is the only real control. The other two exist to fail fast, to give the model a correctable error, and to protect deployments where the role cannot be set. Ordering them by strength, rather than treating them as three equal "safety features," is what keeps the design honest.
+
+![The agent: the question goes to the model, which grounds itself with list_schemas and fetch_schemas; generated SQL passes the deterministic classifier, the read-only connection and the SELECT-only role before the database; rows become the execution record, and a blocked query or a database error returns to the model for a bounded retry.](diagrams/sql-agent.svg)
 
 The classifier contains no model, and that is the point: it cannot be prompt-injected, and it behaves identically every run. Its interesting content is lexical, not logical. Each of these queries defeats a keyword-matching classifier:
 

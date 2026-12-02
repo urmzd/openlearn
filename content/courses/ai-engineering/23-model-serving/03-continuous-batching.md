@@ -73,6 +73,8 @@ Take blocks of $B = 4$ (six of them, ids 0 to 5), budget $\beta = 8$, $S_{\max} 
 
 **Step 3.** A decodes (7 positions), and C is admitted into block 2 and prefilled (2 tokens). A's third token and C's first end both requests, and everything is free again.
 
+![The worked schedule with budget 8 and two sequences at most: step 1 prefills A (5 tokens) and B (3), so C waits; step 2 decodes A and B, and B ends; step 3 decodes A and prefills C, and both end. The steps use 8, 2 and 3 of 8 tokens.](figures/continuous-batching.svg)
+
 **Aging.** With $A = 4$, a priority-0 request that arrived at step 0 has key $0 \cdot 4 - 0 = 0$, and a priority-10 request arriving at step $t$ has key $40 - t$. From step $t = 41$ on, new priority-10 arrivals have keys below 0, so the old request is admitted first: aging bounded its wait at about $P \cdot A = 40$ steps.
 
 ## Designing the interface
