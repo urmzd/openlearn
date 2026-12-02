@@ -337,5 +337,160 @@ def byte_bigram_table(c):
     return fig
 
 
+# ---------- 07 tokenizers ----------
+
+
+def symbols(ax, c, pieces, x, y, cell=0.42, gap=0.05, hit=None, size=11):
+    """Draw one pre-token as a row of symbol boxes; `hit` marks a pair."""
+    for k, piece in enumerate(pieces):
+        width = cell * max(1, len(piece) * 0.62 + 0.4)
+        chosen = hit is not None and k in (hit, hit + 1)
+        box(
+            ax,
+            x,
+            y,
+            width,
+            cell,
+            c,
+            piece,
+            fill=tint(c.gold, 0.55) if chosen else c.card,
+            edge=c.gold if chosen else c.line,
+            size=size,
+        )
+        x += width + gap
+    return x
+
+
+@figure("07-tokenizers", "bpe-merges")
+def bpe_merges(c):
+    fig, ax = canvas(3.9)
+    bare(ax)
+    steps = [
+        (
+            [["h", "u", "g"], ["p", "u", "g"], ["h", "u", "g", "s"]],
+            [1, 1, 1],
+            "(u, g) 4: ug = 256",
+        ),
+        (
+            [["h", "ug"], ["p", "ug"], ["h", "ug", "s"]],
+            [0, None, 0],
+            "(h, ug) 3: hug = 257",
+        ),
+        (
+            [["hug"], ["p", "ug"], ["hug", "s"]],
+            [None, 0, None],
+            "(p, ug) 1, tie won: pug = 258",
+        ),
+        ([["hug"], ["pug"], ["hug", "s"]], [None, None, None], ""),
+    ]
+    counts = ["\N{MULTIPLICATION SIGN}2", "", ""]
+    for row, (words, hits, merge) in enumerate(steps):
+        y = 3 - row
+        label = f"step {row + 1}" if merge else "after"
+        note(ax, label, (0, y + 0.21), ha="left", color=c.muted, size=10.5)
+        x = 0.95
+        for word, hit, count in zip(words, hits, counts):
+            x = symbols(ax, c, word, x, y, hit=hit)
+            if count:
+                note(
+                    ax, count, (x, y + 0.21), (1, 0), ha="left", color=c.muted, size=10
+                )
+                x += 0.28
+            x += 0.32
+        if merge:
+            note(ax, merge, (0.95, y - 0.14), ha="left", va="center", size=10.5)
+    ax.set(xlim=(0, 6.7), ylim=(-0.35, 3.55))
+    return fig
+
+
+# ---------- 11 transformer ----------
+
+
+def mask_panel(ax, c, mask, title, rows=None, size=9.5):
+    mask = np.asarray(mask)
+    n_rows, n_cols = mask.shape
+    for i in range(n_rows):
+        for j in range(n_cols):
+            open_ = mask[i, j] == 1
+            ax.add_patch(
+                Rectangle(
+                    (j, n_rows - 1 - i),
+                    1,
+                    1,
+                    fc=c.green if open_ else "none",
+                    ec=c.line,
+                    lw=0.8,
+                )
+            )
+    if rows:
+        lo, hi = rows
+        ax.add_patch(
+            Rectangle(
+                (-0.08, n_rows - 1 - hi - 0.08 + 0),
+                n_cols + 0.16,
+                hi - lo + 1.16,
+                fc="none",
+                ec=c.gold,
+                lw=2.2,
+            )
+        )
+    for i in range(n_rows):
+        note(ax, str(i), (-0.45, n_rows - 0.5 - i), color=c.muted, size=size)
+    for j in range(n_cols):
+        note(ax, str(j), (j + 0.5, n_rows + 0.4), color=c.muted, size=size)
+    ax.set_title(title, fontsize=10.5, color=c.ink, pad=14)
+    ax.set(xlim=(-0.9, 5.2), ylim=(-0.2, 5.8), aspect="equal")
+    bare(ax)
+
+
+@figure("11-transformer", "attention-masks")
+def attention_masks(c):
+    fig, axes = canvas(2.8, ncols=3)
+    causal = np.tril(np.ones((5, 5), int))
+    mask_panel(
+        axes[0], c, causal, "causal, T = 5;\ndecode chunk: rows 3, 4", rows=(3, 4)
+    )
+    window = np.array([[1, 0, 0, 0], [1, 1, 0, 0], [0, 1, 1, 0], [0, 0, 1, 1]])
+    mask_panel(axes[1], c, window, "sliding window,\nW = 2")
+    padded = np.array([[1, 0, 0], [1, 0, 0], [1, 0, 0]])
+    mask_panel(axes[2], c, padded, "causal and padding,\nlengths (3, 1): seq 1")
+    fig.supxlabel(
+        "rows are queries, columns are keys; green is open", fontsize=10, color=c.muted
+    )
+    return fig
+
+
+# ---------- 08 statistical language models ----------
+
+
+@figure("08-statistical-language-models", "kneser-ney-unigram")
+def kneser_ney_unigram(c):
+    fig, ax = canvas(2.9)
+    tokens = np.arange(3)
+    raw = [4 / 11, 4 / 11, 3 / 11]
+    kn = [1 / 2, 1 / 6, 1 / 3]
+    raw_text = ["4/11", "4/11", "3/11"]
+    kn_text = ["1/2", "1/6", "1/3"]
+    ax.bar(tokens - 0.19, raw, width=0.36, color=c.line, lw=0)
+    ax.bar(tokens + 0.19, kn, width=0.36, color=c.green, lw=0)
+    for k in tokens:
+        note(ax, raw_text[k], (k - 0.19, raw[k]), (0, 8), color=c.muted, size=10)
+        note(ax, kn_text[k], (k + 0.19, kn[k]), (0, 8), color=c.green, size=10)
+    labels = [
+        "a\nraw 4, 3 contexts",
+        "b\nraw 4, 1 context",
+        "c\nraw 3, 2 contexts",
+    ]
+    ax.set_xticks(tokens, labels)
+    ax.tick_params(axis="x", length=0)
+    ax.set(xlim=(-0.6, 2.6), ylim=(0, 0.62), yticks=[0, 0.25, 0.5])
+    ax.set_ylabel("unigram probability")
+    ax.add_patch(Rectangle((1.42, 0.565), 0.07, 0.035, fc=c.line, lw=0))
+    note(ax, "raw counts", (1.53, 0.582), ha="left", size=10)
+    ax.add_patch(Rectangle((1.42, 0.505), 0.07, 0.035, fc=c.green, lw=0))
+    note(ax, "Kneser-Ney, $p_1$", (1.53, 0.522), ha="left", size=10)
+    return fig
+
+
 if __name__ == "__main__":
     raise SystemExit(BOOK.main(__doc__.split("\n\n")[0]))

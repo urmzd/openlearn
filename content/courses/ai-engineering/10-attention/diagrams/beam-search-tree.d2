@@ -1,0 +1,27 @@
+# Beam search with K = 2, L = 2 on the lesson's probability table. Kept
+# hypotheses are filled; pruned ones are dashed. Greedy follows a then b.
+# Render: uv run --group figures python scripts/figures/d2.py --fonts DIR beam-search-tree.d2
+
+direction: right
+
+root: "(empty)"
+a: "a\n0.5" {class: soft}
+b: "b\n0.4" {class: soft}
+eos: "eos\n0.1" {class: muted}
+
+ab: "a b\n0.35\ngreedy picks this;\nkept, cut at L = 2" {class: soft}
+aeos: "a eos\n0.10" {class: muted}
+aa: "a a\n0.05" {class: muted}
+beos: "b eos\n0.36\nfinished, wins" {class: accent}
+ba: "b a\n0.02" {class: muted}
+bb: "b b\n0.02" {class: muted}
+
+root -> a: "0.5"
+root -> b: "0.4"
+root -> eos: "0.1"
+a -> ab: "× 0.7"
+a -> aeos: "× 0.2"
+a -> aa: "× 0.1"
+b -> beos: "× 0.9"
+b -> ba: "× 0.05"
+b -> bb: "× 0.05"

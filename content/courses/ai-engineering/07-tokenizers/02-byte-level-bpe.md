@@ -108,6 +108,8 @@ Now train on the texts `"hug"`, `"hug"`, `"pug"`, `"hugs"`, with $m = 1$ and $V 
 
 At step 3 two pairs tie at 1. Their ids are (79, 256) and (257, 82); compared as tuples, (79, 256) is smaller, so `pug` wins. With the default $m = 2$ training stops after step 2, because the best count is then 1.
 
+![The three merge steps on hug (twice), pug and hugs: the gold pair merges at each step, giving ug, then hug, then pug.](figures/bpe-merges.svg)
+
 Encode `"hugs pug"` with these merges. It pre-tokenizes to `"hugs"` and `" pug"`, and the space becomes `Ġ` (id 220). In `h u g s`, the ranked pairs present start with (u, g) at rank 0: merge, giving `h ug s`; then (h, ug) at rank 1, giving `hug s`; (hug, s) has no rank, so stop with `[257, 82]`. In `Ġ p u g`, (u, g) merges first, then (p, ug) at rank 2, giving `[220, 258]`. The ids are `[257, 82, 220, 258]`, and decoding them gives back `"hugs pug"`.
 
 Two tiny cases show that rank, not position, decides. With merges ranked (b, c) before (a, b), `"abc"` is `a bc`, although (a, b) is the leftmost pair. With the single merge (a, a), `"aaa"` is `aa a`: both occurrences have rank 0, and the leftmost merges first.
