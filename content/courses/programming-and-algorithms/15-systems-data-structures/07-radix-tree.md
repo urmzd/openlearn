@@ -66,7 +66,7 @@ Use granule 1, with letters as values. The table traces six calls.
 
 In step 2, the walk matches `1 2` of the edge `1 2 3` and stops inside it: the edge splits into a new node `1 2` (values `a b`) whose children are the old node, relabelled `3` (value `c`, same id), and the new leaf `4 5`. The tree holds 5 values in all steps after 2; splits move values, never copy or drop them.
 
-![Step 2 of the worked example: inserting [1, 2, 4, 5] splits the edge 1 2 3 into a new node 1 2 whose children are the old node, relabelled 3, and the new leaf 4 5.](diagrams/radix-split.svg)
+![Step 2 of the worked example: inserting 1 2 4 5 splits the edge 1 2 3 into a new node 1 2 whose children are the old node, relabelled 3, and the new leaf 4 5.](diagrams/radix-split.svg)
 
 Now granule 2. Store `1 2 3 4` (values 10, 11). A match of `1 2 3 9` compares the runs `1 2` (equal) and `3 9` against `3 4` (not equal): 2 tokens, and the split falls between the runs. A match of `1` matches nothing: it is less than one run.
 

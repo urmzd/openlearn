@@ -73,9 +73,9 @@ z
     <path d="M 135.813699 14.646575 
 Q 154.454795 27.961644 172.004152 40.496899 
 " clip-path="url(#pd9184045e9)" style="fill: none; stroke: #ffc700; stroke-width: 1.2; stroke-linecap: round"/>
-    <path d="M 170.330186 37.334964 
+    <path d="M 170.120941 36.939722 
 L 172.004152 40.496899 
-L 168.470224 39.938911 
+L 168.028483 39.869162 
 z
 " clip-path="url(#pd9184045e9)" style="fill: #ffc700; stroke: #ffc700; stroke-width: 1.2; stroke-linecap: round"/>
    </g>
@@ -269,7 +269,7 @@ z
    </g>
    <g id="text_2">
     <!-- block 0 -->
-    <g style="fill: #a1a1a1" transform="translate(54.941755 81.618904) scale(0.085 -0.085)">
+    <g style="fill: #a1a1a1" transform="translate(54.100778 81.798904) scale(0.09 -0.09)">
      <defs>
       <path id="InstrumentSans-Regular-a2" d="M 2125 -58 
 Q 1664 -58 1350 166 
@@ -430,7 +430,7 @@ z
    </g>
    <g id="text_4">
     <!-- block 1 -->
-    <g style="fill: #a1a1a1" transform="translate(109.370779 81.618904) scale(0.085 -0.085)">
+    <g style="fill: #a1a1a1" transform="translate(108.598552 81.798904) scale(0.09 -0.09)">
      <defs>
       <path id="InstrumentSans-Regular-140" d="M 1440 0 
 L 1440 4083 
@@ -512,7 +512,7 @@ z
    </g>
    <g id="text_6">
     <!-- block 2 -->
-    <g style="fill: #a1a1a1" transform="translate(161.976287 81.618904) scale(0.085 -0.085)">
+    <g style="fill: #a1a1a1" transform="translate(161.165545 81.798904) scale(0.09 -0.09)">
      <defs>
       <path id="InstrumentSans-Regular-141" d="M 256 0 
 L 256 448 
@@ -560,7 +560,7 @@ z
    </g>
    <g id="text_8">
     <!-- block 3 -->
-    <g style="fill: #a1a1a1" transform="translate(215.113045 81.618904) scale(0.085 -0.085)">
+    <g style="fill: #a1a1a1" transform="translate(214.295037 81.798904) scale(0.09 -0.09)">
      <defs>
       <path id="InstrumentSans-Regular-142" d="M 1894 -64 
 Q 1434 -64 1085 105 
@@ -622,7 +622,7 @@ z
    </g>
    <g id="text_10">
     <!-- block 4 -->
-    <g style="fill: #a1a1a1" transform="translate(268.263085 81.618904) scale(0.085 -0.085)">
+    <g style="fill: #a1a1a1" transform="translate(267.438593 81.798904) scale(0.09 -0.09)">
      <defs>
       <path id="InstrumentSans-Regular-143" d="M 2509 0 
 L 2509 1216 
@@ -662,7 +662,7 @@ z
    </g>
    <g id="text_12">
     <!-- block 5 -->
-    <g style="fill: #a1a1a1" transform="translate(321.633593 81.618904) scale(0.085 -0.085)">
+    <g style="fill: #a1a1a1" transform="translate(320.815585 81.798904) scale(0.09 -0.09)">
      <defs>
       <path id="InstrumentSans-Regular-144" d="M 1869 -64 
 Q 1184 -64 774 304 

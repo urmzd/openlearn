@@ -158,9 +158,9 @@ def numpy_strides(c):
     buffer_kinds[1] = "gold"
     row(ax, c, 0, 0.6, range(12), buffer_kinds)
     for i in range(12):
-        text(ax, i + 0.5, 0.25, str(4 * i), color=c.muted, size=8.5)
+        text(ax, i + 0.5, 0.25, str(4 * i), color=c.muted, size=9)
     text(ax, -0.2, 1.1, "buffer", color=c.muted, ha="right", size=10)
-    text(ax, -0.2, 0.25, "byte", color=c.muted, ha="right", size=8.5)
+    text(ax, -0.2, 0.25, "byte", color=c.muted, ha="right", size=9)
     text(ax, 6, 2.0, "12 float32 values, 4 bytes each", color=c.muted, size=10)
 
     xs = np.arange(12).reshape(3, 4)
@@ -236,9 +236,9 @@ def product_except_self(c):
             kinds[2] = "gold"
         row(ax, c, 0, y, values, kinds)
         text(ax, -0.25, y + 0.5, label, ha="right", size=10.5)
-    arrow(ax, (0.1, -0.35), (3.9, -0.35), c.muted, 1.0, head_size=8)
+    arrow(ax, (0.1, -0.35), (3.9, -0.35), c.muted, 1.0, head_size=9)
     text(ax, 4.15, -0.35, "pass 1", color=c.muted, ha="left", size=9)
-    arrow(ax, (3.9, -1.85), (0.1, -1.85), c.muted, 1.0, head_size=8)
+    arrow(ax, (3.9, -1.85), (0.1, -1.85), c.muted, 1.0, head_size=9)
     text(ax, 4.15, -1.85, "pass 2", color=c.muted, ha="left", size=9)
     text(ax, 4.15, -3.85, "2 × 4 = 8", color=c.ink, ha="left", size=10)
     return fig
@@ -355,12 +355,12 @@ def list_reversal(c):
                 head = (
                     (xs[i - 1] + 1.6, y + 0.4) if i else (none_left[0] + 0.45, y + 0.4)
                 )
-                arrow(ax, mid, head, c.green, 1.2, head_size=8)
+                arrow(ax, mid, head, c.green, 1.2, head_size=9)
             else:
                 target = (
                     (xs[i + 1], y + 0.4) if i < 3 else (none_right[0] - 0.45, y + 0.4)
                 )
-                arrow(ax, mid, target, c.ink, 1.1, head_size=8)
+                arrow(ax, mid, target, c.ink, 1.1, head_size=9)
         if done < 4:
             text(ax, *none_right, "None", color=c.muted, size=9.5)
         pointers = {
@@ -440,10 +440,10 @@ def avl_double_rotation(c):
         tree(ax, c, shifted, edges, {k: str(k) for k in pos}, kinds)
         for k, (x, y) in shifted.items():
             text(ax, x + 0.55, y + 0.35, bf[k], color=c.muted, size=9, ha="left")
-    arrow(ax, (3.15, -0.9), (4.95, -0.9), c.ink, 1.1, head_size=8)
+    arrow(ax, (3.15, -0.9), (4.95, -0.9), c.ink, 1.1, head_size=9)
     text(ax, 4.05, -0.45, "rotate right", size=9.5)
     text(ax, 4.05, -1.35, "at 9", size=9.5)
-    arrow(ax, (7.95, -0.9), (9.45, -0.9), c.ink, 1.1, head_size=8)
+    arrow(ax, (7.95, -0.9), (9.45, -0.9), c.ink, 1.1, head_size=9)
     text(ax, 8.7, -0.45, "rotate left", size=9.5)
     text(ax, 8.7, -1.35, "at 1", size=9.5)
     text(
@@ -895,7 +895,7 @@ def heap_as_array(c):
     edges = [(0, 1), (0, 2), (1, 3), (1, 4), (2, 5)]
     tree(ax, c, pos, edges, {i: str(v) for i, v in enumerate(values)}, {0: "green"})
     for i, (x, y) in pos.items():
-        text(ax, x, y - 0.66, str(i), color=c.muted, size=8.5)
+        text(ax, x, y - 0.66, str(i), color=c.muted, size=9)
     kinds = ["green"] + ["plain"] * 5
     kinds[1] = "gold"
     kinds[3] = kinds[4] = "faint"
@@ -922,9 +922,9 @@ def bloom_bits(c):
     cat, dog, bird = (11, 14, 17), (13, 0, 3), (14, 7, 16)
     for i in range(20):
         kind = "green" if i in cat else "gold" if i in dog else "plain"
-        cell(ax, c, i, 0, "1" if kind != "plain" else "0", kind, size=9)
+        cell(ax, c, i, 0, "1" if kind != "plain" else "0", kind, size=10)
         if i % 2 == 0 or i == 19:
-            text(ax, i + 0.5, -0.35, str(i), color=c.muted, size=8)
+            text(ax, i + 0.5, -0.35, str(i), color=c.muted, size=9)
     for b in (0, 8, 16):
         ax.plot([b, b], [-0.1, 1.25], color=c.ink, lw=1.3, zorder=4)
     for label, bits, color, x in (
@@ -971,7 +971,7 @@ def hash_ring(c):
     ax.plot(np.cos(t), np.sin(t), color=c.muted, lw=1.0)
     for p in (0, 25, 50, 75):
         x, y = at(p, 0.86)
-        text(ax, x, y, str(p), color=c.muted, size=8.5)
+        text(ax, x, y, str(p), color=c.muted, size=9)
     for label, pos in (
         ("a#0", 10),
         ("b#0", 30),
@@ -1020,7 +1020,7 @@ def lru_sentinel(c):
         kind = "muted" if name == "head" else "plain"
         cell(ax, c, x, 0, name, kind, w=2.0, h=1.0, size=10.5)
     for i in range(3):
-        arrow(ax, (xs[i] + 2.0, 0.72), (xs[i + 1], 0.72), c.ink, 1.1, head_size=8)
+        arrow(ax, (xs[i] + 2.0, 0.72), (xs[i + 1], 0.72), c.ink, 1.1, head_size=9)
         arrow(ax, (xs[i + 1], 0.28), (xs[i] + 2.0, 0.28), c.muted, 1.0, head_size=7)
     text(ax, 5.5, 1.05, "next", color=c.ink, size=9)
     text(ax, 5.5, -0.05, "prev", color=c.muted, size=9)
@@ -1090,7 +1090,7 @@ def pool_free_list(c):
             h=1.0,
             size=9.5,
         )
-        text(ax, i * 2 + 1, -0.35, f"block {i}", color=c.muted, size=8.5)
+        text(ax, i * 2 + 1, -0.35, f"block {i}", color=c.muted, size=9)
     for i in range(2, 5):
         arrow(
             ax,
@@ -1104,7 +1104,7 @@ def pool_free_list(c):
     arrow(ax, (11.4, 1.0), (12.4, 1.75), c.ink, 1.0, head_size=7, rad=-0.4)
     text(ax, 12.45, 2.05, "null", color=c.muted, size=9.5)
     text(ax, 3.4, 2.1, "head", color=c.gold, size=10.5, ha="right")
-    arrow(ax, (3.5, 2.05), (4.9, 1.05), c.gold, 1.2, head_size=8)
+    arrow(ax, (3.5, 2.05), (4.9, 1.05), c.gold, 1.2, head_size=9)
     text(
         ax,
         6,

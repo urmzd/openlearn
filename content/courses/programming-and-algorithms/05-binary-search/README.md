@@ -73,7 +73,7 @@ The careful comparisons with `mid` are what preserve correctness. Search in Rota
 
 The figure searches `[4, 5, 6, 7, 0, 1, 2]` for 0.
 
-![Searching [4, 5, 6, 7, 0, 1, 2] for 0: the sorted half around each mid decides the side, and the range shrinks from 7 cells to 3 to 1.](figures/rotated-search.svg)
+![Searching the rotated array 4, 5, 6, 7, 0, 1, 2 for 0: the sorted half around each mid decides the side, and the range shrinks from 7 cells to 3 to 1.](figures/rotated-search.svg)
 
 ## Searching on the answer
 

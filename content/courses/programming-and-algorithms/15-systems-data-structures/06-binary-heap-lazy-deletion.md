@@ -64,7 +64,7 @@ Push 5, 3, 8, 1, 9, 2 into an empty min-heap and write the array after each push
 | 9 | index 4, parent 1 holds 3: stay | [1, 3, 8, 5, 9] |
 | 2 | index 5, parent 2 holds 8: swap; index 2, parent 0 holds 1: stay | [1, 3, 2, 5, 9, 8] |
 
-![The min-heap [1, 3, 2, 5, 9, 8] as a tree and as an array: the children of index i sit at 2i + 1 and 2i + 2.](figures/heap-as-array.svg)
+![The min-heap 1, 3, 2, 5, 9, 8 as a tree and as an array: the children of index i sit at 2i + 1 and 2i + 2.](figures/heap-as-array.svg)
 
 Now pop. Take 1 from the root and move the last item (8) to index 0: [8, 3, 2, 5, 9]. Its children are 3 and 2; the one that comes out first is 2 (index 2), and 2 comes out before 8: swap, giving [2, 3, 8, 5, 9]. Index 2 has no children: done.
 

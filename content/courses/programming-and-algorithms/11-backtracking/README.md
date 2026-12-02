@@ -73,7 +73,7 @@ Combination Sum, Combination Sum II, and Combination Sum III are variations on t
 
 For candidates `[2, 3, 6, 7]` and target 7, the search finds `[2, 2, 3]` and `[7]`, and each `break` prunes the rest of its loop.
 
-![The Combination Sum search tree for candidates [2, 3, 6, 7] and target 7: two branches reach 0, and dashed nodes mark where a candidate exceeds what is left.](diagrams/combination-sum-tree.svg)
+![The Combination Sum search tree for candidates 2, 3, 6 and 7 with target 7: two branches reach 0, and dashed nodes mark where a candidate exceeds what is left.](diagrams/combination-sum-tree.svg)
 
 ## Board and grid search
 

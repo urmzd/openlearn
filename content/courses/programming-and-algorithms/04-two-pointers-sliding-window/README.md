@@ -33,7 +33,7 @@ Container With Most Water is the classic test of the invariant. The area between
 
 The figure traces the first three moves on the heights `[1, 8, 6, 2, 5, 4, 8, 3, 7]`.
 
-![Three steps of the two-pointer sweep on heights [1, 8, 6, 2, 5, 4, 8, 3, 7]: the areas are 8, then 49, then 18, and each step moves the shorter side inward.](figures/container-pointers.svg)
+![Three steps of the two-pointer sweep on the heights 1, 8, 6, 2, 5, 4, 8, 3, 7: the areas are 8, then 49, then 18, and each step moves the shorter side inward.](figures/container-pointers.svg)
 
 ## Fast and slow pointers
 

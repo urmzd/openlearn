@@ -124,4 +124,4 @@ Each solution is a JavaScript function. To run one, add a small driver that call
 - [Missing Number](missing-number.js): finds the one value missing from $0, \dots, n$ in $O(1)$ space by letting the indices stand for the expected values. Starting from $n$ and adding `i - nums[i]` at each index leaves exactly the missing number.
 - [Product of Array Except Self](product-of-array-expect-self.js): a prefix-product pass fills each slot with the product of everything to its left, and a backward pass multiplies in a running product `R` of everything to its right, all without division. For `[1, 2, 3, 4]` the result is `[24, 12, 8, 6]`.
 
-![For nums = [1, 2, 3, 4], the left pass gives [1, 1, 2, 6], the right pass gives [24, 12, 4, 1], and each answer is their product, such as 2 × 4 = 8.](figures/product-except-self.svg)
+![For nums 1, 2, 3, 4, the left pass gives 1, 1, 2, 6, the right pass gives 24, 12, 4, 1, and each answer is their product, such as 2 × 4 = 8.](figures/product-except-self.svg)

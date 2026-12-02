@@ -296,7 +296,7 @@ L 193.117367 65.781268
    </g>
    <g id="text_1">
     <!-- 0 -->
-    <g style="fill: #a1a1a1" transform="translate(155.569766 65.716) scale(0.085 -0.085)">
+    <g style="fill: #a1a1a1" transform="translate(155.403281 65.896) scale(0.09 -0.09)">
      <defs>
       <path id="InstrumentSans-Regular-13f" d="M 2131 -64 
 Q 1587 -64 1180 240 
@@ -333,7 +333,7 @@ z
    </g>
    <g id="text_2">
     <!-- 25 -->
-    <g style="fill: #a1a1a1" transform="translate(214.187984 126.26) scale(0.085 -0.085)">
+    <g style="fill: #a1a1a1" transform="translate(213.908219 126.44) scale(0.09 -0.09)">
      <defs>
       <path id="InstrumentSans-Regular-141" d="M 256 0 
 L 256 448 
@@ -397,14 +397,14 @@ z
    </g>
    <g id="text_3">
     <!-- 50 -->
-    <g style="fill: #a1a1a1" transform="translate(153.13 186.804) scale(0.085 -0.085)">
+    <g style="fill: #a1a1a1" transform="translate(152.82 186.984) scale(0.09 -0.09)">
      <use xlink:href="#InstrumentSans-Regular-144"/>
      <use xlink:href="#InstrumentSans-Regular-13f" transform="translate(57.40625 0)"/>
     </g>
    </g>
    <g id="text_4">
     <!-- 75 -->
-    <g style="fill: #a1a1a1" transform="translate(93.240102 126.26) scale(0.085 -0.085)">
+    <g style="fill: #a1a1a1" transform="translate(92.968578 126.44) scale(0.09 -0.09)">
      <defs>
       <path id="InstrumentSans-Regular-146" d="M 1050 0 
 Q 1139 1088 1558 2153 

@@ -42,7 +42,7 @@ Because the address formula is the whole story, many operations need no copying 
 | `x.astype(np.float64)` | (3, 4) | (32, 8) | no, a copy |
 | `np.broadcast_to(np.ones(4, np.float32), (3, 4))` | (3, 4) | (0, 4) | yes: stride 0 repeats a row without copying it |
 
-![The 12-value buffer of x read two ways: x with strides (16, 4) and its transpose x.T with strides (4, 16), where x[0, 1] and x.T[1, 0] are the same byte 4.](figures/numpy-strides.svg)
+![The 12-value buffer of x read two ways: x with strides (16, 4) and its transpose x.T with strides (4, 16), where x at (0, 1) and x.T at (1, 0) are the same byte 4.](figures/numpy-strides.svg)
 
 A **copy** has its own buffer; writing to it never changes the original. `np.shares_memory(a, b)` answers whether two arrays overlap, and `y.flags.c_contiguous` answers whether `y` is laid out row-major.
 

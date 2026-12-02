@@ -63,9 +63,9 @@ L 344.781869 61.194728
     <path d="M 105.652174 60.573913 
 Q 131.008696 60.573913 155.13538 60.573913 
 " clip-path="url(#p59fb8d959b)" style="fill: none; stroke: #fafafa; stroke-width: 1.1; stroke-linecap: round"/>
-    <path d="M 151.93538 58.973913 
+    <path d="M 151.53538 58.773913 
 L 155.13538 60.573913 
-L 151.93538 62.173913 
+L 151.53538 62.373913 
 z
 " clip-path="url(#p59fb8d959b)" style="fill: #fafafa; stroke: #fafafa; stroke-width: 1.1; stroke-linecap: round"/>
    </g>
@@ -73,9 +73,9 @@ z
     <path d="M 240.886957 60.573913 
 Q 262.017391 60.573913 281.917989 60.573913 
 " clip-path="url(#p59fb8d959b)" style="fill: none; stroke: #fafafa; stroke-width: 1.1; stroke-linecap: round"/>
-    <path d="M 278.717989 58.973913 
+    <path d="M 278.317989 58.773913 
 L 281.917989 60.573913 
-L 278.717989 62.173913 
+L 278.317989 62.373913 
 z
 " clip-path="url(#p59fb8d959b)" style="fill: #fafafa; stroke: #fafafa; stroke-width: 1.1; stroke-linecap: round"/>
    </g>
