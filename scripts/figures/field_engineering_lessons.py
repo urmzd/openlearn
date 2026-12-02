@@ -102,9 +102,9 @@ def northstar_kv_concurrency(c):
         ax,
         "1 s per request: 12 in flight,\n1.77 GB (1.65 GiB) of KV",
         (1, per_second),
-        (8, 4),
+        (12, -6),
         ha="left",
-        va="bottom",
+        va="top",
     )
     note(
         ax,
@@ -148,7 +148,7 @@ def poc_strata_gates(c):
     ax.set(xlim=(0, 200), ylim=(-0.5, 3.55))
     ax.set_yticks([3, 2, 1, 0], [r[0] for r in rows])
     ax.tick_params(axis="y", length=0)
-    ax.set_xticks([0, 20, 40, 108, 120, 200])
+    ax.set_xticks([0, 40, 80, 120, 160, 200])
     ax.set_xlabel("cases in the frozen held-out set, 200 in all")
     return fig
 
@@ -209,40 +209,35 @@ def capstone_artifacts(c):
             ax.plot([0], [-n], "o", ms=7, mfc="none", mec=c.muted, mew=1.2)
         note(ax, f"{n}. {name}", (0, -n), (9, 0), ha="left", size=10)
 
-    def link(a, b, x, rad):
-        ax.add_patch(
-            matplotlib.patches.FancyArrowPatch(
-                (x, -a),
-                (x, -b),
-                connectionstyle=f"arc3,rad={rad}",
-                arrowstyle="-|>",
-                mutation_scale=9,
-                color=c.muted,
-                lw=1.1,
-                shrinkA=3,
-                shrinkB=3,
-            )
+    def link(a, b, x, width):
+        s = np.linspace(0, 1, 40)
+        xs = x + width * np.sin(np.pi * s)
+        ys = -a + (a - b) * s
+        ax.plot(xs[:-1], ys[:-1], color=c.muted, lw=1.1)
+        ax.annotate(
+            "",
+            xy=(xs[-1], ys[-1]),
+            xytext=(xs[-4], ys[-4]),
+            arrowprops={"arrowstyle": "-|>", "color": c.muted, "lw": 1.1},
         )
 
-    right = 3.05
+    right = 3.3
     for a, b in ((2, 3), (3, 4), (4, 8), (5, 8), (6, 8), (8, 9)):
-        link(a, b, right, 0.9 if b - a == 1 else 0.5)
-    link(1, 10, -0.15, -0.35)
-    note(ax, "each shortlisted model", (right + 0.3, -2.5), ha="left", size=9.5)
-    note(ax, "KV bytes per token", (right + 0.3, -3.5), ha="left", size=9.5)
-    note(ax, "success criteria", (right + 0.95, -6), ha="left", size=9.5)
-    note(
-        ax, "missing CISO", (-1.05, -5.5), rotation=90, color=c.muted, size=9.5
-    )
+        link(a, b, right, 0.22 * (b - a))
+    link(1, 10, -0.2, -0.75)
+    note(ax, "each shortlisted model", (right + 0.35, -2.5), ha="left", size=9.5)
+    note(ax, "KV bytes per token", (right + 0.35, -3.5), ha="left", size=9.5)
+    note(ax, "success criteria", (right + 1.0, -6), ha="left", size=9.5)
+    note(ax, "missing CISO", (-1.2, -5.5), rotation=90, color=c.muted, size=9.5)
     note(
         ax,
         "filled: the five artifacts\nof the 20-minute readout",
-        (right + 0.3, -10.5),
+        (right + 0.35, -10.5),
         ha="left",
         color=c.muted,
         size=9.5,
     )
-    ax.set(xlim=(-1.3, 6.2), ylim=(-11.5, -0.5))
+    ax.set(xlim=(-1.45, 6.2), ylim=(-11.5, -0.5))
     return fig
 
 

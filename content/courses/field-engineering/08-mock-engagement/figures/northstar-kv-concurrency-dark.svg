@@ -1351,7 +1351,7 @@ L 379.889604 176.98976
    </g>
    <g id="text_19">
     <!-- 1 s per request: 12 in flight, -->
-    <g style="fill: #fafafa" transform="translate(137.442581 123.646992) scale(0.11 -0.11)">
+    <g style="fill: #fafafa" transform="translate(141.442581 160.486992) scale(0.11 -0.11)">
      <defs>
       <path id="InstrumentSans-Regular-15a" d="M 486 0 
 L 486 659 
@@ -1398,7 +1398,7 @@ z
      <use xlink:href="#InstrumentSans-Regular-159" transform="translate(1156.40625 0)"/>
     </g>
     <!-- 1.77 GB (1.65 GiB) of KV -->
-    <g style="fill: #fafafa" transform="translate(137.442581 137.066992) scale(0.11 -0.11)">
+    <g style="fill: #fafafa" transform="translate(141.442581 173.906992) scale(0.11 -0.11)">
      <defs>
       <path id="InstrumentSans-Regular-184" d="M 1786 -704 
 Q 1133 -109 822 601 
