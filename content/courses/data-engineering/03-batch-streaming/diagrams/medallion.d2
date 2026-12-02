@@ -1,28 +1,34 @@
 # The Streamflow orders pipeline as medallion layers: Kafka lands raw events in
 # bronze, the Spark job writes silver, and dbt builds the gold mart.
+# Two columns keep the diagram near the reader's column width.
 
-direction: down
-*.style.font-size: 20
-*.*.style.font-size: 20
-*.*.*.style.font-size: 20
-(** -> **)[*].style.font-size: 18
+grid-columns: 2
+grid-gap: 24
+*.style.font-size: 26
+*.*.style.font-size: 26
+*.*.*.style.font-size: 26
+(** -> **)[*].style.font-size: 22
 
-kafka: "Kafka: order events\n(at least once)" { class: topic; shape: queue }
+spark: "Bronze to silver: Spark" {
+  class: boundary
+  direction: down
+  kafka: "Kafka:\norder events" { class: topic; shape: queue }
+  bronze: "Bronze: raw JSON\ningest_date=\n2026-06-14/" { shape: cylinder }
+  job: "Spark job: dedup\nper order_id, clean" { class: accent }
+  kafka -> bronze: "land"
+  bronze -> job: "read\none date"
+}
 
-bronze: "Bronze: raw JSON\ningest_date=2026-06-14/" { shape: cylinder }
+dbt: "Silver to gold: dbt" {
+  class: boundary
+  direction: up
+  silver: "Silver: Parquet\nby order_date" { shape: cylinder }
+  stg: "stg_orders"
+  int: "int_orders_\nenriched"
+  gold: "Gold:\ndaily_revenue" { class: highlight; shape: cylinder }
+  silver -> stg: "source()"
+  stg -> int: "ref()"
+  int -> gold: "ref()"
+}
 
-spark: "Spark job\nschema, dedup per order_id,\nclean and conform" { class: accent }
-
-silver: "Silver: Parquet\npartitioned by order_date" { shape: cylinder }
-
-stg: "dbt: stg_orders"
-int: "dbt: int_orders_enriched"
-stg -> int: "ref()"
-
-gold: "Gold: daily_revenue\n(order_date, currency)" { class: highlight; shape: cylinder }
-
-kafka -> bronze: "land"
-bronze -> spark: "read one date"
-spark -> silver: "overwrite one\npartition"
-silver -> stg: "source()"
-int -> gold: "ref()"
+spark.job -> dbt.silver: "overwrite\none date"

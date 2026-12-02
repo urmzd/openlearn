@@ -1,21 +1,26 @@
 # GitOps: git holds the desired state, a sync tool applies it to the cluster,
 # and controllers reconcile the actual state toward it in a loop.
 
-direction: down
-*.style.font-size: 20
-*.*.style.font-size: 20
-*.*.*.style.font-size: 20
-(** -> **)[*].style.font-size: 18
+grid-columns: 2
+grid-gap: 24
+*.style.font-size: 26
+*.*.style.font-size: 26
+*.*.*.style.font-size: 26
+(** -> **)[*].style.font-size: 22
 
-engineer: "Engineer" { class: person }
-
-git: "Git repository\nchart + values.yaml\n(desired state)" { class: highlight }
-
-sync: "Argo CD or Flux" { class: soft }
+source: "Desired state in git" {
+  class: boundary
+  direction: down
+  engineer: "Engineer" { class: person }
+  git: "Git repository\nchart + values.yaml" { class: highlight }
+  sync: "Argo CD or Flux" { class: soft }
+  engineer -> git: "pull request,\nmerge"
+  git -> sync: "watched"
+}
 
 cluster: "Kubernetes cluster" {
   class: boundary
-  label.near: bottom-center
+  direction: up
   api: "API server" { class: accent }
   ctrl: "Controllers" { class: control }
   pods: "Pods\n(actual state)"
@@ -24,6 +29,4 @@ cluster: "Kubernetes cluster" {
   pods -> ctrl: "observed" { style.stroke-dash: 3 }
 }
 
-engineer -> git: "pull request,\nmerge"
-git -> sync: "watched"
-sync -> cluster.api: "sync"
+source.sync -> cluster.api: "sync"

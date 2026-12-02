@@ -1,19 +1,32 @@
 # The data engineering lifecycle: five stages, with the undercurrents that
 # run under every stage rather than being passed through once.
 
-direction: down
-*.style.font-size: 20
-*.*.style.font-size: 20
-*.*.*.style.font-size: 20
-(** -> **)[*].style.font-size: 18
+grid-columns: 2
+grid-gap: 24
+*.style.font-size: 26
+*.*.style.font-size: 26
+*.*.*.style.font-size: 26
+(** -> **)[*].style.font-size: 22
 
-gen: "Generation\napp databases, APIs, events, files" { class: external }
-ing: "Ingestion\nbatch or streaming, CDC"
-sto: "Storage\nobject storage, lake, warehouse" { class: accent }
-tra: "Transformation\nclean, join, aggregate, model"
-ser: "Serving\nBI, ML features, reverse ETL" { class: soft }
+first: "" {
+  class: boundary
+  style.stroke-width: 0
+  direction: down
+  gen: "Generation\napps, APIs,\nevents, files" { class: external }
+  ing: "Ingestion\nbatch, streaming,\nCDC"
+  sto: "Storage\nobject storage,\nlake, warehouse" { class: accent }
+  gen -> ing -> sto
+}
 
-under: "Undercurrents, under every stage:\nsecurity, governance, DataOps,\narchitecture, orchestration,\nsoftware engineering" { class: boundary }
+second: "" {
+  class: boundary
+  style.stroke-width: 0
+  direction: up
+  tra: "Transform\nclean, join,\nmodel"
+  ser: "Serving\nBI, ML features,\nreverse ETL" { class: soft }
+  under: "Under every stage:\nsecurity, governance,\nDataOps, architecture,\norchestration,\nsoftware engineering" { class: boundary }
+  tra -> ser
+  under -> tra: { style.opacity: 0 }
+}
 
-gen -> ing -> sto -> tra -> ser
-ser -> under: { style.opacity: 0 }
+first.sto -> second.tra

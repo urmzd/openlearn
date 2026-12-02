@@ -1,28 +1,32 @@
 # The corpus pipeline end to end. Streaming stages pass one Doc type; exact
-# dedup is a barrier. CorpusBuild runs fetch, shard and tokenize as activities.
+# dedup is a barrier. CorpusBuild runs fetch, shard and tokenize (green) as
+# durable activities. Two columns keep the diagram near the column width.
 
-direction: down
-*.style.font-size: 20
-*.*.style.font-size: 20
-*.*.*.style.font-size: 20
-(** -> **)[*].style.font-size: 18
+grid-columns: 2
+grid-gap: 24
+*.style.font-size: 26
+*.*.style.font-size: 26
+*.*.*.style.font-size: 26
+(** -> **)[*].style.font-size: 22
 
-sources: "Configured sources" { class: external }
-
-build: "CorpusBuild" {
+clean: "Fetch and clean" {
   class: boundary
-  label.near: top-left
-  fetch: "1. Fetch\nresume, sha256, ledger row" { class: accent }
-  norm: "2. Normalize and filter\nNFC, language, Gopher rules"
-  exact: "3. Exact dedup\nBloom screen, sort-merge\n(a barrier)" { class: highlight }
-  neardup: "4. Near dedup\nMinHash, LSH, union-find"
-  pii: "5. PII scrub\ntyped placeholders"
-  shard: "6. Parquet shards\nhash split, manifest" { class: accent }
-  tok: "7. Tokenize and pack\nllm.c .bin files" { class: accent }
-  fetch -> norm -> exact -> neardup -> pii -> shard -> tok
+  direction: down
+  fetch: "1. Fetch\nresume, sha256,\nledger row" { class: accent }
+  norm: "2. Normalize, filter\nNFC, language,\nGopher rules"
+  exact: "3. Exact dedup\nBloom screen,\nsort-merge (barrier)" { class: highlight }
+  neardup: "4. Near dedup\nMinHash, LSH,\nunion-find"
+  fetch -> norm -> exact -> neardup
 }
 
-ledger: "8. Ledger verification\nevery row traces to an\nallowlisted license" { class: soft }
+write: "Scrub, write, verify" {
+  class: boundary
+  direction: up
+  pii: "5. PII scrub\ntyped placeholders"
+  shard: "6. Parquet shards\nhash split, manifest" { class: accent }
+  tok: "7. Tokenize, pack\nllm.c .bin files" { class: accent }
+  ledger: "8. Ledger check\nevery row traces to\nan allowed license" { class: soft }
+  pii -> shard -> tok -> ledger
+}
 
-sources -> build.fetch
-build.tok -> ledger: "every shard row"
+clean.neardup -> write.pii

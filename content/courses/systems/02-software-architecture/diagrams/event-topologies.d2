@@ -2,15 +2,16 @@
 # orchestrates the processing of each event. Broker: events flow through
 # channels from component to component, with no central coordinator.
 
-direction: down
-*.style.font-size: 20
-*.*.style.font-size: 20
-*.*.*.style.font-size: 20
-(** -> **)[*].style.font-size: 18
+grid-columns: 2
+grid-gap: 24
+*.style.font-size: 26
+*.*.style.font-size: 26
+*.*.*.style.font-size: 26
+(** -> **)[*].style.font-size: 22
 
 mediator: "Mediator topology" {
   class: boundary
-  label.near: bottom-center
+  direction: down
   in: "event" { class: highlight }
   m: "Mediator" { class: accent }
   a: "A"
@@ -24,7 +25,7 @@ mediator: "Mediator topology" {
 
 broker: "Broker topology" {
   class: boundary
-  label.near: bottom-center
+  direction: down
   in: "event" { class: highlight }
   a: "A"
   ch: "channel" { class: queue; shape: queue }
@@ -35,5 +36,3 @@ broker: "Broker topology" {
   ch -> b
   ch -> c
 }
-
-mediator.b -> broker.in: { style.opacity: 0 }

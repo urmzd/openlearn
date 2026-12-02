@@ -17,7 +17,6 @@ inside: "Inside: both ends are yours" {
   inference: "Inference\nservice"
   ranking: "Ranking\nmodel"
   embedding: "Embedding\nservice"
-  ranking -> embedding: "gRPC unary"
 }
 
 kafka: "Kafka topic" { class: topic; shape: queue }
@@ -26,5 +25,6 @@ lake: "Data lake" { shape: cylinder }
 browser -> gateway: "REST + JSON,\ntokens back as SSE"
 gateway -> inside.inference: "gRPC server\nstreaming"
 gateway -> inside.ranking: "gRPC unary,\ntight deadline"
+gateway -> inside.embedding: "gRPC unary"
 inside -> kafka: "Avro, checked by\nthe schema registry"
 kafka -> lake: "Avro"
