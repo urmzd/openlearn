@@ -116,7 +116,7 @@ graph LR
         W0[worker-0]; W1[worker-1]; W2[worker-2]; W3[worker-3]; W4[worker-4 IDLE]
     end
     P0-->W0; P1-->W1; P2-->W2; P3-->W3
-    style W4 fill:#cfcfcf,color:#444,stroke-dasharray: 4
+    style W4 stroke-dasharray: 4
 ```
 
 The fifth worker is **idle**, because there is no partition left for it to own. This is the single most important operational fact about Kafka scaling, and it is why the KEDA replica cap in [Containers, Kubernetes, and Workloads](../10-containers-kubernetes/README.md) is the partition count.

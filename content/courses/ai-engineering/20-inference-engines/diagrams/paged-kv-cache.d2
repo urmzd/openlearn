@@ -1,5 +1,5 @@
 # PagedAttention: per-sequence logical KV blocks mapped to physical GPU blocks.
-# Render: d2 paged-kv-cache.d2 paged-kv-cache.svg  (ELK layout set via vars below)
+# Render: uv run --group figures python scripts/figures/d2.py --fonts DIR paged-kv-cache.d2  (ELK layout set via vars below)
 # Question this diagram answers: how does a block table let sequences grow
 # without contiguous memory, and how is a shared prefix stored once?
 # Block size 16 tokens (vLLM default). Both sequences share the same system prompt.
@@ -14,22 +14,22 @@ direction: right
 
 classes: {
   logical: {
-    style: { fill: "#85bbf0"; font-color: "#000000"; stroke: "#5d82a8"; border-radius: 4 }
+    style: { border-radius: 4 }
   }
   shared: {
-    style: { fill: "#d56b43"; font-color: "#ffffff"; stroke: "#95492e"; border-radius: 4; bold: true }
+    style: { border-radius: 4; bold: true }
   }
   phys: {
-    style: { fill: "#76b900"; font-color: "#000000"; stroke: "#4f7c00"; border-radius: 0 }
+    style: { border-radius: 0 }
   }
   free: {
-    style: { fill: "#eeeeee"; font-color: "#666666"; stroke: "#999999"; stroke-dash: 3; border-radius: 0 }
+    style: { stroke-dash: 3; border-radius: 0 }
   }
   tablerow: {
-    style: { fill: "#ffffff"; font-color: "#000000"; stroke: "#5d82a8"; border-radius: 0; font: mono }
+    style: { border-radius: 0; font: mono }
   }
   group: {
-    style: { stroke: "#2e6295"; stroke-dash: 4; fill: "transparent"; bold: true }
+    style: { stroke-dash: 4; fill: "transparent"; bold: true }
   }
 }
 
@@ -88,5 +88,4 @@ btB.logical_0 -> hbm.p7
 btB.logical_1 -> hbm.p2
 
 note: "Allocate one block when the last one fills.\nWaste per sequence < 1 block.\nOn finish: refcount--, block 7 freed only at 0.\nAttention kernel gathers K/V via the table." {
-  style: { fill: "#ffffcc"; stroke: "#999999"; font-color: "#000000" }
 }

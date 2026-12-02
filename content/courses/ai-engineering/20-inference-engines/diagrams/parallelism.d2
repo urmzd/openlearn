@@ -1,25 +1,24 @@
 # Parallelism for inference: how TP, PP, EP, and DP place one model on GPUs.
-# Render: d2 parallelism.d2 parallelism.svg
+# Render: uv run --group figures python scripts/figures/d2.py --fonts DIR parallelism.d2
 # Question this diagram answers: what is split, across which GPUs, and which
 # collective each strategy pays per step?
 
-direction: right
-grid-columns: 2
+direction: down
+grid-columns: 1
 grid-gap: 60
 
 classes: {
   gpu: {
-    style: { fill: "#76b900"; font-color: "#000000"; stroke: "#4f7c00"; border-radius: 4 }
+    style: { border-radius: 4 }
   }
   comm: {
     shape: hexagon
-    style: { fill: "#d56b43"; font-color: "#ffffff"; stroke: "#95492e" }
   }
   data: {
-    style: { fill: "#85bbf0"; font-color: "#000000"; stroke: "#5d82a8"; border-radius: 8 }
+    style: { border-radius: 8 }
   }
   group: {
-    style: { stroke: "#2e6295"; stroke-dash: 4; fill: "transparent"; bold: true }
+    style: { stroke-dash: 4; fill: "transparent"; bold: true }
   }
 }
 

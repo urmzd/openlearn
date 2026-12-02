@@ -161,6 +161,9 @@ if ! $SKIP_MERMAID && command -v mermaid-filter >/dev/null 2>&1; then
     CREATED_PUPPETEER=true
   fi
   export MERMAID_FILTER_FORMAT="${MERMAID_FILTER_FORMAT:-png}"
+  # Diagrams use the reader's palette; scripts/figures/brand.py writes it.
+  export MERMAID_FILTER_THEME=base
+  export MERMAID_FILTER_MERMAID_CONFIG="${MERMAID_FILTER_MERMAID_CONFIG:-$SCRIPT_DIR/figures/mermaid.json}"
   cmd+=(--filter mermaid-filter)
   mermaid_used=true
   info "Rendering with Mermaid diagrams..."

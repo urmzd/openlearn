@@ -11,34 +11,21 @@ Markdown references the light file. The web reader shows the dark file on
 dark surfaces (see apps/web/scripts/figures.mjs). Text is converted to paths,
 so the SVG does not depend on installed fonts.
 
-Labels use Instrument Sans, the reader's text face. The font is not committed.
-Download it once (SIL Open Font License) and pass the folder:
-
-    mkdir -p /tmp/instrument-sans && cd /tmp/instrument-sans
-    base=https://raw.githubusercontent.com/google/fonts/main/ofl/instrumentsans
-    curl -fsSL -o 'InstrumentSans[wdth,wght].ttf' \
-        "$base/InstrumentSans%5Bwdth%2Cwght%5D.ttf"
-    curl -fsSL -o 'InstrumentSans-Italic[wdth,wght].ttf' \
-        "$base/InstrumentSans-Italic%5Bwdth%2Cwght%5D.ttf"
+Labels use Instrument Sans, the reader's text face, through brand.py; see
+scripts/figures/brand.py for the font download. Run:
 
     uv run --group figures python scripts/figures/mathematics.py \
         --fonts /tmp/instrument-sans
 
-The script stops if the font is missing, and treats every matplotlib warning
-as an error, so a figure never falls back to another face without notice.
 Instrument Sans has no Greek letters or mathematical operators. Labels that
 need them use mathtext, which takes those glyphs from STIX Sans.
 """
 
 from __future__ import annotations
 
-import argparse
 import math
-import os
 import sys
-import warnings
 from pathlib import Path
-from types import SimpleNamespace
 
 import matplotlib
 
@@ -46,66 +33,14 @@ matplotlib.use("svg")
 
 import matplotlib.pyplot as plt
 import numpy as np
-from matplotlib import font_manager
 from matplotlib.patches import Arc, PathPatch, Polygon, Rectangle
 from matplotlib.path import Path as MplPath
 
-ROOT = Path(__file__).resolve().parents[2]
-BOOK = ROOT / "content/courses/mathematics"
-FAMILY = "Instrument Sans"
-WIDTH = 5.4  # inches; 518 CSS pixels, so labels stay readable at 360 pixels
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from brand import WIDTH, Book  # noqa: E402
 
-
-def oklch(lightness: float, chroma: float, hue: float) -> str:
-    """Convert a CSS oklch() colour to an sRGB hex string."""
-    a = chroma * math.cos(math.radians(hue))
-    b = chroma * math.sin(math.radians(hue))
-    l_ = (lightness + 0.3963377774 * a + 0.2158037573 * b) ** 3
-    m_ = (lightness - 0.1055613458 * a - 0.0638541728 * b) ** 3
-    s_ = (lightness - 0.0894841775 * a - 1.2914855480 * b) ** 3
-    linear = (
-        4.0767416621 * l_ - 3.3077115913 * m_ + 0.2309699292 * s_,
-        -1.2684380046 * l_ + 2.6097574011 * m_ - 0.3413193965 * s_,
-        -0.0041960863 * l_ - 0.7034186147 * m_ + 1.7076147010 * s_,
-    )
-
-    def encode(x: float) -> int:
-        x = min(1.0, max(0.0, x))
-        x = 12.92 * x if x <= 0.0031308 else 1.055 * x ** (1 / 2.4) - 0.055
-        return round(255 * x)
-
-    return "#" + "".join(f"{encode(x):02x}" for x in linear)
-
-
-# The --book-* tokens of apps/web/src/styles/custom.css, light and dark.
-PALETTES = {
-    "light": SimpleNamespace(
-        ink=oklch(0.145, 0, 0),
-        muted=oklch(0.46, 0, 0),
-        rule=oklch(0.922, 0, 0),
-        green=oklch(0.5, 0.15, 145),
-        gold=oklch(0.84, 0.18, 87),
-    ),
-    "dark": SimpleNamespace(
-        ink=oklch(0.985, 0, 0),
-        muted=oklch(0.708, 0, 0),
-        rule="#282828",
-        green=oklch(0.72, 0.15, 145),
-        gold=oklch(0.86, 0.18, 87),
-    ),
-}
-
-FIGURES: list[tuple[str, str, object]] = []
-
-
-def figure(folder: str, name: str):
-    """Register a figure: `folder` is the lesson folder inside the book."""
-
-    def register(draw):
-        FIGURES.append((folder, name, draw))
-        return draw
-
-    return register
+BOOK = Book("content/courses/mathematics", salt="openlearn-mathematics")
+figure = BOOK.figure
 
 
 # ---------- shared drawing helpers ----------
@@ -943,106 +878,5 @@ def cosine_schedule(c):
     return fig
 
 
-# ---------- rendering ----------
-
-
-def load_fonts(folder: Path) -> str:
-    files = sorted(folder.glob("InstrumentSans*.ttf"))
-    if not files:
-        sys.exit(
-            f"No InstrumentSans*.ttf in {folder}. See the top of this file for "
-            "the download commands."
-        )
-    for file in files:
-        font_manager.fontManager.addfont(str(file))
-    found = font_manager.findfont(FAMILY, fallback_to_default=False)
-    italic = font_manager.findfont(f"{FAMILY}:italic", fallback_to_default=False)
-    for file in (found, italic):
-        if Path(file).resolve().parent != folder.resolve():
-            sys.exit(f"{FAMILY} resolved to {file}, not to a file in {folder}")
-    if "Italic" not in Path(italic).name:
-        sys.exit(f"No italic {FAMILY} in {folder}; mathtext variables need it")
-    return f"{found}\nfont: {italic}"
-
-
-def style(c) -> dict:
-    return {
-        "font.family": [FAMILY],
-        "font.size": 11,
-        "mathtext.fontset": "custom",
-        "mathtext.rm": FAMILY,
-        "mathtext.it": f"{FAMILY}:italic",
-        "mathtext.bf": FAMILY,
-        "mathtext.bfit": f"{FAMILY}:italic",
-        "mathtext.sf": FAMILY,
-        "mathtext.tt": FAMILY,
-        "mathtext.cal": FAMILY,
-        "mathtext.fallback": "stixsans",
-        "svg.fonttype": "path",
-        "svg.hashsalt": "openlearn-mathematics",
-        "figure.facecolor": "none",
-        "axes.facecolor": "none",
-        "savefig.facecolor": "none",
-        "text.color": c.ink,
-        "axes.edgecolor": c.muted,
-        "axes.labelcolor": c.muted,
-        "axes.linewidth": 0.8,
-        "axes.spines.top": False,
-        "axes.spines.right": False,
-        "axes.labelsize": 10.5,
-        "xtick.color": c.muted,
-        "ytick.color": c.muted,
-        "xtick.labelsize": 10,
-        "ytick.labelsize": 10,
-        "xtick.major.width": 0.8,
-        "ytick.major.width": 0.8,
-        "lines.linewidth": 1.6,
-        "lines.solid_capstyle": "round",
-        "lines.dash_capstyle": "butt",
-    }
-
-
-def main() -> int:
-    parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    parser.add_argument(
-        "--fonts",
-        type=Path,
-        default=os.environ.get("OPENLEARN_FIGURE_FONTS"),
-        help="folder with the Instrument Sans TTF files (or OPENLEARN_FIGURE_FONTS)",
-    )
-    parser.add_argument("--only", action="append", help="draw only this figure name")
-    parser.add_argument("--out", type=Path, default=BOOK, help="book folder to write")
-    args = parser.parse_args()
-    if not args.fonts:
-        parser.error("pass --fonts DIR; see the top of this file")
-    warnings.simplefilter("error")
-    print(f"font: {load_fonts(Path(args.fonts))}")
-    names = [name for _, name, _ in FIGURES]
-    if len(set(names)) != len(names):
-        sys.exit("figure names must be unique")
-    for unknown in set(args.only or []) - set(names):
-        sys.exit(f"unknown figure: {unknown}")
-    count = 0
-    for folder, name, draw in FIGURES:
-        if args.only and name not in args.only:
-            continue
-        target = args.out / folder / "figures"
-        target.mkdir(parents=True, exist_ok=True)
-        for theme, palette in PALETTES.items():
-            suffix = "-dark" if theme == "dark" else ""
-            with plt.rc_context(style(palette)):
-                fig = draw(palette)
-                fig.savefig(
-                    target / f"{name}{suffix}.svg",
-                    format="svg",
-                    transparent=True,
-                    metadata={"Date": None},
-                )
-                plt.close(fig)
-        count += 1
-    print(f"drew {count} figures, light and dark")
-    return 0
-
-
 if __name__ == "__main__":
-    raise SystemExit(main())
+    raise SystemExit(BOOK.main(__doc__.split("\n\n")[0]))

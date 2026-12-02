@@ -1,29 +1,27 @@
 # C4 Level 2 -- Container view of "Streamflow".
-# Render: d2 c4-container.d2 c4-container.svg
+# Render: uv run --group figures python scripts/figures/d2.py --fonts DIR c4-container.d2
 # Question this level answers: what are the separately deployable/runnable units,
 # how do they talk, and where does state live? This is the diagram that maps 1:1
 # onto the Infrastructure track (containers/Kubernetes and the messaging/worker topics).
 
-direction: right
+direction: down
 
 classes: {
   person: {
     shape: person
-    style: { fill: "#08427b"; font-color: "#ffffff"; stroke: "#052e56"; bold: true }
+    style: { bold: true }
   }
   container: {
-    style: { fill: "#438dd5"; font-color: "#ffffff"; stroke: "#2e6295"; border-radius: 8 }
+    style: { border-radius: 8 }
   }
   store: {
     shape: cylinder
-    style: { fill: "#438dd5"; font-color: "#ffffff"; stroke: "#2e6295" }
   }
   queue: {
     shape: queue
-    style: { fill: "#d56b43"; font-color: "#ffffff"; stroke: "#95492e" }
   }
   external: {
-    style: { fill: "#999999"; font-color: "#ffffff"; stroke: "#6b6b6b"; border-radius: 8 }
+    style: { border-radius: 8 }
   }
 }
 
@@ -32,7 +30,7 @@ payments: "Payment Gateway\n[External]" { class: external }
 notifier: "Notification Provider\n[External]" { class: external }
 
 streamflow: "Streamflow [System Boundary]" {
-  style: { stroke: "#1168bd"; stroke-dash: 4; fill: "transparent"; font-color: "#1168bd"; bold: true }
+  style: { stroke-dash: 4; fill: "transparent"; bold: true }
 
   api: "API Gateway\n[Container: Go]\n\nValidates requests, authenticates,\nproduces order events" { class: container }
   ingest: "Ingest Service\n[Container: Go]\n\nWrites events to Kafka,\nassigns idempotency keys" { class: container }

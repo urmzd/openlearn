@@ -1,21 +1,19 @@
 # C4 Level 3 -- Component view of the "Order Worker Pool" container.
-# Render: d2 c4-component.d2 c4-component.svg
+# Render: uv run --group figures python scripts/figures/d2.py --fonts DIR c4-component.d2
 # Question this level answers: what are the major code structures inside one
 # container and how does a single message flow through them?
 
-direction: right
+direction: down
 
 classes: {
   component: {
-    style: { fill: "#85bbf0"; font-color: "#000000"; stroke: "#5d82a8"; border-radius: 8 }
+    style: { border-radius: 8 }
   }
   store: {
     shape: cylinder
-    style: { fill: "#438dd5"; font-color: "#ffffff"; stroke: "#2e6295" }
   }
   queue: {
     shape: queue
-    style: { fill: "#d56b43"; font-color: "#ffffff"; stroke: "#95492e" }
   }
 }
 
@@ -25,7 +23,7 @@ redis: "Redis" { class: store }
 pg: "PostgreSQL" { class: store }
 
 worker: "Order Worker [Container: Rust]" {
-  style: { stroke: "#2e6295"; stroke-dash: 4; fill: "transparent"; bold: true }
+  style: { stroke-dash: 4; fill: "transparent"; bold: true }
 
   consumer: "Consume Loop\n[Component]\n\nPoll batch, track offsets,\nbackpressure on lag" { class: component }
   idem: "Idempotency Guard\n[Component]\n\nSETNX on message key;\nskip if already processed" { class: component }

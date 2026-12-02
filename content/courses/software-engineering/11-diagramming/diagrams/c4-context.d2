@@ -1,5 +1,5 @@
 # C4 Level 1 -- System Context for "Streamflow", an event-driven order platform.
-# Render: d2 c4-context.d2 c4-context.svg
+# Render: uv run --group figures python scripts/figures/d2.py --fonts DIR c4-context.d2
 # Question this level answers: who uses the system, and what does it depend on?
 
 direction: down
@@ -7,13 +7,13 @@ direction: down
 classes: {
   person: {
     shape: person
-    style: { fill: "#08427b"; font-color: "#ffffff"; stroke: "#052e56"; bold: true }
+    style: { bold: true }
   }
   system: {
-    style: { fill: "#1168bd"; font-color: "#ffffff"; stroke: "#0b4884"; bold: true; border-radius: 8 }
+    style: { bold: true; border-radius: 8 }
   }
   external: {
-    style: { fill: "#999999"; font-color: "#ffffff"; stroke: "#6b6b6b"; border-radius: 8 }
+    style: { border-radius: 8 }
   }
 }
 
