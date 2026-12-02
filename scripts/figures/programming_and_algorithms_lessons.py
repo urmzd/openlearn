@@ -154,7 +154,17 @@ def lp_lanes(ax, c, labels, xmax):
     ax.spines["left"].set_visible(False)
     for i, label in enumerate(labels):
         y = len(labels) - 1 - i
-        ax.text(0, y + 0.3, label, color=c.ink, ha="left", va="bottom", fontsize=10)
+        ax.text(
+            0,
+            y + 0.3,
+            label,
+            color=c.ink,
+            ha="left",
+            va="bottom",
+            fontsize=10,
+            zorder=5,
+            bbox={"fc": c.paper, "ec": "none", "pad": 1.5},
+        )
 
 
 @figure(PRIMERS, "trap-wait-timeline")

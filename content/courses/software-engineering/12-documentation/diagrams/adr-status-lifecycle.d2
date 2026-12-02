@@ -12,11 +12,11 @@ direction: down
 
 proposed: "Proposed\nunder review in a pull request"
 accepted: "Accepted (YYYY-MM-DD)\nthe text never changes again" { class: accent }
-deprecated: "Deprecated (date)\nthe thing it governs is removed" { class: muted }
-superseded: "Superseded by ADR-NNNN (date)\nonly the status line changes" { class: soft }
-newer: "ADR-NNNN\nnew forces, a larger number" { class: highlight }
+deprecated: "Deprecated (date)\nthe thing it\ngoverns is removed" { class: muted }
+superseded: "Superseded by\nADR-NNNN (date)\nonly the status\nline changes" { class: soft }
+newer: "ADR-NNNN\nnew forces,\na larger number" { class: highlight }
 
 proposed -> accepted: "merged"
 accepted -> deprecated
 accepted -> superseded
-newer -> superseded: "points the old record forward" { style.stroke-dash: 4 }
+newer -> superseded: "points the old\nrecord forward" { style.stroke-dash: 4 }

@@ -10,21 +10,21 @@ vars: {
 
 direction: down
 
-alert: "TTFTBudgetBurnFast\nburn rate 14.4: budget gone in about 2 days" { class: accent }
+alert: "TTFTBudgetBurnFast\nburn rate 14.4:\nbudget gone in about 2 days" { class: accent }
 
 diagnosis: "Diagnosis" {
   class: boundary
   q1: "1. Did a replica restart?"
   q2: "2. Are the survivors saturated?"
-  q3: "3. Is the gateway routing around the hole?"
+  q3: "3. Is the gateway routing\naround the hole?"
   q4: "4. Was there a release?"
   q1 -> q2 -> q3 -> q4
 }
 
 lost: "Lost replica:\nwatch rollout status"
-scale: "Saturated:\nscale up, then helm upgrade"
+scale: "Saturated:\nscale up, then\nhelm upgrade"
 undo: "Bad rollout:\nrollout undo"
-check: "Recovery check\nburn under 1, alert resolved,\ngateway smoke test passes" { class: highlight }
+check: "Recovery check\nburn under 1,\nalert resolved,\ngateway smoke\ntest passes" { class: highlight }
 
 alert -> diagnosis.q1
 diagnosis.q1 -> lost: "yes"

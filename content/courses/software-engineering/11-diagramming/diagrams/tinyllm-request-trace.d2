@@ -19,7 +19,7 @@ engine: "Rust engine" {
   http: "HTTP layer"
   scheduler: "Scheduler"
   tokenizer: "Tokenizer"
-  passes: "Prefill and decode"
+  passes: "Prefill\nand decode"
   kv: "KV blocks"
   http -> scheduler: "request"
   scheduler -> tokenizer
@@ -32,6 +32,6 @@ collector: "OTel collector"
 
 client -> gateway: "HTTPS"
 gateway -> engine.http: "HTTP inference"
-engine -> storage: "safetensors,\ntokenizer files"
+engine -> storage: "safetensors,\ntokenizer\nfiles"
 gateway -> collector: "OTLP"
 engine -> collector: "OTLP"

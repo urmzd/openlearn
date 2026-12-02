@@ -1,5 +1,6 @@
-# API v1 to v2: how `select` resolves one request's version before dispatch,
-# and what each outcome answers.
+# How `select` turns the X-TL-API-Version header into a version: "1" or "2"
+# picks it, no header picks the configured default 1, any other value is a
+# 400, and v1 becomes a 410 once now reaches the sunset.
 # Render: uv run --group figures python scripts/figures/d2.py --fonts DIR api-version-select.d2
 
 vars: {
@@ -10,20 +11,15 @@ vars: {
 
 direction: down
 
-req: "Request\nX-TL-API-Version header?" { class: accent }
-default: "No header:\nconfigured default (1)"
+req: "Request\nX-TL-API-Version\nheader?" { class: accent }
+unknown: "400\nunsupported_api_version\nno handler runs" { class: highlight }
 v1: "v1" { class: soft }
-v2: "v2" { class: soft }
-unknown: "400 unsupported_api_version\nno handler runs" { class: highlight }
-gone: "410 api_version_sunset" { class: highlight }
-v1ok: "v1 reply\nechoes 1, Deprecation, Sunset"
-v2ok: "v2 reply\nechoes 2, cached_tokens"
+v2: "v2 reply\nechoes 2,\ncached_tokens" { class: soft }
+gone: "410\napi_version_sunset" { class: highlight }
+v1ok: "v1 reply\nechoes 1,\nDeprecation, Sunset"
 
-req -> default: "absent"
-req -> v1: "\"1\""
+req -> unknown: "other"
+req -> v1: "\"1\", or absent:\ndefault 1"
 req -> v2: "\"2\""
-req -> unknown: "\"3\" or anything else"
-default -> v1
 v1 -> gone: "now >= sunset"
-v1 -> v1ok: "before sunset"
-v2 -> v2ok
+v1 -> v1ok: "before\nsunset"
