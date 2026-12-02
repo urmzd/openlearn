@@ -743,7 +743,7 @@ z
    </g>
    <g id="text_11">
     <!-- bids -->
-    <g style="fill: #61bd67" transform="translate(37.055293 32.77122) scale(0.095 -0.095)">
+    <g style="fill: #fafafa" transform="translate(37.055293 32.77122) scale(0.095 -0.095)">
      <defs>
       <path id="InstrumentSans-Regular-a2" d="M 2125 -58 
 Q 1664 -58 1350 166 
@@ -845,7 +845,7 @@ z
    </g>
    <g id="text_12">
     <!-- asks -->
-    <g style="fill: #ffc700" transform="translate(181.144105 32.77122) scale(0.095 -0.095)">
+    <g style="fill: #fafafa" transform="translate(181.144105 32.77122) scale(0.095 -0.095)">
      <defs>
       <path id="InstrumentSans-Regular-c8" d="M 512 0 
 L 512 4736 
@@ -1104,7 +1104,7 @@ L 385.79976 155.38976
    </g>
    <g id="text_20">
     <!-- bids -->
-    <g style="fill: #61bd67" transform="translate(219.573239 32.77122) scale(0.095 -0.095)">
+    <g style="fill: #fafafa" transform="translate(219.573239 32.77122) scale(0.095 -0.095)">
      <use xlink:href="#InstrumentSans-Regular-a2"/>
      <use xlink:href="#InstrumentSans-Regular-bc" transform="translate(60.390625 0)"/>
      <use xlink:href="#InstrumentSans-Regular-a8" transform="translate(84.1875 0)"/>
@@ -1113,7 +1113,7 @@ L 385.79976 155.38976
    </g>
    <g id="text_21">
     <!-- asks -->
-    <g style="fill: #ffc700" transform="translate(363.662051 32.77122) scale(0.095 -0.095)">
+    <g style="fill: #fafafa" transform="translate(363.662051 32.77122) scale(0.095 -0.095)">
      <use xlink:href="#InstrumentSans-Regular-96"/>
      <use xlink:href="#InstrumentSans-Regular-e7" transform="translate(53.09375 0)"/>
      <use xlink:href="#InstrumentSans-Regular-c8" transform="translate(100.390625 0)"/>

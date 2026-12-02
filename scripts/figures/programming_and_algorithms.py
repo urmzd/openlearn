@@ -371,10 +371,10 @@ def list_reversal(c):
         for name, i in pointers:
             x = xs[i] + 0.5
             color = c.gold if name.startswith("prev") else c.ink
-            text(ax, x, y + 1.45, name, color=color, size=10)
+            text(ax, x, y + 1.45, name, color=c.ink, size=10)
             arrow(ax, (x, y + 1.2), (x, y + 0.85), color, 1.1, head_size=7)
         if done == 0:
-            text(ax, none_left[0], y + 1.45, "prev", color=c.gold, size=10)
+            text(ax, none_left[0], y + 1.45, "prev", color=c.ink, size=10)
             arrow(
                 ax,
                 (none_left[0], y + 1.2),
@@ -1103,7 +1103,7 @@ def pool_free_list(c):
         )
     arrow(ax, (11.4, 1.0), (12.4, 1.75), c.ink, 1.0, head_size=7, rad=-0.4)
     text(ax, 12.45, 2.05, "null", color=c.muted, size=9.5)
-    text(ax, 3.4, 2.1, "head", color=c.gold, size=10.5, ha="right")
+    text(ax, 3.4, 2.1, "head", color=c.ink, size=10.5, ha="right")
     arrow(ax, (3.5, 2.05), (4.9, 1.05), c.gold, 1.2, head_size=9)
     text(
         ax,
@@ -1164,8 +1164,8 @@ def order_book_sweep(c):
         ax.set(xlim=(-75, 85), xticks=[-50, 0, 50])
         ax.set_xticklabels(["50", "0", "50"])
         ax.set_title(title, fontsize=10, color=c.ink)
-        ax.text(-72, 10.55, "bids", color=c.green, fontsize=9.5, ha="left")
-        ax.text(82, 10.55, "asks", color=c.gold, fontsize=9.5, ha="right")
+        ax.text(-72, 10.55, "bids", color=c.ink, fontsize=9.5, ha="left")
+        ax.text(82, 10.55, "asks", color=c.ink, fontsize=9.5, ha="right")
         ax.spines["left"].set_visible(False)
         ax.tick_params(axis="y", length=0)
     axes[0].set_yticks(prices)

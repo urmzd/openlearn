@@ -833,7 +833,7 @@ z
    </g>
    <g id="text_9">
     <!-- prev -->
-    <g style="fill: #ffc700" transform="translate(16.623949 25.051034) scale(0.1 -0.1)">
+    <g style="fill: #fafafa" transform="translate(16.623949 25.051034) scale(0.1 -0.1)">
      <defs>
       <path id="InstrumentSans-Regular-e0" d="M 2125 -58 
 Q 1664 -58 1350 166 
@@ -990,7 +990,7 @@ z
    </g>
    <g id="text_17">
     <!-- prev -->
-    <g style="fill: #ffc700" transform="translate(161.418432 109.514483) scale(0.1 -0.1)">
+    <g style="fill: #fafafa" transform="translate(161.418432 109.514483) scale(0.1 -0.1)">
      <use xlink:href="#InstrumentSans-Regular-e0"/>
      <use xlink:href="#InstrumentSans-Regular-e3" transform="translate(60.59375 0)"/>
      <use xlink:href="#InstrumentSans-Regular-ac" transform="translate(96.296875 0)"/>
@@ -1082,7 +1082,7 @@ z
    </g>
    <g id="text_25">
     <!-- prev, the new head -->
-    <g style="fill: #ffc700" transform="translate(268.20875 193.977931) scale(0.1 -0.1)">
+    <g style="fill: #fafafa" transform="translate(268.20875 193.977931) scale(0.1 -0.1)">
      <defs>
       <path id="InstrumentSans-Regular-159" d="M 493 -922 
 L 493 -659 
