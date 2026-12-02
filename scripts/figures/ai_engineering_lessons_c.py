@@ -423,5 +423,344 @@ def kv_transfer_dedup_bytes(c):
     return fig
 
 
+# ---------- 20 inference engines: quantization, model loading, serving (g1) ----------
+
+# The sixteen weights of one row, used by the granularity and rotation figures.
+# Group 2 holds the outlier 1.27, the absmax of the lesson's worked tensor.
+_G1_ROW = np.array(
+    [0.12, -0.05, 0.08, -0.14, 0.03, 0.10, -0.11, 0.06,
+     -0.09, 1.27, 0.04, 0.13, -0.07, 0.15, -0.02, 0.09]
+)
+
+
+def _g1_quantize(x, qmax=7):
+    s = np.abs(x).max() / qmax
+    return s, s * np.clip(np.round(x / s), -qmax, qmax)
+
+
+@figure("20-inference-engines/01-quantization", "quant-group-scale-outlier")
+def quant_group_scale_outlier(c):
+    fig, axes = canvas(3.6, nrows=2, sharex=True)
+    top = 0.26
+    panels = (
+        (axes[0], [(0, 16)], "one INT4 scale per row"),
+        (axes[1], [(0, 4), (4, 8), (8, 12), (12, 16)], "one INT4 scale per group of 4"),
+    )
+    for ax, groups, label in panels:
+        for a, b in groups:
+            s, xq = _g1_quantize(_G1_ROW[a:b])
+            for k in range(-7, 8):
+                if abs(k * s) < top:
+                    ax.plot([a - 0.4, b - 0.6], [k * s] * 2, color=c.rule, lw=0.8, zorder=1)
+            for i in range(a, b):
+                v = min(_G1_ROW[i], top)
+                ax.plot([i, i], [v, min(xq[i - a], top)], color=c.muted, lw=0.9, zorder=2)
+                if _G1_ROW[i] > top:
+                    arrow(ax, (i, top - 0.06), (i, top + 0.02), c.ink, width=1.1)
+                    note(ax, "1.27", (i, top + 0.02), (5, 0), ha="left", size=9.5)
+                    continue
+                dot(ax, i, v, c.ink, 5, hollow=True)
+                dot(ax, i, xq[i - a], c.green, 4.5)
+            if len(groups) > 1:
+                note(ax, f"s = {s:.2f}", ((a + b - 1) / 2, -top), (0, -4), va="top",
+                     color=c.muted, size=9.5)
+            else:
+                note(ax, f"s = {s:.2f}", (15.4, -top), (0, -4), ha="right", va="top",
+                     color=c.muted, size=9.5)
+        for edge in (3.5, 7.5, 11.5):
+            ax.axvline(edge, color=c.line, lw=0.8, ls=(0, (3, 3)))
+        note(ax, label, (-0.5, top + 0.02), ha="left", va="bottom", size=9.5)
+        ax.set(xlim=(-0.6, 15.6), ylim=(-top - 0.09, top + 0.09))
+        ax.set_yticks([-0.2, 0, 0.2])
+        ax.set_xticks([])
+        ax.spines["bottom"].set_visible(False)
+    axes[1].set_xlabel("weight index: hollow is the original, green is after INT4")
+    return fig
+
+
+def _g1_gauss_q(c):
+    return 0.5 * math.erfc(c / math.sqrt(2))
+
+
+@figure("20-inference-engines/01-quantization", "quant-calibration-clipping-tradeoff")
+def quant_calibration_clipping_tradeoff(c):
+    fig, ax = canvas(3.4)
+    cs = np.linspace(1.2, 6.4, 400)
+    phi = np.exp(-cs**2 / 2) / math.sqrt(2 * math.pi)
+    tail = np.array([_g1_gauss_q(v) for v in cs])
+    clip = 2 * ((1 + cs**2) * tail - cs * phi)
+    gran = (2 * cs / 16) ** 2 / 12
+    total = clip + gran
+    ax.plot(cs, clip, color=c.muted, lw=1.2, ls=(0, (4, 3)))
+    ax.plot(cs, gran, color=c.muted, lw=1.2, ls=(0, (1, 2)))
+    ax.plot(cs, total, color=c.green, lw=1.9)
+    note(ax, "clipping", (2.0, 0.0022), color=c.muted, size=9.5)
+    note(ax, r"granular $\Delta^2/12$", (5.2, 0.012), color=c.muted, size=9.5)
+    best = cs[np.argmin(total)]
+    marks = [
+        (best, "MSE-optimal", (8, -8), "top"),
+        (3.29, "99.9th\npercentile", (4, 10), "bottom"),
+        (6.0, "min-max with\none outlier at 6", (0, 10), "bottom"),
+    ]
+    for x, label, offset, va in marks:
+        y = float(np.interp(x, cs, total))
+        dot(ax, x, y, c.gold if x == best else c.ink, 6)
+        note(ax, label, (x, y), offset, ha="left" if x == best else "center", va=va,
+             size=9.5)
+    ax.set(yscale="log", xlim=(1.2, 6.6), ylim=(3e-4, 0.15))
+    ax.set_yticks([1e-3, 1e-2, 1e-1], ["0.001", "0.01", "0.1"])
+    ax.minorticks_off()
+    ax.set_xlabel(r"clipping threshold $c$, in standard deviations")
+    ax.set_ylabel(r"distortion $D(c)$, 4 bits")
+    return fig
+
+
+def _g1_fwht(a):
+    a = a.copy()
+    n = len(a)
+    step = 1
+    while step < n:
+        for i in range(0, n, 2 * step):
+            for j in range(i, i + step):
+                u, v = a[j], a[j + step]
+                a[j], a[j + step] = u + v, u - v
+        step *= 2
+    return a / math.sqrt(n)
+
+
+@figure("20-inference-engines/01-quantization", "quant-rotation-spreads-outlier")
+def quant_rotation_spreads_outlier(c):
+    signs = np.array([1, -1, -1, 1, 1, 1, -1, 1, -1, 1, 1, -1, -1, -1, 1, -1])
+    rotated = _g1_fwht(signs * _G1_ROW)
+    fig, axes = canvas(3.5, nrows=2, sharex=True)
+    panels = (
+        (axes[0], _G1_ROW, "before: x"),
+        (axes[1], rotated, "after: Rx, same length"),
+    )
+    idx = np.arange(16)
+    for ax, v, label in panels:
+        peak = np.abs(v).max()
+        ax.bar(idx, v, width=0.62, color=c.green)
+        for sign in (1, -1):
+            ax.axhline(sign * peak, color=c.ink, lw=0.9, ls=(0, (4, 3)))
+        ax.axhline(0, color=c.line, lw=0.8)
+        note(ax, f"absmax {peak:.2f}", (15.6, -peak), (0, -3), ha="right", va="top",
+             size=9.5)
+        note(ax, label, (-0.6, 1.42), ha="left", va="bottom", size=9.5)
+        ax.set(xlim=(-0.7, 15.7), ylim=(-1.42, 1.42))
+        ax.set_yticks([-1, 0, 1])
+        ax.set_xticks([])
+        ax.spines["bottom"].set_visible(False)
+    axes[1].set_xlabel("coordinate, d = 16")
+    return fig
+
+
+@figure("20-inference-engines/01-quantization", "quant-method-bit-widths")
+def quant_method_bit_widths(c):
+    rows = [
+        ("QuIP#", 2, 2, "2-bit weights"),
+        ("TurboQuant", 2.5, 3.5, "KV cache, online"),
+        ("NF4", 4, 4, "fine-tune"),
+        ("AWQ, GPTQ", 4, 4, "GPU, W4A16"),
+        ("Q4_K_M", 4.5, 4.5, "CPU and edge"),
+        ("SmoothQuant", 8, 8, "W8A8, no retrain"),
+        ("FP8 E4M3", 8, 8, "H100 throughput"),
+    ]
+    fig, ax = canvas(3.3)
+    n = len(rows)
+    for i, (name, lo, hi, goal) in enumerate(rows):
+        y = n - 1 - i
+        guide(ax, [0, lo], [y, y], c, c.rule)
+        if hi > lo:
+            ax.plot([lo, hi], [y, y], color=c.green, lw=6, solid_capstyle="round")
+        else:
+            dot(ax, lo, y, c.green, 7)
+        note(ax, goal, (hi, y), (9, 0), ha="left", color=c.muted, size=9.5)
+    ax.axvline(16, color=c.ink, lw=1, ls=(0, (4, 3)))
+    note(ax, "BF16", (16, n - 0.4), (-4, 0), ha="right", va="bottom", size=9.5)
+    ax.set_yticks(range(n), [r[0] for r in reversed(rows)])
+    ax.tick_params(axis="y", length=0)
+    ax.spines["left"].set_visible(False)
+    ax.set(xlim=(0, 16.5), ylim=(-0.6, n - 0.1))
+    ax.set_xticks([0, 2, 4, 8, 16])
+    ax.set_xlabel("bits per weight or KV channel")
+    return fig
+
+
+@figure("20-inference-engines/03-model-loading", "loading-dtype-bit-layouts")
+def loading_dtype_bit_layouts(c):
+    rows = [
+        ("F32", 8, 23, "3.4e38"),
+        ("BF16", 8, 7, "3.4e38"),
+        ("F16", 5, 10, "65504"),
+        ("F8_E4M3", 4, 3, "448"),
+        ("F8_E5M2", 5, 2, "57344"),
+        ("F4 E2M1", 2, 1, "6"),
+    ]
+    fig, ax = canvas(2.9)
+    n = len(rows)
+    h = 0.62
+    for i, (name, e, m, top) in enumerate(rows):
+        y = n - 1 - i - h / 2
+        segments = (("plain", 1, ""), ("green", e, str(e)), ("gold", m, str(m)))
+        x = 0
+        for kind, bits, text in segments:
+            for b in range(bits):
+                cell(ax, x + b, y, 1, h, c, kind)
+            if bits >= 2:
+                note(ax, text, (x + bits / 2, y + h / 2),
+                     color=c.paper if kind == "green" else c.on_gold if kind == "gold" else c.ink,
+                     size=9)
+            x += bits
+        note(ax, name, (-0.6, y + h / 2), ha="right", size=9.5)
+        note(ax, top, (33, y + h / 2), ha="left", size=9.5)
+    head = n - 0.2
+    note(ax, "sign", (0, head), ha="left", va="bottom", color=c.muted, size=9.5)
+    note(ax, "exponent: range", (4.5, head), ha="left", va="bottom", color=c.muted, size=9.5)
+    note(ax, "mantissa: precision", (17, head), ha="left", va="bottom", color=c.muted,
+         size=9.5)
+    note(ax, "max", (33, head), ha="left", va="bottom", color=c.muted, size=9.5)
+    bare(ax)
+    ax.set(xlim=(-6.2, 38.5), ylim=(-0.5, n + 0.25))
+    return fig
+
+
+@figure("20-inference-engines/03-model-loading", "loading-fused-gate-up-slicing")
+def loading_fused_gate_up_slicing(c):
+    fig, ax = canvas(3.4)
+    plans = (
+        (0.0, ["green", "gold", "green", "gold"], "per sub-matrix", "rank 0 gets [$G_0$; $U_0$]"),
+        (5.4, ["green", "green", "gold", "gold"], "contiguous chunk", "rank 0 gets all of $G$"),
+    )
+    names = ["$G_0$", "$G_1$", "$U_0$", "$U_1$"]
+    for x, kinds, head, result in plans:
+        for k, (kind, name) in enumerate(zip(kinds, names)):
+            cell(ax, x, 3 - k, 3.2, 0.92, c, kind, name, size=10.5)
+        note(ax, head, (x + 1.6, 4.12), va="bottom", size=10)
+        note(ax, result, (x + 1.6, -0.16), va="top", size=9.5)
+    for y, label in ((2, "gate rows"), (0, "up rows")):
+        ax.plot([-0.25, -0.25], [y, y + 1.92], color=c.muted, lw=1)
+        note(ax, label, (-0.4, y + 0.96), ha="right", color=c.muted, size=9.5)
+    cell(ax, 3.7, -1.25, 0.45, 0.35, c, "green")
+    note(ax, "rank 0", (4.25, -1.07), ha="left", size=9.5)
+    cell(ax, 5.9, -1.25, 0.45, 0.35, c, "gold")
+    note(ax, "rank 1", (6.45, -1.07), ha="left", size=9.5)
+    bare(ax)
+    ax.set(xlim=(-2.6, 8.7), ylim=(-1.4, 4.6))
+    return fig
+
+
+@figure("20-inference-engines/03-model-loading", "loading-cold-start-paths")
+def loading_cold_start_paths(c):
+    rows = [
+        ("Hub, one stream", 720, "12 min"),
+        ("Object, 25 GbE", 47, "47 s"),
+        ("NVMe Gen4, one", 22, "22 s"),
+        ("Object, 100 GbE", 14, "14 s"),
+        ("NVMe x4, cache", 5.6, "5.6 s"),
+        ("PCIe Gen5 x16", 2.8, "2.8 s"),
+    ]
+    fig, ax = canvas(3.2)
+    n = len(rows)
+    ax.axvspan(20, 60, color=tint(c.gold, 0.35), lw=0)
+    note(ax, "engine init\n20 to 60 s", (34.6, n - 0.35), va="bottom", size=9.5)
+    for i, (label, sec, text) in enumerate(rows):
+        y = n - 1 - i
+        ax.barh(y, sec - 1, left=1, height=0.58, color=c.green)
+        note(ax, text, (sec, y), (4, 0), ha="left", size=9.5)
+    ax.set_xscale("log")
+    ax.set_yticks(range(n), [r[0] for r in reversed(rows)])
+    ax.tick_params(axis="y", length=0)
+    ax.spines["left"].set_visible(False)
+    ax.set(xlim=(1, 3000), ylim=(-0.5, n + 0.45))
+    ax.set_xticks([1, 10, 100, 1000], ["1", "10", "100", "1,000"])
+    ax.minorticks_off()
+    ax.set_xlabel("seconds to move 141 GB, 70B in BF16")
+    return fig
+
+
+@figure("20-inference-engines/03-model-loading", "loading-triage-symptom-layers")
+def loading_triage_symptom_layers(c):
+    layers = ["artifact", "loader", "execution", "tokenizer"]
+    rows = [
+        ("Won't load", {0: "shard\nmissing", 1: "prefix,\nfused names"}),
+        ("Loads but OOMs", {1: "FP32\nupcast", 2: "weights\n+ KV"}),
+        ("Slow to start", {0: "Hub pull,\nno cache", 1: "mmap on\nnet FS"}),
+        ("Gives garbage", {0: "no lm_head,\nquant cfg", 1: "TP slice\nof fused", 2: "FP16\noverflow"}),
+        ("Worse than base", {3: "template,\ndouble BOS"}),
+        ("Never stops", {3: "EOS list"}),
+    ]
+    fig, ax = canvas(3.9)
+    w, h = 1.0, 0.86
+    n = len(rows)
+    for j, layer in enumerate(layers):
+        note(ax, layer, (j * w + w / 2, n + 0.08), va="bottom", size=9.5)
+    for i, (symptom, causes) in enumerate(rows):
+        y = n - 1 - i
+        note(ax, symptom, (-0.08, y + h / 2 + 0.07), ha="right", size=9.5)
+        for j in range(len(layers)):
+            text = causes.get(j, "")
+            cell(ax, j * w + 0.03, y + 0.07, w - 0.06, h, c, "soft" if text else "idle",
+                 text, size=9)
+    bare(ax)
+    ax.set(xlim=(-1.45, 4.02), ylim=(0, n + 0.42))
+    return fig
+
+
+@figure("20-inference-engines/04-serving-and-load", "elastic-break-even-cost")
+def elastic_break_even_cost(c):
+    fig, ax = canvas(3.2)
+    tps = np.linspace(0, 7000, 200)
+    shared = 0.20 * tps * 3600 / 1e6
+    even = 2.50 / 0.20 * 1e6 / 3600
+    ax.axvspan(0, even, color=tint(c.green, 0.10), lw=0)
+    ax.plot(tps, shared, color=c.muted, lw=1.6, ls=(0, (4, 3)))
+    ax.plot([0, 7000], [2.5, 2.5], color=c.green, lw=1.9)
+    note(ax, "dedicated, USD 2.50/hour", (6900, 2.5), (0, 5), ha="right", va="bottom",
+         size=9.5)
+    note(ax, "shared: USD 0.20\nper 1M tokens", (4950, 4.0), (-4, 0), ha="right",
+         size=9.5)
+    guide(ax, [even, even], [0, 2.5], c)
+    dot(ax, even, 2.5, c.gold, 7)
+    note(ax, "3,470 tok/s", (even, 0), (4, 6), ha="left", va="bottom", size=9.5)
+    note(ax, "shared\ncheaper", (even / 2, 3.9), color=c.muted, size=9.5)
+    note(ax, "dedicated\ncheaper", ((even + 7000) / 2, 1.3), color=c.muted, size=9.5)
+    ax.set(xlim=(0, 7000), ylim=(0, 4.6))
+    ax.set_xticks([0, 2000, 4000, 6000], ["0", "2,000", "4,000", "6,000"])
+    ax.set_yticks([0, 1, 2, 3, 4])
+    ax.set_xlabel("output tokens per second")
+    ax.set_ylabel("USD per hour")
+    return fig
+
+
+@figure("20-inference-engines/04-serving-and-load", "loadtest-mock-sweep-curve")
+def loadtest_mock_sweep_curve(c):
+    tok = [87, 229, 373]
+    rates = [2, 8, 32]
+    series = [
+        ("TTFT p99, ms", [167.4, 178.2, 391.2], 300, (0, 480), [0, 150, 300, 450]),
+        ("TPOT p99, ms", [14.4, 16.4, 27.4], 25, (0, 34), [0, 10, 20, 30]),
+    ]
+    fig, axes = canvas(3.7, nrows=2, sharex=True)
+    for ax, (label, ys, slo, ylim, ticks) in zip(axes, series):
+        ax.axhline(slo, color=c.ink, lw=1, ls=(0, (4, 3)))
+        note(ax, f"SLO {slo} ms", (60, slo), (0, 4), ha="left", va="bottom", size=9.5)
+        ax.plot(tok, ys, color=c.green, lw=1.6)
+        for x, y, r in zip(tok, ys, rates):
+            dot(ax, x, y, c.green, 6)
+            if r == 32:
+                note(ax, f"rate {r}", (x, y), (-7, 2), ha="right", va="bottom", size=9.5)
+            else:
+                note(ax, f"rate {r}", (x, y), (0, -9), va="top", size=9.5)
+        dot(ax, tok[1], ys[1], c.gold, 12, hollow=True)
+        ax.set(ylim=ylim, xlim=(50, 420))
+        ax.set_yticks(ticks)
+        ax.set_ylabel(label)
+    note(axes[0], "operating point", (tok[1], 178.2), (0, 12), va="bottom", size=9.5)
+    axes[1].set_xticks([100, 200, 300, 400])
+    axes[1].set_xlabel("achieved output tokens per second")
+    return fig
+
+
 if __name__ == "__main__":
     raise SystemExit(BOOK.main(__doc__.split("\n\n")[0]))

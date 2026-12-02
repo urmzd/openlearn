@@ -62,6 +62,8 @@ The first refinement is to stop sharing one scale across an entire tensor. Acros
 
 Finer granularity means more scales and less distortion, because each block clips to its *own* range. This is why INT4 group quantization works at all: a 128-wide group has a far tighter dynamic range than a 4096-wide row, so one outlier spoils only its own group.
 
+![Sixteen weights with one outlier of 1.27 quantized to INT4: one scale per row rounds most small weights to zero, while one scale per group of 4 keeps them and only the outlier's group stays coarse.](figures/quant-group-scale-outlier.svg)
+
 ## Summary
 
 Derive quantization error for a stated scale and grouping rule. State the assumptions before applying the result to a different workload.

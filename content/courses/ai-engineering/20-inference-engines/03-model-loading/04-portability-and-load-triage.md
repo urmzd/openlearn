@@ -34,6 +34,8 @@ The four layers give you a diagnostic order. When a customer reports a problem, 
 | "Worse than the base model" | Diff templated token ids vs training | Chat template, double BOS, EOS list, sampling defaults |
 | "Never stops" | Print `generation_config.eos_token_id` | Turn terminator not in EOS list |
 
+![The six symptoms of the playbook placed against the layer that holds each likely cause: artifact, loader, execution or tokenizer.](figures/loading-triage-symptom-layers.svg)
+
 The best way to internalize this table is to break a load on purpose. Run [`code/safetensors_inspect.py`](code/safetensors_inspect.py) with `--url` against three Hub models (one with tied embeddings, one FP8, one MXFP4) and explain every tensor name you see. Then rename keys with a `module.` prefix, drop `lm_head.weight`, delete `rope_scaling`, and swap the chat template, recording the symptom of each. The table you produce is your on-call runbook. Finally, read one real loader end to end: vLLM's [`llama.py`](https://github.com/vllm-project/vllm/blob/main/vllm/model_executor/models/llama.py), following `hf_to_vllm_mapper` and `AutoWeightsLoader`.
 
 ## Where this leads

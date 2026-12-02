@@ -130,6 +130,8 @@ Attention adds a constraint. For grouped-query attention with $H$ query heads an
 
 Fused tensors need extra care. The fused `gate_up_proj` $= [G; U]$ must be sliced **per sub-matrix**: rank $r$ gets $[G_r; U_r]$, not the contiguous $r$-th chunk of the fused tensor, which would hand rank 0 all of $G$. transformers' TP plan calls this `packed_colwise`.
 
+![A fused gate_up_proj split across two ranks: slicing per sub-matrix gives rank 0 the rows G0 and U0, while one contiguous chunk gives rank 0 all of G.](figures/loading-fused-gate-up-slicing.svg)
+
 > **Warning:** Slicing a fused tensor as one contiguous block loads without error and produces garbage. This is why checkpoints that arrive pre-fused are dangerous.
 
 ### Pre-quantized checkpoints
