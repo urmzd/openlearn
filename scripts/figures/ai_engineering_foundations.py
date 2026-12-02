@@ -832,6 +832,38 @@ def pipeline_bubble(c):
     return fig
 
 
+@figure("17-training-at-scale", "zero-memory")
+def zero_memory(c):
+    rows = [
+        ("one process", (80, 80, 160)),
+        ("stage 1, rank 0", (80, 104, 72)),
+        ("stage 2, rank 0", (80, 24, 72)),
+        ("stage 3, rank 0", (24, 24, 48)),
+    ]
+    colors = (c.green, c.gold, c.line)
+    fig, ax = canvas(2.7)
+    for k, (name, parts) in enumerate(rows):
+        y = len(rows) - 1 - k
+        left = 0
+        for value, color in zip(parts, colors):
+            ax.barh(y, value, left=left, height=0.58, color=color, lw=0)
+            left += value
+        note(ax, f"{left} B", (left, y), (5, 0), ha="left", size=10)
+    ax.set_yticks(range(len(rows) - 1, -1, -1), [name for name, _ in rows])
+    ax.tick_params(axis="y", length=0)
+    ax.set(xlim=(0, 370), ylim=(-0.5, 4.1))
+    ax.set_xticks([0, 100, 200, 300])
+    ax.set_xlabel("bytes held after the step, float64, n = 10, p = 4")
+    for x, text, color in (
+        (150, "params", c.green),
+        (215, "grads", c.gold),
+        (270, "optimizer", c.line),
+    ):
+        ax.add_patch(Rectangle((x, 3.62), 9, 0.24, fc=color, lw=0))
+        note(ax, text, (x + 13, 3.74), ha="left", size=10)
+    return fig
+
+
 # ---------- 18 post-training ----------
 
 
