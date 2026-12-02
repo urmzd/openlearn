@@ -81,6 +81,8 @@ $$\text{blocks} = \frac{\text{KV memory per GPU}}{\text{block size} \times \text
 
 For Llama-3.1-8B in BF16 on one 80 GiB H100 at `util = 0.90`, the KV memory is about 55 GiB and each token takes $2 \times 32 \times 8 \times 128 \times 2 = 128$ KiB, so a block of 16 tokens is 2 MiB and the engine allocates about 28,000 blocks, room for about 450,000 tokens across all requests. vLLM prints this at startup as the KV cache size in tokens and the maximum concurrency at `max_model_len`. Every rank allocates the same number of blocks, each holding its own KV heads, so one block id means the same tokens on every GPU, and the scheduler can manage them all with one table.
 
+![On an 80 GiB H100 at util 0.90, the 15 GiB of weights and the rest of the profiling peak leave a 55 GiB KV pool, cut into about 28,000 blocks of 2 MiB, each holding 16 tokens of 128 KiB, about 450,000 tokens in all.](figures/engine-kv-block-sizing.svg)
+
 If this number is too small for even one sequence of `max_model_len`, startup fails here with an error asking you to raise `util` or lower `max_model_len`. That is the memory budget from [Serving, Capacity & Load Testing](04-serving-and-load/02-memory-budget-and-slos.md#the-memory-budget) enforced by the engine.
 
 ### 6. Compile and capture

@@ -58,6 +58,8 @@ Install each runtime in a separate environment or use its official container for
 
 The examples assume `./artifacts/local-model` is a complete compatible model directory and `./artifacts/local-model.gguf` is a compatible GGUF artifact. They bind loopback and use distinct ports. Run each command in its own foreground terminal and wait for the engine's readiness output.
 
+![One model directory feeds vLLM on port 8000 and SGLang on port 30000, a GGUF file feeds llama-server on port 8080, and all three answer the same client contract and then face the same five checks.](diagrams/local-lab-engine-ports.svg)
+
 ```bash
 # vLLM: option spelling referenced to the archived 0.11.0 CLI.
 vllm serve ./artifacts/local-model \

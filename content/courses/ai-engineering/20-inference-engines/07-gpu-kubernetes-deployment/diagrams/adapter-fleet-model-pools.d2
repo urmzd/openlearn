@@ -1,0 +1,28 @@
+# Many models and adapters behind one gateway: one pool per model, adapters
+# on a shared base, long-tail models that scale to zero.
+# Render: uv run --group figures python scripts/figures/d2.py --fonts DIR adapter-fleet-model-pools.d2
+
+direction: down
+
+client: "Tenants" { class: accent }
+aigw: "AI gateway\nkeys, quotas" { class: highlight }
+gw: "Gateway\nroutes on model" { class: highlight }
+
+big: "llama-70b pool\nTP=2 pods,\nwarm minimum" { class: soft }
+
+lora: "8B base pool" {
+  class: boundary
+  direction: down
+  picker: "Endpoint picker,\nadapter affinity"
+  pods: "8B base pods,\n--enable-lora" { class: soft }
+  adapters: "84 MB adapters,\none per team"
+  picker -> pods
+  pods -> adapters: "load at\nruntime"
+}
+
+tail: "Long-tail model,\nscales to zero" { class: muted }
+
+client -> aigw -> gw
+gw -> big
+gw -> lora.picker
+gw -> tail

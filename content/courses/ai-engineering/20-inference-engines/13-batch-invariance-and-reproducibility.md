@@ -30,6 +30,8 @@ assert a + (b + c) == 0.0
 
 Tiling, split-K matrix multiplication, attention split counts, and collective reduction trees can regroup sums. Different batch or sequence lengths can select a different kernel. Atomics can add an execution-order effect as well. Casting to a wider format in one stage does not restore precision already lost in another.
 
+![Adding a = 10^16, b = -10^16 and c = 1.0 as (a + b) + c gives 1.0, while a + (b + c) gives 0.0 because c is lost when b + c is rounded.](figures/reduction-order-trees.svg)
+
 For greedy decoding, suppose two leading logits are $1.0000$ and $0.9999$. Perturbations bounded by $10^{-4}$ can reverse their order. If the gap between the best and second-best logits is larger than $2\delta$, a uniform absolute perturbation bound of $\delta$ preserves that step's winner. If the gap is smaller, a flip is possible, not inevitable. Once a token changes, later prefixes differ and small initial numerical changes can become entirely different completions.
 
 The kernel-level analysis in [Thinking Machines Lab's batch-invariance study](https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/) separates fixed execution from fixed per-request computation across batch shapes. Its implementation and measurements illustrate one supported stack; they are not a universal performance guarantee.

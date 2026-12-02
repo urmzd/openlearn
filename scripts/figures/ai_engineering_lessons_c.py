@@ -1263,5 +1263,333 @@ def cache_round_trip_cost(c):
     return fig
 
 
+# ---------- 20 inference engines: engine internals, Kubernetes fleets, runtime ----------
+
+
+def _g2_axis_left(ax, labels):
+    """Row labels on the y axis with no spine or ticks."""
+    ax.set_yticks(range(len(labels)), list(reversed(labels)))
+    ax.tick_params(axis="y", length=0)
+    ax.spines["left"].set_visible(False)
+
+
+@figure("20-inference-engines", "engine-kv-block-sizing")
+def engine_kv_block_sizing(c):
+    fig, ax = canvas(3.0)
+    bare(ax)
+    # One 80 GiB H100: weights, the rest of the profiling peak, the KV pool, unused.
+    y = 3.0
+    hbar(ax, y, 0, 15, c, "plain", "weights 15", height=0.8)
+    hbar(ax, y, 15, 2, c, "idle", height=0.8)
+    hbar(ax, y, 17, 55, c, "green", "KV pool 55 GiB", height=0.8)
+    hbar(ax, y, 72, 8, c, "empty", height=0.8)
+    ax.plot([0, 0, 17, 17], [y + 0.5, y + 0.6, y + 0.6, y + 0.5], color=c.muted, lw=0.9)
+    note(ax, "peak during profiling", (0, y + 0.6), (0, 3), ha="left", va="bottom", size=9.5)
+    ax.plot([72, 72], [y - 0.6, y + 0.6], color=c.ink, lw=1, ls=(0, (4, 3)))
+    note(ax, "util 0.90", (72, y + 0.6), (0, 3), va="bottom", size=9.5)
+    note(ax, "80 GiB", (80, y - 0.4), (0, -3), ha="right", va="top", color=c.muted, size=9)
+    # The pool cut into blocks.
+    yb = 1.55
+    n = 14
+    w = 55 / n
+    for i in range(n):
+        if i == n - 3:
+            note(ax, "$\\cdots$", (17 + (i + 0.5) * w, yb), color=c.muted)
+            continue
+        kind = "gold" if i == 0 else "soft"
+        cell(ax, 17 + i * w, yb - 0.3, w, 0.6, c, kind)
+    guide(ax, [17, 17], [y - 0.4, yb + 0.3], c)
+    guide(ax, [72, 72], [y - 0.6, yb + 0.3], c)
+    note(ax, "$\\approx$ 28,000 blocks", (17, yb), (-6, 0), ha="right", size=9.5)
+    # One block opened up: 16 token slots of 128 KiB.
+    y1 = 0.2
+    for s in range(16):
+        ax.add_patch(Rectangle((17 + s * 2.4 + 0.15, y1 - 0.3), 2.1, 0.6, fc=c.gold, ec="none"))
+    ax.plot([17, 17], [yb - 0.3, y1 + 0.3], color=c.gold, lw=1.4)
+    ax.plot([17 + w, 17 + 38.4], [yb - 0.3, y1 + 0.3], color=c.gold, lw=1.4)
+    note(ax, "1 block, 2 MiB", (17, y1), (-6, 0), ha="right", size=9.5)
+    note(ax, "16 tokens $\\times$ 128 KiB", (17 + 19.2, y1 - 0.3), (0, -4), va="top", size=9.5)
+    note(ax, "$\\approx$ 450,000\ntokens in all", (80, yb - 0.75), ha="right", va="center", size=9.5)
+    ax.set(xlim=(0, 80), ylim=(-0.75, 3.95))
+    return fig
+
+
+@figure("20-inference-engines/07-gpu-kubernetes-deployment", "fleet-gpu-node-packing")
+def fleet_gpu_node_packing(c):
+    fig, ax = canvas(2.6)
+    bare(ax)
+    layouts = [
+        ("default spread: three and two", [[1, 3, 5], [2, 4]]),
+        ("bin-packed: four and one", [[1, 2, 3, 4], [5]]),
+    ]
+    for row, (label, nodes) in enumerate(layouts):
+        y = 2.6 - row * 2.2
+        note(ax, label, (0, y + 0.95), ha="left", va="bottom", size=9.5)
+        for k, pods in enumerate(nodes):
+            x0 = k * 9.2
+            if row == 0:
+                note(ax, f"node {k + 1}, 8 GPUs", (x0 + 4, 4.9), color=c.muted, size=9)
+            for slot in range(4):
+                x = x0 + slot * 2
+                if slot < len(pods):
+                    cell(ax, x + 0.08, y, 1.84, 0.8, c, "green", f"r{pods[slot]}", size=9.5)
+                else:
+                    cell(ax, x + 0.08, y, 0.88, 0.8, c, "idle")
+                    cell(ax, x + 1.04, y, 0.88, 0.8, c, "idle")
+    note(ax, "pod: 2 GPUs, TP=2", (0, -0.35), ha="left", va="top", color=c.muted, size=9)
+    note(ax, "dashed: 1 free GPU", (17.2, -0.35), ha="right", va="top", color=c.muted, size=9)
+    ax.set(xlim=(0, 17.2), ylim=(-0.9, 5.2))
+    return fig
+
+
+@figure("20-inference-engines/07-gpu-kubernetes-deployment", "weight-staging-scale-out-storm")
+def weight_staging_scale_out_storm(c):
+    fig, ax = canvas(2.4)
+    rows = ["node-local NVMe", "object-store streaming", "shared NFS volume"]
+    hbar(ax, 2, 0, 10, c, "green")
+    note(ax, "10 s", (10, 2), (5, 0), ha="left", size=9.5)
+    hbar(ax, 1, 0, 30, c, "green")
+    hbar(ax, 1, 30, 60, c, "soft")
+    note(ax, "30 to 90 s", (90, 1), (5, 0), ha="left", size=9.5)
+    hbar(ax, 0, 0, 233, c, "gold", "350 GB / 1.5 GB/s", size=9.5)
+    note(ax, "233 s", (233, 0), (5, 0), ha="left", size=9.5)
+    _g2_axis_left(ax, rows)
+    ax.set(xlim=(0, 270), ylim=(-0.55, 2.55))
+    ax.set_xticks([0, 60, 120, 180, 240])
+    ax.set_xlabel("seconds until the fifth 70 GB replica has its weights")
+    return fig
+
+
+@figure("20-inference-engines/07-gpu-kubernetes-deployment", "scale-out-lead-time")
+def scale_out_lead_time(c):
+    fig, ax = canvas(2.6)
+    cases = [("short case", (3, 1, 2)), ("long case", (6, 2, 4))]
+    kinds = ("plain", "soft", "green")
+    for i, (_, parts) in enumerate(cases):
+        y = 1 - i
+        left = 0
+        for part, kind in zip(parts, kinds):
+            text = "" if (i, kind) == (0, "green") else f"{part}"
+            hbar(ax, y, left, part, c, kind, text, height=0.56)
+            left += part
+        if i == 0:
+            note(ax, "2", (5.5, y), color=c.paper, size=9.5)
+        note(ax, f"{left} min", (left, y), (5, 0), ha="left", size=9.5)
+    ax.axvline(5, color=c.ink, lw=1, ls=(0, (4, 3)))
+    note(ax, "traffic doubles", (5, 1.62), (-4, 0), ha="right", va="center", size=9.5)
+    # Key for the three segments, above the bars.
+    for x, kind, text in ((0, "plain", "new node"), (4.6, "soft", "GPU Operator"), (9.2, "green", "cold start")):
+        cell(ax, x, 2.15, 0.45, 0.26, c, kind)
+        note(ax, text, (x + 0.6, 2.28), ha="left", size=9)
+    _g2_axis_left(ax, [name for name, _ in cases])
+    ax.set(xlim=(0, 13.5), ylim=(-0.45, 2.5))
+    ax.set_xticks([0, 2, 4, 6, 8, 10, 12])
+    ax.set_xlabel("minutes from the scale-out decision to the first token")
+    return fig
+
+
+@figure("20-inference-engines/07-gpu-kubernetes-deployment", "disaggregated-pool-gpu-count")
+def disaggregated_pool_gpu_count(c):
+    fig, ax = canvas(2.5)
+    rows = [
+        ("disaggregated,\nthroughput only", [("gold", 2, "P"), ("green", 4, "D D")]),
+        ("disaggregated,\nsurvive one loss", [("gold", 4, "P P"), ("green", 6, "D D D")]),
+        ("aggregated,\n5 replicas", [("plain", 10, "5 $\\times$ TP=2")]),
+    ]
+    for i, (_, parts) in enumerate(rows):
+        y = len(rows) - 1 - i
+        left = 0
+        for kind, gpus, text in parts:
+            hbar(ax, y, left, gpus, c, kind, text, height=0.58)
+            left += gpus
+        note(ax, f"{left} GPUs", (left, y), (5, 0), ha="left", size=9.5)
+    _g2_axis_left(ax, [r[0] for r in rows])
+    ax.tick_params(axis="y", labelsize=9.5)
+    note(ax, "P: prefill, D: decode instance, TP=2 each", (0, 2.45), ha="left", va="bottom", color=c.muted, size=9)
+    ax.set(xlim=(0, 12.5), ylim=(-0.45, 2.75))
+    ax.set_xticks([0, 2, 4, 6, 8, 10])
+    ax.set_xlabel("H100 GPUs")
+    return fig
+
+
+@figure("20-inference-engines/07-gpu-kubernetes-deployment", "failover-node-loss-capacity")
+def failover_node_loss_capacity(c):
+    fig, ax = canvas(2.6)
+    rows = [
+        ("bin-packed 4 + 1", 5, 1),
+        ("spread 3 + 2", 5, 2),
+        ("3 nodes, 2 + 2 + 2", 6, 4),
+    ]
+    for i, (_, total, left_after) in enumerate(rows):
+        y = len(rows) - 1 - i
+        hbar(ax, y, 0, total * 6, c, "empty", height=0.56)
+        kind = "green" if left_after * 6 >= 20 else "gold"
+        hbar(ax, y, 0, left_after * 6, c, kind, f"{left_after * 6}", height=0.56)
+        note(ax, f"of {total * 6}", (total * 6, y), (5, 0), ha="left", size=9.5)
+    ax.axvline(20, color=c.ink, lw=1, ls=(0, (4, 3)))
+    note(ax, "peak 20 req/s", (20, 2.4), (4, 0), ha="left", va="bottom", size=9.5)
+    _g2_axis_left(ax, [r[0] for r in rows])
+    ax.set(xlim=(0, 44), ylim=(-0.45, 2.75))
+    ax.set_xticks([0, 10, 20, 30, 40])
+    ax.set_xlabel("req/s left after losing the largest node")
+    return fig
+
+
+@figure("20-inference-engines", "lora-finetune-memory")
+def lora_finetune_memory(c):
+    fig, ax = canvas(2.5)
+    rows = [
+        ("full fine-tune", 128.5, 0),
+        ("LoRA, BF16 base", 16.06, 0.7),
+        ("QLoRA, NF4 base", 4.5, 0.7),
+    ]
+    for i, (_, base, adapter) in enumerate(rows):
+        y = len(rows) - 1 - i
+        if adapter == 0:
+            hbar(ax, y, 0, base, c, "plain", height=0.56)
+            note(ax, "16 B per parameter", (52, y), size=9.5)
+            total = base
+        else:
+            hbar(ax, y, 0, base, c, "plain", height=0.56)
+            hbar(ax, y, base, adapter * 3, c, "gold", height=0.56)
+            total = base + adapter
+        note(ax, f"$\\approx$ {total:.0f} GB", (131, y), ha="left", size=9.5)
+    for gb in (24, 80):
+        ax.axvline(gb, color=c.muted, lw=0.9, ls=(0, (3, 3)), zorder=0)
+        note(ax, f"{gb} GB GPU", (gb, 2.42), (3, 0), ha="left", va="bottom", color=c.muted, size=9)
+    note(ax, "gold: adapter, 0.7 GB,\ndrawn 3 times wider", (52, 0.5), color=c.muted, size=9)
+    _g2_axis_left(ax, [r[0] for r in rows])
+    ax.set(xlim=(0, 150), ylim=(-0.45, 2.75))
+    ax.set_xticks([0, 40, 80, 120])
+    ax.set_xlabel("GB before activations, Llama-3.1-8B, AdamW")
+    return fig
+
+
+@figure("20-inference-engines", "batching-weight-reuse-ridge")
+def batching_weight_reuse_ridge(c):
+    fig, ax = canvas(3.2)
+    b = np.logspace(0, np.log10(4096), 300)
+    ax.plot(b, np.minimum(1000, 4 * b), color=c.green, lw=1.8)
+    guide(ax, [250, 250], [1, 1000], c)
+    dot(ax, 250, 1000, c.ink)
+    note(ax, "ridge: 250 tokens", (250, 1000), (0, 8), va="bottom", size=9.5)
+    dot(ax, 1, 4, c.gold, 6.5)
+    note(ax, "one decode stream:\n4 TFLOP/s", (1, 4), (8, -3), ha="left", va="top", size=9.5)
+    note(ax, "bandwidth-bound", (5, 200), color=c.muted, size=9.5)
+    note(ax, "compute-bound", (1300, 600), color=c.muted, size=9.5)
+    ax.set(xscale="log", yscale="log", xlim=(0.8, 5000), ylim=(1, 3000))
+    ax.set_xticks([1, 10, 100, 1000], ["1", "10", "100", "1,000"])
+    ax.set_yticks([1, 10, 100, 1000], ["1", "10", "100", "1,000"])
+    ax.minorticks_off()
+    ax.set_xlabel("tokens per step, B (FLOP per byte $\\approx$ B)")
+    ax.set_ylabel("attainable TFLOP/s")
+    return fig
+
+
+@figure("20-inference-engines", "step-token-budget-mix")
+def step_token_budget_mix(c):
+    fig, ax = canvas(2.5)
+    rows = [
+        ("32 decoding", [("green", 32, "")]),
+        ("31 decoding,\n1 prompt chunk", [("green", 31, ""), ("gold", 2017, "prefill chunk 2,017")]),
+        ("32 prompts\nprefilling", [("gold", 2048, "32 $\\times$ 64 prompt tokens")]),
+    ]
+    for i, (_, parts) in enumerate(rows):
+        y = len(rows) - 1 - i
+        left = 0
+        for kind, n, text in parts:
+            hbar(ax, y, left, n, c, kind, text, height=0.56)
+            left += n
+    note(ax, "32 tokens", (32, 2), (5, 0), ha="left", size=9.5)
+    ax.axvline(2048, color=c.ink, lw=1, ls=(0, (4, 3)))
+    note(ax, "budget 2,048", (2048, 2.42), (-4, 0), ha="right", va="bottom", size=9.5)
+    _g2_axis_left(ax, [r[0] for r in rows])
+    ax.tick_params(axis="y", labelsize=9.5)
+    ax.set(xlim=(0, 2200), ylim=(-0.45, 2.75))
+    ax.set_xticks([0, 500, 1000, 1500, 2000], ["0", "500", "1,000", "1,500", "2,000"])
+    ax.set_xlabel("tokens in one step, same 32 active sequences")
+    return fig
+
+
+@figure("20-inference-engines", "replicas-versus-tp8-layout")
+def replicas_versus_tp8_layout(c):
+    fig, ax = canvas(2.9)
+    bare(ax)
+    rows = [
+        ("8 replicas, TP=1", "W", "lost: 1 of 8 replicas"),
+        ("1 replica, TP=8", "W/8", "lost: the only replica"),
+    ]
+    for r, (label, text, outcome) in enumerate(rows):
+        y = 2.7 - r * 2.3
+        note(ax, label, (0, y + 0.95), ha="left", va="bottom", size=9.5)
+        for g in range(8):
+            if g == 5:
+                cell(ax, g + 0.06, y, 0.88, 0.8, c, "gold", "$\\times$", size=11)
+            elif r == 1:
+                cell(ax, g + 0.06, y, 0.88, 0.8, c, "soft", text, size=9)
+            else:
+                cell(ax, g + 0.06, y, 0.88, 0.8, c, "green", text, size=9.5)
+        if r == 1:
+            ax.plot([0.5, 7.5], [y - 0.25, y - 0.25], color=c.muted, lw=1)
+            for g in range(8):
+                ax.plot([g + 0.5, g + 0.5], [y - 0.25, y], color=c.muted, lw=1)
+            note(ax, "all-reduce on every layer", (4, y - 0.25), (0, -4), va="top", color=c.muted, size=9)
+        note(ax, outcome, (8, y + 0.95), ha="right", va="bottom", size=9.5)
+    ax.set(xlim=(0, 8), ylim=(-0.4, 4.0))
+    return fig
+
+
+@figure("20-inference-engines", "goodput-request-funnel")
+def goodput_request_funnel(c):
+    fig, ax = canvas(2.3)
+    rows = [
+        ("arrived", 600, "plain", "10 req/s offered"),
+        ("succeeded", 540, "soft", "9 req/s throughput"),
+        ("met both SLOs", 480, "green", "8 req/s goodput"),
+    ]
+    for i, (_, n, kind, rate) in enumerate(rows):
+        y = len(rows) - 1 - i
+        hbar(ax, y, 0, n, c, kind, f"{n}", height=0.58)
+        note(ax, rate, (n, y), (5, 0), ha="left", size=9.5)
+    _g2_axis_left(ax, [r[0] for r in rows])
+    ax.set(xlim=(0, 900), ylim=(-0.45, 2.45))
+    ax.set_xticks([0, 200, 400, 600])
+    ax.set_xlabel("requests in one 60-second window")
+    return fig
+
+
+def _g2_node(ax, c, x, y, text, kind, w=1.7):
+    cell(ax, x - w / 2, y - 0.3, w, 0.6, c, kind, text, size=9.5)
+
+
+@figure("20-inference-engines", "reduction-order-trees")
+def reduction_order_trees(c):
+    fig, ax = canvas(2.9)
+    bare(ax)
+    big, neg = "$10^{16}$", "$-10^{16}$"
+    trees = [
+        (0.0, "(a + b) + c", ((0, 1), 2), "0.0", "1.0"),
+        (6.0, "a + (b + c)", (0, (1, 2)), neg, "0.0"),
+    ]
+    for x0, label, shape, inner, result in trees:
+        leaves = [(x0 + 0.9, "a: " + big), (x0 + 2.7, "b: " + neg), (x0 + 4.5, "c: 1.0")]
+        for x, text in leaves:
+            _g2_node(ax, c, x, 0.4, text, "plain")
+        pair = shape[0] if isinstance(shape[0], tuple) else shape[1]
+        lone = shape[1] if isinstance(shape[0], tuple) else shape[0]
+        mx = (leaves[pair[0]][0] + leaves[pair[1]][0]) / 2
+        for k in pair:
+            ax.plot([leaves[k][0], mx], [0.7, 1.6], color=c.muted, lw=1, zorder=0)
+        _g2_node(ax, c, mx, 1.9, inner, "soft")
+        rx = (mx + leaves[lone][0]) / 2
+        ax.plot([mx, rx], [2.2, 3.1], color=c.muted, lw=1, zorder=0)
+        ax.plot([leaves[lone][0], rx], [0.7, 3.1], color=c.muted, lw=1, zorder=0)
+        _g2_node(ax, c, rx, 3.4, result, "green")
+        note(ax, label, (x0 + 2.7, -0.15), va="top", size=10)
+    note(ax, "c is lost when rounding b + c", (8.7, -0.15), (0, -16), va="top", color=c.muted, size=9)
+    ax.set(xlim=(-0.05, 11.45), ylim=(-1.1, 3.8))
+    return fig
+
+
 if __name__ == "__main__":
     raise SystemExit(BOOK.main(__doc__.split("\n\n")[0]))
