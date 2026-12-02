@@ -492,5 +492,345 @@ def kneser_ney_unigram(c):
     return fig
 
 
+# ---------- 13 decoder block ----------
+
+
+@figure("13-decoder-block", "pre-ln-block")
+def pre_ln_block(c):
+    fig, ax = canvas(4.4, 4.6)
+    bare(ax)
+    stream = 0.9
+    ax.plot([stream, stream], [0.75, 6.05], color=c.green, lw=2.6, zorder=1)
+    arrow(ax, (stream, 1.0), (stream, 0.62), c.green, width=2.2)
+    note(ax, "residual stream $x$", (0.1, 6.75), ha="left")
+    note(
+        ax,
+        "never normalized",
+        (0.1, 6.75),
+        (0, -14),
+        ha="left",
+        color=c.muted,
+        size=9.5,
+    )
+    for top, name in ((5.6, "attention $F_1$"), (3.4, "MLP $F_2$")):
+        add_y = top - 1.25
+        ax.plot([stream, 1.65], [top, top], color=c.line, lw=1.2)
+        box(ax, 1.65, top - 0.27, 1.35, 0.54, c, "RMSNorm")
+        arrow(ax, (3.0, top), (3.35, top), c.line, width=1.2)
+        box(ax, 3.35, top - 0.27, 1.6, 0.54, c, name, fill=c.green_low, edge=c.green)
+        ax.plot(
+            [4.15, 4.15, stream + 0.2], [top - 0.27, add_y, add_y], color=c.line, lw=1.2
+        )
+        arrow(ax, (stream + 0.4, add_y), (stream + 0.2, add_y), c.line, width=1.2)
+        ax.add_patch(
+            matplotlib.patches.Circle(
+                (stream, add_y), 0.2, fc=c.gold, ec=c.gold, zorder=3
+            )
+        )
+        note(ax, "+", (stream, add_y), color=c.on_gold, size=13)
+    box(ax, 1.65, 0.6, 1.75, 0.54, c, "final RMSNorm")
+    arrow(ax, (3.4, 0.87), (3.75, 0.87), c.line, width=1.2)
+    box(ax, 3.75, 0.6, 1.2, 0.54, c, "lm_head")
+    ax.plot([stream, 1.65], [0.87, 0.87], color=c.line, lw=1.2)
+    note(
+        ax,
+        "after the last block",
+        (1.65, 0.42),
+        ha="left",
+        va="top",
+        color=c.muted,
+        size=9.5,
+    )
+    note(
+        ax,
+        "each block: $x + F(\\mathrm{norm}(x))$",
+        (2.6, 6.75),
+        ha="left",
+        color=c.muted,
+        size=10,
+    )
+    ax.set(xlim=(0, 5.2), ylim=(0, 7.0), aspect="equal")
+    return fig
+
+
+@figure("13-decoder-block", "sink-window-mask")
+def sink_window_mask(c):
+    fig, ax = canvas(2.7, 3.2)
+    mask = [
+        [1, 0, 0, 0, 0],
+        [1, 1, 0, 0, 0],
+        [1, 1, 1, 0, 0],
+        [1, 0, 1, 1, 0],
+        [1, 0, 0, 1, 1],
+    ]
+    for i in range(5):
+        for j in range(5):
+            face = "none"
+            if mask[i][j]:
+                face = c.gold if j == 0 else c.green
+            ax.add_patch(Rectangle((j, 4 - i), 1, 1, fc=face, ec=c.line, lw=0.8))
+        note(ax, f"q{i}", (-0.45, 4.5 - i), color=c.muted, size=10)
+        note(ax, f"k{i}", (i + 0.5, 5.4), color=c.muted, size=10)
+    note(ax, "sink", (5.25, 0.5), ha="left", color=c.gold, size=10)
+    note(ax, "window,", (5.25, 2.6), ha="left", color=c.green, size=10)
+    note(ax, "$W = 2$", (5.25, 2.1), ha="left", color=c.green, size=10)
+    ax.add_patch(Rectangle((5.1, 0.3), 0.1, 0.4, fc=c.gold, lw=0))
+    ax.add_patch(Rectangle((5.1, 2.15), 0.1, 0.4, fc=c.green, lw=0))
+    ax.set(xlim=(-0.9, 6.9), ylim=(-0.2, 5.8), aspect="equal")
+    bare(ax)
+    return fig
+
+
+# ---------- 14 vision ----------
+
+
+@figure("14-vision", "pooling-windows")
+def pooling_windows(c):
+    fig, ax = canvas(2.6)
+    bare(ax)
+    image = [[1, 4, 2, 2], [3, 2, 0, 1], [0, 3, 5, 1], [1, 2, 4, 1]]
+    winners = {(0, 1), (0, 2), (2, 1), (2, 2)}
+
+    def shade(i, j):
+        alternate = (i // 2 + j // 2) % 2
+        return tint(c.green, 0.28 if alternate else 0.1)
+
+    grid(ax, image, 0, 0, c, shade=shade)
+    for i, j in winners:
+        ax.add_patch(
+            Rectangle(
+                (j + 0.07, 3 - i + 0.07), 0.86, 0.86, fc="none", ec=c.gold, lw=2.2
+            )
+        )
+    for x in (2,):
+        ax.plot([x, x], [0, 4], color=c.ink, lw=1.4)
+        ax.plot([0, 4], [x, x], color=c.ink, lw=1.4)
+    grid(ax, [[4, 2], [3, 5]], 5.4, 1, c, shade=lambda i, j: tint(c.gold, 0.5))
+    grid(
+        ax,
+        [[2.5, 1.25], [1.5, 2.75]],
+        8.4,
+        1,
+        c,
+        shade=lambda i, j: tint(c.green, 0.2),
+        size=10,
+    )
+    note(ax, "$X$, 4 by 4", (2, 4.45))
+    note(ax, "max", (6.4, 3.45))
+    note(ax, "mean", (9.4, 3.45))
+    arrow(ax, (4.2, 2), (5.2, 2), c.line)
+    note(
+        ax,
+        "gold: the max of each window;\n(0, 2) wins the tie with (0, 3)",
+        (5.4, 0.35),
+        ha="left",
+        va="top",
+        color=c.muted,
+        size=9.5,
+    )
+    ax.set(xlim=(-0.1, 10.5), ylim=(-1.0, 4.8), aspect="equal")
+    return fig
+
+
+# ---------- 16 training frameworks ----------
+
+
+@figure("16-training-frameworks", "parallelism-axes")
+def parallelism_axes(c):
+    fig, ax = canvas(3.9)
+    bare(ax)
+    rows = [
+        (
+            "DDP",
+            ["batch 0", "batch 1", "batch 2", "batch 3"],
+            "full model on each; all-reduce gradients each step",
+        ),
+        (
+            "TP",
+            ["W cols 0", "W cols 1", "W cols 2", "W cols 3"],
+            "each weight matrix split; all-reduce per layer",
+        ),
+        (
+            "PP",
+            ["layers 1/4", "layers 2/4", "layers 3/4", "layers 4/4"],
+            "layers in stages; activations stage to stage",
+        ),
+        (
+            "EP",
+            ["experts A", "experts B", "experts C", "experts D"],
+            "MoE experts split; all-to-all token routing",
+        ),
+    ]
+    for k, (name, parts, comm) in enumerate(rows):
+        y = 3 - k
+        note(ax, name, (0, y + 0.3), ha="left", size=11.5)
+        for g, part in enumerate(parts):
+            box(
+                ax,
+                0.9 + g * 1.22,
+                y + 0.06,
+                1.1,
+                0.48,
+                c,
+                part,
+                fill=c.green_low,
+                edge=c.green,
+                size=9.5,
+            )
+        if name == "PP":
+            for g in range(3):
+                arrow(
+                    ax,
+                    (2.0 + g * 1.22, y + 0.3),
+                    (2.12 + g * 1.22, y + 0.3),
+                    c.ink,
+                    width=1,
+                )
+        note(ax, comm, (0.9, y - 0.08), ha="left", va="top", color=c.muted, size=9.5)
+    for g in range(4):
+        note(ax, f"GPU {g}", (1.45 + g * 1.22, 4.0), color=c.muted, size=9.5)
+    ax.set(xlim=(0, 5.8), ylim=(-0.45, 4.2))
+    return fig
+
+
+# ---------- 17 training at scale ----------
+
+
+@figure("17-training-at-scale", "ring-all-reduce")
+def ring_all_reduce(c):
+    states = [
+        ("start", [[1, 2, 3], [10, 20, 30], [100, 200, 300]], []),
+        (
+            "RS 0",
+            [[1, 202, 3], [10, 20, 33], [110, 200, 300]],
+            [(0, 1), (1, 2), (2, 0)],
+        ),
+        (
+            "RS 1",
+            [[111, 202, 3], [10, 222, 33], [110, 200, 333]],
+            [(0, 0), (1, 1), (2, 2)],
+        ),
+        (
+            "AG 0",
+            [[111, 202, 333], [111, 222, 33], [110, 222, 333]],
+            [(0, 2), (1, 0), (2, 1)],
+        ),
+        (
+            "AG 1",
+            [[111, 222, 333], [111, 222, 333], [111, 222, 333]],
+            [(0, 1), (1, 2), (2, 0)],
+        ),
+    ]
+    fig, ax = canvas(3.9)
+    bare(ax)
+    cell, gap = 0.5, 0.32
+    for row, (name, ranks, changed) in enumerate(states):
+        y = 4 - row
+        note(ax, name, (0, y + cell / 2), ha="left", color=c.muted, size=10)
+        for r, values in enumerate(ranks):
+            x0 = 0.75 + r * (3 * cell + gap)
+            for k, value in enumerate(values):
+                face = c.card
+                if (r, k) in changed:
+                    face = tint(c.gold, 0.6)
+                if name == "AG 1" or (name == "RS 1" and k == r):
+                    face = tint(c.green, 0.35) if (r, k) not in changed else face
+                ax.add_patch(
+                    Rectangle(
+                        (x0 + k * cell, y), cell, cell * 0.8, fc=face, ec=c.line, lw=0.8
+                    )
+                )
+                note(ax, str(value), (x0 + (k + 0.5) * cell, y + cell * 0.4), size=9)
+    for r in range(3):
+        x0 = 0.75 + r * (3 * cell + gap)
+        note(ax, f"rank {r}", (x0 + 1.5 * cell, 4.75), size=10)
+        for k in range(3):
+            note(ax, f"$c_{k}$", (x0 + (k + 0.5) * cell, 4.48), color=c.muted, size=9)
+    note(
+        ax,
+        "gold: the chunk that changed; each rank sends to the next, 0 to 1 to 2 to 0",
+        (0, -0.12),
+        ha="left",
+        va="top",
+        color=c.muted,
+        size=9.5,
+    )
+    ax.set(xlim=(-0.05, 6.0), ylim=(-0.45, 5.0))
+    return fig
+
+
+@figure("17-training-at-scale", "dynamic-loss-scaling")
+def dynamic_loss_scaling(c):
+    fig, (top, bottom) = canvas(3.6, nrows=2, sharex=True)
+    steps = [1, 2, 3, 4, 5]
+    scale = [8, 4, 4, 8, 8]
+    weight = [-0.5, -0.5, -1.0, -2.0, -3.0]
+    top.step([0.5] + steps, [8] + scale, where="post", color=c.green)
+    for x, y in zip(steps, scale):
+        dot(top, x, y, c.green, 4.5)
+    note(
+        top,
+        "overflow: skip, halve",
+        (2, 4),
+        (6, -11),
+        ha="left",
+        color=c.muted,
+        size=9.5,
+    )
+    note(
+        top,
+        "2 good steps: double",
+        (4, 8),
+        (-6, 9),
+        ha="right",
+        color=c.muted,
+        size=9.5,
+    )
+    top.plot([2], [4], "x", ms=8, mew=2, color=c.gold, zorder=7)
+    top.set(ylim=(2.5, 10.5), yticks=[4, 8])
+    top.set_ylabel("loss scale $S$")
+    bottom.plot(steps, weight, color=c.ink, marker="o", ms=4.5)
+    bottom.set(ylim=(-3.4, 0.2), yticks=[0, -1, -2, -3])
+    bottom.set_ylabel("weight $w$")
+    bottom.set_xlabel("step")
+    bottom.set_xticks(steps)
+    note(bottom, "unchanged", (2, -0.5), (0, 9), color=c.muted, size=9.5)
+    return fig
+
+
+@figure("17-training-at-scale", "pipeline-bubble")
+def pipeline_bubble(c):
+    p, m = 4, 16
+    slots = m + p - 1
+    fig, ax = canvas(2.3)
+    for stage in range(p):
+        y = p - 1 - stage
+        for t in range(slots):
+            busy = stage <= t < stage + m
+            ax.add_patch(
+                Rectangle(
+                    (t, y + 0.1),
+                    0.92,
+                    0.8,
+                    fc=c.green if busy else "none",
+                    ec=c.green if busy else c.line,
+                    lw=0.7,
+                    hatch=None if busy else "////",
+                )
+            )
+        note(ax, f"stage {stage}", (-0.3, y + 0.5), ha="right", color=c.muted, size=9.5)
+    note(
+        ax,
+        f"{p} stages, {m} micro-batches: idle slots are $3/19 \\approx 15.8\\%$",
+        (0, -0.25),
+        ha="left",
+        va="top",
+        size=10,
+    )
+    ax.set(xlim=(-2.6, slots + 0.1), ylim=(-1.0, p + 0.1))
+    bare(ax)
+    return fig
+
+
 if __name__ == "__main__":
     raise SystemExit(BOOK.main(__doc__.split("\n\n")[0]))

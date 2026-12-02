@@ -69,6 +69,8 @@ Three ranks hold $x_0 = [1, 2, 3]$, $x_1 = [10, 20, 30]$, $x_2 = [100, 200, 300]
 
 In step RS 0, rank $r$ sends chunk $(r - 1) \bmod 3$ and adds what arrives into chunk $(r - 2) \bmod 3$: rank 0 receives rank 2's $c_1 = 200$ and adds its own 2. After reduce-scatter rank $r$ holds chunk $r$ of the sum: $[111]$, $[222]$, $[333]$. After all-gather every rank holds $[111, 222, 333]$. Each rank sent 4 entries of 8 bytes, 32 bytes, matching $2 \cdot \tfrac{2}{3} \cdot 3 \cdot 8 = 32$.
 
+![The three ranks' chunks after each step of the ring: two reduce-scatter steps leave rank r with the sum in chunk r, and two all-gather steps copy 111, 222 and 333 to every rank.](figures/ring-all-reduce.svg)
+
 ## Designing the API
 
 ```python

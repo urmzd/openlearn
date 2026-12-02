@@ -103,6 +103,8 @@ Weighted, the gradient is $\tfrac14(-2) + \tfrac34(-\tfrac{58}{3}) = -0.5 - 14.5
 
 If the count did not restart at the overflow, step 3 would already be the second good step and would grow $S$ one step early.
 
+![The loss scale and the weight over the five steps: the overflow at step 2 halves S to 4 and leaves w at -0.5, and two good steps double S back to 8 at step 4.](figures/dynamic-loss-scaling.svg)
+
 **Checkpointing six layers.** With a budget of 4 units, `checkpoint_schedule(6, 4) == [0, 3]`. The forward pass runs layers 0 to 2 under `no_grad` and keeps only their input, then layers 3 to 5 normally. Backward runs layers 5, 4, 3, reaches the checkpoint node, reruns layers 0 to 2 forward, and backpropagates through them. Each of layers 0 to 2 has run forward twice and layers 3 to 5 once (forward counts $[2, 2, 2, 1, 1, 1]$), and every gradient equals the plain run's.
 
 ## Designing the API

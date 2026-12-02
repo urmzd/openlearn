@@ -39,6 +39,8 @@ $$\frac{p-1}{m+p-1}.$$
 
 At $p=4,m=16$, it is $3/19\approx15.8\%$. This is a schedule model, not a measured utilization prediction. Interleaving, 1F1B schedules, unequal layers, recomputation, and communication change the result. More micro-batches can reduce bubbles but also increase scheduling overhead, change kernel efficiency, and alter the global batch if accumulation is not adjusted.
 
+![A fill-and-drain schedule for 4 stages and 16 micro-batches: each stage is busy for 16 of 19 slots, and the hatched idle slots at the start and end are the bubble.](figures/pipeline-bubble.svg)
+
 An MoE job adds a second imbalance: one expert can receive much more work than another. Log per-expert tokens, dropped/rerouted tokens if applicable, and per-rank idle time. Average FLOPs do not reveal the slowest expert or rank.
 
 ## Overlap does not erase communication
