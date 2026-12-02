@@ -14,6 +14,10 @@ dev = [
     "ruff>=0.11",
     "pytest>=8",
 ]
+# Only for scripts/figures: draws the SVG figures committed beside lessons.
+figures = [
+    "matplotlib>=3.10",
+]
 
 [tool.ruff]
 # The worked solutions keep their original layout so chapters can quote them
