@@ -7,7 +7,8 @@
 // 1. Gives every page frontmatter (title from the first H1, which is then
 //    dropped because Starlight renders the title itself).
 // 2. Rewrites relative links: markdown -> site routes, images -> /repo/ assets,
-//    everything else (code, configs) -> the file on GitHub.
+//    everything else (code, configs) -> the file on GitHub. An image `x.svg`
+//    with a tracked sibling `x-dark.svg` becomes one image per theme.
 // 3. Turns ```mermaid fences into <pre class="mermaid"> for the client renderer.
 // 4. Builds the sidebar (src/generated/sidebar.json) in learning order, and
 //    appends a generated stage table to each role path from its path.tsv.
@@ -21,6 +22,7 @@ import { fileURLToPath } from 'node:url';
 import { courseOutlines, chapterNeighbors, chapterParts } from './course-navigation.mjs';
 import { stableSourcePath } from './legacy-source-paths.mjs';
 import { buildIndex, conceptsBox, harvest, linkConcepts, withConcepts } from './concepts.mjs';
+import { darkSibling, svgSize, themedFigures } from './figures.mjs';
 
 const SITE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ROOT = path.resolve(SITE, '../..');
@@ -121,6 +123,18 @@ function copyAsset(repoPath) {
 	const dest = path.join(ASSETS, stableSourcePath(repoPath));
 	fs.mkdirSync(path.dirname(dest), { recursive: true });
 	fs.copyFileSync(path.join(ROOT, repoPath), dest);
+}
+
+// A figure drawn for both themes: `x.svg` with a tracked `x-dark.svg` beside it.
+function themedFigure(from, target) {
+	if (/^([a-z]+:|#|\/)/i.test(target)) return null;
+	const light = path.posix.normalize(path.posix.join(path.posix.dirname(from), decodeURI(target.split('#')[0])));
+	const dark = darkSibling(light);
+	if (!dark || !trackedSet.has(light) || !trackedSet.has(dark)) return null;
+	copyAsset(light);
+	copyAsset(dark);
+	const url = (file) => encodeURI(`${BASE}/repo/${stableSourcePath(file)}`);
+	return { light: url(light), dark: url(dark), ...svgSize(fs.readFileSync(path.join(ROOT, light), 'utf8')) };
 }
 
 // ---------- markdown transforms ----------
@@ -238,7 +252,7 @@ function transform(repoPath, text) {
 			}
 		}
 		out.push(
-			escapeLoneDollars(line)
+			themedFigures(escapeLoneDollars(line), (target) => themedFigure(repoPath, target))
 				.replace(/(!?\[[^\]]*\]\()([^)\s]+)((?:\s+"[^"]*")?\))/g, (_, a, t, b) => a + rewriteTarget(repoPath, t) + b)
 				.replace(/^(\[[^\]]+\]:\s*)(\S+)/, (_, a, t) => a + rewriteTarget(repoPath, t))
 				.replace(/\b(href|src)="([^"]+)"/g, (_, attr, t) => `${attr}="${rewriteTarget(repoPath, t)}"`),

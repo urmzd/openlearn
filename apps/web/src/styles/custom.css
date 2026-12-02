@@ -84,6 +84,12 @@ body { -webkit-font-smoothing: antialiased; }
 :is(a, button, input, summary):focus-visible { outline: 3px solid var(--book-focus); outline-offset: 3px; }
 mark { background: var(--book-gold); color: oklch(0.2 0.04 87); }
 
+/* Figures drawn for both themes. sync-content emits the light and the dark
+   image; one shows. The other is display: none, so a screen reader meets one. */
+img.figure-light { display: none; }
+:root[data-theme='light'] img.figure-light { display: block; }
+:root[data-theme='light'] img.figure-dark { display: none; }
+
 /* Header: the urmzd mark, the site name and bordered icon controls. */
 .site-title { align-items: center; gap: .75rem; min-width: 0; font-size: 1.125rem; font-weight: 700; letter-spacing: -.02em; color: var(--book-ink); text-decoration: none; white-space: nowrap; }
 .site-mark { flex: none; width: 1.75rem; height: 1.75rem; }
