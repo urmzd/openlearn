@@ -37,14 +37,12 @@ matplotlib.use("svg")
 
 import matplotlib.pyplot as plt
 import numpy as np
-from matplotlib.patches import Ellipse, FancyBboxPatch, Rectangle
+from matplotlib.patches import Rectangle
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from brand import WIDTH, Book  # noqa: E402
 
-BOOK = Book(
-    "content/courses/ai-engineering", salt="openlearn-ai-engineering-lessons-c"
-)
+BOOK = Book("content/courses/ai-engineering", salt="openlearn-ai-engineering-lessons-c")
 figure = BOOK.figure
 
 
@@ -169,9 +167,7 @@ def proxy_flush_timeline(c):
         color=c.green,
         lw=1.6,
     )
-    ax.step(
-        [0, 1.3, 2.4, 2.6], [0, 26, 48, 48], where="post", color=c.ink, lw=1.6
-    )
+    ax.step([0, 1.3, 2.4, 2.6], [0, 26, 48, 48], where="post", color=c.ink, lw=1.6)
     dot(ax, 1.3, 26, c.ink, 5)
     note(ax, "flush every write", (0.75, 15), (-6, 8), ha="right", size=9.5)
     note(ax, "no flush", (0.75, 0), (0, 8), size=9.5)
@@ -201,7 +197,17 @@ def sse_read_boundaries(c):
         start = 40 * i
         width = min(40, 628 - start)
         kind = marks.get(i + 1, "plain")
-        cell(ax, start, 0, width, 0.6, c, kind, str(i + 1) if kind != "plain" else "", size=9)
+        cell(
+            ax,
+            start,
+            0,
+            width,
+            0.6,
+            c,
+            kind,
+            str(i + 1) if kind != "plain" else "",
+            size=9,
+        )
     for end in ends[:-1]:
         guide(ax, [end, end], [0.6, 1.0], c)
     note(ax, "first byte", (0, 0), (0, -4), ha="left", va="top", size=9.5)
@@ -233,8 +239,13 @@ def meter_usage_chunk(c):
     cell(ax, rx, y, w, h, c, "plain", "+ include_usage", size=9.5)
     arrow(ax, (lx + w, y + h / 2), (rx, y + h / 2), c.muted)
     # the answer, chunk by chunk, from the engine back to the client
-    rows = [("content 1", True), ("content 2", True), ("content 3", True),
-            ("usage 12 / 30", False), ("[DONE]", True)]
+    rows = [
+        ("content 1", True),
+        ("content 2", True),
+        ("content 3", True),
+        ("usage 12 / 30", False),
+        ("[DONE]", True),
+    ]
     for i, (text, passes) in enumerate(rows):
         y = 4.6 - 0.95 * i
         kind = "plain" if passes else "gold"
@@ -243,7 +254,17 @@ def meter_usage_chunk(c):
             cell(ax, lx, y, w, h, c, "plain", text, size=9.5)
             arrow(ax, (rx, y + h / 2), (lx + w, y + h / 2), c.muted)
         else:
-            cell(ax, 3.55, y - 0.2, 2.9, h + 0.4, c, "green", "ledger row\nreq-1: 12 / 30", size=9.5)
+            cell(
+                ax,
+                3.55,
+                y - 0.2,
+                2.9,
+                h + 0.4,
+                c,
+                "green",
+                "ledger row\nreq-1: 12 / 30",
+                size=9.5,
+            )
             arrow(ax, (rx, y + h / 2), (6.45, y + h / 2), c.green)
             note(ax, "not sent", (lx + w / 2, y + h / 2), color=c.muted, size=9.5)
     return fig
@@ -257,8 +278,15 @@ def policy_softmax_threshold(c):
     ax.plot(z, p, color=c.green, lw=1.6)
     for level, label in ((0.9, "threshold 0.9: allow"), (0.85, "threshold 0.85: deny")):
         ax.axhline(level, color=c.muted, lw=0.8, ls=(0, (3, 3)))
-        note(ax, label, (-0.9, level), (0, 3 if level == 0.9 else -3),
-             ha="left", va="bottom" if level == 0.9 else "top", size=9.5)
+        note(
+            ax,
+            label,
+            (-0.9, level),
+            (0, 3 if level == 0.9 else -3),
+            ha="left",
+            va="bottom" if level == 0.9 else "top",
+            size=9.5,
+        )
     dot(ax, 2, 0.881, c.ink, 6)
     note(ax, "logit 2: $p = 0.881$", (2, 0.881), (8, -6), ha="left", va="top", size=9.5)
     guide(ax, [2, 2], [0.25, 0.881], c)
@@ -283,7 +311,13 @@ def context_skip_packing(c):
         left = 0
         for text, width, kind in parts:
             hbar(ax, y, left, width, c, kind, height=0.58)
-            note(ax, text, (left + min(width, 6) / 2, y), color=c.paper if kind == "green" else c.ink, size=9.5)
+            note(
+                ax,
+                text,
+                (left + min(width, 6) / 2, y),
+                color=c.paper if kind == "green" else c.ink,
+                size=9.5,
+            )
             left += width
         note(ax, verdict, (16.4, y), ha="left", color=c.muted, size=9.5)
     ax.axvline(12, color=c.ink, lw=1, ls=(0, (4, 3)))
@@ -310,9 +344,19 @@ def safetensors_data_offset(c):
     cell(ax, 0, top, 1.1, h, c, "soft", "N = 120", size=9.5)
     cell(ax, 1.1, top, 2.3, h, c, "plain", "JSON header\n113 + 7 bytes", size=9.5)
     cell(ax, 3.4, top, 6.6, h, c, "green", "", size=9.5)
-    note(ax, r"data buffer: $256 \times 256$ f32", (8.0, top + h / 2), color=c.paper, size=9.5)
-    for x, label, ha in ((0, "0", "left"), (1.1, "8", "center"), (3.4, "128", "center"),
-                         (10, "262,272", "right")):
+    note(
+        ax,
+        r"data buffer: $256 \times 256$ f32",
+        (8.0, top + h / 2),
+        color=c.paper,
+        size=9.5,
+    )
+    for x, label, ha in (
+        (0, "0", "left"),
+        (1.1, "8", "center"),
+        (3.4, "128", "center"),
+        (10, "262,272", "right"),
+    ):
         ax.plot([x, x], [top - 0.12, top], color=c.muted, lw=0.8)
         note(ax, label, (x, top - 0.16), ha=ha, va="top", color=c.muted, size=9)
     # W[97,98] sits 38% of the way into the data buffer
@@ -336,10 +380,18 @@ def sampler_topk_topp_walk(c):
     probs = [0.054, 0.397, 0.146, 0.397, 0.007]
     rows = (
         (3.2, "softmax", [f"{p:.2f}" for p in probs], ["plain"] * 5),
-        (2.3, "top-k 3", ["", "0.42", "0.16", "0.42", ""],
-         ["idle", "soft", "soft", "soft", "idle"]),
-        (1.4, "top-p 0.8", ["", "0.50", "", "0.50", ""],
-         ["idle", "green", "idle", "green", "idle"]),
+        (
+            2.3,
+            "top-k 3",
+            ["", "0.42", "0.16", "0.42", ""],
+            ["idle", "soft", "soft", "soft", "idle"],
+        ),
+        (
+            1.4,
+            "top-p 0.8",
+            ["", "0.50", "", "0.50", ""],
+            ["idle", "green", "idle", "green", "idle"],
+        ),
     )
     for i in range(5):
         note(ax, f"id {i}", (x0 + i + w / 2, 4.1), color=c.muted, size=9.5)
@@ -384,10 +436,15 @@ def prefix_cache_block_hits(c):
             kind = "gold" if j < cached else "green"
             cell(ax, x, y, w, 0.8, c, kind, str(t), size=9)
         if name == "D":
-            note(ax, "...", (x0 + step + 0.3, y + 0.4), ha="left", color=c.muted, size=10)
-        note(ax, f"{cached} cached", (x0 + 2 * step + 4.3, y + 0.4), ha="left", size=9.5)
-    for k, (kind, label) in enumerate((("gold", "read from the cache"),
-                                       ("green", "computed by prefill"))):
+            note(
+                ax, "...", (x0 + step + 0.3, y + 0.4), ha="left", color=c.muted, size=10
+            )
+        note(
+            ax, f"{cached} cached", (x0 + 2 * step + 4.3, y + 0.4), ha="left", size=9.5
+        )
+    for k, (kind, label) in enumerate(
+        (("gold", "read from the cache"), ("green", "computed by prefill"))
+    ):
         x = x0 + k * 7.2
         cell(ax, x, -1.0, 0.9, 0.55, c, kind)
         note(ax, label, (x + 1.2, -0.72), ha="left", size=9.5)
@@ -418,8 +475,13 @@ def kv_transfer_dedup_bytes(c):
                 cell(ax, x + s, 3.35, 0.9, 0.8, c, "idle")
         cell(ax, x, 2.15, 3.9, 0.8, c, on_d[b][0], on_d[b][1], size=9.5)
         cell(ax, x, 0.95, 3.9, 0.8, c, sent[b][0], sent[b][1], size=9.5)
-    note(ax, r"$(2 - 1 + 1) \cdot 172 = 344$ bytes on the wire", (x0 + 1.5 * step - 0.25, 0.25),
-         va="top", size=9.5)
+    note(
+        ax,
+        r"$(2 - 1 + 1) \cdot 172 = 344$ bytes on the wire",
+        (x0 + 1.5 * step - 0.25, 0.25),
+        va="top",
+        size=9.5,
+    )
     return fig
 
 
@@ -428,8 +490,24 @@ def kv_transfer_dedup_bytes(c):
 # The sixteen weights of one row, used by the granularity and rotation figures.
 # Group 2 holds the outlier 1.27, the absmax of the lesson's worked tensor.
 _G1_ROW = np.array(
-    [0.12, -0.05, 0.08, -0.14, 0.03, 0.10, -0.11, 0.06,
-     -0.09, 1.27, 0.04, 0.13, -0.07, 0.15, -0.02, 0.09]
+    [
+        0.12,
+        -0.05,
+        0.08,
+        -0.14,
+        0.03,
+        0.10,
+        -0.11,
+        0.06,
+        -0.09,
+        1.27,
+        0.04,
+        0.13,
+        -0.07,
+        0.15,
+        -0.02,
+        0.09,
+    ]
 )
 
 
@@ -451,10 +529,14 @@ def quant_group_scale_outlier(c):
             s, xq = _g1_quantize(_G1_ROW[a:b])
             for k in range(-7, 8):
                 if abs(k * s) < top:
-                    ax.plot([a - 0.4, b - 0.6], [k * s] * 2, color=c.rule, lw=0.8, zorder=1)
+                    ax.plot(
+                        [a - 0.4, b - 0.6], [k * s] * 2, color=c.rule, lw=0.8, zorder=1
+                    )
             for i in range(a, b):
                 v = min(_G1_ROW[i], top)
-                ax.plot([i, i], [v, min(xq[i - a], top)], color=c.muted, lw=0.9, zorder=2)
+                ax.plot(
+                    [i, i], [v, min(xq[i - a], top)], color=c.muted, lw=0.9, zorder=2
+                )
                 if _G1_ROW[i] > top:
                     arrow(ax, (i, top - 0.06), (i, top + 0.02), c.ink, width=1.1)
                     note(ax, "1.27", (i, top + 0.02), (5, 0), ha="left", size=9.5)
@@ -462,11 +544,26 @@ def quant_group_scale_outlier(c):
                 dot(ax, i, v, c.ink, 5, hollow=True)
                 dot(ax, i, xq[i - a], c.green, 4.5)
             if len(groups) > 1:
-                note(ax, f"s = {s:.2f}", ((a + b - 1) / 2, -top), (0, -4), va="top",
-                     color=c.muted, size=9.5)
+                note(
+                    ax,
+                    f"s = {s:.2f}",
+                    ((a + b - 1) / 2, -top),
+                    (0, -4),
+                    va="top",
+                    color=c.muted,
+                    size=9.5,
+                )
             else:
-                note(ax, f"s = {s:.2f}", (15.4, -top), (0, -4), ha="right", va="top",
-                     color=c.muted, size=9.5)
+                note(
+                    ax,
+                    f"s = {s:.2f}",
+                    (15.4, -top),
+                    (0, -4),
+                    ha="right",
+                    va="top",
+                    color=c.muted,
+                    size=9.5,
+                )
         for edge in (3.5, 7.5, 11.5):
             ax.axvline(edge, color=c.line, lw=0.8, ls=(0, (3, 3)))
         note(ax, label, (-0.5, top + 0.02), ha="left", va="bottom", size=9.5)
@@ -486,7 +583,7 @@ def _g1_gauss_q(c):
 def quant_calibration_clipping_tradeoff(c):
     fig, ax = canvas(3.4)
     cs = np.linspace(1.2, 6.4, 400)
-    phi = np.exp(-cs**2 / 2) / math.sqrt(2 * math.pi)
+    phi = np.exp(-(cs**2) / 2) / math.sqrt(2 * math.pi)
     tail = np.array([_g1_gauss_q(v) for v in cs])
     clip = 2 * ((1 + cs**2) * tail - cs * phi)
     gran = (2 * cs / 16) ** 2 / 12
@@ -505,8 +602,15 @@ def quant_calibration_clipping_tradeoff(c):
     for x, label, offset, va in marks:
         y = float(np.interp(x, cs, total))
         dot(ax, x, y, c.gold if x == best else c.ink, 6)
-        note(ax, label, (x, y), offset, ha="left" if x == best else "center", va=va,
-             size=9.5)
+        note(
+            ax,
+            label,
+            (x, y),
+            offset,
+            ha="left" if x == best else "center",
+            va=va,
+            size=9.5,
+        )
     ax.set(yscale="log", xlim=(1.2, 6.6), ylim=(3e-4, 0.15))
     ax.set_yticks([1e-3, 1e-2, 1e-1], ["0.001", "0.01", "0.1"])
     ax.minorticks_off()
@@ -544,8 +648,15 @@ def quant_rotation_spreads_outlier(c):
         for sign in (1, -1):
             ax.axhline(sign * peak, color=c.ink, lw=0.9, ls=(0, (4, 3)))
         ax.axhline(0, color=c.line, lw=0.8)
-        note(ax, f"absmax {peak:.2f}", (15.6, -peak), (0, -3), ha="right", va="top",
-             size=9.5)
+        note(
+            ax,
+            f"absmax {peak:.2f}",
+            (15.6, -peak),
+            (0, -3),
+            ha="right",
+            va="top",
+            size=9.5,
+        )
         note(ax, label, (-0.6, 1.42), ha="left", va="bottom", size=9.5)
         ax.set(xlim=(-0.7, 15.7), ylim=(-1.42, 1.42))
         ax.set_yticks([-1, 0, 1])
@@ -608,17 +719,40 @@ def loading_dtype_bit_layouts(c):
             for b in range(bits):
                 cell(ax, x + b, y, 1, h, c, kind)
             if bits >= 2:
-                note(ax, text, (x + bits / 2, y + h / 2),
-                     color=c.paper if kind == "green" else c.on_gold if kind == "gold" else c.ink,
-                     size=9)
+                note(
+                    ax,
+                    text,
+                    (x + bits / 2, y + h / 2),
+                    color=c.paper
+                    if kind == "green"
+                    else c.on_gold
+                    if kind == "gold"
+                    else c.ink,
+                    size=9,
+                )
             x += bits
         note(ax, name, (-0.6, y + h / 2), ha="right", size=9.5)
         note(ax, top, (33, y + h / 2), ha="left", size=9.5)
     head = n - 0.2
     note(ax, "sign", (0, head), ha="left", va="bottom", color=c.muted, size=9.5)
-    note(ax, "exponent: range", (4.5, head), ha="left", va="bottom", color=c.muted, size=9.5)
-    note(ax, "mantissa: precision", (17, head), ha="left", va="bottom", color=c.muted,
-         size=9.5)
+    note(
+        ax,
+        "exponent: range",
+        (4.5, head),
+        ha="left",
+        va="bottom",
+        color=c.muted,
+        size=9.5,
+    )
+    note(
+        ax,
+        "mantissa: precision",
+        (17, head),
+        ha="left",
+        va="bottom",
+        color=c.muted,
+        size=9.5,
+    )
     note(ax, "max", (33, head), ha="left", va="bottom", color=c.muted, size=9.5)
     bare(ax)
     ax.set(xlim=(-6.2, 38.5), ylim=(-0.5, n + 0.25))
@@ -629,8 +763,18 @@ def loading_dtype_bit_layouts(c):
 def loading_fused_gate_up_slicing(c):
     fig, ax = canvas(3.4)
     plans = (
-        (0.0, ["green", "gold", "green", "gold"], "per sub-matrix", "rank 0 gets [$G_0$; $U_0$]"),
-        (5.4, ["green", "green", "gold", "gold"], "contiguous chunk", "rank 0 gets all of $G$"),
+        (
+            0.0,
+            ["green", "gold", "green", "gold"],
+            "per sub-matrix",
+            "rank 0 gets [$G_0$; $U_0$]",
+        ),
+        (
+            5.4,
+            ["green", "green", "gold", "gold"],
+            "contiguous chunk",
+            "rank 0 gets all of $G$",
+        ),
     )
     names = ["$G_0$", "$G_1$", "$U_0$", "$U_1$"]
     for x, kinds, head, result in plans:
@@ -686,7 +830,10 @@ def loading_triage_symptom_layers(c):
         ("Won't load", {0: "shard\nmissing", 1: "prefix,\nfused names"}),
         ("Loads but OOMs", {1: "FP32\nupcast", 2: "weights\n+ KV"}),
         ("Slow to start", {0: "Hub pull,\nno cache", 1: "mmap on\nnet FS"}),
-        ("Gives garbage", {0: "no lm_head,\nquant cfg", 1: "TP slice\nof fused", 2: "FP16\noverflow"}),
+        (
+            "Gives garbage",
+            {0: "no lm_head,\nquant cfg", 1: "TP slice\nof fused", 2: "FP16\noverflow"},
+        ),
         ("Worse than base", {3: "template,\ndouble BOS"}),
         ("Never stops", {3: "EOS list"}),
     ]
@@ -700,8 +847,17 @@ def loading_triage_symptom_layers(c):
         note(ax, symptom, (-0.08, y + h / 2 + 0.07), ha="right", size=9.5)
         for j in range(len(layers)):
             text = causes.get(j, "")
-            cell(ax, j * w + 0.03, y + 0.07, w - 0.06, h, c, "soft" if text else "idle",
-                 text, size=9)
+            cell(
+                ax,
+                j * w + 0.03,
+                y + 0.07,
+                w - 0.06,
+                h,
+                c,
+                "soft" if text else "idle",
+                text,
+                size=9,
+            )
     bare(ax)
     ax.set(xlim=(-1.45, 4.02), ylim=(0, n + 0.42))
     return fig
@@ -716,10 +872,23 @@ def elastic_break_even_cost(c):
     ax.axvspan(0, even, color=tint(c.green, 0.10), lw=0)
     ax.plot(tps, shared, color=c.muted, lw=1.6, ls=(0, (4, 3)))
     ax.plot([0, 7000], [2.5, 2.5], color=c.green, lw=1.9)
-    note(ax, "dedicated, USD 2.50/hour", (6900, 2.5), (0, 5), ha="right", va="bottom",
-         size=9.5)
-    note(ax, "shared: USD 0.20\nper 1M tokens", (4950, 4.0), (-4, 0), ha="right",
-         size=9.5)
+    note(
+        ax,
+        "dedicated, USD 2.50/hour",
+        (6900, 2.5),
+        (0, 5),
+        ha="right",
+        va="bottom",
+        size=9.5,
+    )
+    note(
+        ax,
+        "shared: USD 0.20\nper 1M tokens",
+        (4950, 4.0),
+        (-4, 0),
+        ha="right",
+        size=9.5,
+    )
     guide(ax, [even, even], [0, 2.5], c)
     dot(ax, even, 2.5, c.gold, 7)
     note(ax, "3,470 tok/s", (even, 0), (4, 6), ha="left", va="bottom", size=9.5)
@@ -749,7 +918,9 @@ def loadtest_mock_sweep_curve(c):
         for x, y, r in zip(tok, ys, rates):
             dot(ax, x, y, c.green, 6)
             if r == 32:
-                note(ax, f"rate {r}", (x, y), (-7, 2), ha="right", va="bottom", size=9.5)
+                note(
+                    ax, f"rate {r}", (x, y), (-7, 2), ha="right", va="bottom", size=9.5
+                )
             else:
                 note(ax, f"rate {r}", (x, y), (0, -9), va="top", size=9.5)
         dot(ax, tok[1], ys[1], c.gold, 12, hollow=True)
@@ -827,14 +998,37 @@ def sql_cleaned_masked(c):
             note(ax, label, (-0.4, y + h / 2), ha="right", color=c.muted, size=9.5)
             _g6_sql_row(ax, c, y, text[lo : lo + per], kinds[lo : lo + per], 0, w, h)
         for pos in (lo, lo + per - 1):
-            note(ax, str(pos), (pos - lo + w / 2, base + h), (0, 7), color=c.muted, size=9)
+            note(
+                ax,
+                str(pos),
+                (pos - lo + w / 2, base + h),
+                (0, 7),
+                color=c.muted,
+                size=9,
+            )
     # the ';' at position 31 sits inside the literal: masked has a blank there
     x = 31 - per + w / 2
     y = 0.6 - 1.15
     arrow(ax, (x, y - 0.55), (x, y - 0.05), c.muted, width=0.9)
-    note(ax, "; inside the literal: blank when masked", (x, y - 0.55), (0, -7), va="top", color=c.muted, size=9.5)
+    note(
+        ax,
+        "; inside the literal: blank when masked",
+        (x, y - 0.55),
+        (0, -7),
+        va="top",
+        color=c.muted,
+        size=9.5,
+    )
     cx = 35 - per + 3.5
-    note(ax, "comment: blank in both", (cx, y - 1.55), (0, 0), va="top", color=c.muted, size=9.5)
+    note(
+        ax,
+        "comment: blank in both",
+        (cx, y - 1.55),
+        (0, 0),
+        va="top",
+        color=c.muted,
+        size=9.5,
+    )
     bare(ax)
     ax.set(xlim=(-2.9, per + 0.1), ylim=(-2.6, 5.6))
     return fig
@@ -866,7 +1060,9 @@ def durable_run_replay_grid(c):
                 cell(ax, x, y, w, h, c, kinds[state], texts[state], size=9.5)
     x = 2 * (w + gap)
     note(ax, "Run 3", (x + w / 2, n + 0.15), color=c.muted, size=9.5)
-    cell(ax, x, 0, w, n - 1 + h, c, "idle", "recorded\nanswer,\nno step\nruns", size=9.5)
+    cell(
+        ax, x, 0, w, n - 1 + h, c, "idle", "recorded\nanswer,\nno step\nruns", size=9.5
+    )
     for k, calls in enumerate((2, 3, 3)):
         x = k * (w + gap)
         note(ax, f"{calls} model calls", (x + w / 2, -0.25), color=c.muted, size=9)
@@ -907,20 +1103,53 @@ def scorer_ndcg_ranking(c):
             size=10.5,
         )
     for i, ident in enumerate(["b", "a", "c"]):
-        cell(ax, x0 + i * w, rows["ranked"], w, h, c, kind[grade[ident]], f"{ident}: {grade[ident]}", size=10)
+        cell(
+            ax,
+            x0 + i * w,
+            rows["ranked"],
+            w,
+            h,
+            c,
+            kind[grade[ident]],
+            f"{ident}: {grade[ident]}",
+            size=10,
+        )
     cell(ax, x0 + 3 * w, rows["ranked"], w, h, c, "idle")
-    arrow(ax, (x0 + 3.5 * w, rows["retrieved"] - 0.02), (x0 + 2.6 * w, rows["ranked"] + h + 0.02), c.muted, width=0.9)
+    arrow(
+        ax,
+        (x0 + 3.5 * w, rows["retrieved"] - 0.02),
+        (x0 + 2.6 * w, rows["ranked"] + h + 0.02),
+        c.muted,
+        width=0.9,
+    )
     for i, gain in enumerate(["0", "1.8928", "0.5"]):
         note(ax, gain, (x0 + i * w + w / 2, rows["gain"] + h / 2), size=10)
     for i, ident in enumerate(["a", "c"]):
-        cell(ax, x0 + i * w, rows["ideal"], w, h, c, kind[grade[ident]], f"{ident}: {grade[ident]}", size=10)
+        cell(
+            ax,
+            x0 + i * w,
+            rows["ideal"],
+            w,
+            h,
+            c,
+            kind[grade[ident]],
+            f"{ident}: {grade[ident]}",
+            size=10,
+        )
     for i, gain in enumerate(["3", "0.6309"]):
         note(ax, gain, (x0 + i * w + w / 2, rows["ideal gain"] + h / 2), size=10)
     sx = x0 + 4 * w + 0.15
     note(ax, "DCG@3 = 2.3928", (sx, rows["gain"] + h / 2), ha="left", size=10)
     note(ax, "IDCG = 3.6309", (sx, rows["ideal gain"] + h / 2), ha="left", size=10)
     note(ax, "nDCG@3 = 2.3928 / 3.6309 = 0.6590", (x0 + 2 * w, 0.0), size=10)
-    note(ax, "cell text: id: grade", (sx, rows["retrieved"] + h / 2), ha="left", color=c.muted, size=9)
+    note(
+        ax,
+        "cell text: id: grade",
+        (sx, rows["retrieved"] + h / 2),
+        ha="left",
+        color=c.muted,
+        size=9,
+    )
     bare(ax)
     ax.set(xlim=(-1.35, 6.2), ylim=(-0.3, 5.6))
     return fig
@@ -935,7 +1164,14 @@ def ab_paired_sign_flips(c):
         note(left, name, (j * w + w / 2, 3.25), color=c.muted, size=9.5)
     for i in range(3):
         y = 2 - i
-        note(left, f"case {i + 1}", (-0.12, y + h / 2), ha="right", color=c.muted, size=9.5)
+        note(
+            left,
+            f"case {i + 1}",
+            (-0.12, y + h / 2),
+            ha="right",
+            color=c.muted,
+            size=9.5,
+        )
         d = exp[i] - base[i]
         cell(left, 0, y, w, h, c, "plain", str(base[i]), size=10.5)
         cell(left, w, y, w, h, c, "plain", str(exp[i]), size=10.5)
@@ -950,8 +1186,18 @@ def ab_paired_sign_flips(c):
     dot(right, 1 / 3, 0.5, c.gold, 7)
     note(right, "observed", (1 / 3, 0.5), (0, 10), va="bottom", size=9.5)
     note(right, "sign flipped", (-1 / 3, 0.5), (0, 10), va="bottom", size=9.5)
-    note(right, "both at least\nas extreme:\np = 1", (0.48, 0.25), ha="left", color=c.muted, size=9.5)
-    right.set_xticks([-1, -1 / 3, 0, 1 / 3, 1], ["\N{MINUS SIGN}1", "\N{MINUS SIGN}1/3", "0", "1/3", "1"])
+    note(
+        right,
+        "both at least\nas extreme:\np = 1",
+        (0.48, 0.25),
+        ha="left",
+        color=c.muted,
+        size=9.5,
+    )
+    right.set_xticks(
+        [-1, -1 / 3, 0, 1 / 3, 1],
+        ["\N{MINUS SIGN}1", "\N{MINUS SIGN}1/3", "0", "1/3", "1"],
+    )
     right.set_yticks([0, 0.5])
     right.set(xlim=(-1.05, 1.05), ylim=(0, 0.78))
     right.set_xlabel("mean of sign-flipped deltas")
@@ -971,13 +1217,34 @@ def pooled_wer_word_cells(c):
     w, h, step = 1.15, 0.62, 0.8
     for i, (ident, group, words, edits) in enumerate(rows):
         y = 3.3 - i * step - (0.25 if i >= 2 else 0)
-        note(ax, f"{ident}  {group}", (-0.15, y + h / 2), ha="right", color=c.muted, size=9.5)
+        note(
+            ax,
+            f"{ident}  {group}",
+            (-0.15, y + h / 2),
+            ha="right",
+            color=c.muted,
+            size=9.5,
+        )
         for j, (text, kind) in enumerate(words):
             cell(ax, j * w, y, w, h, c, kind, text, size=10)
-        note(ax, f"{edits} edits" if edits != 1 else "1 edit", (2 * w + 0.15, y + h / 2), ha="left", size=9.5)
+        note(
+            ax,
+            f"{edits} edits" if edits != 1 else "1 edit",
+            (2 * w + 0.15, y + h / 2),
+            ha="left",
+            size=9.5,
+        )
     bx = 2 * w + 1.15
-    for top, bottom, text in ((3.3 + h, 3.3 - step, "clear: 1/4 = 0.25"), (3.3 - 2 * step - 0.25 + h, 3.3 - 3 * step - 0.25, "noisy: 2/4 = 0.5")):
-        ax.plot([bx, bx + 0.1, bx + 0.1, bx], [top, top, bottom, bottom], color=c.muted, lw=0.9)
+    for top, bottom, text in (
+        (3.3 + h, 3.3 - step, "clear: 1/4 = 0.25"),
+        (3.3 - 2 * step - 0.25 + h, 3.3 - 3 * step - 0.25, "noisy: 2/4 = 0.5"),
+    ):
+        ax.plot(
+            [bx, bx + 0.1, bx + 0.1, bx],
+            [top, top, bottom, bottom],
+            color=c.muted,
+            lw=0.9,
+        )
         note(ax, text, (bx + 0.22, (top + bottom) / 2), ha="left", size=10)
     note(ax, "overall: 3 edits / 8 reference words = 0.375", (w, 0.15), size=10)
     bare(ax)
@@ -1037,11 +1304,28 @@ def wilson_zero_of_n_bound(c):
     n = np.linspace(5, 200, 400)
     ax.plot(n, z2 / (n + z2), color=c.green)
     ax.axhline(0.2, color=c.muted, lw=0.8, ls=(0, (3, 3)))
-    note(ax, "release gate 0.2", (200, 0.2), (0, 4), ha="right", va="bottom", color=c.muted, size=9.5)
+    note(
+        ax,
+        "release gate 0.2",
+        (200, 0.2),
+        (0, 4),
+        ha="right",
+        va="bottom",
+        color=c.muted,
+        size=9.5,
+    )
     upper = z2 / (18 + z2)
     guide(ax, [18, 18], [0, upper], c)
     dot(ax, 18, upper, c.gold, 7)
-    note(ax, "n = 18: upper bound 0.176", (18, upper), (10, -4), ha="left", va="top", size=10)
+    note(
+        ax,
+        "n = 18: upper bound 0.176",
+        (18, upper),
+        (10, -4),
+        ha="left",
+        va="top",
+        size=10,
+    )
     ax.set(xlim=(0, 200), ylim=(0, 0.45))
     ax.set_xlabel("prompts n, with 0 toxic outputs")
     ax.set_ylabel("Wilson 95% upper bound")
@@ -1073,14 +1357,28 @@ def metrics_histogram_buckets(c):
             chip = w / 2 - 0.04
             start = x + (w - len(values) * chip - (len(values) - 1) * 0.06) / 2
             for k, value in enumerate(values):
-                cell(ax, start + k * (chip + 0.06), 2.55, chip, 0.55, c, "gold", value, size=9.5)
+                cell(
+                    ax,
+                    start + k * (chip + 0.06),
+                    2.55,
+                    chip,
+                    0.55,
+                    c,
+                    "gold",
+                    value,
+                    size=9.5,
+                )
         else:
             cell(ax, x, 2.55, w, 0.55, c, "idle", "none", size=9)
         cell(ax, x, 1.55, w, 0.55, c, "plain", str(counts[j]), size=10)
         running += counts[j]
         cell(ax, x, 0.55, w, 0.55, c, "green", str(running), size=10)
         note(ax, f'le="{wire[j]}"', (x + w / 2, 0.3), color=c.muted, size=9)
-    for y, text in ((2.82, "observed"), (1.82, "per bucket $c_j$"), (0.82, "on the wire $C_j$")):
+    for y, text in (
+        (2.82, "observed"),
+        (1.82, "per bucket $c_j$"),
+        (0.82, "on the wire $C_j$"),
+    ):
         note(ax, text, (-0.12, y), ha="right", size=9.5)
     note(ax, "+Inf = _count = 4", (3.92, -0.05), ha="right", color=c.muted, size=9)
     bare(ax)
@@ -1108,7 +1406,14 @@ def metrics_span_tree(c):
         guide(ax, [x, x], [-0.45, 4.4], c)
     for name, x in marks.items():
         note(ax, name, (x, -0.75), size=9, color=c.muted)
-    note(ax, "trace 4bf9...4736 on every span", (1.06, 4.75), ha="right", color=c.muted, size=9)
+    note(
+        ax,
+        "trace 4bf9...4736 on every span",
+        (1.06, 4.75),
+        ha="right",
+        color=c.muted,
+        size=9,
+    )
     bare(ax)
     ax.set(xlim=(-0.47, 1.08), ylim=(-1.0, 4.9))
     return fig
@@ -1158,9 +1463,24 @@ def spec_kv_rollback(c):
                     kind = "green" if position < 5 else "gold"
                 else:
                     kind = "empty"
-                cell(ax, left + s * slot + 0.015, y, slot - 0.03, slot + 0.12, c, kind,
-                     str(position) if kind != "empty" else "", size=9)
-            note(ax, f"fill {len(filled)}", (left + 2 * slot, y - 0.14), color=c.muted, size=9)
+                cell(
+                    ax,
+                    left + s * slot + 0.015,
+                    y,
+                    slot - 0.03,
+                    slot + 0.12,
+                    c,
+                    kind,
+                    str(position) if kind != "empty" else "",
+                    size=9,
+                )
+            note(
+                ax,
+                f"fill {len(filled)}",
+                (left + 2 * slot, y - 0.14),
+                color=c.muted,
+                size=9,
+            )
     for b in range(3):
         note(ax, f"block {b + 1}", (b * (4 * slot + gap) + 2 * slot, 2.42), size=9.5)
     for x, kind, text in ((0.0, "green", "kept"), (0.9, "gold", "rejected draft")):
@@ -1215,7 +1535,15 @@ def gate_permutation_test(c):
         observed = d == 30
         dot(ax, d, stacks[d], c.gold if observed else c.green, 7.5 if observed else 6)
     guide(ax, [30, 30], [0, 3.4], c, color=c.ink)
-    note(ax, "observed d = 30\n1 of 20 at or above", (30, 3.5), (-4, 0), ha="right", va="bottom", size=9.5)
+    note(
+        ax,
+        "observed d = 30\n1 of 20 at or above",
+        (30, 3.5),
+        (-4, 0),
+        ha="right",
+        va="bottom",
+        size=9.5,
+    )
     ax.set(xlim=(-33, 33), ylim=(0, 4.6))
     ax.set_xticks([-30, -20, -10, 0, 10, 20, 30])
     ax.set_yticks([0, 1, 2, 3])
@@ -1238,9 +1566,33 @@ def router_switch_payback(c):
     for t, a, b in zip(turns, stay, switch):
         dot(ax, t, a, c.ink, 4.5)
         dot(ax, t, b, c.green, 4.5)
-    note(ax, "stay on strong, \\$0.750", (10, 0.75), (-6, 2), ha="right", va="bottom", size=9.5)
-    note(ax, "switch to small, \\$0.240", (10, 0.24), (-6, 8), ha="right", va="bottom", size=9.5)
-    note(ax, "turn 1: switch \\$0.105, stay \\$0.075", (1.2, 0.015), ha="left", va="bottom", color=c.muted, size=9)
+    note(
+        ax,
+        "stay on strong, \\$0.750",
+        (10, 0.75),
+        (-6, 2),
+        ha="right",
+        va="bottom",
+        size=9.5,
+    )
+    note(
+        ax,
+        "switch to small, \\$0.240",
+        (10, 0.24),
+        (-6, 8),
+        ha="right",
+        va="bottom",
+        size=9.5,
+    )
+    note(
+        ax,
+        "turn 1: switch \\$0.105, stay \\$0.075",
+        (1.2, 0.015),
+        ha="left",
+        va="bottom",
+        color=c.muted,
+        size=9,
+    )
     ax.set(xlim=(0.6, 10.4), ylim=(0, 0.82))
     ax.set_xticks([1, 2, 4, 6, 8, 10])
     ax.set_yticks([0, 0.25, 0.5, 0.75])
@@ -1291,10 +1643,27 @@ def engine_kv_block_sizing(c):
     hbar(ax, y, 17, 55, c, "green", "KV pool 55 GiB", height=0.8)
     hbar(ax, y, 72, 8, c, "empty", height=0.8)
     ax.plot([0, 0, 17, 17], [y + 0.5, y + 0.6, y + 0.6, y + 0.5], color=c.muted, lw=0.9)
-    note(ax, "peak during profiling", (0, y + 0.6), (0, 3), ha="left", va="bottom", size=9.5)
+    note(
+        ax,
+        "peak during profiling",
+        (0, y + 0.6),
+        (0, 3),
+        ha="left",
+        va="bottom",
+        size=9.5,
+    )
     ax.plot([72, 72], [y - 0.6, y + 0.6], color=c.ink, lw=1, ls=(0, (4, 3)))
     note(ax, "util 0.90", (72, y + 0.6), (0, 3), va="bottom", size=9.5)
-    note(ax, "80 GiB", (80, y - 0.4), (0, -3), ha="right", va="top", color=c.muted, size=9)
+    note(
+        ax,
+        "80 GiB",
+        (80, y - 0.4),
+        (0, -3),
+        ha="right",
+        va="top",
+        color=c.muted,
+        size=9,
+    )
     # The pool cut into blocks.
     yb = 1.55
     n = 14
@@ -1311,12 +1680,28 @@ def engine_kv_block_sizing(c):
     # One block opened up: 16 token slots of 128 KiB.
     y1 = 0.2
     for s in range(16):
-        ax.add_patch(Rectangle((17 + s * 2.4 + 0.15, y1 - 0.3), 2.1, 0.6, fc=c.gold, ec="none"))
+        ax.add_patch(
+            Rectangle((17 + s * 2.4 + 0.15, y1 - 0.3), 2.1, 0.6, fc=c.gold, ec="none")
+        )
     ax.plot([17, 17], [yb - 0.3, y1 + 0.3], color=c.gold, lw=1.4)
     ax.plot([17 + w, 17 + 38.4], [yb - 0.3, y1 + 0.3], color=c.gold, lw=1.4)
     note(ax, "1 block, 2 MiB", (17, y1), (-6, 0), ha="right", size=9.5)
-    note(ax, "16 tokens $\\times$ 128 KiB", (17 + 19.2, y1 - 0.3), (0, -4), va="top", size=9.5)
-    note(ax, "$\\approx$ 450,000\ntokens in all", (80, yb - 0.75), ha="right", va="center", size=9.5)
+    note(
+        ax,
+        "16 tokens $\\times$ 128 KiB",
+        (17 + 19.2, y1 - 0.3),
+        (0, -4),
+        va="top",
+        size=9.5,
+    )
+    note(
+        ax,
+        "$\\approx$ 450,000\ntokens in all",
+        (80, yb - 0.75),
+        ha="right",
+        va="center",
+        size=9.5,
+    )
     ax.set(xlim=(0, 80), ylim=(-0.75, 3.95))
     return fig
 
@@ -1339,17 +1724,40 @@ def fleet_gpu_node_packing(c):
             for slot in range(4):
                 x = x0 + slot * 2
                 if slot < len(pods):
-                    cell(ax, x + 0.08, y, 1.84, 0.8, c, "green", f"r{pods[slot]}", size=9.5)
+                    cell(
+                        ax,
+                        x + 0.08,
+                        y,
+                        1.84,
+                        0.8,
+                        c,
+                        "green",
+                        f"r{pods[slot]}",
+                        size=9.5,
+                    )
                 else:
                     cell(ax, x + 0.08, y, 0.88, 0.8, c, "idle")
                     cell(ax, x + 1.04, y, 0.88, 0.8, c, "idle")
-    note(ax, "pod: 2 GPUs, TP=2", (0, -0.35), ha="left", va="top", color=c.muted, size=9)
-    note(ax, "dashed: 1 free GPU", (17.2, -0.35), ha="right", va="top", color=c.muted, size=9)
+    note(
+        ax, "pod: 2 GPUs, TP=2", (0, -0.35), ha="left", va="top", color=c.muted, size=9
+    )
+    note(
+        ax,
+        "dashed: 1 free GPU",
+        (17.2, -0.35),
+        ha="right",
+        va="top",
+        color=c.muted,
+        size=9,
+    )
     ax.set(xlim=(0, 17.2), ylim=(-0.9, 5.2))
     return fig
 
 
-@figure("20-inference-engines/07-gpu-kubernetes-deployment", "weight-staging-scale-out-storm")
+@figure(
+    "20-inference-engines/07-gpu-kubernetes-deployment",
+    "weight-staging-scale-out-storm",
+)
 def weight_staging_scale_out_storm(c):
     fig, ax = canvas(2.4)
     rows = ["node-local NVMe", "object-store streaming", "shared NFS volume"]
@@ -1385,7 +1793,11 @@ def scale_out_lead_time(c):
     ax.axvline(5, color=c.ink, lw=1, ls=(0, (4, 3)))
     note(ax, "traffic doubles", (5, 1.62), (-4, 0), ha="right", va="center", size=9.5)
     # Key for the three segments, above the bars.
-    for x, kind, text in ((0, "plain", "new node"), (4.6, "soft", "GPU Operator"), (9.2, "green", "cold start")):
+    for x, kind, text in (
+        (0, "plain", "new node"),
+        (4.6, "soft", "GPU Operator"),
+        (9.2, "green", "cold start"),
+    ):
         cell(ax, x, 2.15, 0.45, 0.26, c, kind)
         note(ax, text, (x + 0.6, 2.28), ha="left", size=9)
     _g2_axis_left(ax, [name for name, _ in cases])
@@ -1395,12 +1807,17 @@ def scale_out_lead_time(c):
     return fig
 
 
-@figure("20-inference-engines/07-gpu-kubernetes-deployment", "disaggregated-pool-gpu-count")
+@figure(
+    "20-inference-engines/07-gpu-kubernetes-deployment", "disaggregated-pool-gpu-count"
+)
 def disaggregated_pool_gpu_count(c):
     fig, ax = canvas(2.5)
     rows = [
         ("disaggregated,\nthroughput only", [("gold", 2, "P"), ("green", 4, "D D")]),
-        ("disaggregated,\nsurvive one loss", [("gold", 4, "P P"), ("green", 6, "D D D")]),
+        (
+            "disaggregated,\nsurvive one loss",
+            [("gold", 4, "P P"), ("green", 6, "D D D")],
+        ),
         ("aggregated,\n5 replicas", [("plain", 10, "5 $\\times$ TP=2")]),
     ]
     for i, (_, parts) in enumerate(rows):
@@ -1412,14 +1829,24 @@ def disaggregated_pool_gpu_count(c):
         note(ax, f"{left} GPUs", (left, y), (5, 0), ha="left", size=9.5)
     _g2_axis_left(ax, [r[0] for r in rows])
     ax.tick_params(axis="y", labelsize=9.5)
-    note(ax, "P: prefill, D: decode instance, TP=2 each", (0, 2.45), ha="left", va="bottom", color=c.muted, size=9)
+    note(
+        ax,
+        "P: prefill, D: decode instance, TP=2 each",
+        (0, 2.45),
+        ha="left",
+        va="bottom",
+        color=c.muted,
+        size=9,
+    )
     ax.set(xlim=(0, 12.5), ylim=(-0.45, 2.75))
     ax.set_xticks([0, 2, 4, 6, 8, 10])
     ax.set_xlabel("H100 GPUs")
     return fig
 
 
-@figure("20-inference-engines/07-gpu-kubernetes-deployment", "failover-node-loss-capacity")
+@figure(
+    "20-inference-engines/07-gpu-kubernetes-deployment", "failover-node-loss-capacity"
+)
 def failover_node_loss_capacity(c):
     fig, ax = canvas(2.6)
     rows = [
@@ -1463,8 +1890,23 @@ def lora_finetune_memory(c):
         note(ax, f"$\\approx$ {total:.0f} GB", (131, y), ha="left", size=9.5)
     for gb in (24, 80):
         ax.axvline(gb, color=c.muted, lw=0.9, ls=(0, (3, 3)), zorder=0)
-        note(ax, f"{gb} GB GPU", (gb, 2.42), (3, 0), ha="left", va="bottom", color=c.muted, size=9)
-    note(ax, "gold: adapter, 0.7 GB,\ndrawn 3 times wider", (52, 0.5), color=c.muted, size=9)
+        note(
+            ax,
+            f"{gb} GB GPU",
+            (gb, 2.42),
+            (3, 0),
+            ha="left",
+            va="bottom",
+            color=c.muted,
+            size=9,
+        )
+    note(
+        ax,
+        "gold: adapter, 0.7 GB,\ndrawn 3 times wider",
+        (52, 0.5),
+        color=c.muted,
+        size=9,
+    )
     _g2_axis_left(ax, [r[0] for r in rows])
     ax.set(xlim=(0, 150), ylim=(-0.45, 2.75))
     ax.set_xticks([0, 40, 80, 120])
@@ -1481,7 +1923,15 @@ def batching_weight_reuse_ridge(c):
     dot(ax, 250, 1000, c.ink)
     note(ax, "ridge: 250 tokens", (250, 1000), (0, 8), va="bottom", size=9.5)
     dot(ax, 1, 4, c.gold, 6.5)
-    note(ax, "one decode stream:\n4 TFLOP/s", (1, 4), (8, -3), ha="left", va="top", size=9.5)
+    note(
+        ax,
+        "one decode stream:\n4 TFLOP/s",
+        (1, 4),
+        (8, -3),
+        ha="left",
+        va="top",
+        size=9.5,
+    )
     note(ax, "bandwidth-bound", (5, 200), color=c.muted, size=9.5)
     note(ax, "compute-bound", (1300, 600), color=c.muted, size=9.5)
     ax.set(xscale="log", yscale="log", xlim=(0.8, 5000), ylim=(1, 3000))
@@ -1498,7 +1948,10 @@ def step_token_budget_mix(c):
     fig, ax = canvas(2.5)
     rows = [
         ("32 decoding", [("green", 32, "")]),
-        ("31 decoding,\n1 prompt chunk", [("green", 31, ""), ("gold", 2017, "prefill chunk 2,017")]),
+        (
+            "31 decoding,\n1 prompt chunk",
+            [("green", 31, ""), ("gold", 2017, "prefill chunk 2,017")],
+        ),
         ("32 prompts\nprefilling", [("gold", 2048, "32 $\\times$ 64 prompt tokens")]),
     ]
     for i, (_, parts) in enumerate(rows):
@@ -1540,7 +1993,15 @@ def replicas_versus_tp8_layout(c):
             ax.plot([0.5, 7.5], [y - 0.25, y - 0.25], color=c.muted, lw=1)
             for g in range(8):
                 ax.plot([g + 0.5, g + 0.5], [y - 0.25, y], color=c.muted, lw=1)
-            note(ax, "all-reduce on every layer", (4, y - 0.25), (0, -4), va="top", color=c.muted, size=9)
+            note(
+                ax,
+                "all-reduce on every layer",
+                (4, y - 0.25),
+                (0, -4),
+                va="top",
+                color=c.muted,
+                size=9,
+            )
         note(ax, outcome, (8, y + 0.95), ha="right", va="bottom", size=9.5)
     ax.set(xlim=(0, 8), ylim=(-0.4, 4.0))
     return fig
@@ -1579,7 +2040,11 @@ def reduction_order_trees(c):
         (6.0, "a + (b + c)", (0, (1, 2)), neg, "0.0"),
     ]
     for x0, label, shape, inner, result in trees:
-        leaves = [(x0 + 0.9, "a: " + big), (x0 + 2.7, "b: " + neg), (x0 + 4.5, "c: 1.0")]
+        leaves = [
+            (x0 + 0.9, "a: " + big),
+            (x0 + 2.7, "b: " + neg),
+            (x0 + 4.5, "c: 1.0"),
+        ]
         for x, text in leaves:
             _g2_node(ax, c, x, 0.4, text, "plain")
         pair = shape[0] if isinstance(shape[0], tuple) else shape[1]
@@ -1593,7 +2058,15 @@ def reduction_order_trees(c):
         ax.plot([leaves[lone][0], rx], [0.7, 3.1], color=c.muted, lw=1, zorder=0)
         _g2_node(ax, c, rx, 3.4, result, "green")
         note(ax, label, (x0 + 2.7, -0.15), va="top", size=10)
-    note(ax, "c is lost when rounding b + c", (8.7, -0.15), (0, -16), va="top", color=c.muted, size=9)
+    note(
+        ax,
+        "c is lost when rounding b + c",
+        (8.7, -0.15),
+        (0, -16),
+        va="top",
+        color=c.muted,
+        size=9,
+    )
     ax.set(xlim=(-0.05, 11.45), ylim=(-1.1, 3.8))
     return fig
 
