@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.38.1 (2026-12-02)
+
+### Bug Fixes
+
+- **figures**: render D2 diagrams to the same bytes every time (#88) ([5454c83](https://github.com/urmzd/openlearn/commit/5454c837579c446de5ba479013bda8de170d5f42))
+
+[Full Changelog](https://github.com/urmzd/openlearn/compare/v0.38.0...v0.38.1)
+
+
 ## 0.38.0 (2026-12-02)
 
 ### Features
