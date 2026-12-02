@@ -27,6 +27,6 @@ rust: "Rust" {
 
 front: "everything in front of the engine" {class: muted}
 
-python.bigram -> ckpt: "writes"
-ckpt -> rust.engine: "reads"
+python.bigram -> ckpt
+ckpt -> rust.engine
 rust.api -> front
