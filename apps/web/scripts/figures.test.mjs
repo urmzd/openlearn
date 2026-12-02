@@ -16,7 +16,7 @@ test('an image with a dark variant becomes one image per theme', () => {
 	const html = themedFigures('![The line C(n) = 60 + 4n.](figures/cost-line.svg)', lookup);
 	const tags = html.match(/<img\b[^>]*>/g);
 	assert.equal(tags.length, 2);
-	assert.equal(html, tags.join(''), 'nothing but the two images');
+	assert.equal(html, `<span class="figure-frame" style="--figure-w: 518px">${tags.join('')}</span>`, 'the two images in one frame sized to the figure');
 	assert.match(tags[0], /class="figure-light" src="\/repo\/m\/figures\/cost-line\.svg"/);
 	assert.match(tags[1], /class="figure-dark" src="\/repo\/m\/figures\/cost-line-dark\.svg"/);
 	for (const tag of tags) {

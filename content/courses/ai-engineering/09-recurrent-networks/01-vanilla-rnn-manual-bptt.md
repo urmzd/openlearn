@@ -20,7 +20,7 @@ The table below fixes the symbols used throughout the section, with their shapes
 |---|---|---|
 | $T, B, D, H$ | time steps, batch size, input size, hidden size | integers |
 | $x_t$ | the input at step $t$ (a row per batch element) | `float64[B, D]` |
-| $h_t$ | the hidden state after step $t$; $h_{-1} = h_0$ is the given start | `float64[B, H]` |
+| $h_t$ | the hidden state after step $t$; $h_{-1}$ is the given start state, the argument `h0` | `float64[B, H]` |
 | $W_{xh}$, $W_{hh}$, $b_h$ | input-to-hidden, hidden-to-hidden weights, bias | `[D, H]`, `[H, H]`, `[H]` |
 | $a_t = x_t W_{xh} + h_{t-1} W_{hh} + b_h$ | the pre-activation | `[B, H]` |
 | $L$ | a scalar loss computed from the hidden states | real |
@@ -62,7 +62,7 @@ Two checks pin the bookkeeping. With $k_2 \ge T$ every loss reaches its whole hi
 
 ## Working it by hand
 
-Take $D = H = B = 1$, $W_{xh} = 0.5$, $W_{hh} = 0.8$, $b_h = 0$, $h_0 = 0$, inputs $x = [1, 0]$, and the loss $L = h_1$ (the state after the second step), so $g = [0, 1]$.
+Take $D = H = B = 1$, $W_{xh} = 0.5$, $W_{hh} = 0.8$, $b_h = 0$, start state $h_{-1} = 0$ (the argument `h0`), inputs $x = [1, 0]$, and the loss $L = h_1$ (the state after the second step), so $g = [0, 1]$.
 
 **Forward.** $h_0 = \tanh(1 \cdot 0.5 + 0) = 0.462117$; $h_1 = \tanh(0 \cdot 0.5 + 0.462117 \cdot 0.8) = \tanh(0.369694) = 0.353724$.
 
@@ -76,7 +76,7 @@ Without the carry, $\bar a_0$ would be 0 and $\bar W_{xh}$ would be 0: the first
 
 **Truncation windows.** With $T = 10$, $k_1 = 4$, $k_2 = 6$, the cuts fall at 4, 8, and 10 (the last, partial chunk), reaching back to $\max(0, 4 - 6) = 0$, $8 - 6 = 2$, and $10 - 6 = 4$: `[(0, 4), (2, 8), (4, 10)]`. The window $(2, 8)$ backpropagates only the losses of steps 4 to 7.
 
-These two hand cases become unit tests. The model tests in [`test_rnn.py`](../../../../course/solutions/learner-tests/L3.1/python/tests/l3-1-rnn/test_rnn.py) pin them exactly: with $W_{xh} = 0.5$, $W_{hh} = 0.8$, $x = [1, 0]$, $h_0 = 0$, and $L = h_1$, they expect $\bar W_{xh} = 0.550438$, $\bar W_{hh} = 0.404297$, and $\partial L / \partial h_{-1} = 0.440350$. They add central differences with a `dh_next`, the windows with a partial chunk, $k_2 \ge T$ against `rnn_backward`, one-step windows, and `gradient_flow` on a non-normal $W_{hh}$.
+These two hand cases become unit tests. The model tests in [`test_rnn.py`](../../../../course/solutions/learner-tests/L3.1/python/tests/l3-1-rnn/test_rnn.py) pin them exactly: with $W_{xh} = 0.5$, $W_{hh} = 0.8$, $x = [1, 0]$, start state `h0` $= 0$, and $L = h_1$, they expect $\bar W_{xh} = 0.550438$, $\bar W_{hh} = 0.404297$, and $\partial L / \partial h_{-1} = 0.440350$. They add central differences with a `dh_next`, the windows with a partial chunk, $k_2 \ge T$ against `rnn_backward`, one-step windows, and `gradient_flow` on a non-normal $W_{hh}$.
 
 ## Designing the interface
 
@@ -293,7 +293,7 @@ Each piece here has a production counterpart worth reading:
 1. In the hand example, why would $\bar W_{xh}$ be 0 without the carry?
    <details><summary>Answer</summary>The loss reads only $h_1$, and $x_1 = 0$, so step 1 contributes $x_1 \bar a_1 = 0$ to $\bar W_{xh}$. The only nonzero contribution is $x_0 \bar a_0$, and $\bar a_0$ comes entirely from the carry (the direct gradient $g_0$ is 0). Dropping the carry makes the first input, which decides $h_1$, look useless.</details>
 2. Why does $\bar W_{hh}$ at step $t$ pair $\bar a_t$ with $h_{t-1}$ and not $h_t$?
-   <details><summary>Answer</summary>The term in $a_t$ is $h_{t-1} W_{hh}$; the VJP of $Y = AB$ with respect to $B$ is $A^\top \bar Y$, and $A$ here is $h_{t-1}$, the state that was multiplied. At $t = 0$ that is the start state $h_0$.</details>
+   <details><summary>Answer</summary>The term in $a_t$ is $h_{t-1} W_{hh}$; the VJP of $Y = AB$ with respect to $B$ is $A^\top \bar Y$, and $A$ here is $h_{t-1}$, the state that was multiplied. At $t = 0$ that is the start state $h_{-1}$, the argument `h0`.</details>
 3. In `tbptt_grads`, why is `gw` zero before `prev_end - start`?
    <details><summary>Answer</summary>Windows overlap when $k_2 > k_1$. The losses of steps before `prev_end` were already backpropagated at the previous cut; including them again would count them twice and make the truncated gradient larger than full BPTT.</details>
 4. A non-normal $W_{hh}$ has spectral norm 2.13 but $\rho = 0.5$. Do gradients explode or vanish over long spans, and why does `gradient_flow` multiply by `Whh.T`?

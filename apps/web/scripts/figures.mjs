@@ -52,6 +52,9 @@ export function themedFigures(line, lookup) {
 			'loading="lazy"',
 			'decoding="async"',
 		].join(' ');
-		return `<img class="figure-light" src="${escapeAttr(figure.light)}" ${shared} /><img class="figure-dark" src="${escapeAttr(figure.dark)}" ${shared} />`;
+		const images = `<img class="figure-light" src="${escapeAttr(figure.light)}" ${shared} /><img class="figure-dark" src="${escapeAttr(figure.dark)}" ${shared} />`;
+		// The frame lets a wide figure keep readable labels on a phone: it scrolls
+		// sideways instead of shrinking below 60% of its laid-out width.
+		return figure.width ? `<span class="figure-frame" style="--figure-w: ${figure.width}px">${images}</span>` : images;
 	});
 }

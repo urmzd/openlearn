@@ -251,6 +251,14 @@ function transform(repoPath, text) {
 				continue;
 			}
 		}
+		// A line that is one `$$...$$` formula is display math: pandoc and GitHub
+		// show it on its own line. remark-math reads it as inline math, so give it
+		// the block form it understands. Trailing punctuation stays in the formula.
+		const display = line.match(/^\$\$(?!\$)(.+?)\$\$([.,;:]?)\s*$/);
+		if (display && !display[1].includes('$$')) {
+			out.push('$$', display[1] + display[2], '$$');
+			continue;
+		}
 		out.push(
 			themedFigures(escapeLoneDollars(line), (target) => themedFigure(repoPath, target))
 				.replace(/(!?\[(?:[^\[\]]|\[[^\[\]]*\])*\]\()([^)\s]+)((?:\s+"[^"]*")?\))/g, (_, a, t, b) => a + rewriteTarget(repoPath, t) + b)
