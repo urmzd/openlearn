@@ -49,6 +49,8 @@ With identical rewards the centered advantages are zero, so the policy term and 
 
 The mean objective is $(1.2 - 0.8)/2 = 0.2$, so the loss is $-0.2$. Both samples are clipped: the first because it already gained too much probability, the second because the minimum picks the more pessimistic value.
 
+![Left: rewards 0, 1, 1 become advantages -1.414, +0.707, +0.707. Right: the clipped objective against the ratio q for A = +1 and A = -1, flat outside 0.8 to 1.2 where it helps the update, with the two worked samples marked.](figures/grpo-advantages-and-clipping.svg)
+
 ## Designing the API
 
 `group_advantages(rewards, eps=1e-8)` takes one prompt's group of rewards (a non-empty vector) and returns its normalized advantages. `grpo_loss(logp_new, logp_old, advantages, kl, beta=0.0, clip=0.2)` takes equal-shaped arrays (one entry per sampled completion or token) and returns the scalar loss to minimize. The rollouts come from the serving engine. Record actual behavior log probabilities, policy revision, seed, tokenizer/template, sampling transforms, and numerical execution settings. A seed and weight revision alone do not establish replay or equality with the learner's scoring path.

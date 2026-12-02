@@ -46,6 +46,8 @@ With $\Delta_\pi = 1.2$, $\Delta_{\text{ref}} = 0.2$, and $\beta = 0.1$, the sca
 
 IPO on the same pair uses the unscaled margin $z = \Delta_\pi - \Delta_{\text{ref}} = 1.0$ and the target $1/(2\beta) = 5$, so the loss is $(1 - 5)^2 = 16$.
 
+![DPO's loss against the margin z keeps falling as z grows, with 0.6444 at z = 1; IPO's loss is a parabola with its minimum at the target 5 and 16 at z = 1.](figures/dpo-and-ipo-losses.svg)
+
 ## Designing the API
 
 `dpo_loss(policy_chosen, policy_rejected, reference_chosen, reference_rejected, beta=0.1)` and `ipo_loss(...)`, with the same arguments, take completion log probabilities (summed over each completion's tokens), one entry per pair, and return the mean loss over pairs as a `float`. The reference log probabilities are inputs, computed once by the frozen reference model for this exercise; the reference weights are never updated. The helper accepts supplied sequence sums for both losses. Original-style IPO recipes may average token log probabilities instead; state and match that convention before transferring hyperparameters.

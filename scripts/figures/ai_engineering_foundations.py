@@ -832,5 +832,116 @@ def pipeline_bubble(c):
     return fig
 
 
+# ---------- 18 post-training ----------
+
+
+@figure("18-post-training", "dpo-and-ipo-losses")
+def dpo_and_ipo_losses(c):
+    beta = 0.1
+    z = np.linspace(-10, 20, 400)
+    fig, (left, right) = canvas(2.8, ncols=2)
+    left.plot(z, np.logaddexp(0, -beta * z), color=c.green)
+    dot(left, 1, np.log1p(np.exp(-0.1)), c.ink)
+    dot(left, 0, np.log(2), c.muted, 4)
+    note(left, "$z = 1$: 0.6444", (1, 0.6444), (6, 8), ha="left", size=10)
+    note(
+        left,
+        "keeps falling",
+        (16, np.logaddexp(0, -1.6)),
+        (0, 16),
+        color=c.muted,
+        size=9.5,
+    )
+    left.set(ylim=(0, 2.1), yticks=[0, 0.69, 2], xticks=[-10, 0, 10, 20])
+    left.set_title("DPO, $-\\log\\sigma(\\beta z)$", fontsize=10.5, color=c.ink)
+    left.set_xlabel("margin $z$")
+    right.plot(z, (z - 5) ** 2, color=c.gold)
+    dot(right, 1, 16, c.ink)
+    dot(right, 5, 0, c.muted, 4)
+    note(right, "$z = 1$: 16", (1, 16), (6, 6), ha="left", size=10)
+    note(
+        right,
+        "target $1/(2\\beta) = 5$",
+        (5, 0),
+        (6, 9),
+        ha="left",
+        color=c.muted,
+        size=9.5,
+    )
+    right.set(ylim=(0, 60), yticks=[0, 16, 50], xticks=[-10, 0, 5, 10, 20])
+    right.set_title("IPO, $(z - 5)^2$", fontsize=10.5, color=c.ink)
+    right.set_xlabel("margin $z$")
+    return fig
+
+
+@figure("18-post-training", "grpo-advantages-and-clipping")
+def grpo_advantages_and_clipping(c):
+    fig, (left, right) = canvas(2.9, ncols=2, gridspec_kw={"width_ratios": [1, 1.35]})
+    rewards = np.array([0, 1, 1])
+    adv = (rewards - rewards.mean()) / rewards.std()
+    left.axhline(0, color=c.muted, lw=0.8)
+    left.bar([0, 1, 2], adv, width=0.55, color=[c.gold, c.green, c.green], lw=0)
+    for k, a in enumerate(adv):
+        note(
+            left,
+            f"{a:+.3f}".replace("-", "\N{MINUS SIGN}"),
+            (k, a),
+            (0, 9 if a > 0 else -12),
+            size=10,
+        )
+    left.set_xticks([0, 1, 2], ["r = 0", "r = 1", "r = 1"])
+    left.tick_params(axis="x", length=0)
+    left.set(ylim=(-1.8, 1.2), yticks=[-1, 0, 1])
+    left.set_ylabel("advantage $A$")
+    q = np.linspace(0, 2.5, 300)
+    eps = 0.2
+    for a, color in ((1, c.green), (-1, c.gold)):
+        right.plot(q, np.minimum(q * a, np.clip(q, 1 - eps, 1 + eps) * a), color=color)
+    right.axvspan(0.8, 1.2, color=tint(c.muted, 0.12), lw=0)
+    dot(right, 2, 1.2, c.ink)
+    dot(right, 0.5, -0.8, c.ink)
+    note(right, "$q = 2$: 1.2", (2, 1.2), (0, 10), size=10)
+    note(right, "$q = 0.5$: $-0.8$", (0.5, -0.8), (0, 11), size=10)
+    note(right, "$A = +1$", (0.25, 0.25), (0, 10), color=c.green, size=10)
+    note(right, "$A = -1$", (2.2, -1.2), (0, 10), color=c.gold, size=10)
+    right.axhline(0, color=c.muted, lw=0.8)
+    right.set(
+        xlim=(0, 2.5), ylim=(-2.6, 1.8), xticks=[0, 0.8, 1.2, 2], yticks=[-2, -1, 0, 1]
+    )
+    right.set_xlabel("ratio $q$")
+    right.set_ylabel("clipped objective")
+    return fig
+
+
+# ---------- 19 training methods ----------
+
+
+@figure("19-training-methods", "lora-memory")
+def lora_memory(c):
+    rows = [
+        ("8B full FT", 132, c.muted),
+        ("8B LoRA", 20.5, c.green),
+        ("8B QLoRA", 8.6, c.green),
+        ("70B full FT", 1138, c.muted),
+        ("70B LoRA", 153, c.green),
+        ("70B QLoRA", 48.3, c.green),
+    ]
+    fig, ax = canvas(3.0)
+    for k, (name, gb, color) in enumerate(rows):
+        y = len(rows) - 1 - k - (0.4 if k >= 3 else 0)
+        ax.barh(y, gb, height=0.6, color=color, lw=0)
+        note(ax, f"{gb:,g} GB", (gb, y), (5, 0), ha="left", size=10)
+    ys = [len(rows) - 1 - k - (0.4 if k >= 3 else 0) for k in range(len(rows))]
+    ax.set_yticks(ys, [name for name, _, _ in rows])
+    ax.tick_params(axis="y", length=0)
+    ax.set_xscale("log")
+    ax.axvline(80, color=c.gold, lw=1.4)
+    note(ax, "one H100, 80 GB", (80, 6.3), (4, 0), ha="left", color=c.ink, size=9.5)
+    ax.set(xlim=(4, 6000), ylim=(-0.9, 6.6))
+    ax.set_xticks([10, 100, 1000], ["10", "100", "1,000"])
+    ax.set_xlabel("states plus activations, GB (log scale)")
+    return fig
+
+
 if __name__ == "__main__":
     raise SystemExit(BOOK.main(__doc__.split("\n\n")[0]))
