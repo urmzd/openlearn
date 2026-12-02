@@ -62,6 +62,8 @@ The acceptance gates are explicitly "proposed for sponsor approval, not observed
 
 > Failure on a safety gate blocks expansion even if the average quality score is high.
 
+![The 200 held-out cases by stratum with their gates: at least 108 of 120 routine lookups rated correct by both reviewers, no critical error in 40 policy questions, all 20 must-refuse cases correct, and no gate of their own for the 20 ambiguous requests.](figures/poc-strata-gates.svg)
+
 Cost per resolved case and reviewer time are reported separately, with no savings claim unless one is observed in the workflow.
 
 The plan closes with its limits and the decision record. Two hundred cases are too few for rare-event safety or broad generalization, and the sample may miss seasonal traffic, language variation, adversarial inputs, and policy changes. A pass permits a production architecture review only; a fail returns to manual handling with the gap and its owner recorded.

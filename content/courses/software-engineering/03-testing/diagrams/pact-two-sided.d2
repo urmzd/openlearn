@@ -1,0 +1,24 @@
+# The consumer-driven contract of the gateway to engine seam: one pact file
+# drives a two-sided mock for the gateway's tests and is verified statically
+# against the engine's published OpenAPI contract. The engine never runs.
+# Render: uv run --group figures python scripts/figures/d2.py --fonts DIR pact-two-sided.d2
+
+vars: {
+  d2-config: {
+    layout-engine: elk
+  }
+}
+
+direction: down
+
+client: "Client request\nAuthorization,\nX-TL-Priority: 99,\nX-TL-KV-Handle: forged" { class: muted }
+gateway: "Gateway client\nNewRequest,\nReadStream" { class: accent }
+mock: "Mock provider\nchecks the request,\nreplays the response" { class: soft }
+pact: "Pact\ngateway-engine.json\n9 interactions" { class: highlight }
+spec: "openai-subset.v1.yaml\nthe engine's\npublished contract"
+
+client -> gateway: "hostile\nheaders"
+gateway -> mock: "Priority 5,\nno Authorization,\ninclude_usage"
+mock -> gateway: "SSE events,\n[DONE]"
+pact -> mock: "one interaction\nper test"
+pact -> spec: "provider\nverification,\nstatic"

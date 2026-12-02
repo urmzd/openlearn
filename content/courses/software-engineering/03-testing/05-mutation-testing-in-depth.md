@@ -149,6 +149,8 @@ Each row is the diff (one line of `seqmetrics.py`), the verdict, and the argumen
 
 Five of each. Notice the shape: all five equivalent ones change a comparison at a point where an invariant makes both sides agree, and four of the five killable ones are a tie rule or a deleted normalization, which a typical suite never exercises because its inputs have no ties and no entities.
 
+![The ten survivors split five and five: each equivalent one rests on an invariant, and each killable one on a concrete input.](figures/survivor-verdicts.svg)
+
 ### The tests that kill the killable survivors
 
 Each test sits under a heading in the suite and names its survivor in the docstring, so a reviewer can run it against that one diff. Survivor s02 needs a tie between references:

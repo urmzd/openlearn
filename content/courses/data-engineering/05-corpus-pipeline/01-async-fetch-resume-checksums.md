@@ -98,6 +98,8 @@ Its sha256 is `e9d5b783f9fbf6ec94f8144919e20e8fea345376df3ad331cc01df785a7bd42b`
 | 4 | | | sha256 of the 54 bytes equals the pinned digest |
 | 5 | | | `raw/tiny/20260101/part-00000.jsonl.zst` holds 2 lines, `url` ending `#1` and `#2` |
 
+![The 54 bytes of tiny.jsonl: the first GET delivers bytes 0 to 19 and is cut, the Range request gets bytes 20 to 53 in a 206, and the part file then holds all 54 bytes, with line 2 starting at byte 32.](figures/range-resume-bytes.svg)
+
 `fetch` returns one `Fetched` with status `fetched`, 2 requests, 54 bytes, and `n_docs = 2`, and `LEDGER.jsonl` gains this row:
 
 ```json

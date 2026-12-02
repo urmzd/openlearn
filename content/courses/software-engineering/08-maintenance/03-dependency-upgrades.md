@@ -78,6 +78,8 @@ This is the third observation stated as a rule. The contract says `"v1"`; the lo
 
 There are three conditions, all checkable, set in advance (the fourth observation). Rollback is by image digest (the fifth): the digest identifies exactly the bytes that were running before, including the old dependency graph. Downgrading one module in place would create a third, never-tested combination. Re-running the fixture after rollback confirms that the regression really came from the upgrade.
 
+![The OpenTelemetry family passes the resolved graph, the tests, govulncheck and five paired runs before merge, then one canary replica either widens the rollout or redeploys the prior image digest.](diagrams/otel-upgrade-gates.svg)
+
 ### Open evidence
 
 > Unknown results remain `pending`; they are not inferred from a successful compile.

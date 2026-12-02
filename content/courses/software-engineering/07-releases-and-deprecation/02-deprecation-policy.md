@@ -64,6 +64,8 @@ The second sentence is the enforcement. It turns "we announced it" into "we can 
 
 Each field earns its place. Opting in by header means no client changes version by accident. The headers put the notice in every v1 response, where a client's logs will show it even if nobody reads the changelog. The window starts at the first release that emits the headers, not at the announcement, because only then can clients see it. And the exit condition is a conjunction: time served *and* zero measured use for 30 days, so neither a forgotten deadline nor one quiet week triggers removal.
 
+![If the last v1 request is on day 75, the 90-day window ends first, and v1 can be removed on day 105, after 30 days of zero v1 requests.](figures/deprecation-exit-clock.svg)
+
 ### KV envelope v1 to v2
 
 The format deprecation adds what an API deprecation does not need:

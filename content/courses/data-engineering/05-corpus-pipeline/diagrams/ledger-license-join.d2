@@ -1,0 +1,45 @@
+# The hand example of ledger verification for use = "train": every shard row
+# joins its source's latest ledger row, whose license joins the allowlist.
+# stories passes; papers claims train, which CC-BY-NC-4.0 does not permit.
+
+vars: {
+  d2-config: {
+    layout-engine: elk
+  }
+}
+
+direction: down
+
+*.style.font-size: 26
+*.*.style.font-size: 26
+(** -> **)[*].style.font-size: 22
+
+shards: "Shard rows" {
+  class: boundary
+  s0: "stories:0\nCC-BY-4.0"
+  s1: "stories:1\nCC-BY-4.0"
+  p0: "papers:0\nCC-BY-NC-4.0"
+}
+
+ledger: "Ledger, latest row per source" {
+  class: boundary
+  stories: "stories\nCC-BY-4.0\nclaims train, eval\nkept 2"
+  papers: "papers\nCC-BY-NC-4.0\nclaims train\nkept 1"
+}
+
+allow: "ALLOWLIST" {
+  class: boundary
+  by: "CC-BY-4.0\npermits train, eval"
+  nc: "CC-BY-NC-4.0\npermits eval"
+}
+
+ok: "stories: no problem" { class: soft }
+bad: "papers: check 2 fails\nLedgerError, exit 65" { class: highlight }
+
+shards.s0 -> ledger.stories
+shards.s1 -> ledger.stories
+shards.p0 -> ledger.papers
+ledger.stories -> allow.by
+ledger.papers -> allow.nc
+allow.by -> ok: "claim within license"
+allow.nc -> bad: "train not permitted"

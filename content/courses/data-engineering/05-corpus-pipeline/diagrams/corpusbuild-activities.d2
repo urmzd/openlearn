@@ -1,0 +1,42 @@
+# CorpusBuild for the hand example: three activities keyed by the config hash,
+# each writing files, and the cleanup compensation registered before shard.
+# The cleanup deletes this build's shards and tokens, never the raw cache.
+
+vars: {
+  d2-config: {
+    layout-engine: elk
+  }
+}
+
+direction: down
+
+*.style.font-size: 26
+*.*.style.font-size: 26
+(** -> **)[*].style.font-size: 22
+
+cfg: "config sha256\na03711ec959b..."
+wf: "CorpusBuild\ncorpus/tinystories/v1/\na03711ec959b" { class: accent }
+
+fetch: "corpus.stage\nkey .../fetch"
+shard: "corpus.stage\nkey .../shard"
+tok: "corpus.stage\nkey .../tokenize"
+cleanup: "corpus.cleanup\nkey .../cleanup" { class: highlight }
+
+raw: "corpus/raw/\nshared cache,\nnever deleted" {
+  class: muted
+  shape: cylinder
+}
+outputs: "This build's outputs" {
+  class: boundary
+  label.near: bottom-left
+  manifest: "corpus/tinystories/v1/\n_MANIFEST.json" { shape: cylinder }
+  tokens: "tokens/bytes/\ntinystories" { shape: cylinder }
+}
+
+cfg -> wf
+wf -> fetch -> shard -> tok
+fetch -> raw
+shard -> outputs.manifest
+tok -> outputs.tokens
+wf -> cleanup: "registered\nbefore shard" { style.stroke-dash: 4 }
+cleanup -> outputs: "deletes" { style.stroke-dash: 4 }

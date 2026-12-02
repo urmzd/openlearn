@@ -44,6 +44,8 @@ Exit status is how a process reports its end; signals are how other processes as
 
 In bash, `trap 'commands' TERM` replaces the default action with your commands. The rule that surprises everyone: **bash runs a trap only after the command it is currently running finishes.** While a foreground `sleep 30` runs, a SIGTERM waits. The builtin `wait`, however, returns as soon as a trapped signal arrives. So a script that must stop promptly starts its long waits in the background (`sleep 30 &`) and then `wait`s for them. Once the trap runs, the background child is still alive; the trap must kill it (`jobs -p` lists the PIDs of the shell's background children), or it lives on as an **orphan**.
 
+![Two timelines after a SIGTERM partway through a 30 s sleep: with a foreground sleep 30 the trap waits until 30 s; with sleep in the background and wait, stop 143 runs at once, inside the 3 s limit, and kills the sleep.](figures/trap-wait-timeline.svg)
+
 ## Environment
 
 The **environment** is a list of `NAME=value` strings each process carries. A child gets a **copy** of its parent's environment when it starts, so a child can never change its parent's variables. In bash, `export NAME=value` puts a variable into the environment of every later child; `NAME=value cmd` sets it for one command only. `${NAME:-default}` reads a variable and substitutes `default` when it is unset or empty. Configuration by environment variable is how the system's services are configured in Kubernetes (`TL_*` variables), and it is how the worker below finds its state directory.

@@ -22,6 +22,8 @@ Follow one request through each case. The worked request sends `X-TL-API-Version
 
 The same request without the header gets the default, v1. It echoes `1`, has no `cached_tokens`, and, once a window is configured, carries `Deprecation: @<deprecated_at>` and `Sunset: <HTTP date>`. A request with `X-TL-API-Version: 3` gets 400 `unsupported_api_version` and never reaches a handler. And after the sunset instant, the header-less request gets 410 `api_version_sunset`.
 
+![The header selects v1 or v2, no header selects the configured default 1, any other value is a 400, and v1 is a 410 once now reaches the sunset.](diagrams/api-version-select.svg)
+
 ## The interface
 
 The engine's selection core is four pure functions:

@@ -131,6 +131,8 @@ The window is `[12:00, 14:00)`, so every row is in it. Answer the five questions
 
 The five queries of the solution, run on exactly these rows, give exactly these answers.
 
+![The six requests on a timeline from 12:00 to 14:00, one row per tenant, split at 13:00 into two half-open hour buckets; r3 and r6 are errors.](figures/usage-hour-buckets.svg)
+
 ## Designing the files
 
 The solution is nine files in `primers/lang.11/`. Each query file holds exactly one `SELECT`, takes its values as named parameters, and returns its columns in the order given:
