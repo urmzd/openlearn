@@ -31,6 +31,10 @@ The order is what makes this safe: if the sum is too small, no pair using `arr[l
 
 Container With Most Water is the classic test of the invariant. The area between two lines is the shorter height times the width. Always move the shorter side: moving the taller side can never increase the area, since the width decreases and the height is still bounded by the shorter side.
 
+The figure traces the first three moves on the heights `[1, 8, 6, 2, 5, 4, 8, 3, 7]`.
+
+![Three steps of the two-pointer sweep on the heights 1, 8, 6, 2, 5, 4, 8, 3, 7: the areas are 8, then 49, then 18, and each step moves the shorter side inward.](figures/container-pointers.svg)
+
 ## Fast and slow pointers
 
 Two pointers can also move in the same direction at different speeds. Moving `slow` one step and `fast` two steps leaves `slow` at the midpoint when `fast` reaches the end, and if the list has a cycle, the two eventually meet inside it:

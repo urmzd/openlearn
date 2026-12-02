@@ -121,6 +121,8 @@ Four familiar algorithms show each case:
 | Strassen | 7 | 2 | 2 | $O(n^{2.81})$ |
 | Karatsuba | 3 | 2 | 1 | $O(n^{1.59})$ |
 
+![Merge sort's recursion tree: each of its log n levels does n work in total, so T(n) = 2T(n/2) + O(n) is O(n log n).](figures/merge-sort-levels.svg)
+
 Strassen and Karatsuba both win by reducing $a$: seven half-size matrix products instead of eight, three half-size integer products instead of four.
 
 Interviewers favor different variants. As a rough guide:

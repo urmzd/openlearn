@@ -28,6 +28,8 @@ Extract lowest set bit: x & (-x)
 Clear lowest set bit:   x & (x - 1)
 ```
 
+![The lowest-set-bit tricks on x = 12: x & (x − 1) clears bit 2 to give 8, and x & (−x) keeps only bit 2 to give 4.](figures/lowest-set-bit.svg)
+
 ## XOR tricks
 
 XOR's key property is that `a ^ a = 0` and `a ^ 0 = a`, and it is commutative and associative. XOR every element together, and every value that appears twice cancels, leaving the one that appears once:

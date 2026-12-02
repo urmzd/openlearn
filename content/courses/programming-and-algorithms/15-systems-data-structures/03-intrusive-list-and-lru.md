@@ -62,6 +62,8 @@ Touch A, then B, then C, then A again, and then pop until empty. The list reads 
 | pop, pop | (empty), returns C then A | 0 | |
 | pop | returns NULL | 0 | the sentinel is never returned |
 
+![The circular list after touching A, B, C and then A again: the sentinel head links to B, C and A, so head.next is the oldest and head.prev the most recent.](figures/lru-sentinel.svg)
+
 ## The interface
 
 ```c

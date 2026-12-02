@@ -46,6 +46,8 @@ $$p \approx \left(1 - e^{-kn/m}\right)^k,$$
 
 and it is minimized by choosing $k = \frac{m}{n} \ln 2$. Bloom filters show up in spell checkers, cache lookups (skip the disk read when the key is definitely absent), database query optimization, and network routers.
 
+![The false-positive rate at 10 bits per element as the number of hash functions k changes: it falls from 9.5% at k = 1 to about 0.82% near k = 6.9, then rises again.](figures/bloom-false-positive-rate.svg)
+
 ## Count-min sketches
 
 A count-min sketch estimates frequencies: "how many times has $x$ appeared?", with a bounded overcount. It is a $d \times w$ matrix of counters with $d$ hash functions, one per row. An insertion increments one counter in each row; a query returns the minimum of the $d$ counters for $x$. Collisions only ever add to a counter, so every row overestimates, and the minimum is the least-polluted estimate.

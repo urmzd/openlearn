@@ -2,6 +2,8 @@
 
 Dynamic programming is recursion plus memoization: **don't solve the same subproblem twice.** A naive recursion for Fibonacci, edit distance, or knapsack recomputes the same subproblems an exponential number of times; storing each answer the first time it is computed makes the whole computation polynomial. The idea is simple. The hard part is identifying the **state** (what defines a subproblem) and the **transition** (how subproblems relate). If you can write the recurrence, you can write the DP.
 
+![The call tree of a naive f(5): f(3) runs twice and f(2) three times; with memoization each repeat returns at once and the dashed calls never run.](figures/fibonacci-calls.svg)
+
 This is the longest chapter in the book because DP is less one pattern than a family of them, distinguished by the shape of the state. It moves from one-dimensional state over a sequence, through grids and pairs of sequences, to knapsack, intervals, state machines, bitmasks, and trees. Each pattern comes with a template; the chapter then gives a five-step method for approaching any DP problem and walks through seventeen solutions in JavaScript, Python, and C.
 
 > **Learning objectives**
@@ -67,6 +69,10 @@ dp[i][j] = min(
     dp[i-1][j-1] + (0 if a[i]==b[j] else 1)  # replace
 )
 ```
+
+For `horse` and `ros`, the table fills row by row, and its last cell, 3, is the distance.
+
+![The edit-distance table for horse and ros: the cell for o and o takes its diagonal neighbor because the letters match, and the bottom-right cell holds the distance, 3.](figures/edit-distance-table.svg)
 
 ## Knapsack variants
 

@@ -1,0 +1,26 @@
+# Step 2 of the worked example: insert [1, 2, 4, 5] into a tree holding
+# [1, 2, 3]. The match stops inside the edge `1 2 3`, so the edge splits.
+# Render: uv run --group figures python scripts/figures/d2.py --fonts DIR radix-split.d2
+direction: down
+
+before: "after step 1" {
+  class: boundary
+  direction: down
+  root: "root" { class: muted }
+  n: "1, 2, 3: a, b, c"
+  root -> n
+}
+
+after: "after step 2" {
+  class: boundary
+  direction: down
+  root: "root" { class: muted }
+  mid: "1, 2: a, b\nnew middle node" { class: soft }
+  old: "3: c\nold node, same id"
+  leaf: "4, 5: d, e\nnew leaf" { class: accent }
+  root -> mid
+  mid -> old
+  mid -> leaf
+}
+
+before -> after: "insert [1, 2, 4, 5]; x, y handed back"

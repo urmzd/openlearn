@@ -61,6 +61,10 @@ for r in range(rows):
 
 Marking the grid in place doubles as the visited set. Number of Islands, Flood Fill, Surrounded Regions, and Pacific Atlantic Water Flow are the standard problems.
 
+On the seven-node graph in the figure, BFS from A visits the nodes in rings by distance, while DFS follows one branch to its end before it backs up.
+
+![One graph searched from A with neighbors taken in alphabetical order: BFS labels each node with its distance, 0 to 3, and DFS numbers the nodes in visit order A, B, D, E, G, F, C; green edges form each search tree.](figures/bfs-and-dfs.svg)
+
 ## Topological sort
 
 Dependencies, prerequisites, and build orders are all directed acyclic graphs that must be processed in dependency order. Kahn's algorithm counts each node's incoming edges, starts from the nodes with none, and releases a node once all its prerequisites have been processed. If some nodes are never released, the graph has a cycle:
