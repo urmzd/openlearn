@@ -35,7 +35,7 @@ matplotlib.use("svg")
 
 import matplotlib.pyplot as plt
 import numpy as np
-from matplotlib.patches import Circle, FancyBboxPatch, Polygon, Rectangle
+from matplotlib.patches import FancyBboxPatch, Polygon, Rectangle
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from brand import WIDTH, Book  # noqa: E402
@@ -105,7 +105,15 @@ def arrow(ax, tail, head, color, width=1.4, style="-|>", head_size=10):
 def dot(ax, x, y, color, size=6.0, hollow=False):
     if hollow:
         ax.plot(
-            [x], [y], "o", ms=size, mfc="none", mec=color, mew=1.4, clip_on=False, zorder=6
+            [x],
+            [y],
+            "o",
+            ms=size,
+            mfc="none",
+            mec=color,
+            mew=1.4,
+            clip_on=False,
+            zorder=6,
         )
     else:
         ax.plot([x], [y], "o", ms=size, color=color, clip_on=False, zorder=6)
@@ -154,7 +162,14 @@ def box(
 def cell(ax, x, y, w, h, c, text="", fill=None, edge=None, color=None, size=None):
     """A square-cornered cell of a table or a token strip."""
     ax.add_patch(
-        Rectangle((x, y), w, h, fc=fill if fill is not None else c.card, ec=edge or c.line, lw=0.8)
+        Rectangle(
+            (x, y),
+            w,
+            h,
+            fc=fill if fill is not None else c.card,
+            ec=edge or c.line,
+            lw=0.8,
+        )
     )
     if text != "":
         note(ax, text, (x + w / 2, y + h / 2), color=color or c.ink, size=size)
@@ -167,13 +182,31 @@ def matrix(ax, values, x0, y0, c, cw=1.0, ch=1.0, fill=None, size=None):
         for j, value in enumerate(row):
             text = value if isinstance(value, str) else signed(value)
             face = fill(i, j) if callable(fill) else fill
-            cell(ax, x0 + j * cw, y0 + (rows - 1 - i) * ch, cw, ch, c, text, fill=face, size=size)
+            cell(
+                ax,
+                x0 + j * cw,
+                y0 + (rows - 1 - i) * ch,
+                cw,
+                ch,
+                c,
+                text,
+                fill=face,
+                size=size,
+            )
 
 
 def swatch(ax, x, y, color, text, c, size=10, w=0.12, h=0.1, hatch=None):
     """A legend entry: a small filled square and its label, in data units."""
     ax.add_patch(
-        Rectangle((x, y - h / 2), w, h, fc=color, ec=c.line if hatch else color, lw=0.6, hatch=hatch)
+        Rectangle(
+            (x, y - h / 2),
+            w,
+            h,
+            fc=color,
+            ec=c.line if hatch else color,
+            lw=0.6,
+            hatch=hatch,
+        )
     )
     note(ax, text, (x + w * 1.6, y), ha="left", size=size)
 
@@ -196,7 +229,14 @@ def ucb_bonus(c):
         ax.barh(y, q, height=0.52, color=c.green, lw=0)
         ax.barh(y, bonus, left=q, height=0.52, color=c.gold, lw=0)
         total = q + bonus
-        note(ax, f"{q:.2f} + {bonus:.2f} = {total:.2f}", (total, y), (6, 0), ha="left", size=10)
+        note(
+            ax,
+            f"{q:.2f} + {bonus:.2f} = {total:.2f}",
+            (total, y),
+            (6, 0),
+            ha="left",
+            size=10,
+        )
     ax.set_yticks([2, 1, 0], [f"{name}\nN(a) = {n}" for name, n, _ in arms])
     ax.tick_params(axis="y", length=0)
     ax.set(xlim=(0, 2.0), ylim=(-0.5, 3.05))
@@ -246,10 +286,29 @@ def noise_schedules(c):
     alpha_bar = np.cumprod(1 - beta)
     t = np.arange(1, steps + 1) / steps
     fig, ax = canvas(3.0)
-    ax.plot(t, np.sqrt(alpha_bar), color=c.green, lw=1.8, label=r"DDPM signal $\sqrt{\bar\alpha_t}$")
-    ax.plot(t, np.sqrt(1 - alpha_bar), color=c.gold, lw=1.8, label=r"DDPM noise $\sqrt{1 - \bar\alpha_t}$")
+    ax.plot(
+        t,
+        np.sqrt(alpha_bar),
+        color=c.green,
+        lw=1.8,
+        label=r"DDPM signal $\sqrt{\bar\alpha_t}$",
+    )
+    ax.plot(
+        t,
+        np.sqrt(1 - alpha_bar),
+        color=c.gold,
+        lw=1.8,
+        label=r"DDPM noise $\sqrt{1 - \bar\alpha_t}$",
+    )
     s = np.linspace(0, 1, 50)
-    ax.plot(s, 1 - s, color=c.green, lw=1.4, ls=(0, (4, 3)), label="flow matching signal $1 - t$")
+    ax.plot(
+        s,
+        1 - s,
+        color=c.green,
+        lw=1.4,
+        ls=(0, (4, 3)),
+        label="flow matching signal $1 - t$",
+    )
     ax.plot(s, s, color=c.gold, lw=1.4, ls=(0, (4, 3)), label="flow matching noise $t$")
     ax.legend(
         loc="lower center",
@@ -276,7 +335,14 @@ def bar_panel(ax, c, values, labels, color, ylim, texts=None, ticks=None):
     ax.bar(xs, values, width=0.6, color=color, lw=0)
     ax.axhline(0, color=c.muted, lw=0.8)
     for x, v, text in zip(xs, values, texts or [signed(v, "{:.2f}") for v in values]):
-        note(ax, text, (x, v), (0, 7 if v >= 0 else -7), va="bottom" if v >= 0 else "top", size=10)
+        note(
+            ax,
+            text,
+            (x, v),
+            (0, 7 if v >= 0 else -7),
+            va="bottom" if v >= 0 else "top",
+            size=10,
+        )
     ax.set_xticks(xs, labels)
     ax.tick_params(axis="x", length=0)
     ax.spines["bottom"].set_visible(False)
@@ -291,7 +357,12 @@ def softmax_vjp(c):
     fig, axes = canvas(2.6, ncols=3, sharey=False)
     labels = ["0", "1", "2"]
     panels = [
-        ([1 / 6, 2 / 6, 3 / 6], ["1/6", "2/6", "3/6"], c.line, r"$y = \mathrm{softmax}(x)$"),
+        (
+            [1 / 6, 2 / 6, 3 / 6],
+            ["1/6", "2/6", "3/6"],
+            c.line,
+            r"$y = \mathrm{softmax}(x)$",
+        ),
         (
             [5 / 6, -1 / 6, -1 / 6],
             ["5/6", frac_text(-1, 6), frac_text(-1, 6)],
@@ -334,7 +405,17 @@ def cross_entropy_gradients(c):
     swatch(left, -0.4, 1.25, c.green, "p, the softmax", c, w=0.14, h=0.06, size=9.5)
     swatch(left, -0.4, 1.15, "none", r"one-hot $e_2$", c, w=0.14, h=0.06, size=9.5)
     left.add_patch(Rectangle((-0.4, 1.12), 0.14, 0.06, fc="none", ec=c.ink, lw=1.0))
-    swatch(left, -0.4, 1.05, c.gold, r"smoothed q, $\varepsilon = 0.3$", c, w=0.14, h=0.06, size=9.5)
+    swatch(
+        left,
+        -0.4,
+        1.05,
+        c.gold,
+        r"smoothed q, $\varepsilon = 0.3$",
+        c,
+        w=0.14,
+        h=0.06,
+        size=9.5,
+    )
     g_hard = p - onehot
     g_soft = p - q
     right.bar(xs - 0.17, g_hard, width=0.32, color=c.line, lw=0)
@@ -436,7 +517,9 @@ def bigram_descent_to_the_counts(c):
     floor = 3 * math.log(3) / 6
     fig, ax = canvas(3.0)
     ax.set_yscale("log")
-    ax.plot(np.arange(steps + 1), losses - floor, color=c.green, lw=1.8, marker="o", ms=3)
+    ax.plot(
+        np.arange(steps + 1), losses - floor, color=c.green, lw=1.8, marker="o", ms=3
+    )
     for level, text, up in (
         (math.log(3) - floor, r"step 0: uniform rows, $\ln 3 = 1.0986$", True),
         (0.8351 - floor, "add-one counts, 0.8351", False),
@@ -474,8 +557,16 @@ def token_stream_windows(c):
 
     def window(start, level, color):
         y = 1.35 + level * 0.8
-        ax.add_patch(Rectangle((start + 0.05, y), 3.9, 0.55, fc=tint(color, 0.3), ec=color, lw=1.0))
-        ax.add_patch(Rectangle((start + 3.0, y), 0.95, 0.55, fc=tint(color, 0.75), ec=color, lw=1.0))
+        ax.add_patch(
+            Rectangle(
+                (start + 0.05, y), 3.9, 0.55, fc=tint(color, 0.3), ec=color, lw=1.0
+            )
+        )
+        ax.add_patch(
+            Rectangle(
+                (start + 3.0, y), 0.95, 0.55, fc=tint(color, 0.75), ec=color, lw=1.0
+            )
+        )
         note(ax, f"at {start}", (start + 1.5, y + 0.275), size=10)
 
     window(0, 0, c.gold)
@@ -502,7 +593,9 @@ def token_stream_windows(c):
 # ---------- 07 tokenizers ----------
 
 
-def piece(ax, x, y, w, h, c, text, fill=None, edge=None, size=11, dashed=False, color=None):
+def piece(
+    ax, x, y, w, h, c, text, fill=None, edge=None, size=11, dashed=False, color=None
+):
     """A token box. A leading U+2581 (the Metaspace mark, which the face lacks)
     is drawn as a short bar at the baseline instead of set as text."""
     box(ax, x, y, w, h, c, fill=fill, edge=edge, dashed=dashed)
@@ -533,14 +626,26 @@ def char_and_byte_ids(c):
     vocab = ["<unk>", "<bos>", "<eos>", "e", "h", "i", "l", "o"]
     note(ax, "char vocabulary", (0, 7.35), ha="left", color=c.muted, size=10)
     for k, text in enumerate(vocab):
-        cell(ax, k * 1.2, 6.2, 1.2, 0.8, c, text, fill=gold if k == 0 else None, size=10)
+        cell(
+            ax, k * 1.2, 6.2, 1.2, 0.8, c, text, fill=gold if k == 0 else None, size=10
+        )
         note(ax, str(k), (k * 1.2 + 0.6, 5.9), color=c.muted, size=9.5)
 
     def encode(x0, y, chars, ids, unknown=()):
         for k, (ch, i) in enumerate(zip(chars, ids)):
             fill = gold if k in unknown else None
             cell(ax, x0 + k, y + 1.0, 1, 0.8, c, ch, fill=fill, size=10.5)
-            cell(ax, x0 + k, y, 1, 0.8, c, str(i), fill=fill if fill else green, size=10.5)
+            cell(
+                ax,
+                x0 + k,
+                y,
+                1,
+                0.8,
+                c,
+                str(i),
+                fill=fill if fill else green,
+                size=10.5,
+            )
 
     note(ax, "encode", (0, 4.85), ha="left", color=c.muted, size=10)
     encode(0, 2.9, "hello", [4, 3, 6, 6, 7])
@@ -552,7 +657,14 @@ def char_and_byte_ids(c):
     for k, (hexa, i) in enumerate((("68", 104), ("c3", 195), ("a9", 169))):
         cell(ax, k, 0.0, 1, 0.8, c, str(i), fill=green, size=10.5)
         note(ax, hexa, (k + 0.5, -0.3), color=c.muted, size=9.5)
-    note(ax, "one character, two UTF-8 bytes, two ids", (3.3, 0.9), ha="left", color=c.muted, size=9.5)
+    note(
+        ax,
+        "one character, two UTF-8 bytes, two ids",
+        (3.3, 0.9),
+        ha="left",
+        color=c.muted,
+        size=9.5,
+    )
     ax.set(xlim=(-0.1, 9.7), ylim=(-0.6, 7.6), aspect="equal")
     return fig
 
@@ -567,10 +679,34 @@ def wordpiece_longest_match(c):
         note(ax, str(k), (k + 0.5, -0.3), color=c.muted, size=9.5)
     taken = [(0, 2, "un, id 6"), (2, 5, "##aff, id 7"), (5, 9, "##able, id 8")]
     for start, end, text in taken:
-        box(ax, start + 0.05, 1.15, end - start - 0.1, 0.7, c, text, fill=tint(c.green, 0.25), edge=c.green, size=10)
+        box(
+            ax,
+            start + 0.05,
+            1.15,
+            end - start - 0.1,
+            0.7,
+            c,
+            text,
+            fill=tint(c.green, 0.25),
+            edge=c.green,
+            size=10,
+        )
     note(ax, "longest match", (-0.2, 1.5), ha="right", color=c.muted, size=10)
     for start, end, text in ((0, 1, "u"), (2, 3, "##a")):
-        box(ax, start + 0.05, -1.45, end - start - 0.1, 0.7, c, text, fill=c.paper, edge=c.line, dashed=True, color=c.muted, size=10)
+        box(
+            ax,
+            start + 0.05,
+            -1.45,
+            end - start - 0.1,
+            0.7,
+            c,
+            text,
+            fill=c.paper,
+            edge=c.line,
+            dashed=True,
+            color=c.muted,
+            size=10,
+        )
     note(ax, "shorter, not taken", (-0.2, -1.1), ha="right", color=c.muted, size=10)
     note(
         ax,
@@ -650,8 +786,24 @@ def lazy_heap_merges(c):
     bare(ax)
     gold = tint(c.gold, 0.55)
     rows = [
-        ("start", ["a", "a", "a", "a"], (0, 1), ["(0, 0)", "(0, 1)", "(0, 2)"], 0, None, ""),
-        ("pop (0, 0)", ["aa", "a", "a"], (1, 2), ["(0, 1)", "(0, 2)"], 1, 0, "(0, 1) removed"),
+        (
+            "start",
+            ["a", "a", "a", "a"],
+            (0, 1),
+            ["(0, 0)", "(0, 1)", "(0, 2)"],
+            0,
+            None,
+            "",
+        ),
+        (
+            "pop (0, 0)",
+            ["aa", "a", "a"],
+            (1, 2),
+            ["(0, 1)", "(0, 2)"],
+            1,
+            0,
+            "(0, 1) removed",
+        ),
         ("pop (0, 2)", ["aa", "aa"], (0, 1), ["(1, 0)"], 0, None, "(1, 0) pushed"),
         ("pop (1, 0)", ["aaaa"], None, [], None, None, ""),
     ]
@@ -676,7 +828,13 @@ def lazy_heap_merges(c):
             )
             x += w + 0.08
         if not heap:
-            note(ax, "one token, id 257; the heap is empty", (x + 0.2, y + 0.3), ha="left", size=10)
+            note(
+                ax,
+                "one token, id 257; the heap is empty",
+                (x + 0.2, y + 0.3),
+                ha="left",
+                size=10,
+            )
         hx = 6.2
         for k, entry in enumerate(heap):
             gone = k == removed
@@ -696,7 +854,9 @@ def lazy_heap_merges(c):
                 lw=1.6 if k == next_pop else 0.9,
             )
             if gone:
-                ax.plot([hx + 0.08, hx + 0.92], [y + 0.3, y + 0.3], color=c.muted, lw=1.0)
+                ax.plot(
+                    [hx + 0.08, hx + 0.92], [y + 0.3, y + 0.3], color=c.muted, lw=1.0
+                )
             hx += 1.1
         if text:
             note(ax, text, (hx + 0.05, y + 0.3), ha="left", color=c.muted, size=9.5)
@@ -711,21 +871,72 @@ def byte_and_char_tokens(c):
     fig, ax = canvas(3.0)
     bare(ax)
     gold = tint(c.gold, 0.55)
-    chars = [("n", 1), ("a", 1), ("\N{LATIN SMALL LETTER I WITH DIAERESIS}", 2), ("v", 1), ("e", 1), ("space", 1), ("c", 1), ("a", 1), ("f", 1), ("\N{LATIN SMALL LETTER E WITH ACUTE}", 2)]
+    chars = [
+        ("n", 1),
+        ("a", 1),
+        ("\N{LATIN SMALL LETTER I WITH DIAERESIS}", 2),
+        ("v", 1),
+        ("e", 1),
+        ("space", 1),
+        ("c", 1),
+        ("a", 1),
+        ("f", 1),
+        ("\N{LATIN SMALL LETTER E WITH ACUTE}", 2),
+    ]
     hexes = ["6e", "61", "c3", "af", "76", "65", "20", "63", "61", "66", "c3", "a9"]
     x = 0
     for text, width in chars:
-        note(ax, text, (x + width / 2, 4.75), color=c.muted if text == "space" else c.ink, size=10 if text == "space" else 11)
+        note(
+            ax,
+            text,
+            (x + width / 2, 4.75),
+            color=c.muted if text == "space" else c.ink,
+            size=10 if text == "space" else 11,
+        )
         ax.plot([x + 0.08, x + width - 0.08], [4.45, 4.45], color=c.line, lw=0.8)
         x += width
-    note(ax, "byte tokenizer: 12 tokens, 1.0 bytes per token, fallback 4/12", (0, 3.75), ha="left", color=c.muted, size=9.5)
+    note(
+        ax,
+        "byte tokenizer: 12 tokens, 1.0 bytes per token, fallback 4/12",
+        (0, 3.75),
+        ha="left",
+        color=c.muted,
+        size=9.5,
+    )
     for k, h in enumerate(hexes):
-        cell(ax, k, 2.75, 1, 0.75, c, h, fill=gold if k in (2, 3, 10, 11) else None, size=10)
-    note(ax, "char tokenizer trained on na\N{LATIN SMALL LETTER I WITH DIAERESIS}ve: 10 tokens, 1.2 bytes per token, fallback 4/10", (0, 1.95), ha="left", color=c.muted, size=9.5)
+        cell(
+            ax,
+            k,
+            2.75,
+            1,
+            0.75,
+            c,
+            h,
+            fill=gold if k in (2, 3, 10, 11) else None,
+            size=10,
+        )
+    note(
+        ax,
+        "char tokenizer trained on na\N{LATIN SMALL LETTER I WITH DIAERESIS}ve: 10 tokens, 1.2 bytes per token, fallback 4/10",
+        (0, 1.95),
+        ha="left",
+        color=c.muted,
+        size=9.5,
+    )
     x = 0
     for text, width in chars:
         unknown = text in ("space", "c", "f", "\N{LATIN SMALL LETTER E WITH ACUTE}")
-        cell(ax, x, 0.95, width, 0.75, c, "<unk>" if unknown else text, fill=gold if unknown else None, size=9.5 if unknown else 10.5)
+        cell(
+            ax,
+            x,
+            0.95,
+            width,
+            0.75,
+            c,
+            "<unk>" if unknown else text,
+            fill=gold if unknown else None,
+            size=9.5 if unknown else 10.5,
+        )
         x += width
     note(ax, "gold: a fallback token", (0, 0.45), ha="left", color=c.muted, size=9.5)
     ax.set(xlim=(-0.05, 12.05), ylim=(0.2, 5.1), aspect="equal")
@@ -794,7 +1005,13 @@ def sgns_dynamic_windows(c):
                 cell(ax, ctx, y, 1, 1, c, "", fill="none")
                 ax.add_patch(
                     Rectangle(
-                        (ctx + 0.12, y + 0.12), 0.76, 0.76, fc="none", ec=c.line, lw=0.9, ls=(0, (3, 2))
+                        (ctx + 0.12, y + 0.12),
+                        0.76,
+                        0.76,
+                        fc="none",
+                        ec=c.line,
+                        lw=0.9,
+                        ls=(0, (3, 2)),
                     )
                 )
             else:
@@ -863,7 +1080,11 @@ def bidirectional_reversal(c):
             for b, ch in enumerate(row):
                 pad = ch == "."
                 wrong = title.startswith("x") and not pad and (b > 0)
-                fill = c.paper if pad else (tint(c.gold, 0.5) if wrong else tint(c.green, 0.2))
+                fill = (
+                    c.paper
+                    if pad
+                    else (tint(c.gold, 0.5) if wrong else tint(c.green, 0.2))
+                )
                 cell(ax, b, 2 - t, 1, 1, c, "" if pad else ch, fill=fill, size=11)
             note(ax, f"t = {t}", (-0.15, 2.5 - t), ha="right", color=c.muted, size=9)
         for b in range(3):
@@ -893,10 +1114,25 @@ def scalarmix_plane(c):
         (r1, "$R^1 = (5, 6)$, weight 3/4", c.ink, (8, -6), "left"),
         (mix, "mix (4, 5)", c.gold, (-8, 6), "right"),
         (out, r"$\gamma = 2$: (8, 10)", c.green, (-8, 4), "right"),
-        (raw, "raw scalars as weights,\ntimes 2: (10.99, 13.18)", c.muted, (-8, 0), "right"),
+        (
+            raw,
+            "raw scalars as weights,\ntimes 2: (10.99, 13.18)",
+            c.muted,
+            (-8, 0),
+            "right",
+        ),
     ):
         dot(ax, *point, color, size=7, hollow=color == c.muted)
-        note(ax, text, point, offset, ha=ha, va="center", color=c.ink if color == c.gold else color, size=10)
+        note(
+            ax,
+            text,
+            point,
+            offset,
+            ha=ha,
+            va="center",
+            color=c.ink if color == c.gold else color,
+            size=10,
+        )
     ax.set(xlim=(0, 14), ylim=(0, 14.5), aspect="equal")
     ax.set_xticks([0, 4, 8, 12])
     ax.set_yticks([0, 4, 8, 12])
@@ -951,7 +1187,11 @@ def bahdanau_masked_weights(c):
         note(left, f"{v:.3f}", (x, v), (0, 5), va="bottom", size=10)
     left.set(ylim=(0, 1.2), yticks=[0, 0.5, 1])
     left.set_title("scores tanh(q + k)", fontsize=10.5, color=c.ink, pad=6)
-    weights = [1 / (1 + math.exp(scores[1])), math.exp(scores[1]) / (1 + math.exp(scores[1])), 0.0]
+    weights = [
+        1 / (1 + math.exp(scores[1])),
+        math.exp(scores[1]) / (1 + math.exp(scores[1])),
+        0.0,
+    ]
     right.bar(xs, weights, width=0.6, color=c.green, lw=0)
     for x, v in zip(xs, weights):
         note(right, f"{v:.4f}", (x, v), (0, 5), va="bottom", size=10)
@@ -979,14 +1219,32 @@ def luong_dot_context(c):
         ((2, 0), "$k_3 = (2, 0)$, padding", (0, 10), "center", c.muted),
     ):
         arrow(ax, (0, 0), point, color, width=1.2)
-        note(ax, text, point, offset, ha=ha, va="bottom" if ha == "center" else "center", color=color, size=10)
+        note(
+            ax,
+            text,
+            point,
+            offset,
+            ha=ha,
+            va="bottom" if ha == "center" else "center",
+            color=color,
+            size=10,
+        )
     arrow(ax, (0, 0), (1, 0), c.ink, width=2.0)
     note(ax, "$h = k_1 = (1, 0)$,\nweight 0.7311", (1, 0), (0, -8), va="top", size=10)
     guide(ax, [1, 0], [0, 1], c)
     dot(ax, *context, c.gold, size=8)
     note(ax, "context c = (0.731, 0.269)", context, (0, -10), va="top", size=10)
     dot(ax, *tilde, c.green, size=8)
-    note(ax, r"$\tilde h = \tanh(c + h)$" + "\n= (0.939, 0.263)", tilde, (6, 10), ha="left", va="bottom", color=c.green, size=10)
+    note(
+        ax,
+        r"$\tilde h = \tanh(c + h)$" + "\n= (0.939, 0.263)",
+        tilde,
+        (6, 10),
+        ha="left",
+        va="bottom",
+        color=c.green,
+        size=10,
+    )
     ax.set(xlim=(-0.15, 2.3), ylim=(-0.55, 1.25), aspect="equal")
     ax.set_xticks([0, 1, 2])
     ax.set_yticks([0, 1])
@@ -1000,12 +1258,28 @@ def bleu_precisions(c):
     values = [5 / 6, 3 / 5, 1 / 4, 1 / 6]
     texts = ["5/6", "3/5", "1/4", "1/6, smoothed"]
     ax.bar(ns[:3], values[:3], width=0.6, color=c.green, lw=0)
-    ax.bar([4], [values[3]], width=0.6, color=tint(c.gold, 0.7), ec=c.gold, lw=1.0, hatch="///")
+    ax.bar(
+        [4],
+        [values[3]],
+        width=0.6,
+        color=tint(c.gold, 0.7),
+        ec=c.gold,
+        lw=1.0,
+        hatch="///",
+    )
     for n, v, t in zip(ns, values, texts):
         note(ax, t, (n, v), (0, 5), va="bottom", size=10)
     mean = (1 / 48) ** 0.25
     guide(ax, [0.5, 4.5], [mean, mean], c, color=c.ink)
-    note(ax, "geometric mean 0.3799: BLEU 37.99", (4.5, mean), (0, 5), ha="right", va="bottom", size=10)
+    note(
+        ax,
+        "geometric mean 0.3799: BLEU 37.99",
+        (4.5, mean),
+        (0, 5),
+        ha="right",
+        va="bottom",
+        size=10,
+    )
     ax.set_xticks(ns, ["1-grams", "2-grams", "3-grams", "4-grams"])
     ax.tick_params(axis="x", length=0)
     ax.set(xlim=(0.5, 4.5), ylim=(0, 1.0), yticks=[0, 0.5, 1])
@@ -1023,12 +1297,25 @@ def sdpa_soft_lookup(c):
     scores = np.array([1, 0, 2], float)
     p = np.exp(scores) / np.exp(scores).sum()
     out = p @ values
-    ax.add_patch(Polygon(values, closed=True, fc=tint(c.green, 0.12), ec=c.line, lw=0.8))
+    ax.add_patch(
+        Polygon(values, closed=True, fc=tint(c.green, 0.12), ec=c.line, lw=0.8)
+    )
     for k, (v, w) in enumerate(zip(values, p)):
         dot(ax, *v, c.ink, size=4 + 14 * w)
-    note(ax, f"$v_1 = (1, 0)$\nweight {p[0]:.4f}", values[0], (10, 0), ha="left", size=10)
-    note(ax, f"$v_2 = (0, 1)$\nweight {p[1]:.4f}", values[1], (-10, 0), ha="right", size=10)
-    note(ax, f"$v_3 = (1, 1)$\nweight {p[2]:.4f}", values[2], (10, 0), ha="left", size=10)
+    note(
+        ax, f"$v_1 = (1, 0)$\nweight {p[0]:.4f}", values[0], (10, 0), ha="left", size=10
+    )
+    note(
+        ax,
+        f"$v_2 = (0, 1)$\nweight {p[1]:.4f}",
+        values[1],
+        (-10, 0),
+        ha="right",
+        size=10,
+    )
+    note(
+        ax, f"$v_3 = (1, 1)$\nweight {p[2]:.4f}", values[2], (10, 0), ha="left", size=10
+    )
     dot(ax, *out, c.gold, size=9)
     note(ax, "O = (0.9100, 0.7553)", out, (-10, -4), ha="right", va="top", size=10)
     ax.set(xlim=(-0.75, 1.75), ylim=(-0.25, 1.3), aspect="equal")
@@ -1049,21 +1336,38 @@ def heads_versus_one_head(c):
     for k, (_, (w1, w2)) in enumerate(groups):
         color = c.line if k == 2 else c.green
         ax.bar(k - 0.17, w1, width=0.32, color=color, lw=0)
-        ax.bar(k + 0.17, w2, width=0.32, fc="none" if k == 2 else tint(c.green, 0.35), ec=color, lw=1.0)
+        ax.bar(
+            k + 0.17,
+            w2,
+            width=0.32,
+            fc="none" if k == 2 else tint(c.green, 0.35),
+            ec=color,
+            lw=1.0,
+        )
         note(ax, f"{w1:.3f}", (k - 0.17, w1), (0, 4), va="bottom", size=9.5)
         note(ax, f"{w2:.3f}", (k + 0.17, w2), (0, 4), va="bottom", size=9.5)
     ax.set_xticks(xs, [g for g, _ in groups])
     ax.tick_params(axis="x", length=0, labelsize=9.5)
     ax.set(ylim=(0, 1.15), yticks=[0, 0.5, 1])
     ax.set_ylabel("weight")
-    note(ax, "left bar: key 1; right bar: key 2", (2.45, 1.1), ha="right", color=c.muted, size=9.5)
+    note(
+        ax,
+        "left bar: key 1; right bar: key 2",
+        (2.45, 1.1),
+        ha="right",
+        color=c.muted,
+        size=9.5,
+    )
     return fig
 
 
 @figure("11-transformer", "sinusoid-pair-rotation")
 def sinusoid_pair_rotation(c):
     fig, axes = canvas(3.0, ncols=2)
-    for ax, omega, title in ((axes[0], 1.0, r"pair 0, $\omega = 1$"), (axes[1], 0.01, r"pair 1, $\omega = 0.01$")):
+    for ax, omega, title in (
+        (axes[0], 1.0, r"pair 0, $\omega = 1$"),
+        (axes[1], 0.01, r"pair 1, $\omega = 0.01$"),
+    ):
         theta = np.linspace(0, 2 * np.pi, 200)
         ax.plot(np.cos(theta), np.sin(theta), color=c.rule, lw=1.0)
         for p in range(6):
@@ -1098,7 +1402,11 @@ def noam_schedule(c):
     rate = d**-0.5 * np.minimum(n**-0.5, n * warm**-1.5)
     fig, ax = canvas(2.8)
     ax.plot(s, rate, color=c.green, lw=1.6, marker="o", ms=3.5)
-    for step, text, off, ha in ((0, "update 0: 0.03125", (8, -2), "left"), (3, "update 3: 0.125, the peak", (8, 2), "left"), (15, "update 15: 0.0625", (6, 6), "left")):
+    for step, text, off, ha in (
+        (0, "update 0: 0.03125", (8, -2), "left"),
+        (3, "update 3: 0.125, the peak", (8, 2), "left"),
+        (15, "update 15: 0.0625", (6, 6), "left"),
+    ):
         r = d**-0.5 * min((step + 1) ** -0.5, (step + 1) * warm**-1.5)
         dot(ax, step, r, c.gold, size=8)
         note(ax, text, (step, r), off, ha=ha, va="bottom", size=10)
@@ -1131,10 +1439,29 @@ def causal_lm_shift(c):
         note(ax, label, (-0.2, y + 0.35), ha="right", color=c.muted, size=10)
         for k, v in enumerate(values):
             last = k == 2 and r > 0
-            fill = c.paper if last else (tint(c.green, 0.2) if label == "loss" else None)
-            cell(ax, k * w, y, w, 0.7, c, v, fill=fill, color=c.muted if last else None, size=10)
+            fill = (
+                c.paper if last else (tint(c.green, 0.2) if label == "loss" else None)
+            )
+            cell(
+                ax,
+                k * w,
+                y,
+                w,
+                0.7,
+                c,
+                v,
+                fill=fill,
+                color=c.muted if last else None,
+                size=10,
+            )
     for k in range(2):
-        arrow(ax, ((k + 1) * w + w / 2, 3.0), (k * w + w / 2 + 0.25, 2.72), c.gold, width=1.2)
+        arrow(
+            ax,
+            ((k + 1) * w + w / 2, 3.0),
+            (k * w + w / 2 + 0.25, 2.72),
+            c.gold,
+            width=1.2,
+        )
     note(ax, "position 0", (w / 2, 3.95), color=c.muted, size=9.5)
     note(ax, "position 1", (1.5 * w, 3.95), color=c.muted, size=9.5)
     note(ax, "position 2", (2.5 * w, 3.95), color=c.muted, size=9.5)
@@ -1145,7 +1472,14 @@ def causal_lm_shift(c):
         color=c.muted,
         size=9.5,
     )
-    note(ax, "gold: the next\ninput is the target", (3 * w + 0.25, 2.85), ha="left", color=c.muted, size=9.5)
+    note(
+        ax,
+        "gold: the next\ninput is the target",
+        (3 * w + 0.25, 2.85),
+        ha="left",
+        color=c.muted,
+        size=9.5,
+    )
     ax.set(xlim=(-2.2, 3 * w + 2.9), ylim=(-0.8, 4.2), aspect="equal")
     return fig
 
@@ -1161,9 +1495,24 @@ def mlm_masking_trace(c):
     rows = [
         ("token", tokens, [None] * 6, 0.7),
         ("id", ["2", "5", "6", "7", "3", "0"], [None] * 6, 0.7),
-        ("draws", ["none", "u 0.05\na 0.50", "u 0.90", "u 0.10\na 0.85", "none", "none"], [None] * 6, 1.0),
-        ("shown", ["2", "4", "6", "9", "3", "0"], [None, green, None, gold, None, None], 0.7),
-        ("label", ["-100", "5", "-100", "7", "-100", "-100"], [None, green, None, gold, None, None], 0.7),
+        (
+            "draws",
+            ["none", "u 0.05\na 0.50", "u 0.90", "u 0.10\na 0.85", "none", "none"],
+            [None] * 6,
+            1.0,
+        ),
+        (
+            "shown",
+            ["2", "4", "6", "9", "3", "0"],
+            [None, green, None, gold, None, None],
+            0.7,
+        ),
+        (
+            "label",
+            ["-100", "5", "-100", "7", "-100", "-100"],
+            [None, green, None, gold, None, None],
+            0.7,
+        ),
     ]
     y = 4.3
     for label, values, fills, h in rows:
@@ -1172,9 +1521,27 @@ def mlm_masking_trace(c):
         for k, (v, f) in enumerate(zip(values, fills)):
             special = k in (0, 4, 5)
             color = c.muted if special and label != "id" else None
-            cell(ax, k * w, y, w, h, c, signed(v), fill=f, color=color, size=9.5 if "\n" in v else 10)
+            cell(
+                ax,
+                k * w,
+                y,
+                w,
+                h,
+                c,
+                signed(v),
+                fill=f,
+                color=color,
+                size=9.5 if "\n" in v else 10,
+            )
     note(ax, "green: [MASK], id 4", (0, y - 0.4), ha="left", size=9.5, color=c.muted)
-    note(ax, "gold: random token, below(40) = 9", (2.6 * w, y - 0.4), ha="left", size=9.5, color=c.muted)
+    note(
+        ax,
+        "gold: random token, below(40) = 9",
+        (2.6 * w, y - 0.4),
+        ha="left",
+        size=9.5,
+        color=c.muted,
+    )
     ax.set(xlim=(-1.6, 6 * w + 0.1), ylim=(y - 0.75, 4.35), aspect="equal")
     return fig
 
@@ -1188,11 +1555,23 @@ def t5_span_corruption(c):
     noise = {4, 5, 6, 9}
     note(ax, "tokens", (-0.2, 3.95), ha="right", color=c.muted, size=10)
     for k in range(10):
-        cell(ax, k, 3.6, 1, 0.7, c, str(k), fill=gold if k in noise else None, size=10.5)
+        cell(
+            ax, k, 3.6, 1, 0.7, c, str(k), fill=gold if k in noise else None, size=10.5
+        )
     inputs = ["0", "1", "2", "3", "S0", "7", "8", "S1"]
     note(ax, "inputs", (-0.2, 2.25), ha="right", color=c.muted, size=10)
     for k, v in enumerate(inputs):
-        cell(ax, k, 1.9, 1, 0.7, c, v, fill=green if v.startswith("S") else None, size=10.5)
+        cell(
+            ax,
+            k,
+            1.9,
+            1,
+            0.7,
+            c,
+            v,
+            fill=green if v.startswith("S") else None,
+            size=10.5,
+        )
     targets = ["S0", "4", "5", "6", "S1", "9"]
     note(ax, "targets", (-0.2, 0.55), ha="right", color=c.muted, size=10)
     for k, v in enumerate(targets):
@@ -1216,7 +1595,9 @@ def t5_bucket(delta, buckets=32, max_distance=128):
     exact = half // 2
     if r < exact:
         return offset + r
-    big = exact + int(math.log(r / exact) / math.log(max_distance / exact) * (half - exact))
+    big = exact + int(
+        math.log(r / exact) / math.log(max_distance / exact) * (half - exact)
+    )
     return offset + min(half - 1, big)
 
 
@@ -1239,7 +1620,14 @@ def t5_relative_buckets(c):
     for x in (-128, 128):
         guide(ax, [x, x], [0, 32], c)
     note(ax, r"$|\delta| = 128$", (128, 2), (4, 0), ha="left", color=c.muted, size=9.5)
-    note(ax, r"exact below $|\delta| = 8$", (-14, 29), ha="right", color=c.muted, size=9.5)
+    note(
+        ax,
+        r"exact below $|\delta| = 8$",
+        (-14, 29),
+        ha="right",
+        color=c.muted,
+        size=9.5,
+    )
     ax.set(xlim=(-210, 210), ylim=(0, 33))
     ax.set_xticks([-200, -128, 0, 128, 200])
     ax.tick_params(axis="x", labelsize=9)
@@ -1257,10 +1645,26 @@ def pooling_modes(c):
         dot(ax, *point, c.muted if k == 2 else c.ink, size=6, hollow=k == 2)
     note(ax, "position 2, padding", (5, 6), (-8, 0), ha="right", color=c.muted, size=10)
     note(ax, "cls = position 0 = (1, 2)", (1, 2), (8, -4), ha="left", va="top", size=10)
-    note(ax, "last real = position 1 = (3, 4)", (3, 4), (8, -2), ha="left", va="top", size=10)
+    note(
+        ax,
+        "last real = position 1 = (3, 4)",
+        (3, 4),
+        (8, -2),
+        ha="left",
+        va="top",
+        size=10,
+    )
     ax.plot([1, 3], [2, 4], color=c.line, lw=1.0, zorder=1)
     dot(ax, 2, 3, c.green, size=9)
-    note(ax, "mean of the real rows = (2, 3)", (2, 3), (10, 0), ha="left", color=c.green, size=10)
+    note(
+        ax,
+        "mean of the real rows = (2, 3)",
+        (2, 3),
+        (10, 0),
+        ha="left",
+        color=c.green,
+        size=10,
+    )
     ax.set(xlim=(-0.5, 6.5), ylim=(0.5, 7), aspect="equal")
     ax.set_xticks([0, 2, 4, 6])
     ax.set_yticks([2, 4, 6])
@@ -1286,12 +1690,27 @@ def strided_windows(c):
                 if hit is not None:
                     note(ax, rf"$\ln {hit + 2}$", (t + 0.5, y * 0.9 + 0.35), size=10)
                 else:
-                    note(ax, "context", (t + 0.5, y * 0.9 + 0.35), color=c.muted, size=9)
-            note(ax, f"[{start}, {end})", (-0.15, y * 0.9 + 0.35), ha="right", color=c.muted, size=10)
+                    note(
+                        ax, "context", (t + 0.5, y * 0.9 + 0.35), color=c.muted, size=9
+                    )
+            note(
+                ax,
+                f"[{start}, {end})",
+                (-0.15, y * 0.9 + 0.35),
+                ha="right",
+                color=c.muted,
+                size=10,
+            )
         note(ax, f"stride {stride}", (6.2, 0.8), ha="left", size=10.5)
         ax.set(xlim=(-1.4, 7.6), ylim=(-0.15, 1.7), aspect="equal")
     for t in range(6):
-        note(axes[0], f"token {t}" if t == 0 else str(t), (t + 0.5, 1.82), color=c.muted, size=9.5)
+        note(
+            axes[0],
+            f"token {t}" if t == 0 else str(t),
+            (t + 0.5, 1.82),
+            color=c.muted,
+            size=9.5,
+        )
     return fig
 
 
@@ -1304,7 +1723,14 @@ def glu_gates(c):
     silu = x / (1 + np.exp(-x))
     gelu = 0.5 * x * (1 + np.tanh(np.sqrt(2 / np.pi) * (x + 0.044715 * x**3)))
     fig, ax = canvas(2.9)
-    ax.plot(x, np.maximum(x, 0), color=c.line, lw=1.2, ls=(0, (4, 3)), label="ReLU, the 2017 MLP")
+    ax.plot(
+        x,
+        np.maximum(x, 0),
+        color=c.line,
+        lw=1.2,
+        ls=(0, (4, 3)),
+        label="ReLU, the 2017 MLP",
+    )
     ax.plot(x, silu, color=c.green, lw=1.8, label="silu, in SwiGLU")
     ax.plot(x, gelu, color=c.gold, lw=1.8, label="gelu (tanh), in GeGLU")
     for value, color, text, off in (
@@ -1331,7 +1757,11 @@ def rope_layouts(c):
     w = 1.6
     layouts = [
         ("half", [0, 1, 0, 1], ["0.540302", "-0.010000", "0.841471", "0.999950"]),
-        ("interleaved", [0, 0, 1, 1], ["0.540302", "0.841471", "-0.010000", "0.999950"]),
+        (
+            "interleaved",
+            [0, 0, 1, 1],
+            ["0.540302", "0.841471", "-0.010000", "0.999950"],
+        ),
     ]
     note(ax, "x", (-0.2, 4.35), ha="right", color=c.muted, size=10)
     for k, v in enumerate(["1", "0", "0", "1"]):
@@ -1341,7 +1771,17 @@ def rope_layouts(c):
         y = 2.3 - r * 1.75
         note(ax, name, (-0.2, y + 0.35), ha="right", color=c.muted, size=10)
         for k, (pair, v) in enumerate(zip(pairs, out)):
-            cell(ax, k * w, y, w, 0.7, c, signed(v), fill=green if pair == 0 else gold, size=10)
+            cell(
+                ax,
+                k * w,
+                y,
+                w,
+                0.7,
+                c,
+                signed(v),
+                fill=green if pair == 0 else gold,
+                size=10,
+            )
         cols = [[k for k, p in enumerate(pairs) if p == q] for q in (0, 1)]
         for q, (a, b) in enumerate(cols):
             yy = y + 0.85 + q * 0.18
@@ -1352,7 +1792,13 @@ def rope_layouts(c):
                 color=color,
                 lw=1.3,
             )
-    note(ax, "green: pair 0, rotated by 1;  gold: pair 1, rotated by 0.01", (2 * w, -1.0), color=c.muted, size=9.5)
+    note(
+        ax,
+        "green: pair 0, rotated by 1;  gold: pair 1, rotated by 0.01",
+        (2 * w, -1.0),
+        color=c.muted,
+        size=9.5,
+    )
     ax.set(xlim=(-2.0, 4 * w + 0.1), ylim=(-1.3, 5.2), aspect="equal")
     return fig
 
@@ -1370,7 +1816,16 @@ def extension_frequency_scaling(c):
     fig, ax = canvas(3.0)
     ax.set_xscale("log")
     for label, factors, color, ls in rows:
-        ax.plot(wavelength, factors, color=color, lw=1.6, ls=ls, marker="o", ms=4.5, label=label)
+        ax.plot(
+            wavelength,
+            factors,
+            color=color,
+            lw=1.6,
+            ls=ls,
+            marker="o",
+            ms=4.5,
+            label=label,
+        )
     ax.set(xlim=(4, 10000), ylim=(0, 1.1))
     ax.set_xticks(wavelength, ["6.28", "62.8", "628", "6283"])
     ax.minorticks_off()
@@ -1391,20 +1846,50 @@ def repeat_kv_groups(c):
     for r, (label, reads) in enumerate(
         (
             ("repeat_kv: (a, a, a, b, b, b, c, c, c)", [h // 3 for h in range(9)]),
-            ("tiling: (a, b, c, a, b, c, a, b, c), loads but wrong", [h % 3 for h in range(9)]),
+            (
+                "tiling: (a, b, c, a, b, c, a, b, c), loads but wrong",
+                [h % 3 for h in range(9)],
+            ),
         )
     ):
         base = 3.3 - r * 3.3
-        note(ax, label, (0, base + 2.45), ha="left", color=c.muted if r else c.ink, size=10)
+        note(
+            ax,
+            label,
+            (0, base + 2.45),
+            ha="left",
+            color=c.muted if r else c.ink,
+            size=10,
+        )
         kv_x = [(3 * k + 1) * step for k in range(3)]
         for h, kv in enumerate(reads):
             x = h * step
-            ax.plot([x + 0.5, kv_x[kv] + 0.5], [base + 1.5, base + 0.7], color=c.line, lw=0.9, zorder=1)
+            ax.plot(
+                [x + 0.5, kv_x[kv] + 0.5],
+                [base + 1.5, base + 0.7],
+                color=c.line,
+                lw=0.9,
+                zorder=1,
+            )
             cell(ax, x, base + 1.5, 1, 0.65, c, f"q{h}", fill=fills[kv], size=10)
         for k in range(3):
             cell(ax, kv_x[k], 0.0 + base, 1, 0.7, c, names[k], fill=fills[k], size=10.5)
-        note(ax, "query heads", (9 * step + 0.05, base + 1.82), ha="left", color=c.muted, size=9.5)
-        note(ax, "kv heads", (9 * step + 0.05, base + 0.35), ha="left", color=c.muted, size=9.5)
+        note(
+            ax,
+            "query heads",
+            (9 * step + 0.05, base + 1.82),
+            ha="left",
+            color=c.muted,
+            size=9.5,
+        )
+        note(
+            ax,
+            "kv heads",
+            (9 * step + 0.05, base + 0.35),
+            ha="left",
+            color=c.muted,
+            size=9.5,
+        )
     ax.set(xlim=(-0.1, 11.8), ylim=(-0.2, 6.1), aspect="equal")
     return fig
 
@@ -1429,6 +1914,7 @@ def smollm2_parameters(c):
     ax.set_xticks([0, 25, 50, 75, 100])
     ax.set_xlabel("parameters, millions; total 134,515,008")
     return fig
+
 
 if __name__ == "__main__":
     raise SystemExit(BOOK.main(__doc__.split("\n\n")[0]))
