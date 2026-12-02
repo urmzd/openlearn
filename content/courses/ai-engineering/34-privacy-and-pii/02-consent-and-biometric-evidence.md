@@ -48,6 +48,8 @@ The reference uses four synthetic two-word transcripts:
 
 Their edit counts are 0, 1, 2, and 0, so overall WER is $3/8 = 0.375$. The first two belong to `clear` and have WER $1/4 = 0.25$; the last two belong to `noisy` and have WER $2/4 = 0.5$. These are authored group names, not measurements of real noise or human groups. The recorded report and the card must both carry exactly these numbers, recomputed from the predictions.
 
+![The eight reference words of the four transcripts: one substitution in transcript 2 and two deletions in transcript 3, so clear has WER 1/4, noisy 2/4, and the pooled overall WER is 3/8.](figures/pooled-wer-word-cells.svg)
+
 To see why pooling matters, take references of lengths 3 and 1 with one error in each. Pooled WER is $2/4$, not the mean of $1/3$ and $1$.
 
 ## The evidence artifacts

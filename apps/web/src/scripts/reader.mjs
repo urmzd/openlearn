@@ -87,7 +87,23 @@ async function diagrams(root) {
 	await drawDiagrams(blocks);
 }
 
+// An inline formula cannot wrap inside a long product or list, so on a phone
+// it can run past the screen. Only a formula wider than its line becomes its
+// own sideways scroll; every other formula keeps its normal inline flow.
+function containMath(root) {
+	const fit = () => {
+		for (const math of root.querySelectorAll('.katex:not(.katex-display .katex)')) {
+			math.classList.remove('katex-scroll');
+			const line = math.closest('p, li, td, th, dd, blockquote, .sl-markdown-content');
+			if (line && math.getBoundingClientRect().width > line.getBoundingClientRect().width) math.classList.add('katex-scroll');
+		}
+	};
+	fit();
+	addEventListener('resize', fit, { passive: true });
+}
+
 export function enhance(root) {
+	containMath(root);
 	diagrams(root);
 	startExercises(root);
 }

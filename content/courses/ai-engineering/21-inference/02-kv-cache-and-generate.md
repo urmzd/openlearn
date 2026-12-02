@@ -75,6 +75,8 @@ An id in `eos_ids` ends generation and appears in neither the ids nor the text. 
 
 **The cache.** Take one layer, one kv head of width 2, `max_len` 4. Prefill a chunk of two positions with keys $[[1, 2], [3, 4]]$: storage positions 0 and 1 are filled, the fill count is 2, `update` returns both rows, and $s = 2$; the next token's position is 2. Decode one position with key $[5, 6]$: it is written at position 2, `update` returns all three rows $[[1, 2], [3, 4], [5, 6]]$, and $s = 3$. The next query sits at position 3 and its mask row over keys $0..3$ is $[1, 1, 1, 1]$. Storage is $2 \times 1 \times 1 \times 1 \times 4 \times 2 \times 4 = 64$ bytes.
 
+![A cache with max_len 4: prefill writes keys [1, 2] and [3, 4] at positions 0 and 1 so s = 2, then one decode step writes [5, 6] at position 2 so s = 3.](figures/kv-cache-fill.svg)
+
 **The detokenizer.** Push the byte token `C3`: `decode([C3])` is U+FFFD, so nothing is emitted. Push `A9`: `decode([C3, A9])` is "é", longer than the empty window and not ending in U+FFFD, so "é" is emitted and the window moves past both ids. Push "x": "x" is emitted at once. `flush` returns "".
 
 ## Designing the API

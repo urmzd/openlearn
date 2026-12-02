@@ -17,6 +17,8 @@ $$Q(a) + c\sqrt{\frac{\ln t}{N(a)}},$$
 
 where $N(a)$ is how often arm $a$ has been tried and $t$ is the total number of steps; rarely tried arms get a large bonus. **Thompson sampling** keeps a posterior distribution over each arm's value, samples from each, and plays the arm whose sample is highest, which balances exploration naturally because uncertain arms sometimes produce high samples.
 
+![UCB scores of three arms after t = 100 steps with c = 1: arm 1 (N = 80, Q = 0.60) scores 0.84, arm 2 (N = 15, Q = 0.50) scores 1.05, and the rarely tried arm 3 (N = 5, Q = 0.30) gets the largest bonus and scores 1.26.](figures/ucb-bonus.svg)
+
 ## Markov decision processes
 
 *Reading: Sutton and Barto Chapter 3.*

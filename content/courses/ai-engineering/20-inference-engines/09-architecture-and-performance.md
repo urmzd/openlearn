@@ -42,6 +42,8 @@ A dense matrix multiply with $N$ weights and $B$ token positions costs approxima
 
 For an illustrative device with 1 PFLOP/s compute and 4 TB/s memory bandwidth, the ridge is 250 FLOPs/byte. Under this simplified model, BF16 linear layers cross it near 250 tokens per step. KV reads, activation traffic, imperfect bandwidth, communication, and kernel overhead can move the actual crossover. Long-context attention can dominate even while the linear layers remain efficient. These are analytical bounds, not benchmark predictions.
 
+![On the illustrative device with 1 PFLOP/s and 4 TB/s, a BF16 linear layer reaches about 4 TFLOP/s for one decode stream and rises with tokens per step until the ridge at 250 tokens, where it becomes compute-bound.](figures/batching-weight-reuse-ridge.svg)
+
 Prefill usually offers more token-level parallelism and larger matrix multiplies. Small prefill jobs can still be overhead-bound; large decode batches can be compute-bound; long-context decode can be KV-bandwidth-bound. Profile the phase and shape rather than labeling all inference as bandwidth-bound.
 
 ## Sparse parameters require two counts

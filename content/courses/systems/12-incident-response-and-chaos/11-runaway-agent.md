@@ -42,6 +42,8 @@ Bound every axis. Iterations alone do not bound a single huge call; tokens alone
 
 Find it in the trace. `agent.run` carries `tl.agent.iterations`; its children `agent.llm_call` carry token usage and `agent.tool <name>` carry `tl.tool.outcome`. A run with the same tool repeated many times is a loop.
 
+![The trace of a looping run: each of 8 iterations has an agent.llm_call span and an agent.tool span for the same tool that ends in error, until max_iterations stops the run.](figures/runaway-agent-trace.svg)
+
 Stop it cleanly. Cancellation must reach active calls (the LLM request and tool subprocesses), or a cancelled run keeps spending; consequential tools need `needs_approval` gates so a loop cannot act on the world.
 
 Say why it stopped. A terminal reason naming the budget lets someone decide between fixing the loop and granting more budget, then resuming.

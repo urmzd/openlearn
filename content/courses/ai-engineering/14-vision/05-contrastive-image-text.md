@@ -76,6 +76,8 @@ For CLIP with $\tau = \ln 5$ the logits are $\begin{pmatrix} 5 & 0 \\ 3 & 4 \end
 
 For SigLIP with $\tau = \ln 5$, $b = -3$, the logits are $\begin{pmatrix} 2 & -3 \\ 0 & 1 \end{pmatrix}$; multiplied by the signs $\begin{pmatrix} + & - \\ - & + \end{pmatrix}$ they are $2, 3, 0, 1$. The four costs $\ln(1 + e^{-x})$ are $0.126928$, $0.048587$, $0.693147$, $0.313262$, which sum to $1.181924$; divided by $B = 2$ the loss is $0.590962$. The pair $(u_2, v_1)$ with cosine $0.6$ is the expensive one: a negative the model has not yet pushed away.
 
+![The worked vectors on the unit circle, with u1 equal to v1 and u2 at (0.6, 0.8), and the SigLIP cost of each pair: 0.127 and 0.313 on the diagonal, 0.049 for (u1, v2) and 0.693 for (u2, v1), for a loss of 1.182 over 2 = 0.591.](figures/siglip-pair-costs.svg)
+
 A correct solution gives both numbers even when the rows are handed over at lengths 2, 0.5, 3, and 5, because both losses normalize first.
 
 ## Designing the API

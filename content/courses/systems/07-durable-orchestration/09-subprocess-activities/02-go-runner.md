@@ -261,6 +261,8 @@ When the child exits, the group is SIGKILLed once more (a grandchild may outlive
 	return done, nil
 ```
 
+![One attempt drained by its worker: beats repeat the seeded step-000500 at least every h, a fresh step-001000 is heartbeated at once, the drain sends SIGTERM to the group, and after exit 130 the exit checkpoint is flushed on a context that outlives ctx.](figures/runner-stop-timeline.svg)
+
 The full runner is [`subprocess.go`](../../../../../course/solutions/go/activities/subprocess.go).
 
 ## Review questions

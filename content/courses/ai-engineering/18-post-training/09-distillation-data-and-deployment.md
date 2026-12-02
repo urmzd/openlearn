@@ -36,6 +36,8 @@ When teacher and student vocabularies differ, tokenwise KL over vocabulary indic
 
 With 100,000 sequences, 512 scored positions, 32,000 vocabulary entries, and two-byte logits, a full cached tensor would occupy about 3.28 TB before metadata and masks. Streaming teacher batches, recomputing logits, restricting positions, or storing sparse summaries trades storage against compute and approximation. Name the approximation and test its effect.
 
+![Cached teacher logits grow from 2 bytes per logit to 64 kB per position, 32.8 MB per 512-position sequence, and 3.28 TB for 100,000 sequences, on a log scale.](figures/distill-logit-cache.svg)
+
 Student rollouts add generation cost, teacher scoring cost, and synchronization just as RL does. A frozen teacher need not reside alongside all learner optimizer state if scoring is a separate stage. Conversely, copying the teacher to every learner rank can dominate memory. Plan the pipeline by live tensors, not parameter counts alone.
 
 ## Validate the student after export

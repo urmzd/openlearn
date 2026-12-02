@@ -79,6 +79,8 @@ Take $d = 4$, $H = 2$, $d_h = 2$, and every projection the identity with zero bi
 
 Compare **one** head of width 4 on the same numbers. The scores are $(q \cdot k_1, q \cdot k_2) / 2 = (0.5, 2)$, the weights are $(0.182426, 0.817574)$ for every feature, and the output is $(0.182426, 0.817574, 0, 1.635149)$. Head 0's preference for $k_1$ is outvoted. That is the whole argument for heads in one example.
 
+![Attention weights on the two keys: head 0 prefers key 1 (0.670), head 1 prefers key 2 (0.944), and one head of width 4 gives key 2 0.818 for every feature.](figures/heads-versus-one-head.svg)
+
 ## Designing the API
 
 ```python

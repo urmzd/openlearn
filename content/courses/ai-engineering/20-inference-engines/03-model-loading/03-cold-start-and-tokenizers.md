@@ -26,6 +26,8 @@ Plugging in real numbers makes the lesson concrete. The table uses BF16 sizes: t
 
 Two lessons fall out. The network and disk terms dominate by 10 to 100 times, so **cache placement beats loader tuning**: production loads from local NVMe or parallel object-store reads, never from the Hub at request time. And once weights are local, $T_\text{init}$ (graph capture and compilation, often 20 to 60 s for large models) becomes the floor, which is why the last techniques below snapshot GPU state instead of reloading.
 
+![Seconds to move the 141 GB of a 70B BF16 model on each path of the table, on a log scale, against the 20 to 60 second band of engine init.](figures/loading-cold-start-paths.svg)
+
 Each technique for faster loading attacks a specific term of the equation:
 
 | Technique | Attacks | Mechanism |

@@ -39,6 +39,8 @@ Files are named `docs/adr/NNNN-<slug>.md`: a four-digit number that is never reu
 
 A record moves through a status lifecycle. It starts as **Proposed** while it is under review in a pull request, becomes **Accepted** when merged, may become **Deprecated** when the thing it governs is removed, or becomes **Superseded by** a later record when a new decision replaces it. The date in the status line is the date of the last transition, so the status and its date together tell a reader whether the decision still binds and what its authors could have known.
 
+![A record goes from Proposed to Accepted when merged, then to Deprecated or to Superseded by a newer, larger-numbered ADR, which changes only the old status line.](diagrams/adr-status-lifecycle.svg)
+
 ### Consequences have both signs
 
 Every real decision buys something and pays for it. Listing only benefits hides exactly the information a future reader needs: the costs you agreed to carry. When a cost later becomes intolerable, the record shows it was known and accepted, which is the signal to write the superseding ADR rather than to patch around it.

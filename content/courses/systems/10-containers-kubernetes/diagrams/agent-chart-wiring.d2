@@ -1,0 +1,22 @@
+# What the agent chart connects, with the values of the lesson: the durable
+# Service, the gateway as provider, the key from a Secret, and the run
+# journal on /artifacts.
+
+direction: down
+*.style.font-size: 22
+(** -> **)[*].style.font-size: 20
+
+secret: "Secret\nagent-provider\nkey api-key" { class: muted }
+
+agent: "forge-agent Pod\n--queue agent" { class: accent }
+
+durable: "forge-durable\n:7233\nworkflows"
+
+gateway: "forge-gateway\n:8080\nsmollm2-135m\n-instruct"
+
+journal: "/artifacts/\nagent-runs\nrun journal" { shape: cylinder }
+
+secret -> agent: "PROVIDER_API_KEY\nby secretKeyRef"
+agent -> durable: "polls"
+agent -> gateway: "provider\nbase URL"
+agent -> journal: "a retry\nreplays\nits steps"

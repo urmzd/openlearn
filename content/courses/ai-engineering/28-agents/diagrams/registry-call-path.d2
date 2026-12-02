@@ -1,0 +1,31 @@
+# Registry.Call: every path ends in a Result, and only a call that passed
+# its schema reaches the tool's own code.
+# Render: uv run --group figures python scripts/figures/d2.py --fonts DIR registry-call-path.d2
+
+vars: {
+  d2-config: {
+    layout-engine: elk
+  }
+}
+
+direction: down
+
+call: "Tool call\nname + argument bytes" { class: highlight }
+
+known: "Name\nregistered?" { shape: diamond; class: plain }
+valid: "Arguments pass\nthe schema?" { shape: diamond; class: plain }
+exec: "Execute, inside\na recover" { class: accent }
+
+fail: "Error result\nprefixed \"error: \"" { class: plain }
+ok: "Result: the\ntool's string" { class: soft }
+msg: "Tool message\nwith the call id"
+
+call -> known
+known -> fail: "no: list the\nreal names"
+known -> valid: "yes; empty\narguments become {}"
+valid -> fail: "no: every\nviolation, sorted"
+valid -> exec: "yes"
+exec -> ok
+exec -> fail: "error\nor panic"
+ok -> msg
+fail -> msg

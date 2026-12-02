@@ -9,6 +9,8 @@ This part of [Subprocess activities: the Go runner and the Python helper](README
 
 A platform design rule says Python never speaks gRPC to the platform. Instead, a **subprocess activity** is one attempt at one activity, run as a child process of a Go worker. The runner gives the child an argv, an environment, and a work directory; the child gives back a progress file, maybe some outputs, and an exit code. Nothing else crosses: no shared memory, no RPC. That is why the Python side stays testable without a cluster (you can run `{tinyllm} train --spec ... --progress ...` by hand) and why one durable protocol, gRPC in Go only, is enough.
 
+![The runner writes spec.json and starts the child with argv and environment; the child appends progress.jsonl, which the runner tails and heartbeats to the server, publishes DONE.json last and ends with an exit code; signals go to the whole process group.](diagrams/subprocess-boundary.svg)
+
 A few quantities recur through the rest of the section, so it helps to name them now.
 
 | Symbol | Meaning | Type |

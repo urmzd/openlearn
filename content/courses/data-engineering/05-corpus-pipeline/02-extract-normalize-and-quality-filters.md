@@ -142,6 +142,8 @@ So $H = 7$, $\ell^* =$ `en`, and $c = 5/7 \approx 0.714 \ge 0.65$: kept, with `m
 
 **Repetition.** In "the cat sat the cat sat down" with $n = 3$, the trigrams are (the cat sat), (cat sat the), (sat the cat), (the cat sat), (cat sat down). Only (the cat sat) occurs twice, at $i = 0$ and $i = 3$, so words 0 to 5 are covered: $6 \times 3 = 18$ characters of $18 + 4 = 22$, and $f_3 = 18/22 \approx 0.818$.
 
+![The five trigrams of "the cat sat the cat sat down": g0 and g3 are the same trigram, so the six words they cover are counted, and only "down" is not.](figures/repeated-trigram-coverage.svg)
+
 ## Designing the interface
 
 The public surface is one value type, one function type, a composer, the extractor, and the filters:

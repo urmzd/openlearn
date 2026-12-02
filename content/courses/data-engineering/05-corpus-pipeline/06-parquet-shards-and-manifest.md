@@ -60,6 +60,8 @@ Take three documents, `val_permille` 300, and `shard_rows` 2. `web:2` is a near 
 | `web:10` | `Tom has a red ball!` | `39777282a7bff242` | 4140904287876149826 → 826 | train |
 | `books:0` | `Mia naps.` | `fcd7f3a1b48b4158` | 18219298693394940248 → 248 | val (248 < 300) |
 
+![A line from 0 to 1000 with the val region below 300: books:0 at 248 falls in val, and web:2 at 697 and web:10 at 826 fall in train.](figures/hash-split-line.svg)
+
 **Sort.** By id as strings, `books:0` < `web:10` < `web:2` (`b` before `w`; then `1` before `2`, character by character). These become rows 0, 1, 2.
 
 **Clusters.** `web:10` and `web:2` share the tag, and their smallest row is 1; `books:0` is alone at row 0. The column is `[0, 1, 1]`, and `n_chars` is `[9, 19, 19]`.

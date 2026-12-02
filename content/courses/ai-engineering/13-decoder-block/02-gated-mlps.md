@@ -49,6 +49,8 @@ Take scalars throughout: $d = f = 1$, $W_g = 1$, $W_u = 2$, $W_d = 3$, $x = 1$.
 2. For SwiGLU, $\sigma(1) = 1 / (1 + e^{-1}) = 0.731059$, so $\operatorname{silu}(1) = 0.731059$. Times $u$ that is $1.462117$, and times $W_d$ the output is $4.386352$.
 3. For GeGLU, $\sqrt{2/\pi} \cdot 1.044715 = 0.833562$, its $\tanh$ is $0.682384$, and $\operatorname{gelu}_{\tanh}(1) = 0.841192$. The output is $3 \cdot 2 \cdot 0.841192 = 5.047152$.
 
+![The two gate activations beside ReLU: silu(1) = 0.731059 in SwiGLU and the tanh form of gelu(1) = 0.841192 in GeGLU.](figures/glu-gates.svg)
+
 The sizing rule works the same way on real models. Llama-2 7B has $d = 4096$, so $\lfloor 2 \cdot 16384 / 3 \rfloor = 10922$, which rounded up to a multiple of 256 is $43 \cdot 256 = 11008$. SmolLM2 has $d = 576$: $\lfloor 2 \cdot 2304 / 3 \rfloor = 1536$, already a multiple of 256.
 
 ## The interface

@@ -97,6 +97,8 @@ That is where the memory goes. Full fine-tuning with AdamW in mixed precision st
 | LoRA, BF16 base | 8.03 B × 2 B ≈ 16 GB | 42 M × 16 B ≈ 0.7 GB | ≈ 17 GB | One 24 to 48 GB GPU |
 | QLoRA, NF4 base | ≈ 0.55 B/param ≈ 4.5 GB | ≈ 0.7 GB | ≈ 5 GB | One consumer GPU |
 
+![Memory before activations for Llama-3.1-8B with AdamW: about 128 GB for full fine-tuning, about 17 GB for LoRA on a BF16 base and about 5 GB for QLoRA on an NF4 base, each LoRA run carrying 0.7 GB of adapter state.](figures/lora-finetune-memory.svg)
+
 Activations come on top and scale with batch size and sequence length; gradient checkpointing trades them for recomputation. QLoRA stores the frozen base in 4-bit NF4 and dequantizes each block on the fly in the forward and backward pass, so it trains slower but fits on far less hardware. Note what QLoRA does *not* change: the adapter it produces is an ordinary BF16 LoRA, trained against a quantized base.
 
 ### At serving time

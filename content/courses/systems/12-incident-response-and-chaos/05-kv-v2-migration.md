@@ -38,6 +38,8 @@ A runbook for this change is complete when it answers five questions:
 
 Start with who must change first. The contract says a v2 reader reads v1 and v2, while a v1-only reader refuses v2. A block written in v2 and pushed to a v1 reader fails. So every reader must support v2 before any writer emits it; the precondition is fleet-wide reader support.
 
+![A v2 reader reads v1 f16 blocks and v2 E4M3 blocks; a v1-only reader reads v1 blocks and refuses v2 with FAILED_PRECONDITION; the block hash is the same in both formats.](figures/kv-v2-compatibility.svg)
+
 Next, what stays the same. The block hash is computed over token ids only, so prefix-cache lookups (`HasBlocks`) and dedup keep working across formats. A canary can prove this directly: the same prompt yields the same hashes under both formats.
 
 Then, what changes in the bytes. The envelope's `version` goes from 1 to 2 and its `dtype` from 1 (f16) to 3 (E4M3), and the payload gains `f32 [L][2][Hkv]` scales with `scale = amax / 448` per slab, so no value saturates. These are the evidence fields to record.

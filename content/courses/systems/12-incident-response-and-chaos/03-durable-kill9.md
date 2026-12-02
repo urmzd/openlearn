@@ -60,6 +60,8 @@ Take $k = 5$ kills at $t = 20, 50, 80, 110, 140$ s after the drill starts, $r = 
 
 The alert's expression is the increase over 2 minutes. At $t = 80$ s the window holds 6, more than 5; with `for: 20s` it fires at about $t = 100$ s, 80 s after the first kill, inside the drill's 300 s. Without the kills the build runs about 150 s. With them, each kill costs about $r + V \approx 38$ s for the tasks it hit, and the stages overlap, so expect roughly 3 to 4 extra minutes, not $5 \times 38$.
 
+![Five kills 30 s apart each take the server down for 8 s; about 30 s after each, its leases come back as 3, 3, 3, 2 and 3 redeliveries, and the count passes 5 at 80 s, so the page fires at 100 s.](figures/kill9-redeliveries.svg)
+
 Then check the output by hand. A clean build of the small reference corpus config gives 169 documents, 3 shards, 75164 training tokens, and 6868 validation tokens. The same start run again (`--wait`) must report exactly those, with `started: false` (no second run was created).
 
 ## The incident: what is injected, detected, and resolved

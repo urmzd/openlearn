@@ -140,6 +140,7 @@ h1 { font-size: clamp(2rem, 4vw, 2.25rem); font-weight: 700; letter-spacing: -.0
 .sl-markdown-content :is(th,td) { padding: .7rem .85rem; }
 .sl-markdown-content th { font-weight: 700; }
 .sl-markdown-content .katex-display { max-width: 100%; overflow-x: auto; overflow-y: hidden; padding-block: .6rem; }
+.sl-markdown-content .katex-scroll { display: inline-block; max-width: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: bottom; padding-block: .15em; }
 .sl-markdown-content blockquote { padding-inline-start: 1.25rem; border-inline-start: 2px solid var(--book-rule); color: var(--book-muted); }
 .sl-markdown-content pre.mermaid { background: transparent; border: none; overflow-x: auto; text-align: center; }
 .sl-markdown-content pre.mermaid svg { max-width: 100%; height: auto; }

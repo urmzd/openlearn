@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" data-d2-version="0.7.1" preserveAspectRatio="xMinYMin meet" viewBox="0 0 559 1229"><svg class="d2-3740888298 d2-svg" width="559" height="1229" viewBox="-17 -17 559 1229"><rect x="-17.000000" y="-17.000000" width="559.000000" height="1229.000000" rx="0.000000" fill="#ffffff" class=" fill-N7" stroke-width="0" /><style type="text/css"><![CDATA[
+.d2-3740888298 .text-bold {
+	font-family: "d2-3740888298-font-bold";
+}
+@font-face {
+	font-family: d2-3740888298-font-bold;
+	src: url("data:application/font-woff;base64,d09GRgABAAAAAA2UAAwAAAAAFGwAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAABPUy8yAAABHAAAAFwAAABgYjEdj2NtYXAAAAF4AAAAqAAAANxGi+OUZ2FzcAAAAiAAAAAIAAAACAAAABBnbHlmAAACKAAABwMAAAmwBZ9nGWhlYWQAAAksAAAANgAAADYtZMoDaGhlYQAACWQAAAAkAAAAJAvaBZdobXR4AAAJiAAAAJEAAACcSpoGHWxvY2EAAAocAAAAUAAAAFA34DoubWF4cAAACmwAAAAgAAAAIAA5AJ5uYW1lAAAKjAAAAuQAAAcaSxVPw3Bvc3QAAA1wAAAAHAAAACD/TwAmcHJlcAAADYwAAAAHAAAAB2gGjIV4nGJgYfJj2sPAysDA1MUUwcDA4A2hGeMY1Bh1GZDAAgaGfAYGhiwY38/fz5XhAIOCkhDzqf9sDAzMtxjjGBgYJoPkGP8xXWBgYFBgYAYAAAD//wEAAP//NrANNHicfM07LgQBAIfx35j1Xmu932tmNCQioZS4iUYpGlGIuAW9x1mcwAk0IiqJTqL5i4na1/6KD4VSga6OZwz0lXoqjR279hw4dOTYqXOXruvbhNa3W9//8xNnLlz9er6TfOUzH3nPa97ylMc85D53Lzft7b9W1TZV1q1ZtmJDY6AwpNQxbMSoMeMmTOqa0jOtb8asOfMWLFqyxQ8AAAD//wEAAP//nh0pKQABAAH//wAPeJx0Vm1sE9nVPudOMjOxccLEHhsnIYk99tiEgMHjsZ3E5CX+yjcOBJIlCR8JbygFBMWBbMLSUigfUrXblo3qlaoiAUtUWqlo+6/VarVasWqLKG20qjZatOqWFX9KVaRul/wpua7uTGhC2f1j2TP3nvM8z3nucw0EwgBkjMwBBwLAhOSR/JqkhMkmevjZMzK3uGkSHwEAAX9xgdiJCE5oBBhVVV3RI6ri5QUlGtXCTll2OF2lXlWPRGMxWeB52eHUwlHdxfP4bb60ZF1Q3SD80HL68LGTgkh/3TN0ZP+PzwRVX20oWe4ccoY9/6xTqtyZobGRh25traV3a/ugTR608/U17irN29fUzDAkigtkhMyBA+oBMl41EJMVSZMCBgKn7OD5QDhqwpIdTpzoHBbFmUKZdV9HZjzWfOiEnkxFI6mUJd2Ck2SOvkfibW2TfdunklM92WxXdzbbDQCA4CgukHoiQp3RhXEyGrgUlZVmtRm3mFZOUOk7ncmc7ksdyViuWJtUn15To/vUJusVS+aIJT3V2zuV3jzQ7Fd9yQ0bkj7V3zywGQw91xQXSPw5l1Gmk7LcyiVImuRfyWXWYjmQyX4j3vzNbOewaC3Qp0tkTpBY0iSRbkHsWNx0jPFgfJa5NBARvC9ykR284NE9wvMGBh+ex8Zd38lkzuzIndxKCM1iW1WL1tLW1uaL2N5wT1tSU9tyr6a25ntXV686UNna0te3rWdNddcuIFAOgEfJA6gAO/NRxKAhG4LJEqd75AP/PybXVQiOctX3d+wn9SN7S0onOM7nXfwcX8/nTU3WkTgRoZ55jM1XM4TWX1JH1yQHz63UJ3D44qofiPq6dKto2d+eHmdCdQyLwsyb00tCzQ/12h2R2HESb/u/fO+2k1uZC+iaY2dxR2c63dmVTncYHgMgunEeHIyHJmlSxJy6aTNZShTur1+nxOps7tH2XUPsjGCioaE+rr4WT+3roz8DgGIRYgAwTx7xKvgAgAf/v825L9e3LNXnYhoXsycKv/rzn375L2HBKFj2lH4Zop8BsvXwkbHeWJ0osPfAsefcd4kIpeCEgPFO/gqsL4Of4T5Y56/Xa23ufam+3eZ3l/tAtn830il6GtMB/1rdNxFPDaVpYfnXnm56bQV+s+/XdU3McCslMgv/r0ZADG92EBEqYO1L7mRHeXm+Tty482x7+9mdu85m28/uVJq8nbre6W2ypKZzuclkcjKXm05N+lKhTHdPOpTyLWld1MgIEVfkhaRImvz1efGKKBZmyqxjL+cFfY/cO/HVeWFogucNTSqfa2KG0tIBSMxwtsodW+xlpZW2jrQph2W6LV3yOkENEFYXF/AxEdkcV7g+ogYChiTM8mb0sJB1GcjR8q0L/KXSlkhovduzY3ggf3B8ir9UsqkxGKj3j/TmTlmGcl6l2m2XBcneu6Wrf3tHVbVLrpRF++rBlu5+A3d58SleJrfMM5vxqroUk8wokHkedY+MG8f2FdRgRZXNFqJ3cNq6bxTfjVPR6+VL8oKIb5nnNlpcIAGkIIELYJDNUdLMQsYFENNZSj+M9gYLDao3Umdz7z/OFSyh3GbcTT9saKhv8r8WS1um8BIlLLOKFIB4kBo3EqfZFbvG/e7u9as7f3r1LlLqw0+NdRysASAZpFAKZWADGA1wmsuOMY0TBMWOV9/65Nblv9H7l28+sl15+x9/xdq79B5u+YB+LP4BdQBSpEXN6MP2w6A9ZtcwwGn2gTeqLlyj9xo+vHH9PsbX46FFfR6/pHEjTxsB8HOkYAWY0NHlYSoFPHIj1tTSP+Iv6OMajB7C3Xr+EL29MW9msAUAc2SOYZyQXOVE0FtJTJN+I1XEuzf6+9rKz5GeijrdX1YoDcRqFjexPZUARCEPoJr1aeVevGwd5UQIeGT3gYs5b6ihsVn4ifVH+ZPnPT3fG/Pjxantp4a6/I2bo6GDp149HB4ZO9W9YRKWsuQhzBpZomtyYnZ21sCXKL5iPLcCDOpsZoquyQ6+NVSz5fuzXbc6y6PrV8+eyuVZrhk18DGvMmQgsE/MAIK7+A7e5Air3a+h4j6PZec58uw2q58tvonXyBPGP2M4ml01zMtoOzg6Nj4zPn5o7Niev0yc+Gzv3vnp0/N7ACFYLOB58gXb029eV4qRB4F3/7uFfLFyT7EIYbyJ75AnJSqoBjYVPjZ8HoZP8Cmxmf9x+nWPXKp75DDeoVvwDl4/evT3R4+aOoCFayC/ZfPq9wioISro8iTIhWH68/dxD337fRwcXjyDt1txgN6gN3CgFZ7r+hHS5YxGSgl7TpLwKXlkaML0vkaSN24AMpzwgDyB1QD9gRfvZOG4usoq+Wtr/ZJ1lYo3zwU1d2WwujpY6daC5/4DAAD//wEAAP//jLssnwAAAQAAAAEAAJRPnKJfDzz1AAMD6AAAAADfCvx+AAAAAOc1iib/s/6iCFoD2gAAAAYAAgAAAAAAAAABAAADyv8GAAAIZP+z/gUIWgABAAAAAAAAAAAAAAAAAAAAJ3icPI0hCgJhFIS/N9sWWUQ2rEFMosH0BEV8GD2FJsFi3WTzAiav4BVsmvccnsKk4i8Yhm8YBj6dcS0YqCbklKqptKS0A0Xqe8IKZponRnYlvpvW6Rt2IuxJ2y4U2jJV//3ShioxZ2xHck3ocAfrEf/c6FrDyhpG9sA1xLPdzwGEtfAPAAAA//8BAAD//4eqGPAAAAAAAAAUAFYAigC8APABJAFGAYgBrAG4AdAB3AIYAj4CbgKiAsIC/gMiA0oDXgN+A5gDsgPMA/YD9gQCBBgEJAQyBEwEZgRyBIYEogSuBLoE2AABAAAAJwBVAAcARwAGAAEAAAAAAAAAAAAAAAAABAABeJyclM9u41QUxn83sUP/pMMMai0BI2SNRtWAZpySxQg6ElIymkKgpDNpRYQQC0/sOq4cO3IcSrriEVjxFDwBS4RY8hAIIZ6ANfLpaUSoRQWyovx07rnnnPvdzwZ2zS8YANPELv+Et2hgK9/BYlN5mwavKu/QYEfZweZN6hhrHfgJV9nwFr8p17hlasp1uua2soVnBso2++Yb5QYPzQ/Ka9w2vyuvc9/8qbyJV3tDuclu7SPlLXOvlirf4nH9W+XXuVv/+ZINbNd/VTbcrWtNU8OxXlOu41gPlC0c6wNlG8c6UW7gWGfKr+BYOr9Zw7G+U17Hsb5X3mDX+lF5k/vWH8pNNuym8hZN21G+w5p9T3mbpv2O8g5N+7Gyw4bdHcZBMR6GcTQuulkS9LN84ie9wk/i0SCb+ClPyZiyICcmYkyBS5s92rRxOWFMiEuPlBkFOXMmhKSSd4wvcZfn5GScETKSlQ5zCsZk5LL+QCoXTJmxT4sWEbFkzHmJx4iMCa3KPi3iiugjZtr97RumGxASMSfBJ+ddPPbkeUKfI/o840llhav9j/5R4SYtVrM/IxQNYjJS3JX+EacUZGQkzPiCPTzex6PNe3z5n2Y6Jccn4oTPec4zBmQEeqcZLgfMpcIFPgkxAT7n8njLvQULpoSckjEnlf0LPL5mwcUyu+x1vdbVDZZ+iUWFAznvpTKZnPNcJi3ddJlR7h1JpRkhAa52LfVyxRuh7O5xiMuRzJauVD5cqfAQt1Lt8uf+bbLVvlfT+HyFTyx6viSRlXP1aLla9u3wQrhgH/eao2eMRPEpBTM8mSLBk3cgosURBxz+z13/5oXB8r5cAjKpcyzvTKTnOBaXlbdZTt8hoRCdUjlLmbGojH5SGR1URj+tjH5YGf24MvqiMtqujHaYiB9y/QoElVlPmZOL51JGLBiKW8sbHRIuv3ddef8C+qLRRFzdo1B3j0TfMpr+BQAA//8BAAD//515GG54nGJgZgCD/z4MagxYAAAAAP//AQAA//8iVwF1uAH/hbAEjQA=");
+}]]></style><style type="text/css"><![CDATA[.shape {
+  shape-rendering: geometricPrecision;
+  stroke-linejoin: round;
+}
+.connection {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.blend {
+  mix-blend-mode: multiply;
+  opacity: 0.5;
+}
+
+		.d2-3740888298 .fill-N1{fill:#0a0a0a;}
+		.d2-3740888298 .fill-N2{fill:#0a0a0a;}
+		.d2-3740888298 .fill-N3{fill:#585858;}
+		.d2-3740888298 .fill-N4{fill:#585858;}
+		.d2-3740888298 .fill-N5{fill:#a1a1a1;}
+		.d2-3740888298 .fill-N6{fill:#e5e5e5;}
+		.d2-3740888298 .fill-N7{fill:#ffffff;}
+		.d2-3740888298 .fill-B1{fill:#a1a1a1;}
+		.d2-3740888298 .fill-B2{fill:#a1a1a1;}
+		.d2-3740888298 .fill-B3{fill:#e5e5e5;}
+		.d2-3740888298 .fill-B4{fill:#f5f5f5;}
+		.d2-3740888298 .fill-B5{fill:#f5f5f5;}
+		.d2-3740888298 .fill-B6{fill:#fafafa;}
+		.d2-3740888298 .fill-AA2{fill:#107823;}
+		.d2-3740888298 .fill-AA4{fill:#dff6de;}
+		.d2-3740888298 .fill-AA5{fill:#f5f5f5;}
+		.d2-3740888298 .fill-AB4{fill:#fdc100;}
+		.d2-3740888298 .fill-AB5{fill:#f5f5f5;}
+		.d2-3740888298 .stroke-N1{stroke:#0a0a0a;}
+		.d2-3740888298 .stroke-N2{stroke:#0a0a0a;}
+		.d2-3740888298 .stroke-N3{stroke:#585858;}
+		.d2-3740888298 .stroke-N4{stroke:#585858;}
+		.d2-3740888298 .stroke-N5{stroke:#a1a1a1;}
+		.d2-3740888298 .stroke-N6{stroke:#e5e5e5;}
+		.d2-3740888298 .stroke-N7{stroke:#ffffff;}
+		.d2-3740888298 .stroke-B1{stroke:#a1a1a1;}
+		.d2-3740888298 .stroke-B2{stroke:#a1a1a1;}
+		.d2-3740888298 .stroke-B3{stroke:#e5e5e5;}
+		.d2-3740888298 .stroke-B4{stroke:#f5f5f5;}
+		.d2-3740888298 .stroke-B5{stroke:#f5f5f5;}
+		.d2-3740888298 .stroke-B6{stroke:#fafafa;}
+		.d2-3740888298 .stroke-AA2{stroke:#107823;}
+		.d2-3740888298 .stroke-AA4{stroke:#dff6de;}
+		.d2-3740888298 .stroke-AA5{stroke:#f5f5f5;}
+		.d2-3740888298 .stroke-AB4{stroke:#fdc100;}
+		.d2-3740888298 .stroke-AB5{stroke:#f5f5f5;}
+		.d2-3740888298 .background-color-N1{background-color:#0a0a0a;}
+		.d2-3740888298 .background-color-N2{background-color:#0a0a0a;}
+		.d2-3740888298 .background-color-N3{background-color:#585858;}
+		.d2-3740888298 .background-color-N4{background-color:#585858;}
+		.d2-3740888298 .background-color-N5{background-color:#a1a1a1;}
+		.d2-3740888298 .background-color-N6{background-color:#e5e5e5;}
+		.d2-3740888298 .background-color-N7{background-color:#ffffff;}
+		.d2-3740888298 .background-color-B1{background-color:#a1a1a1;}
+		.d2-3740888298 .background-color-B2{background-color:#a1a1a1;}
+		.d2-3740888298 .background-color-B3{background-color:#e5e5e5;}
+		.d2-3740888298 .background-color-B4{background-color:#f5f5f5;}
+		.d2-3740888298 .background-color-B5{background-color:#f5f5f5;}
+		.d2-3740888298 .background-color-B6{background-color:#fafafa;}
+		.d2-3740888298 .background-color-AA2{background-color:#107823;}
+		.d2-3740888298 .background-color-AA4{background-color:#dff6de;}
+		.d2-3740888298 .background-color-AA5{background-color:#f5f5f5;}
+		.d2-3740888298 .background-color-AB4{background-color:#fdc100;}
+		.d2-3740888298 .background-color-AB5{background-color:#f5f5f5;}
+		.d2-3740888298 .color-N1{color:#0a0a0a;}
+		.d2-3740888298 .color-N2{color:#0a0a0a;}
+		.d2-3740888298 .color-N3{color:#585858;}
+		.d2-3740888298 .color-N4{color:#585858;}
+		.d2-3740888298 .color-N5{color:#a1a1a1;}
+		.d2-3740888298 .color-N6{color:#e5e5e5;}
+		.d2-3740888298 .color-N7{color:#ffffff;}
+		.d2-3740888298 .color-B1{color:#a1a1a1;}
+		.d2-3740888298 .color-B2{color:#a1a1a1;}
+		.d2-3740888298 .color-B3{color:#e5e5e5;}
+		.d2-3740888298 .color-B4{color:#f5f5f5;}
+		.d2-3740888298 .color-B5{color:#f5f5f5;}
+		.d2-3740888298 .color-B6{color:#fafafa;}
+		.d2-3740888298 .color-AA2{color:#107823;}
+		.d2-3740888298 .color-AA4{color:#dff6de;}
+		.d2-3740888298 .color-AA5{color:#f5f5f5;}
+		.d2-3740888298 .color-AB4{color:#fdc100;}
+		.d2-3740888298 .color-AB5{color:#f5f5f5;}.appendix text.text{fill:#0a0a0a}.md{--color-fg-default:#0a0a0a;--color-fg-muted:#0a0a0a;--color-fg-subtle:#585858;--color-canvas-default:#ffffff;--color-canvas-subtle:#e5e5e5;--color-border-default:#a1a1a1;--color-border-muted:#a1a1a1;--color-neutral-muted:#e5e5e5;--color-accent-fg:#a1a1a1;--color-accent-emphasis:#a1a1a1;--color-attention-subtle:#0a0a0a;--color-danger-fg:red;}.sketch-overlay-B1{fill:url(#streaks-normal-d2-3740888298);mix-blend-mode:color-burn}.sketch-overlay-B2{fill:url(#streaks-normal-d2-3740888298);mix-blend-mode:color-burn}.sketch-overlay-B3{fill:url(#streaks-bright-d2-3740888298);mix-blend-mode:darken}.sketch-overlay-B4{fill:url(#streaks-bright-d2-3740888298);mix-blend-mode:darken}.sketch-overlay-B5{fill:url(#streaks-bright-d2-3740888298);mix-blend-mode:darken}.sketch-overlay-B6{fill:url(#streaks-bright-d2-3740888298);mix-blend-mode:darken}.sketch-overlay-AA2{fill:url(#streaks-dark-d2-3740888298);mix-blend-mode:overlay}.sketch-overlay-AA4{fill:url(#streaks-bright-d2-3740888298);mix-blend-mode:darken}.sketch-overlay-AA5{fill:url(#streaks-bright-d2-3740888298);mix-blend-mode:darken}.sketch-overlay-AB4{fill:url(#streaks-normal-d2-3740888298);mix-blend-mode:color-burn}.sketch-overlay-AB5{fill:url(#streaks-bright-d2-3740888298);mix-blend-mode:darken}.sketch-overlay-N1{fill:url(#streaks-darker-d2-3740888298);mix-blend-mode:lighten}.sketch-overlay-N2{fill:url(#streaks-darker-d2-3740888298);mix-blend-mode:lighten}.sketch-overlay-N3{fill:url(#streaks-dark-d2-3740888298);mix-blend-mode:overlay}.sketch-overlay-N4{fill:url(#streaks-dark-d2-3740888298);mix-blend-mode:overlay}.sketch-overlay-N5{fill:url(#streaks-normal-d2-3740888298);mix-blend-mode:color-burn}.sketch-overlay-N6{fill:url(#streaks-bright-d2-3740888298);mix-blend-mode:darken}.sketch-overlay-N7{fill:url(#streaks-bright-d2-3740888298);mix-blend-mode:darken}.light-code{display: block}.dark-code{display: none}]]></style><g class="bGV0 boundary"><g class="shape" ><rect x="0.000000" y="0.000000" width="525.000000" height="487.000000" stroke="#a1a1a1" fill="transparent" style="stroke-width:2;stroke-dasharray:8.000000,7.892511;" /></g><text x="101.000000" y="21.000000" fill="#0a0a0a" class="text-bold" style="text-anchor:middle;font-size:16px">let id = \x.x in (id 1, id &#34;a&#34;)</text></g><g class="bGFt boundary"><g class="shape" ><rect x="0.000000" y="527.000000" width="525.000000" height="668.000000" stroke="#a1a1a1" fill="transparent" style="stroke-width:2;stroke-dasharray:8.000000,7.892511;" /></g><text x="94.500000" y="548.000000" fill="#0a0a0a" class="text-bold" style="text-anchor:middle;font-size:16px">(\id. (id 1, id &#34;a&#34;)) (\x.x)</text></g><g class="bGV0Lmdlbg== soft"><g class="shape" ><rect x="172.000000" y="30.000000" width="168.000000" height="81.000000" stroke="#107823" fill="#dff6de" style="stroke-width:2;" /></g><text x="256.000000" y="68.500000" fill="#0a0a0a" class="text-bold" style="text-anchor:middle;font-size:16px"><tspan x="256.000000" dy="0.000000">generalize at let</tspan><tspan x="256.000000" dy="18.000000">id : ∀a. a → a</tspan></text></g><g class="bGV0LnVzZTE= highlight"><g class="shape" ><rect x="30.000000" y="211.000000" width="189.000000" height="81.000000" stroke="#fdc100" fill="#fdc100" style="stroke-width:2;" /></g><text x="124.500000" y="249.500000" fill="#1e1500" class="text-bold" style="text-anchor:middle;font-size:16px"><tspan x="124.500000" dy="0.000000">id 1</tspan><tspan x="124.500000" dy="18.000000">instantiate a1 := int</tspan></text></g><g class="bGV0LnVzZTI= highlight"><g class="shape" ><rect x="279.000000" y="211.000000" width="216.000000" height="81.000000" stroke="#fdc100" fill="#fdc100" style="stroke-width:2;" /></g><text x="387.000000" y="249.500000" fill="#1e1500" class="text-bold" style="text-anchor:middle;font-size:16px"><tspan x="387.000000" dy="0.000000">id &#34;a&#34;</tspan><tspan x="387.000000" dy="18.000000">instantiate a2 := string</tspan></text></g><g class="bGV0Lm9r accent"><g class="shape" ><rect x="141.000000" y="392.000000" width="230.000000" height="65.000000" stroke="#107823" fill="#107823" style="stroke-width:2;" /></g><text x="256.000000" y="430.500000" fill="#ffffff" class="text-bold" style="text-anchor:middle;font-size:16px">typechecks: (int, string)</text></g><g class="bGFtLm1vbm8= soft"><g class="shape" ><rect x="47.000000" y="557.000000" width="188.000000" height="81.000000" stroke="#107823" fill="#dff6de" style="stroke-width:2;" /></g><text x="141.000000" y="595.500000" fill="#0a0a0a" class="text-bold" style="text-anchor:middle;font-size:16px"><tspan x="141.000000" dy="0.000000">lambda parameter</tspan><tspan x="141.000000" dy="18.000000">id : α, one variable</tspan></text></g><g class="bGFtLnVzZTE="><g class="shape" ><rect x="61.000000" y="738.000000" width="160.000000" height="81.000000" stroke="#a1a1a1" fill="#f5f5f5" class=" stroke-B1 fill-B5" style="stroke-width:2;" /></g><text x="141.000000" y="776.500000" fill="#0a0a0a" class="text-bold fill-N1" style="text-anchor:middle;font-size:16px"><tspan x="141.000000" dy="0.000000">id 1</tspan><tspan x="141.000000" dy="18.000000">unify α = int → β</tspan></text></g><g class="bGFtLnVzZTI="><g class="shape" ><rect x="30.000000" y="919.000000" width="222.000000" height="81.000000" stroke="#a1a1a1" fill="#f5f5f5" class=" stroke-B1 fill-B5" style="stroke-width:2;" /></g><text x="141.000000" y="957.500000" fill="#0a0a0a" class="text-bold fill-N1" style="text-anchor:middle;font-size:16px"><tspan x="141.000000" dy="0.000000">id &#34;a&#34;</tspan><tspan x="141.000000" dy="18.000000">unify int → β = string → γ</tspan></text></g><g class="bGFtLmZhaWw= muted"><g class="shape" ><rect x="35.000000" y="1100.000000" width="212.000000" height="65.000000" stroke="#a1a1a1" fill="#ffffff" style="stroke-width:2;stroke-dasharray:6.000000,5.919384;" /></g><text x="141.000000" y="1138.500000" fill="#585858" class="text-bold" style="text-anchor:middle;font-size:16px">type error: int ≠ string</text></g><g class="bGV0LihnZW4gLSZndDsgdXNlMSlbMF0="><marker id="mk-d2-3740888298-3488378134" markerWidth="10.000000" markerHeight="12.000000" refX="7.000000" refY="6.000000" viewBox="0.000000 0.000000 10.000000 12.000000" orient="auto" markerUnits="userSpaceOnUse"> <polygon points="0.000000,0.000000 10.000000,6.000000 0.000000,12.000000" fill="#a1a1a1" class="connection fill-B1" stroke-width="2" /> </marker><path d="M 196.099940 112.130178 C 139.350006 151.000000 124.750000 171.000000 124.750000 207.000000" stroke="#a1a1a1" fill="none" class="connection stroke-B1" style="stroke-width:2;" marker-end="url(#mk-d2-3740888298-3488378134)" mask="url(#d2-3740888298)" /></g><g class="bGV0LihnZW4gLSZndDsgdXNlMilbMF0="><path d="M 315.900060 112.130178 C 372.649994 151.000000 387.250000 171.000000 387.250000 207.000000" stroke="#a1a1a1" fill="none" class="connection stroke-B1" style="stroke-width:2;" marker-end="url(#mk-d2-3740888298-3488378134)" mask="url(#d2-3740888298)" /></g><g class="bGV0Lih1c2UxIC0mZ3Q7IG9rKVswXQ=="><path d="M 124.750000 294.000000 C 124.750000 332.000000 140.750000 352.000000 201.358007 389.880004" stroke="#a1a1a1" fill="none" class="connection stroke-B1" style="stroke-width:2;" marker-end="url(#mk-d2-3740888298-3488378134)" mask="url(#d2-3740888298)" /></g><g class="bGV0Lih1c2UyIC0mZ3Q7IG9rKVswXQ=="><path d="M 387.250000 294.000000 C 387.250000 332.000000 371.250000 352.000000 310.641993 389.880004" stroke="#a1a1a1" fill="none" class="connection stroke-B1" style="stroke-width:2;" marker-end="url(#mk-d2-3740888298-3488378134)" mask="url(#d2-3740888298)" /></g><g class="bGFtLihtb25vIC0mZ3Q7IHVzZTEpWzBd"><path d="M 141.000000 640.000000 C 141.000000 678.000000 141.000000 698.000000 141.000000 734.000000" stroke="#a1a1a1" fill="none" class="connection stroke-B1" style="stroke-width:2;" marker-end="url(#mk-d2-3740888298-3488378134)" mask="url(#d2-3740888298)" /></g><g class="bGFtLih1c2UxIC0mZ3Q7IHVzZTIpWzBd"><path d="M 141.000000 821.000000 C 141.000000 859.000000 141.000000 879.000000 141.000000 915.000000" stroke="#a1a1a1" fill="none" class="connection stroke-B1" style="stroke-width:2;" marker-end="url(#mk-d2-3740888298-3488378134)" mask="url(#d2-3740888298)" /></g><g class="bGFtLih1c2UyIC0mZ3Q7IGZhaWwpWzBd"><path d="M 141.000000 1002.000000 C 141.000000 1040.000000 141.000000 1060.000000 141.000000 1096.000000" stroke="#a1a1a1" fill="none" class="connection stroke-B1" style="stroke-width:2;" marker-end="url(#mk-d2-3740888298-3488378134)" mask="url(#d2-3740888298)" /></g><mask id="d2-3740888298" maskUnits="userSpaceOnUse" x="-17" y="-17" width="559" height="1229">
+<rect x="-17" y="-17" width="559" height="1229" fill="white"></rect>
+
+</mask></svg></svg>

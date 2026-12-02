@@ -74,6 +74,8 @@ The model looks up the access policy, then files a ticket (a write), then answer
 
 After Run 1 the journal holds exactly seven records: the input, then two per step. In Run 2, `llm/1`, `tool/1/0/lookup`, and `llm/2` come back from the journal (no model call, no second lookup), the approved marker lets the ticket through, and only `llm/3` calls the model.
 
+![The steps of run a1 across three attempts: Run 1 runs three steps and stops for approval of create_ticket, Run 2 replays three steps and runs two, and Run 3 returns the recorded answer, for 2, 3 and 3 model calls in total.](figures/durable-run-replay-grid.svg)
+
 Now kill the worker inside `create_ticket` after the ticket exists. The journal ends with `step.started tool/2/0/create_ticket` and no result. The next worker replays to that step and stops: `Indeterminate`, step `tool/2/0/create_ticket`, and still one ticket. A `reconcile` with `done` and `TICKET-7` records the result, the next worker replays it as the tool's answer, and `llm/3` sees "TICKET-7". A correct implementation keeps this promise under real `SIGKILL`s of a worker process, not only simulated crashes.
 
 ## Designing the API

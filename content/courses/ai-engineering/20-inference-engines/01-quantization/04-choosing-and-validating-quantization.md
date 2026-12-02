@@ -19,6 +19,8 @@ The history and the math reduce to practical guidance. For the 2025/2026 stack, 
 | Aggressive 2-bit weights | **QuIP#** | 2 | Incoherence + E8 lattice |
 | KV cache, online, no calibration | **TurboQuant** / QJL | 2.5–3.5 | Data-oblivious, near-optimal distortion |
 
+![The methods of the table on a bits axis, from QuIP# at 2 bits to SmoothQuant and FP8 at 8 bits, against the BF16 baseline of 16 bits.](figures/quant-method-bit-widths.svg)
+
 ## Quantization in Rust with Burn
 
 Everything so far has been C, CUDA, or Python pseudocode. In Rust, [Burn](https://burn.dev/) has a backend-agnostic quantization API in `burn::tensor::quantization`. Burn is pre-1.0 and evolving fast, so pin a version. Its core types are `QuantScheme` (the configuration), `QuantValue` (`Q8S`, `Q4S`, and `Q2S` for fixed-point symmetric; `E4M3`, `E5M2`, and `E2M1` for floats), `QuantLevel` (per-tensor or per-block granularity), `Calibration` (min-max), and `QuantMode` (symmetric). The simplest path is **dynamic quantization**, which calibrates on the fly:

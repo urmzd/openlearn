@@ -140,6 +140,8 @@ HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: 11\r\nConne
 
 **Echo.** The body `{"text":"hé"}` is 14 bytes: `{` (1), `"text"` (6), `:` (1), `"hé"` (5, because `é` is the two bytes `c3 a9`), `}` (1). The server parses it into the object with key `text` and the string `hé`, whose UTF-8 length is 3, and answers `{"text":"hé","bytes":3}`: 1 + 6 + 1 + 5 + 1 + 7 + 1 + 1 + 1 = 24 bytes, so `Content-Length: 24`.
 
+![The 14 bytes of the body {"text":"hé"}, where é takes the two bytes c3 a9, so Content-Length is 14 although the body has 13 characters.](figures/content-length-bytes.svg)
+
 **A surrogate pair.** The body `{"text":"😀"}` holds one character. High surrogate 0xD83D minus 0xD800 is 0x3D; low 0xDE00 minus 0xDC00 is 0x200. The code point is 0x10000 + (0x3D shifted left 10 bits) + 0x200 = 0x10000 + 0xF400 + 0x200 = 0x1F600, the emoji U+1F600, whose UTF-8 is the four bytes `f0 9f 98 80`. The reply's `bytes` is 4.
 
 **The stream.** `GET /count?n=2 HTTP/1.1` answers with the head `HTTP/1.1 200 OK\r\nContent-Type: text/event-stream\r\nCache-Control: no-cache\r\nConnection: close\r\n\r\n` and then the body

@@ -66,6 +66,8 @@ Take base e2e samples $\{10, 20, 30\}$ ms, head $\{40, 50, 60\}$ ms, metric `e2e
 2. $d = 30$. There are $\binom{6}{3} = 20$ ways to pick three of the six values as "head", and only $\{40, 50, 60\}$ gives a difference of 30 or more (every other choice moves a smaller value into the head mean). So the exact $p = 1/20 = 0.05$, and 20000 random relabelings estimate it within 0.005.
 3. $p = 0.05$ is not below $\alpha = 0.05$. Three samples cannot establish a regression, however large the change. Not regressed.
 
+![The 20 ways to label three of the six pooled values as head give mean differences from -30 to 30 ms; only the observed labeling reaches d = 30, so p = 1/20.](figures/gate-permutation-test.svg)
+
 With 400 samples per run instead, a 10% shift gives $p$ far below 0.05 and $\Delta \approx 0.10 > 0.05$: regressed.
 
 ## Designing the interface

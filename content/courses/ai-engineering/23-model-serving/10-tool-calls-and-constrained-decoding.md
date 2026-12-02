@@ -72,6 +72,8 @@ Four examples cover the automaton, the mask, the schema translation, and the par
 
 **The automaton.** Take `(cat|car|dog)s?` and number breadth-first from state 0 with bytes in order. `c` (0x63) gets id 1 and `d` (0x64) id 2. From 1, `a` gives 3; from 2, `o` gives 4. From 3, `r` and `t` both reach the state after a whole word, and so does `g` from 4: minimization merges "car", "cat", and "dog" into state 5 (accepting). `s` from 5 gives 6 (accepting, no transitions). That is seven states, accepting {5, 6}, with eight live edges.
 
+![The canonical DFA of (cat|car|dog)s?: state 0 goes to 1 on c and 2 on d, then 3 on a and 4 on o, both reach the accepting state 5 on r, t or g, and s leads to the accepting state 6.](diagrams/constrain-word-dfa.svg)
+
 **A mask.** Pattern `ab?`, vocabulary `[a, b, c, EOS]`, logits `[0, 1, 5, 2]`. In state 0 only `a` walks live, so greedy takes `a` although `c` has the largest logit, with logprob $\ln 1 = 0$. In the state after `a` (accepting), `b` and EOS are allowed, and greedy takes EOS ($2 > 1$) with logprob $2 - \ln(e^1 + e^2)$.
 
 **A schema.** The conformance tool's parameters `{"type":"object","properties":{"city":{"type":"string"}},"required":["city"]}` become `\{\"city\":"(?:...)*"\}`: the escaped key, a colon, and the JSON string pattern. Optional members nest. Two optional integers `x` and `y` give `\{(?:\"x\":INT(?:,\"y\":INT)?|(?:\"y\":INT|))\}`, so `{}`, `{"x":1}`, `{"y":2}`, and `{"x":1,"y":2}` match and `{"y":2,"x":1}` does not.

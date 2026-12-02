@@ -15,6 +15,8 @@ Size them from first principles, using the worked chatbot (20 req/s, 2,000-token
 - **Decode demand.** Output is $20 \times 300 = 6{,}000$ tokens per second. On a TP=2 decode instance at batch 160, each step reads 35 GB of weights per GPU plus the batch's KV ($160 \times 2{,}300 \times 80$ KiB $\approx 30$ GB per GPU), about 65 GB at an effective 2.35 TB/s (70% of 3.35 TB/s), so a step takes about 28 ms and the instance produces $160 / 0.028 \approx 5{,}700$ tokens per second. That is just under the demand, so two decode instances, with headroom.
 - **The fleet.** By throughput alone, one prefill instance and two decode instances: 6 GPUs, against 10 for the aggregated design. The 28 ms step also stays under the 50 ms TPOT SLO because no prefill ever enters a decode batch. Add the rules from later in this section, though (at least two instances per pool, and survive losing one) and the fleet becomes two prefill and three decode instances: losing a decode instance leaves $2 \times 5{,}700 = 11{,}400$ tokens per second against 6,000. That is 10 GPUs, the same as aggregated. At this size disaggregation buys a steadier TPOT, not fewer GPUs; the GPU saving appears once the pools are large enough that the minimums stop dominating.
 
+![By throughput alone the disaggregated fleet needs one prefill and two decode TP=2 instances, 6 GPUs, but two prefill and three decode instances to survive a loss, 10 GPUs, the same as the aggregated fleet of five replicas.](figures/disaggregated-pool-gpu-count.svg)
+
 These are first-order numbers: they ignore communication time, attention compute, and the KV transfer itself, and they must be confirmed by load-testing each pool. But they show how to set the ratio, and why it moves with the traffic. If the shared prefix stops being cacheable, prefill demand quadruples and the prefill pool must grow while the decode pool stays the same, which an aggregated fleet cannot do without overbuying decode.
 
 ### Running the two pools
@@ -89,6 +91,8 @@ Apply it to the worked fleet, 5 replicas at 6 req/s of goodput against a 20 req/
 - **Losing one replica:** $4 \times 6 = 24 \ge 20$. The fleet survives, running hotter until the replacement is ready.
 - **Losing a node:** with bin-packing, node 1 holds four of the five replicas, and losing it leaves $1 \times 6 = 6$ req/s. Packing to fill nodes made one node 80% of the fleet. Even the default three-and-two spread leaves $2 \times 6 = 12$ req/s after losing the larger node.
 - **Surviving any one node:** four replicas must remain after the largest node goes, since $\lceil 20 / 6 \rceil = 4$. On three dedicated nodes, two replicas each does it: 6 replicas and 12 GPUs, and losing a node leaves $4 \times 6 = 24$ req/s. That is 20% more GPUs than the 10-GPU fleet. Spreading one replica per node across five nodes also works on 10 GPUs, if those nodes are shared with other workloads. Either way, the GPUs left free on the serving nodes can host other models or batch work that yields to serving.
+
+![After losing the largest node, the bin-packed fleet keeps 6 req/s and the three-and-two spread keeps 12, both below the 20 req/s peak, while two replicas on each of three nodes keep 24.](figures/failover-node-loss-capacity.svg)
 
 Surviving a zone is the same calculation with zones as the domain. Decide the domain explicitly: one replica is nearly free, one node usually costs a node, and one zone costs a zone's worth of reserved GPUs.
 

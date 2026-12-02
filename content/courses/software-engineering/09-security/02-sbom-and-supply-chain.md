@@ -29,6 +29,8 @@ The workflow is short: build each service image, capture its digest, generate an
 
 Here is what that buys you during an incident. An advisory names `google.golang.org/grpc` below some fixed version. The responder opens the gateway SBOM for the running digest, finds the package row with `SPDXRef-Package-Grpc`, reads its `versionInfo`, and follows the `DEPENDS_ON` relationship from `SPDXRef-Package-Gateway` to confirm the gateway pulls it in. The engine SBOM has no gRPC package row, so the engine is not exposed through this package. The answer comes from two files in minutes, without rebuilding anything.
 
+![The responder walks each SBOM from DESCRIBES to its DEPENDS_ON edges: the gateway SBOM reaches SPDXRef-Package-Grpc, and the engine SBOM has no gRPC row.](diagrams/sbom-cve-walk.svg)
+
 ## What a valid SBOM must satisfy
 
 The artifacts are `docs/sbom/engine.spdx.json` and `docs/sbom/gateway.spdx.json`. A valid pair, together with its policy, must pass the checks in the following table.

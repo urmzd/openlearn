@@ -58,6 +58,8 @@ The storage row refuses to answer beyond the evidence: "no claim about productio
 
 The other rows follow the same pattern. Data processed: the redacted, approved sample only, with the exact fields to confirm. Secrets: in the approved secret manager, never in source, logs, fixtures, or tickets, with rotation owners to name. Incidents: the runbook covers detection, containment, rollback, evidence, and escalation, with notification timing and contacts to agree in the contract.
 
+![Each questionnaire answer marked against the artifact it rests on, with the person who closes what is still open; the subprocessor answer has no artifact yet.](figures/questionnaire-evidence.svg)
+
 The commercial assumptions section opens with "No price or savings estimate is approved." Any proposal must state request volume, retained data, support hours, deployment footprint, and service level assumptions. The customer owns the procurement terms and the service level; the engineering team owns only the technical estimates and their evidence.
 
 The questionnaire ends with numbered open items before external delivery: confirm data classes, geography, and retention; attach the production threat model, per-image SBOM, dependency exceptions, and access review; confirm escalation contacts and notification terms; and have procurement validate the hosting and subprocessor statements. The closing line is: "Until those approvals, this document is an internal draft, not a security certification."

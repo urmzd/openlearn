@@ -112,6 +112,8 @@ Each tensor in a safetensors header carries a dtype string. The bit layout of ea
 | `F4` (E2M1) | 1/2/1 | 6 | MXFP4 / NVFP4 elements |
 | `U8`, `I32` | containers | n/a | Packed low-bit weights: GPTQ/AWQ `qweight` (8 × int4 per I32), gpt-oss MXFP4 `*_blocks` (2 × fp4 per U8) |
 
+![Sign, exponent and mantissa bits of each dtype in the table with its largest finite value: exponent bits set the range and mantissa bits set the precision.](figures/loading-dtype-bit-layouts.svg)
+
 Low-bit formats store values in blocks that share a scale. **MXFP4** (the OCP Microscaling format) groups 32 E2M1 values under one E8M0 scale, for about 4.25 bits per weight. **NVFP4** (Blackwell) groups 16 E2M1 values under an FP8 E4M3 scale, plus a per-tensor FP32 scale. In a header these appear as a `U8` or `F4` tensor plus a `*_scales` tensor, so for quantized checkpoints **element count is not parameter count**. DeepSeek-V3, for example, stores `F8_E4M3` weights with a `weight_scale_inv` tensor per 128×128 block. The quantizers themselves are derived in [Quantization: Math to Code](../01-quantization/README.md).
 
 ## Summary

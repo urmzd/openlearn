@@ -81,6 +81,8 @@ Decoding reverses this. `[4, 5, 0]` decodes to `"hi<unk>"` (the special's text),
 
 Finally, the byte tokenizer. `ByteTokenizer().encode("hé")`: `h` is 0x68 = 104, and `é` is U+00E9, the two UTF-8 bytes `c3 a9` = 195, 169. So the ids are `[104, 195, 169]`. Decoding `[195]` alone is an incomplete sequence and gives one U+FFFD, `"�"`. Decoding `[226, 130]` (the first two bytes of a three-byte character) also gives one `"�"`: one maximal ill-formed subpart, one replacement character.
 
+![The char vocabulary trained on hello and hi, the ids of hello (4, 3, 6, 6, 7) and hi! (4, 5, 0, with ! as <unk>), and the byte tokenizer's ids 104, 195, 169 for hé, where é takes two UTF-8 bytes.](figures/char-and-byte-ids.svg)
+
 ## Designing the interface
 
 Those hand-worked numbers pin down behavior. The interface that carries them is short:

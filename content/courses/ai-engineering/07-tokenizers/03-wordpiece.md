@@ -65,6 +65,8 @@ First the basic tokenizer. `"The UNAFFABLE!"` lowercases to `"the unaffable!"`, 
 
 Now WordPiece on `"unaffable"`. At position 0 the entries that are prefixes are `u` and `un`; the longest is `un` (6). At position 2, `"affable"`, the `##` entries whose rest is a prefix are `##a` and `##aff`; the longest is `##aff` (7). At position 5, `"able"`, it is `##able` (8). So the word is `[6, 7, 8]`. Had we taken the shortest match instead, `##a` at position 2 would leave `"ffable"`, which no `##` entry starts, and the whole word would be `[UNK]`.
 
+![Greedy longest match on unaffable: un (6) at position 0, ##aff (7) at 2, and ##able (8) at 5; the shorter u and ##a are not taken, and ##a would leave ffable with no match.](figures/wordpiece-longest-match.svg)
+
 Putting it together, `"The UNAFFABLE!"` encodes to `[5, 6, 7, 8, 10]`, and with `add_special=True` to `[2, 5, 6, 7, 8, 10, 3]`. `"cafés"` strips to `"cafes"`, which is `cafe` (13) then `##s` (14).
 
 The whole-word rule shows up on `"unaffablex"`: it finds `un`, `##aff`, `##able`, then nothing for `x`, so the result is `[1]`, one `[UNK]`, not `[6, 7, 8, 1]`.

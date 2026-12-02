@@ -19,6 +19,8 @@ JAX takes the opposite starting point. It is functional and compiler-first: you 
 
 The price is **functional state**. There is no in-place mutation; parameters are pytrees passed explicitly into and out of every function. Optimizers live in libraries such as Optax, and models in Flax, Equinox, or Haiku. JAX was built for the XLA compiler, so it is first-class on TPU and strong on GPU, and its mental model is "stage a whole computation, then compile it." For large models, `pjit` and the sharding API let you describe device meshes and tensor sharding declaratively; the compiler inserts the collectives. This is how large models train on TPU pods.
 
+![PyTorch runs each op as Python reaches it, records a tape, walks it backward and steps AdamW, with torch.compile as an opt-in; JAX passes a pure function through grad, vmap and jit into one compiled function.](diagrams/eager-and-transformed.svg)
+
 The two frameworks differ along a handful of axes, summarized here:
 
 | | PyTorch | JAX |

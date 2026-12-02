@@ -1,0 +1,21 @@
+# The gates of a dependency upgrade: one dependency and its lockfile on a
+# branch, then a clean build, the contract suites, and the saved load profile
+# against the last known good image. Rollback redeploys that tagged image.
+
+direction: down
+*.style.font-size: 20
+(** -> **)[*].style.font-size: 18
+
+branch: "Scratch branch:\none dependency and its lockfile"
+build: "Clean build from scratch\n(image digest)"
+suites: "Native and contract suites"
+load: "Saved load profile\np95 within 5%, error rate not higher" { class: soft }
+lkg: "Last known good image\n(tagged)" { class: muted }
+deploy: "Deploy the candidate image" { class: accent }
+
+branch -> build
+build -> suites
+suites -> load: "pass"
+lkg -> load: "same profile"
+load -> deploy: "pass"
+deploy -> lkg: "rollback: redeploy the tag,\nthen revert the commit" { style.stroke-dash: 3 }

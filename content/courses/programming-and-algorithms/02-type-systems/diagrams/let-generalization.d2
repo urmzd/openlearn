@@ -1,0 +1,31 @@
+# Why `let id = \x.x in (id 1, id "a")` typechecks and the lambda form does
+# not: a let-bound id is generalized to a scheme and instantiated fresh at each
+# use; a lambda parameter keeps one type variable, which unification pins.
+# Render: uv run --group figures python scripts/figures/d2.py --fonts DIR let-generalization.d2
+
+direction: down
+grid-columns: 1
+grid-gap: 40
+
+let: "let id = \\x.x in (id 1, id \"a\")" {
+  class: boundary
+  direction: down
+  gen: "generalize at let\nid : ∀a. a → a" { class: soft }
+  use1: "id 1\ninstantiate a1 := int" { class: highlight }
+  use2: "id \"a\"\ninstantiate a2 := string" { class: highlight }
+  ok: "typechecks: (int, string)" { class: accent }
+  gen -> use1
+  gen -> use2
+  use1 -> ok
+  use2 -> ok
+}
+
+lam: "(\\id. (id 1, id \"a\")) (\\x.x)" {
+  class: boundary
+  direction: down
+  mono: "lambda parameter\nid : α, one variable" { class: soft }
+  use1: "id 1\nunify α = int → β"
+  use2: "id \"a\"\nunify int → β = string → γ"
+  fail: "type error: int ≠ string" { class: muted }
+  mono -> use1 -> use2 -> fail
+}

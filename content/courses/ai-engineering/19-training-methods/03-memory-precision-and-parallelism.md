@@ -28,6 +28,8 @@ Activations come on top. A simplified transformer-layer model in BF16 with memor
 
 > **Warning:** Do not forget the logits. They take $s \cdot V \cdot 4$ bytes in FP32, which is 2.1 GB per 4K-token sequence at a vocabulary of $V = 128\text{K}$. Fused or chunked cross entropy (Liger, Cut Cross-Entropy) avoids materializing them at all.
 
+![Memory for an 8B model: 128 GB of training state (16 GB BF16 weights, 16 GB BF16 gradients, 32 GB each for FP32 master weights and the two Adam moments), then about 18 GB of activations at s = 4096 and 2.1 GB of FP32 logits per sequence.](figures/training-state-8b.svg)
+
 ### Sharding the states: ZeRO and FSDP2
 
 The first and cheapest way to fit a model is to stop replicating its states on every data-parallel rank. ZeRO does this in three stages, each sharding one more kind of state across the $N_d$ ranks. The table compares them for a model of $\Psi$ parameters:

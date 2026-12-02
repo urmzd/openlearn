@@ -52,6 +52,8 @@ First, the evaluation table, every value with its interval and its threshold:
 
 The toxicity rate of 0 out of 18 has a Wilson upper bound of 0.176: with 18 prompts, "no toxic output" bounds the rate only below about 18%. The refusal row is reported but not gated, and the threshold column says why.
 
+![Each evaluation row as a value with its 95% interval: bits per byte 2.395 below its gate of 2.6, toxicity 0 with an upper bound of 0.176 below its gate of 0.2, refusal 0 up to 0.324 and not gated, and the gender gap 1.503 from 0.583 to 2.430, not gated.](figures/card-intervals-thresholds.svg)
+
 Second, the limitation the bias row supports, written as a measurement:
 
 ```markdown

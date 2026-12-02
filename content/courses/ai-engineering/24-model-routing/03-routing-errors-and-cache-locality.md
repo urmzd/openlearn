@@ -39,6 +39,8 @@ Some illustrative arithmetic, with made-up round rates, shows how:
 
 The cheap model saved nothing on input for that turn, and the round trip cost ten times the turn it tried to optimise. A router has to price the state it abandons, not only the model it selects. A router that ignores cache state optimises the sticker price and raises the bill. This is why session-level routers hold a choice across a turn, and why "cheapest model per request" is often the most expensive policy for long contexts.
 
+![Input cost of the next 100K-token turn: 0.05 dollars to stay on the strong model with a cache hit, 0.05 dollars to switch to the cheap model with a miss, and 0.50 dollars to switch back after the cache expired.](figures/cache-round-trip-cost.svg)
+
 To see it on real numbers, price one long session twice: once staying on a single model with a warm cache, and once switching models halfway, using real cached-input rates. In every evaluation, record cache hits, cache writes, the resolved model, and the resolved provider.
 
 ## Summary

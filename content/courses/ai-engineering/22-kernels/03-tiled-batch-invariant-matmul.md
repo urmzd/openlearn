@@ -77,6 +77,8 @@ Start with the small product from the matmul section in *Mathematics*, pushed th
 
 Rows 2 and 3 of the accumulator and columns 2 to 15 are zero (padding). The store writes only the $2 \times 2$ corner: $C = \{58, 64, 139, 154\}$, the same result as the triple loop.
 
+![The worked example in the packed buffers: pack_a holds 1 to 6 in a 4 × 3 panel with two zero rows, pack_b holds 7 to 12 in a 3 × 16 panel with 14 zero columns, and the store writes only the 2 × 2 corner 58, 64, 139, 154 of the 4 × 16 accumulator.](figures/packed-micro-tile.svg)
+
 Next, see why the block size must not depend on $M$. Take one output whose four products are, in order, $1, 10^8, 3, 3$ (float32). With the sum in one block, $((0 + 1) + 10^8) + 3 + 3$: float32 spacing near $10^8$ is 8, so adding 1 or 3 rounds back to $10^8$ each time, and the result is $100{,}000{,}000$. With blocks of 2, $(1 + 10^8) + (3 + 3) = 10^8 + 6$, which rounds up to $100{,}000{,}008$. Same numbers, different grouping, different bits. If the kernel used one block for $M = 1$ and blocks of 2 otherwise, a decode step and a prefill would disagree in exactly this way.
 
 Finally, $\beta$ across blocks. With $K = 300$ and $K_C = 128$, element $(i, j)$ goes through three stores: $c \leftarrow \alpha P_0 + \beta c$, then $c \leftarrow c + \alpha P_1$, then $c \leftarrow c + \alpha P_2$. $\beta$ appears once.

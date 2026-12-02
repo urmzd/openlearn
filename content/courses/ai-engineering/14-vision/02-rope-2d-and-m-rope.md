@@ -76,7 +76,11 @@ Start with position ids. The sequence is two text tokens, one image of $1 \times
 
 Counting image tokens instead would put token 8 at position 6.
 
+![The worked prompt on the row and column ids: text tokens 5, 6, 8 and 9 sit on the diagonal at 0, 1, 4 and 5, the four image tokens fill the square of rows and columns 2 to 3, and counting image tokens would have put token 8 at 6.](figures/mrope-position-square.svg)
+
 Next, patch order. `patch_coords((2, 4), 2)` has two $2 \times 2$ blocks side by side: $(0,0), (0,1), (1,0), (1,1)$, then $(0,2), (0,3), (1,2), (1,3)$. Without a merge, `patch_coords((2, 3))` is row-major: $(0,0), (0,1), (0,2), (1,0), (1,1), (1,2)$.
+
+![Table row of each patch: the 2 by 3 grid numbered 0 to 5 row by row, and the 2 by 4 grid with merge 2 numbered 0 to 3 in the left block and 4 to 7 in the right block.](figures/block-major-order.svg)
 
 Finally, one rotation. Take $r = 4$ on a $2 \times 2$ grid. The ladder over the half-width 2 has one frequency, $\omega_0 = 10000^0 = 1$, so the patch at $(h, w)$ has $\cos = [\cos h, \cos w]$. For patch $(1, 0)$: $\cos = [0.5403, 1]$, $\sin = [0.8415, 0]$. In the "half" layout $x = [1, 1, 0, 0]$ holds the pairs $(x_0, x_2) = (1, 0)$ and $(x_1, x_3) = (1, 0)$. The row pair rotates by 1 rad to $(0.5403, 0.8415)$ and the column pair by 0, so the result is $[0.5403, 1, 0.8415, 0]$.
 

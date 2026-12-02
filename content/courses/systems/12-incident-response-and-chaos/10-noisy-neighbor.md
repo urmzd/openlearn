@@ -42,6 +42,8 @@ Attribute before acting. The tenant row of the serving dashboard groups `tl_gate
 
 Contain the offender only. The gateway's limiter answers 429 with a split code (`requests_limit_exceeded`, `tokens_limit_exceeded`) and counts `tl_gateway_ratelimit_rejections_total{limit, tenant}`. Lowering that tenant's limits removes the excess load; a global limit would penalise unrelated tenants.
 
+![Tenants A and B send to the gateway; requests over tenant A's limits get a fast 429, and admitted requests from both reach the shared engine queue.](diagrams/noisy-neighbor-admission.svg)
+
 A 429 is better than a timeout. A fast, explicit rejection lets the client back off; letting the request queue gives it a slow failure and hurts everyone else meanwhile.
 
 Prevent with reserved capacity. Per-tenant admission bounds or reserved shares make the next flood a 429 for its sender, not a page.

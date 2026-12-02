@@ -76,6 +76,8 @@ Take the policy $b_0 = 1$ s, $r = 2$, $b_{\max} = 10$ s, `max_attempts` 4. The s
 | 5 | 16 s | 10 s | 5 s |
 | 6 | 32 s | 10 s | 5 s |
 
+![Backoff for b0 = 1 s, r = 2 and a 10 s cap: the jitter window doubles from 1 s to 8 s, then stays at 10 s while the uncapped value reaches 16 and 32 s; the draw at U = 0.5 is half the window.](figures/backoff-jitter-schedule.svg)
+
 Now switch jitter off (`Options.Jitter` = identity) and start the clock at 0. Attempt 1 fails at 0, and attempt 2 is pollable at exactly 1 s (not at 999 ms). Attempt 2 fails, and attempt 3 is pollable 2 s later. Attempt 3 fails, and attempt 4 comes 4 s later. Attempt 4 fails, and since $4 \ge$ `max_attempts`, the task is dead-lettered with `ActivityDeadLettered{attempts 4}` and no workflow task. A redrive delivers it as attempt 1.
 
 ## Designing the API

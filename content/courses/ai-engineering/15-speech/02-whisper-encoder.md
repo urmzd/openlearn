@@ -39,6 +39,8 @@ $$P_{p} = [\sin(p\,\omega_0), \dots, \sin(p\,\omega_{\text{half}-1}),\ \cos(p\,\
 
 Compare this with the sinusoidal table in [Positional encodings](../11-transformer/04-positional-encodings.md) and you find two differences. The sines and cosines are two blocks, not interleaved pairs. And the frequency ladder ends exactly at $1/10000$, because the step is divided by half $- 1$, not by half. The table is fixed and never trained.
 
+![The 384 channels of whisper-tiny's position row: channels 0 to 191 hold the sines and 192 to 383 the cosines, and each block runs the same frequency ladder from 1 down to exactly 10 to the minus 4 at i = 191.](figures/whisper-sinusoid-table.svg)
+
 There is one numerical wrinkle. Computed in float32, an angle near 1499 rad carries the error of one ulp of `exp`, about $3 \cdot 10^{-5}$ after the multiplication, and different libraries' float32 `exp` differ by exactly that ulp. A table computed here and one computed by PyTorch can therefore disagree at the $3 \cdot 10^{-5}$ level in the last rows. Checkpoints store the table they were trained with, so the loader in [the next section](03-whisper-decoder-and-weights.md) checks the stored table against `whisper_sinusoids` (within $10^{-4}$) and then uses the stored one.
 
 ## Pre-LN blocks

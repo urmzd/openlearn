@@ -71,6 +71,8 @@ SmolLM2-135M-Instruct's `config.json` has $V = 49152$, $d = 576$, $L = 30$, $H =
 
 Thirty layers make 106,202,880. The embedding is $49152 \times 576 = 28{,}311{,}552$ (it is also the head, tied, so it is counted once), and the final norm adds 576. The total is **134,515,008**, Hugging Face's `num_parameters()`.
 
+![SmolLM2-135M's parameters by part: the MLPs hold 79.6 million, the tied embedding 28.3 million, the attention projections 26.5 million, and the norms 35,136, for 134,515,008 in all.](figures/smollm2-parameters.svg)
+
 The download works the same way by hand. `hf_download("org/tiny", ["config.json", "model.safetensors"], cache, revision="abc123")` asks for `/org/tiny/resolve/abc123/config.json` (served directly), then `/org/tiny/resolve/abc123/model.safetensors` (a 302 to the CDN carrying the sha256), and leaves both files in `cache/org--tiny/abc123/` with no `.part` file.
 
 ## The interface

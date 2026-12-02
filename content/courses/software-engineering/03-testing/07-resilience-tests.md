@@ -86,6 +86,8 @@ Start with the clock at $t_0$ = 1760000000 s (Unix), a TTL of 30 s, and an empty
 
 Every promise holds: applied keys are exactly `{t1, t2}`, `t1` was delivered twice and applied once, and the zombie's completion was refused. Change the idempotency key to `t1#<token>`, and step 7 applies a second key `t1#2`, so `AssertExactlyOnce` fails. That is the first resilience fault, and the kill loop shown later is this table run 200 times with seeded crash points.
 
+![Worker w1 applies the effect and loses power; after its 30 s lease expires, w2 takes token 2, applies again under the same key and completes, and w1's late Complete with token 1 is refused.](figures/crash-replay-timeline.svg)
+
 ## The kata and the fault kit
 
 `primers/craft.21/resilience_test.go` is in package `craft21_test`, so it is black box: it uses only the kata's exported API and `craft21/faults`. It crashes the disk, moves time past a lease, restarts the queue with `craft21.Open`, and asserts on effects. It covers each promise with at least one test and has one kill loop. The APIs it works with:

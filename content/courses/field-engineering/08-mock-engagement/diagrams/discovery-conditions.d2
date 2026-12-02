@@ -1,0 +1,29 @@
+# Northstar discovery ends with four numbered success conditions; they gate qualification, which leads to the decision and its date.
+# Render: uv run --group figures python scripts/figures/d2.py --fonts DIR discovery-conditions.d2
+
+vars: {
+  d2-config: {
+    layout-engine: elk
+  }
+}
+
+direction: down
+
+record: "Discovery record\nstatus: qualification pending"
+
+conditions: "Success conditions" {
+  class: boundary
+  label.near: top-left
+  grid-rows: 2
+  c1: "1. Redacted sample\nand data dictionary"
+  c2: "2. Written approval\nof transfer, retention\nowner: Priya"
+  c3: "3. Agreed baseline\nand peak window"
+  c4: "4. Named budget owner\nowner: not yet\nidentified" { class: muted }
+}
+
+qualification: "Qualification and sizing" { class: soft }
+decision: "Decision: fund a bounded POC?\nby 2026-10-23" { class: accent }
+
+record -> conditions
+conditions -> qualification: "all four met"
+qualification -> decision

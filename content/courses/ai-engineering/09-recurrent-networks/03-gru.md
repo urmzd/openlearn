@@ -58,6 +58,8 @@ Take one unit, $x = 1$, $h = 0.5$. The weights are $W_{ih} = 0$, $b_{ih} = [0, \
 
 Cho's form would compute $n = \tanh(0 + (0.5 \times 0.5) \times 1 + 1) = \tanh(1.25) = 0.848284$; swapping the interpolation would give $h' = 0.75n + 0.25h = 0.601362$.
 
+![The GRU step as an interpolation: with z = 0.75 the new state 0.5338 sits a quarter of the way from h = 0.5 to the candidate 0.6351; swapping the gates gives 0.6014, and Cho's reset placement gives the candidate 0.8483.](figures/gru-interpolation.svg)
+
 The model tests in [`test_gru.py`](../../../../course/solutions/learner-tests/L3.3/python/tests/l3-3-gru/test_gru.py) start from this example (`gru_cell` with $W_{hh} = [0, 0, 1]^\top$, $b_{ih} = [0, \ln 3, 0]$, $b_{hh} = [0, 0, 1]$, and $h = 0.5$ must give $0.25 \tanh(0.75) + 0.375$). The case that tells the two reset placements apart is the cell against a numpy formula with random weights and $b_{hn} \ne 0$. The others check the `state_dict` keys, orthogonal blocks, a padded batch, a 2-layer GRU against stacked numpy cells from a nonzero $h_0$, dropout ignored by a 1-layer GRU, and bad arguments.
 
 ## Designing the interface

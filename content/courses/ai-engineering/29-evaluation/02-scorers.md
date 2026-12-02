@@ -30,6 +30,8 @@ $$\mathrm{DCG@3} = \frac{2^0 - 1}{\log_2 2} + \frac{2^2 - 1}{\log_2 3} + \frac{2
 
 The ideal grades are `[2, 1]`, so $\mathrm{IDCG} = 3/1 + 1/\log_2 3 = 3.6309$ and $\mathrm{nDCG@3} = 0.6590$. At $k = 2$ the grades are `[0, 2]` and $\mathrm{nDCG@2} = 1.8928 / 3.6309 = 0.5213$. Had the duplicate `a` been kept, `c` would sit at rank 4 and the second `a` would count again at rank 3. Keeping this example hand-computable is what makes rank bugs visible.
 
+![The retrieved list b, a, a, c deduplicated to b, a, c with grades 0, 2 and 1, gains 0, 1.8928 and 0.5 for a DCG@3 of 2.3928, against the ideal a, c with gains 3 and 0.6309 for 3.6309, so nDCG@3 is 0.6590.](figures/scorer-ndcg-ranking.svg)
+
 ## The scorer interface
 
 The constructors live in `go/agent/eval/scorers`: `Exact`, `Regex`, `Schema`, `TTFT`, `TTLT`, `ITL`, `ToolSuccess`, `ToolCalled`, `HitAtK`, `MRR`, `NDCG`, `CitationPrecision`, `CitationRecall`, and `StateScorer`, with `Diff` and `GradeState` exposed for direct use. Each returns an `eval.Scorer` whose name is the one eval specs use (`exact`, `ttft_ms`, `hit@5`, and so on), and `ByName` builds every scorer that needs no configuration from that name. Scorers read only what the subject recorded: the output, `Timing.TokenTimes`, and the annotations `tool_calls`, `retrieved`, `citations`, `state_before`, `state_after`, and `scorer_args`.

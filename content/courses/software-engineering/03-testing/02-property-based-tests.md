@@ -72,6 +72,8 @@ def test_roundtrip(x):
 
 Run it against the fault "ties merge the rightmost pair." In `encode("aaa")`, the bytes `97 97 97` have the pair `(97, 97)` with rank 3 at positions 0 and 1. The correct encoder merges position 0 and gives `[259, 97]`; the faulty one merges position 1 and gives `[97, 259]`. Both decode to `aaa`, so **the roundtrip passes**, and it does on every input.
 
+![Both merges of aaa decode back to aaa, so the roundtrip passes, but only the leftmost merge gives the model's ids 259, 97.](figures/roundtrip-blind-merge.svg)
+
 Now add a model:
 
 ```python

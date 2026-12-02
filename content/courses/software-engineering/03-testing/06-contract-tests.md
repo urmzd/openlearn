@@ -46,6 +46,8 @@ The kit's matching rules are: method and path exactly; each listed header equal 
 
 The mock is therefore **two-sided**: it replays the provider's answer and it **checks the consumer's request**. That second half is how a forwarded API key or a client-chosen priority fails a test.
 
+![The gateway's tests run against a mock built from the pact, which checks the request and replays the response, and the same pact is verified statically against the engine's published contract.](diagrams/pact-two-sided.svg)
+
 ## The request side: what the gateway must and must not send
 
 The gateway's client builds every upstream request in `NewRequest`, and its rules come from `openai-subset.v1.yaml` and from the gateway's job:

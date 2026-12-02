@@ -1,0 +1,22 @@
+# The lesson's one ELECTRA step on four tokens: the generator samples at the
+# masked positions, and the discriminator labels every token.
+# Render: uv run --group figures python scripts/figures/d2.py --fonts DIR electra-step.d2
+
+direction: down
+
+x: "x = (5, 6, 7, 8)"
+mask: "mlm_mask picks 1 and 3\nlabels (−100, 6, −100, 8)"
+gen: "generator samples\nat 1: u = 0.1 gives 6\nat 3: u = 0.3 gives 2" {class: soft}
+xhat: "x̂ = (5, 6, 7, 2)" {class: highlight}
+y: "labels y = (0, 0, 0, 1)\nat 1 the sample is the\noriginal: not replaced"
+disc: "discriminator:\nreplaced or original?\nevery token" {class: accent}
+loss: "logits all 0: ln 2 = 0.693147\nlogits (−2, −2, −2, 2): 0.126928"
+
+x -> mask
+mask -> gen
+gen -> xhat
+x -> y: "compare"
+xhat -> y: "compare"
+xhat -> disc
+disc -> loss
+y -> loss

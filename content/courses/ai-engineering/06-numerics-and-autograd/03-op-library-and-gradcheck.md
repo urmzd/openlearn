@@ -81,6 +81,8 @@ Start with softmax. Take $x = [0, \ln 2, \ln 3]$. Then $e^{x} = [1, 2, 3]$, the 
 
 The entries sum to zero. Raising every logit by the same amount leaves softmax unchanged, so no direction along $(1, 1, 1)$ can change the loss. You can check $\bar{x}_0$ by perturbation: $y_0 = e^{x_0}/(e^{x_0} + 5)$, whose derivative at $x_0 = 0$ is $5/36$.
 
+![The softmax VJP for x = (0, ln 2, ln 3) and upstream gradient (1, 0, 0): y = (1/6, 2/6, 3/6), the upstream gradient minus its inner product with y is (5/6, −1/6, −1/6), and the input gradient is (5/36, −2/36, −3/36), which sums to zero.](figures/softmax-vjp.svg)
+
 Next, a tie in max. $\max([1, 3, 3]) = 3$ is reached twice, and torch's `amax` gives each maximal entry half: $\bar{x} = [0, 0.5, 0.5]$ for $\bar{y} = 1$.
 
 Finally, variance. For $[1, 2, 3, 4]$, $\mu = 2.5$ and the squared deviations are $2.25 + 0.25 + 0.25 + 2.25 = 5$, so `var` is $5/4 = 1.25$ with correction 0 and $5/3$ with correction 1. The walkthrough below traces each of these through the code.

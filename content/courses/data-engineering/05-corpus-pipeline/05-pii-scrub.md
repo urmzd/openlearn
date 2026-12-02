@@ -76,6 +76,8 @@ Mail <EMAIL> or call <PHONE>; card <CARD>.
 
 **Counts and audit.** `meta["pii_redactions"] = 3`, `meta["pii"] = {"email": 1, "phone": 1, "card": 1, "ip": 0, "key": 0}`, and the audit line is `{"id": "web:7", "spans": [{"kind": "email", "start": 5, "end": 20}, {"kind": "phone", "start": 29, "end": 43}, {"kind": "card", "start": 50, "end": 69}]}`. Those are offsets into the original line, not into the redacted text, where the phone would start at 21.
 
+![The 70-code-point line with the email at 5 to 20, the phone at 29 to 43 and the card at 50 to 69, mapped onto the 42-code-point redacted line, where the placeholders start at 5, 21 and 35.](figures/pii-span-offsets.svg)
+
 ## Designing the interface
 
 ```python

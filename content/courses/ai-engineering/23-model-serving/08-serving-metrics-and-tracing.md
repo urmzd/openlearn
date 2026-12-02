@@ -77,6 +77,8 @@ x_seconds_sum{op="chat"} 2.45
 x_seconds_count{op="chat"} 4
 ```
 
+![The observations 0.05, 0.1, 0.3 and 2.0 s fall in the buckets up to 0.1, from 0.1 to 0.5, from 0.5 to 1, and above 1, giving per-bucket counts 2, 1, 0, 1 and cumulative wire counts 2, 3, 3, 4.](figures/metrics-histogram-buckets.svg)
+
 **TPOT.** TTFT 0.2 s, E2E 1.0 s, 5 tokens: TPOT $= 0.8/4 = 0.2$ s, counted in the `le="0.2"` bucket and not in `le="0.15"`.
 
 **A trace.** The W3C example `00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01` has trace id `4bf9...4736`, parent span `00f0...02b7`, and flags `01` (sampled). The engine's SERVER span gets trace id `4bf9...4736`, a fresh span id, and parent `00f0...02b7`; its `engine.queue` child gets the same trace id and the SERVER span id as parent.
@@ -363,6 +365,8 @@ pub fn request_spans(ids: &mut IdGen, incoming: Option<&TraceContext>, t: &Reque
 ```
 
 The three children tile the SERVER interval exactly, so in a trace viewer the queue wait, the prefill, and the decode add up to the request. In the hand-worked trace, `Span::start` with `Some(incoming)` copies trace id `4bf9...4736` and sets parent `00f0...02b7`; `server.context()` then gives the children the SERVER's fresh span id as their parent.
+
+![The engine's SERVER span sits inside the gateway's span 00f0...02b7, and its three children, engine.queue, engine.prefill and engine.decode, tile it from received to admitted to first token to end.](figures/metrics-span-tree.svg)
 
 The serve loop passes `error_type` into the spans only for a 5xx (`out.error_type.clone().filter(|_| out.status >= 500)`). A 429 is therefore recorded in the duration histogram with its `error_type` but is not an ERROR span: overload is a client-visible condition, not a server failure.
 

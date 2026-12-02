@@ -28,6 +28,8 @@ The best way to find the boxes is to follow one completion request from the CLI 
 
 Here is the trace. The client sends HTTPS to the gateway, a hop that appears in both the context and the container views. The gateway sends HTTP inference to the engine (container view). Inside the engine, the HTTP layer hands the request to the scheduler, which tokenizes, runs prefill and decode, and allocates KV blocks; all of that is component-only. The engine reads safetensors and tokenizer files from storage (container view). The gateway and the engine export OTLP to the collector (container view). Every hop names its protocol or file format, and nothing inside the engine appears above the component view.
 
+![One completion request: HTTPS from the client to the Go gateway, HTTP inference into the Rust engine's HTTP layer and scheduler, safetensors and tokenizer files from storage, and OTLP to the collector.](diagrams/tinyllm-request-trace.svg)
+
 ## The three files
 
 The deliverable is three D2 files under `docs/c4/`, each rendered to SVG next to it:

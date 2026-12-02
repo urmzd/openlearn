@@ -101,6 +101,8 @@ Suppose you build it with `--build-arg VERSION=0.2.0 --build-arg REVISION=4f1c..
 4. If the gateway later deadlocks with the process alive, three checks fail, each after its 3 s timeout, and the state is `unhealthy` about $3 \times 10 = 30$ s after the hang.
 5. Size: alpine's filesystem is about 7.8 MiB and the static gateway binary about 14 MiB, so `docker export` of a container is about 22 MiB. A budget of twice that, 43.8 MiB, leaves room for growth. A single-stage build on `golang:1.25-alpine` would export more than 300 MiB and fail the budget.
 
+![The gateway's health checks over time: the status turns healthy at the first check at 10 s, and after a hang just past 40 s the checks at 50, 60 and 70 s fail, so it is unhealthy about 30 s later.](figures/healthcheck-timeline.svg)
+
 The runtime stage ships one binary on a small base, and a size budget of about twice the minimal image is what catches a compiler or a build cache shipped by mistake. A correct image must satisfy exactly these lines and numbers.
 
 ## The files and what they must do

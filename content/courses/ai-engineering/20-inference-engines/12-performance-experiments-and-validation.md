@@ -44,6 +44,8 @@ Warm up the intended shapes, then use repeated measurement windows. Interleave b
 
 In an illustrative 60-second window, 600 requests arrive, 540 succeed, and 480 of those meet both latency SLOs. Offered rate is 10 requests/s, successful throughput 9/s, and SLO goodput 8/s. If the fleet costs USD 12/hour, cost per SLO-compliant request in that window is $(12/60)/480\approx0.000417$ USD. This deliberately simple calculation excludes other service costs, and its denominator is explicitly compliant requests.
 
+![In one 60-second window, 600 requests arrive at 10 req/s offered, 540 succeed for 9 req/s of throughput, and 480 meet both SLOs for 8 req/s of goodput.](figures/goodput-request-funnel.svg)
+
 Use **open-loop** arrivals to see overload: the generator submits according to a schedule rather than waiting for each response before sending the next. A closed-loop test is useful for a fixed-user scenario but self-throttles as latency rises. A slow load generator can also hide overload; record its scheduling delay and host utilization.
 
 ## Run the dependency-free companion

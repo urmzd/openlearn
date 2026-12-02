@@ -83,6 +83,8 @@ Use the example of `formats/kv-block.md`: $B = 2$, $L = H = 1$, $D = 2$, one seq
 
 **States through a fork.** Take a pool of 3 blocks. Alloc 2 for the sequence (free 1, used 2), register block 0 under $h_0$, and fork (both blocks at ref 2). The child writes position 3 into block 1: `tl_kv_cow` copies it (free 0, used 3). The parent finishes: block 0 drops to ref 1, and block 1 (its own now) to 0 and, unregistered, back to free. The child finishes: block 0 reaches ref 0 and, registered, becomes cached (free 2, used 0, cached 1). A new prompt starting with 1 2 looks up $h_0$ and gets block 0 back without recomputing it.
 
+![A pool of 3 blocks through a fork: copy on write gives the child block 2, the parent frees block 1, block 0 becomes cached under h0 when the child finishes, and a new prompt starting 1 2 gets it back by lookup.](figures/kv-pool-block-states.svg)
+
 ## Designing the API
 
 ```c

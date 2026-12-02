@@ -21,6 +21,8 @@ Supervised fine-tuning learns from target outputs. Its variants differ in which 
 | Synthetic-demonstration SFT | Use teacher-generated text as targets | Human demonstrations are scarce | Independent correctness, diversity, provenance, teacher mistakes |
 | Rejection-sampling SFT | Generate candidates and retain those passing a criterion | A checker can identify useful demonstrations | Sampling cost, selection bias, and rejected/retained counts |
 
+![Which spans of a two-turn chat are targets: assistant-only SFT scores both assistant turns, final-turn-only scores the last one, and all-token training scores every span, including system and user text.](figures/sft-mask-recipes.svg)
+
 Instruction tuning is SFT on instruction/response demonstrations; it is not a separate optimizer. Domain-adaptive continued pretraining usually retains a language-modeling objective on domain documents, while domain SFT uses task targets. A recipe can combine them, but the data and objective should remain identifiable.
 
 [Dynamic fine-tuning](https://arxiv.org/abs/2508.05629) proposes probability-dependent rescaling of token updates. The versioned TRL SFT reference exposes it through `loss_type="dft"`. This changes the learning objective/gradient convention; it is not an execution flag that promises equivalent SFT behavior or universally better generalization.

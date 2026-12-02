@@ -28,6 +28,8 @@ For the interval, notice that a resample of three deltas contains $K$ copies of 
 
 For the p-value, flipping signs of `[1, 0, 0]` can only change the 1 into $-1$; the zeros stay zero. Every permutation has $|\bar d| = 1/3 \ge 1/3$, so every one is "at least as extreme", and $p = (B + 1)/(B + 1) = 1$. One improved case out of three is no evidence at all.
 
+![The three paired cases with deltas 1, 0 and 0, and the two sign arrangements of the mean, 1/3 and minus 1/3, each with probability 1/2 and both at least as extreme as the observed 1/3.](figures/ab-paired-sign-flips.svg)
+
 ## Designing the API
 
 The package exposes one function and its options:

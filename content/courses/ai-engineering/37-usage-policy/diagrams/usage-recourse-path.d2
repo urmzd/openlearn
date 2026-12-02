@@ -1,0 +1,21 @@
+# Recourse under the usage policy: a denied user asks for review by request
+# id, the operator reviews a report that holds no prompt text, and a
+# substantiated error feeds the next rule review.
+# Render: uv run --group figures python scripts/figures/d2.py --fonts DIR usage-recourse-path.d2
+
+direction: down
+
+rules: "Policy rules,\nfirst match decides" { class: plain }
+deny: "451 usage_policy\nrule id + reason" { class: highlight }
+audit: "Audit report\nno prompt text,\nPII redacted" { class: plain }
+user: "User asks for review\nwith the request id" { class: accent }
+review: "Operator review\nrequest, tenant, model,\nrevision, decision, time" { class: soft }
+cadence: "Rule review: each release,\nat least quarterly" { class: plain }
+
+rules -> deny: "deny"
+rules -> audit: "every decision"
+deny -> user
+user -> review
+audit -> review: "look up by\nrequest id"
+review -> cadence: "substantiated false\npositive or negative"
+cadence -> rules: "new policy revision" { style.stroke-dash: 4 }

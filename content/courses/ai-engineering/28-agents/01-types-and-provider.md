@@ -105,6 +105,8 @@ That is four deltas. `Collect` gives `Message{Role: assistant, Content: "Hello"}
 
 Tool calls are where the bookkeeping gets interesting. In the recorded stream `tool_interleaved`, the decoder keeps a map from index to call. Call 0 opens (`get_weather`), call 1 opens (`get_time`, first fragment `{"tz"`), and then the fragments `{"city":` (for 0), `:"UTC"}` (for 1), and `"Paris"}` (for 0) arrive interleaved. At `finish_reason` the decoder closes 0 with `{"city":"Paris"}`, then 1 with `{"tz":"UTC"}`. Tool-call arguments arrive as **fragments keyed by index**, possibly interleaved between calls, so they must be assembled per index and closed in index order.
 
+![The six deltas of the tool_interleaved stream in arrival order, in one lane per index: fragments of call 0 and call 1 interleave, and at the end call 0 closes with {"city":"Paris"} and call 1 with {"tz":"UTC"}.](figures/fragment-assembly-by-index.svg)
+
 ## Designing the API
 
 The hand trace fixes what the types must express. Here is the whole surface of both packages:

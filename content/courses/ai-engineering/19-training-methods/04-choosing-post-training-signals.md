@@ -9,6 +9,8 @@ This part of [Choosing Training and Adaptation Methods](README.md) develops the 
 
 Post-training adapts a base model to particular response, preference, reward, or deployment goals. Base-model capability, data coverage, retrieval, and serving behavior remain relevant. The three main tools need three different kinds of data: SFT teaches format from demonstrations, preference optimization such as DPO teaches taste from comparisons, and RL with verifiable rewards such as GRPO teaches skills that a grader can check. The key papers are [InstructGPT](https://arxiv.org/abs/2203.02155), [DPO](https://arxiv.org/abs/2305.18290), [DeepSeekMath](https://arxiv.org/abs/2402.03300), [DeepSeek-R1](https://arxiv.org/abs/2501.12948), and [Tulu 3](https://arxiv.org/abs/2411.15124).
 
+![Four kinds of data and the tool each feeds: demonstrations train SFT for format, chosen and rejected pairs train DPO for taste, a grader trains GRPO with verifiable rewards for checkable skills, and a teacher's outputs or logits distill a student.](diagrams/signal-to-method.svg)
+
 ### Supervised fine-tuning
 
 SFT is next-token training on demonstrations, with one important change: **loss masking**. You train only on the response tokens $R$, labeling prompt and system positions `-100` (the `ignore_index`), so the loss is

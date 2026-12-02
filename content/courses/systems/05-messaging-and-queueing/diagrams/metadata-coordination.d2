@@ -1,0 +1,39 @@
+# Who owns the cluster metadata: an external ZooKeeper ensemble, a KRaft
+# controller quorum inside Kafka, or a Raft group in every Redpanda partition.
+
+direction: down
+grid-columns: 1
+grid-gap: 28
+*.style.font-size: 22
+*.*.style.font-size: 22
+(*.** -> *.**)[*].style.font-size: 20
+
+zk: "ZooKeeper: a second system" {
+  class: boundary
+  label.near: bottom-center
+  ensemble: "ZooKeeper ensemble\nZAB: a quorum\ncommits" { class: soft }
+  controller: "Kafka\ncontroller"
+  brokers: "Brokers"
+  ensemble -> controller: "watches"
+  controller -> brokers: "propagates"
+}
+
+kraft: "KRaft: metadata is a log" {
+  class: boundary
+  label.near: bottom-center
+  quorum: "Controller quorum\nRaft leader =\nactive controller" { class: soft }
+  log: "__cluster_metadata" { shape: cylinder }
+  brokers: "Brokers"
+  quorum -> log: "appends"
+  log -> brokers: "tailed (pull)"
+}
+
+rp: "Redpanda: no coordinator" {
+  class: boundary
+  label.near: bottom-center
+  grid-columns: 3
+  grid-gap: 20
+  p0: "partition 0\nRaft group" { class: soft }
+  p1: "partition 1\nRaft group" { class: soft }
+  p2: "partition 2\nRaft group" { class: soft }
+}

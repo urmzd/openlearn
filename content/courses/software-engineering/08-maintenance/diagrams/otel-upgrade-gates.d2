@@ -1,0 +1,31 @@
+# Dependency upgrades: the OpenTelemetry family from 1.43.x to 1.44.0 passes
+# each piece of evidence in turn; a failure after merge redeploys the prior digest.
+# Render: uv run --group figures python scripts/figures/d2.py --fonts DIR otel-upgrade-gates.d2
+
+vars: {
+  d2-config: {
+    layout-engine: elk
+  }
+}
+
+direction: down
+
+change: "otel + SDK + exporters\n1.43.x to 1.44.0, one family" { class: accent }
+
+evidence: "Evidence before merge" {
+  class: boundary
+  graph: "Resolved graph\ngo list -m all, go.mod and go.sum diff"
+  tests: "API compatibility\ngo test ./..., contract tests"
+  vulns: "Security\ngovulncheck ./... clean"
+  perf: "Performance\n5 paired runs of 2,000 requests\np95 regression under 5%"
+  graph -> tests -> vulns -> perf
+}
+
+canary: "One canary replica\nexport failures, p95 for 15 minutes" { class: soft }
+widen: "Widen the rollout" { class: soft }
+rollback: "Redeploy the prior image digest\nwith its go.mod and go.sum" { class: highlight }
+
+change -> evidence.graph
+evidence.perf -> canary: "merge"
+canary -> widen: "healthy"
+canary -> rollback: "export errors rise\nor p95 over the bound"

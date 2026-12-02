@@ -295,6 +295,8 @@ The report's three points are $(123{,}712,\ 0.50393)$, $(353{,}952,\ 0.504022)$,
 
 The Llama row is the report's `val_bpb`. At the smoke tier the LSTM edges it out, inside overlapping CIs, which is allowed: only the full and short tiers must beat every baseline. The seq2seq, classification, and word-similarity rows are `"skipped"` with a reason, which is how a report says "not measured here" without leaving a hole.
 
+![Held-out bits per byte on ts-val with 95% CIs: KN-4 0.646, NPLM 0.602, LSTM 0.496, GPT 0.943 and c1-llama 0.500, where the LSTM and the Llama intervals overlap.](figures/tinystories-zoo-bpb.svg)
+
 ### The samples
 
 The 20 samples in [`samples.jsonl`](../../../../course/solutions/docs/capstone/c1/samples.jsonl) (prompt "Once upon a time", temperature 0.8, 64 tokens, seeds 0 to 19) are scored with the word-level scorers of [model evals as tests](../../software-engineering/03-testing/08-model-evals-as-tests.md) by `quality` in [`cli_c1_eval.py`](../../../../course/solutions/entry/python/tinyllm/cli_c1_eval.py). The reference samples have at least 34 words each, no repeated 8-gram in any sample, and at least 60% distinct words (70% on average), well inside the thresholds listed earlier.

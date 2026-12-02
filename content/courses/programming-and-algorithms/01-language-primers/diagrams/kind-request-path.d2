@@ -1,0 +1,20 @@
+# One request through kind: curl on the laptop reaches httpd in one ready Pod
+# through Docker's port mapping, the NodePort, and the Service.
+# Render: uv run --group figures python scripts/figures/d2.py --fonts DIR kind-request-path.d2
+direction: down
+
+laptop: "your laptop" {
+  class: boundary
+  curl: "curl http://127.0.0.1:31008/" { class: accent }
+}
+
+node: "kind node container" {
+  class: boundary
+  nodeport: "2. NodePort 31008\nService page-page"
+  pod: "Pod 10.244.0.7:8080\n4. httpd answers" { class: soft }
+  others: "other ready Pods" { class: muted }
+}
+
+laptop.curl -> node.nodeport: "1. Docker port mapping\n(extraPortMappings)"
+node.nodeport -> node.pod: "3. one ready endpoint"
+node.nodeport -> node.others { style.stroke-dash: 3 }

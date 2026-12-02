@@ -21,6 +21,8 @@ The strategies, from worst to best for production:
 
 Work the scale-out storm for the shared volume. Five replicas start at once; the NFS server sustains 1.5 GB/s in aggregate; each must read 70 GB. The total is 350 GB, so the last replica is ready after $350 / 1.5 \approx 233$ s, plus a minute of engine initialization, compared with about 10 s from local NVMe. If the autoscaler fires because the queue is already growing, that difference is four minutes of SLO breach.
 
+![Time until the fifth 70 GB replica has its weights: about 10 s from node-local NVMe, 30 to 90 s from object-store streaming, and 233 s from a shared NFS volume that serves 350 GB at 1.5 GB/s.](figures/weight-staging-scale-out-storm.svg)
+
 Whichever strategy you pick, four rules hold:
 
 1. **Pin the revision.** Download a 40-character commit sha, not `main`. A replica that starts tomorrow must load the bytes you load-tested today.

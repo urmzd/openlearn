@@ -72,6 +72,8 @@ The solution's values are: claim `2Gi`, `walMaxBytes: 1073741824`, worker thresh
 
 **A burst.** `CorpusBuild` enqueues 17 shard tasks on queue `data`. Prometheus scrapes $d = 17$; KEDA computes $\lceil 17/4 \rceil = 5$, within $[1, 6]$, so the worker Deployment goes from 1 to 5 replicas. As the queue drains to $d = 3$, $\lceil 3/4 \rceil = 1$; after the 120 s cooldown KEDA scales back to 1, and each removed Pod gets SIGTERM, drains, and exits within 75 s.
 
+![Worker replicas against pending tasks with a threshold of 4: one more worker for every 4 tasks, between 1 and 6, so the burst of 17 tasks gives 5 workers and 3 tasks give 1.](figures/keda-replicas.svg)
+
 **A rollout.** Run `helm upgrade` of the worker during a training activity. The old Pod gets SIGTERM at $t = 0$ and stops polling; the runner SIGTERMs the Python child, which checkpoints at its next step (say $t = 8$ s) and exits 130. The activity is reported retryable (`WorkerShutdown`), the Pod exits at $t \approx 9$ s, far inside 75 s, and the new Pod resumes from the checkpoint.
 
 These three numbers are what a correct pair of charts must get right; the burst itself is what the durable platform does on kind.

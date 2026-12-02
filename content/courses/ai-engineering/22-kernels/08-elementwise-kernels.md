@@ -68,6 +68,8 @@ For RMSNorm, take $x = [3, 4]$, $w = [1, 0.5]$, $\varepsilon = 0$. Then $\overli
 
 For RoPE in the half layout, take $x = [1, 2, 3, 4]$, $D = r = 4$, $\omega = [1, 0.01]$, position 1, and $\mu = 1$. The pairs are $(x_0, x_2) = (1, 3)$ at $\theta = 1$ and $(x_1, x_3) = (2, 4)$ at $\theta = 0.01$:
 
+![The two RoPE layouts on x = [1, 2, 3, 4]: the half layout pairs x0 with x2 and x1 with x3, the interleaved layout pairs x0 with x1 and x2 with x3, and pair 0 turns by θ = 1 while pair 1 turns by θ = 0.01.](figures/rope-pair-layouts.svg)
+
 | Pair | $\cos\theta$ | $\sin\theta$ | $a' = a\cos - b\sin$ | $b' = a\sin + b\cos$ |
 |---|---|---|---|---|
 | $(1, 3)$, $\theta = 1$ | 0.5403023 | 0.8414710 | $0.5403023 - 2.5244130 = -1.9841107$ | $0.8414710 + 1.6209069 = 2.4623779$ |

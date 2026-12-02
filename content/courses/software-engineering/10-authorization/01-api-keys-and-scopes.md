@@ -84,6 +84,8 @@ Authorization: Bearer tl_demo2key7abc_S3cretS3cretS3cretS3cretS3cret01
 
 The same key on `/v1/embeddings` is a 403 (no `embed` scope), and with `"model": "tinystories-10m"` it is also a 403 (not on the allowlist).
 
+![The 48-character hand key splits into tl_, the 12-character id demo2key7abc for the map lookup, an underscore, and the 32-character secret whose HMAC under pepper-demo equals the stored digest.](figures/api-key-anatomy.svg)
+
 ## Designing the package
 
 The API separates the pure pieces (parsing, digesting, authorizing) from the stateful store and the HTTP glue:

@@ -58,6 +58,8 @@ Escalation and recovery is five steps:
 
 Step 1 records the revision first because it is what the [migration plan's](05-migration-plan.md) rollback needs. Step 2 makes fallback the first action, not diagnosis. Step 4 keeps the incident from creating a second data problem.
 
+![An availability alert runs through the five steps: record the revision, route to the fallback, assign the four leads, preserve approved logs but not raw prompts, and resume only on verified recovery.](diagrams/northstar-escalation.svg)
+
 The readiness rehearsal comes last. Operations must show they can find the dashboards, identify the serving revision, execute the fallback, page the right owner, and verify recovery, and the rehearsal's date, participants, elapsed time, gaps, and owners are recorded. Then the completion condition:
 
 > The handoff is incomplete while any critical step depends on undocumented knowledge or a private credential held by the project team.

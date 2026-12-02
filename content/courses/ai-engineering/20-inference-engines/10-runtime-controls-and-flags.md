@@ -37,6 +37,8 @@ Reducing output length is often an effective system optimization, but comparing 
 
 An engine's “batch size” may mean sequences, tokens in an iteration, or static tensor slots. These are not interchangeable. At 32 active sequences, a step may contain 32 decode tokens, thousands of prefill tokens, or a mixture. Ask which resource the control actually bounds.
 
+![With the same 32 active sequences, one step holds 32 decode tokens, another holds 31 decode tokens and a 2,017-token prompt chunk, and a third holds 2,048 prompt tokens, against an example budget of 2,048.](figures/step-token-budget-mix.svg)
+
 ## Execution, representation, and placement
 
 | Generic control | Mechanism | Tradeoff to validate |

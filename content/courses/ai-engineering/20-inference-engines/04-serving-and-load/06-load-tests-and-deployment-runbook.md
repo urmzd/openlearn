@@ -39,6 +39,8 @@ $ python code/loadgen.py --mock --sweep 2,8,32 --num-requests 120 --output-len 4
 
 Throughput keeps rising from rate 8 to rate 32 while goodput stays flat and TTFT p99 crosses the 300 ms SLO: the knee is between them. That table, plotted, is the deliverable. Try it yourself with `--mock --sweep` and watch TTFT p99 explode once offered load passes capacity, then repeat against a real `vllm serve` on one GPU.
 
+![TTFT p99 and TPOT p99 of the three-rate mock sweep against achieved output tokens per second: rate 8 is the operating point, and rate 32 crosses both SLO lines.](figures/loadtest-mock-sweep-curve.svg)
+
 ### Presenting results
 
 The presentation is part of the job. Show one chart: achieved output tokens per second (or requests per second) on the x-axis, TTFT p99 and TPOT p99 on the y-axis, one point per offered rate, with the SLO lines drawn and the operating point marked. State the setup: model, precision, GPU type and count, engine and version, flags, input and output length distributions, arrival process, prefix-cache state, and warmup. Then give the **cost per 1M output tokens** at the operating point:

@@ -25,6 +25,8 @@ With several learning agents, each one's environment includes the others. In **c
 
 The chapter's last application brings RL to language models. **Reward modeling** trains a model from human preference comparisons ("A is better than B"). The **RLHF pipeline** then runs supervised fine-tuning, trains the reward model, and optimizes the policy against it with PPO. **DPO** (Direct Preference Optimization) reparameterizes the reward in terms of the policy itself, so no separate reward model is needed. **Constitutional AI** has the model critique its own outputs using written principles and then fine-tunes on the revised outputs. And the open problem of **scaling supervision** asks how to provide a training signal once models surpass human ability.
 
+![The RLHF pipeline: supervised fine-tuning on demonstrations gives the starting policy, human comparisons train a reward model, and PPO optimizes the policy against it; DPO optimizes the same policy on the comparisons directly, with no reward model.](diagrams/rlhf-and-dpo.svg)
+
 The key papers are InstructGPT (Ouyang et al., 2022), Constitutional AI (Bai et al., 2022), and DPO (Rafailov et al., 2023).
 
 ## Comparing the algorithms

@@ -1,0 +1,32 @@
+# Two request paths through the serving layers: self-hosted on Ray and vLLM,
+# and hosted through a gateway. The control plane manages clusters only.
+# Render: uv run --group figures python scripts/figures/d2.py --fonts DIR platform-request-paths.d2
+
+direction: down
+
+self: "Self-hosted" {
+  class: boundary
+  direction: down
+
+  app: "Application" { class: accent }
+  control: "Anyscale\ncontrol plane" { class: muted }
+  serve: "Ray Serve\nendpoint"
+  replica: "Model replica"
+  engine: "vLLM: batching,\nKV cache" { class: soft }
+  gpu: "GPU" { class: soft }
+
+  app -> serve -> replica -> engine -> gpu
+  control -> serve: "manages the\ncluster only" { style.stroke-dash: 4 }
+}
+
+hosted: "Hosted API" {
+  class: boundary
+  direction: down
+
+  app: "Application" { class: accent }
+  gateway: "OpenRouter" { class: highlight }
+  provider: "Provider\nendpoint"
+  engine: "Provider's\nown engine" { class: muted }
+
+  app -> gateway -> provider -> engine
+}

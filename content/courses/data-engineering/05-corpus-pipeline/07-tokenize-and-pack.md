@@ -68,6 +68,8 @@ offset 16    00 ... 00       1008 zero bytes, up to offset 1024
 offset 1024  48 00 69 00 6f 00 6b 00     72 105 111 107 as uint16
 ```
 
+![The layout of train-00000.bin: the header int32 values 20240520, 1, 4 and 256 at offsets 0 to 12, 252 zero int32 up to offset 1024, then the ids 72, 105, 111 and 107 as uint16 up to offset 1032.](figures/llmc-bin-layout.svg)
+
 **val-00000.bin.** It holds $n = 2$: `c3 00 a9 00`. For val, $\beta$ is 2 bytes over 2 tokens, $= 1.0$.
 
 With GPT-2 instead and separator 50256, "Hello world" and "Hi" become `[50256, 15496, 995, 50256, 17250]`: each document preceded by `<|endoftext|>`.

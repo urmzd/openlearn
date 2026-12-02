@@ -48,6 +48,8 @@ where $A$ is accumulation steps and $D$ is the number of independent data-parall
 
 Variable-length examples require token accounting. Suppose two micro-batches contain 2 and 6 valid target tokens, with mean losses 1 and 3. The global token mean is $(2\times1+6\times3)/8=2.5$, whereas averaging the two means gives 2. Each micro-batch should contribute its loss sum divided by the global valid-token count, with the distributed reducer's averaging convention accounted for. Equal accumulation counts alone do not guarantee the same objective.
 
+![Eight valid tokens with losses 1, 1 and six of 3: the global token mean is 20 / 8 = 2.5, while averaging the two micro-batch means gives 2.](figures/token-mean-accounting.svg)
+
 Changing batch size can change gradient noise and the number of optimizer steps per token. Reusing the same learning rate and reporting only epochs can hide a large change in training. Compare tokens seen, updates, effective batch, schedule, and evaluation. Even mathematically equivalent accumulation can differ numerically because reduction order, dropout, and kernels differ. Inference [batch invariance](../20-inference-engines/13-batch-invariance-and-reproducibility.md) is a separate contract.
 
 ## From learning to a service

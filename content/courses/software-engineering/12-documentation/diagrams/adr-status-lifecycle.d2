@@ -1,0 +1,22 @@
+# Architecture decision records: the status lifecycle. Only the status line of
+# an accepted record changes; a new, larger-numbered ADR replaces a decision.
+# Render: uv run --group figures python scripts/figures/d2.py --fonts DIR adr-status-lifecycle.d2
+
+vars: {
+  d2-config: {
+    layout-engine: elk
+  }
+}
+
+direction: down
+
+proposed: "Proposed\nunder review in a pull request"
+accepted: "Accepted (YYYY-MM-DD)\nthe text never changes again" { class: accent }
+deprecated: "Deprecated (date)\nthe thing it\ngoverns is removed" { class: muted }
+superseded: "Superseded by\nADR-NNNN (date)\nonly the status\nline changes" { class: soft }
+newer: "ADR-NNNN\nnew forces,\na larger number" { class: highlight }
+
+proposed -> accepted: "merged"
+accepted -> deprecated
+accepted -> superseded
+newer -> superseded: "points the old\nrecord forward" { style.stroke-dash: 4 }

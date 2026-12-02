@@ -82,6 +82,8 @@ Now the heap sort. Swap root and position 2, giving $[(3,3), (3,1) \mid (2,2)]$;
 
 The result is `idx = {1, 3, 2}`, `val = {3, 3, 2}`. The two 3s tie, and the lower index comes first. The spec's own trace keeps ids 1, 3, 2 in that order.
 
+![The three output slots during the scan of x = [1, 3, 2, 3, -1] with k = 3, then the heap sort that leaves idx = {1, 3, 2} best first.](figures/topk-heap-trace.svg)
+
 ## The interface
 
 ```c

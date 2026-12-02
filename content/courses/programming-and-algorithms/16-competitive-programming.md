@@ -16,6 +16,8 @@ You should be comfortable with the material in [Programming and Algorithms](READ
 
 Work through the CSES Problem Set in order; it is deliberately sequenced. Read the handbook chapter for a topic before attempting problems in that category. Time yourself, starting at 30 minutes per problem and working down to 15 as you improve. And upsolve every problem you cannot solve: read the editorial, implement the solution, then solve it again from scratch a week later. Practice continues well after the last topic.
 
+![The practice loop: read the handbook chapter, attempt each CSES problem against the clock, and upsolve every miss before moving on.](diagrams/upsolve-loop.svg)
+
 ## Number theory
 
 Handbook chapters 21 and 22 cover the number theory that contest problems lean on. Modular arithmetic comes first: operations under a modulus, and the modular inverse via Fermat's little theorem, $a^{p-2} \bmod p$. The sieve of Eratosthenes generates primes in $O(n \log \log n)$, and a linear sieve computes multiplicative functions. The extended Euclidean algorithm solves $ax + by = \gcd(a, b)$, which is Bezout's identity. The Chinese remainder theorem solves systems of modular equations, and Euler's totient counts coprime integers, with RSA as its best-known application.

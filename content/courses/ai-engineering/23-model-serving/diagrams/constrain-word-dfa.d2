@@ -1,0 +1,35 @@
+# The canonical DFA of (cat|car|dog)s?: seven states numbered breadth-first,
+# bytes in order. Minimization merges the three word-final states into 5.
+# Accepting states (5 and 6) take the accent role. A grid keeps the diagram
+# about 2:1, so it stays readable at phone width.
+# Render: uv run --group figures python scripts/figures/d2.py --fonts DIR constrain-word-dfa.d2
+
+grid-columns: 4
+grid-gap: 70
+
+classes: {
+  state: {
+    shape: circle
+    width: 56
+    height: 56
+  }
+}
+
+# The grid fills column by column: 0 above an empty cell, then 1 and 2,
+# 3 and 4, 5 and 6.
+s0: "0" { class: [state; soft] }
+gap: "" { class: state; style.opacity: 0 }
+s1: "1" { class: state }
+s2: "2" { class: state }
+s3: "3" { class: state }
+s4: "4" { class: state }
+s5: "5" { class: [state; accent] }
+s6: "6" { class: [state; accent] }
+
+s0 -> s1: "c"
+s0 -> s2: "d"
+s1 -> s3: "a"
+s2 -> s4: "o"
+s3 -> s5: "r, t"
+s4 -> s5: "g"
+s5 -> s6: "s"

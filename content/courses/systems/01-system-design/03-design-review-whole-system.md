@@ -32,6 +32,8 @@ The first trace follows a customer request from a cited agent answer through gat
 3. The agent's `search_docs` tool retrieves chunks (BM25 and vector, fused) and numbers each chunk it shows the model in a citation ledger that keeps a chunk's number for the whole run ([`cite.go`](../../../../course/solutions/go/agent/rag/assemble/cite.go)); the answer's citations are parsed back against that ledger.
 4. Every hop emits spans and metrics under the telemetry contracts ([`otel/`](../../../../course/contracts/otel/)), so one trace runs from the agent through the gateway to the engine.
 
+![A cited agent answer: the gateway authenticates, rate-limits and applies policy, writes an audit event on a deny, routes to the engine and meters usage, while search_docs numbers chunks in a citation ledger and every hop joins one trace.](diagrams/cited-answer-path.svg)
+
 ### A model update
 
 The model update is a durable workflow, [`model_release.go`](../../../../course/solutions/go/workflows/model_release.go), whose every decision comes from its input and recorded results. The following table lists its steps in order, with what happens at each and what stops the release.

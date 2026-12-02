@@ -28,6 +28,8 @@ One TrainRun is one trace. The context passes from process to process, and each 
 
 `{ctl} train` starts the trace, the durable server stores the context in the workflow's first event, every activity task carries it, the worker hands it to Python as `TRACEPARENT`, and `train.step` spans hang under it every 50th step.
 
+![The context passes from the CLI span to the durable server, which hands it to the workflow task and to activity train; the worker passes it to the Python child as TRACEPARENT, and the child's spans go to the collector on port 4318.](diagrams/trainrun-trace-chain.svg)
+
 Two links break most often. The first is the worker not handing the activity's context to the child, so Python starts a new root trace. The second is the child exporting to the wrong port, so its spans vanish; `telemetry.py` swallows export errors by design, so nothing says so.
 
 ## The control-plane dashboard
@@ -64,6 +66,8 @@ Start with the schedule-to-start p95. Over the last 5 minutes queue `data` saw 1
 The 95th task falls in the bucket $(1, 5]$: 88 tasks are below 1 s and 97 below 5 s. Prometheus interpolates linearly inside the bucket:
 
 $$1 + (5 - 1) \times \frac{95 - 88}{97 - 88} = 1 + 4 \times \frac{7}{9} \approx 4.11 \text{ s}$$
+
+![Cumulative task counts at each bound, joined by straight lines: the 95th task falls in the bucket from 1 s (88 tasks) to 5 s (97 tasks), and the line crosses 95 at 4.11 s.](figures/schedule-to-start-p95.svg)
 
 Without `le` in the `by` clause the buckets are summed together and `histogram_quantile` returns NaN.
 

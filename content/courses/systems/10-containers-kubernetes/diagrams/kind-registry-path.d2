@@ -1,0 +1,32 @@
+# One image push and one request through the kind cluster of the lesson:
+# the push goes to the registry on 127.0.0.1:5001, the node's containerd
+# pulls through hosts.toml from kind-registry:5000, and curl reaches the Pod
+# through the extraPortMapping 127.0.0.1:30080 -> 30080.
+
+direction: down
+*.style.font-size: 22
+*.*.style.font-size: 22
+(** -> **)[*].style.font-size: 20
+
+host: "Your machine" {
+  class: boundary
+  push: "docker push\nlocalhost:5001/\nforge-gateway:0.2.0"
+  curl: "curl\n127.0.0.1:30080"
+}
+
+registry: "kind-registry\nport 5000" { shape: cylinder }
+
+node: "Node forge-control-plane" {
+  class: boundary
+  label.near: bottom-center
+  kubelet: "kubelet asks\nfor localhost\n:5001/..."
+  containerd: "containerd\nreads\nhosts.toml" { class: accent }
+  svc: "NodePort\n30080"
+  pod: "gateway\nPod"
+  kubelet -> containerd: "2. pull"
+  svc -> pod
+}
+
+host.push -> registry: "1. 127.0.0.1\n:5001"
+node.containerd -> registry: "3, 4. kind-\nregistry:5000"
+host.curl -> node.svc: "5. port\nmapping"

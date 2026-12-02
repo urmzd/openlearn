@@ -29,6 +29,8 @@ $$p(\text{unsafe}) = \frac{e^{2}}{e^{0} + e^{2}} \approx 0.881.$$
 
 At a threshold of 0.9 the classifier does not fire ($0.881 < 0.9$), so the decision is allow (assuming no later rule matches); at a threshold of 0.85 it fires, and the decision is deny. Note what would happen if the raw logit were compared instead: a threshold of 0.9 on the logit 2 would fire, while the probability does not.
 
+![The probability of unsafe against the unsafe logit with the safe logit at 0: at logit 2 the probability is 0.881, above the 0.85 threshold and below the 0.9 threshold.](figures/policy-softmax-threshold.svg)
+
 Two boundary inputs are worth working too. A zero embedding produces the softmax of the bias vector, not NaN. And the large-vector fixture checks that normalization and dot products remain finite when the components are huge.
 
 ## The interface

@@ -54,6 +54,8 @@ Take $B = 2$. Request A ran prompt `1 2 3 4 5`: blocks 10 (tokens 1 2) and 11 (t
 
 After the three lookups: query tokens $6 + 4 + 3 = 13$, hit tokens $4 + 2 + 0 = 6$, hit rate $6/13$.
 
+![With B = 2, request A caches blocks 10 and 11 for tokens 1 to 4; B matches 4 tokens, C matches only 2 because u = 2, the prompt 7 7 7 misses, and the hit rate is 6 / 13.](figures/radix-block-matches.svg)
+
 ## Designing the API
 
 ```rust

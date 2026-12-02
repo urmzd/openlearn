@@ -157,6 +157,8 @@ Finally, twelve URLs with `limit = 3`, each answer taking 0.05 s:
 
 The run takes about 4 rounds of 0.05 s, 0.2 s, against 0.6 s one at a time, and the server never sees more than 3 requests at once. A server that counts requests in flight sees exactly that maximum.
 
+![Twelve tasks with limit 3: each round of 0.05 s runs three tasks while the rest wait in async with sem, so the run ends at 0.2 s.](figures/semaphore-bounded-run.svg)
+
 ## Designing the API
 
 `primers/lang.08/downloader.py` has these signatures:

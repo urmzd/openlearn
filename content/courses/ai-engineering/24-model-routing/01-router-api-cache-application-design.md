@@ -111,6 +111,8 @@ Staying costs $(100{,}000\times0.50 + 2{,}000\times5 + 1{,}000\times15)/10^6 = 0
 
 For ten such turns, assume the prefix stays reusable and warm after the first small-model call, and ignore transcript growth. Staying costs $10\times0.075 = 0.750$ dollars. Switching costs $0.105 + 9\times0.015 = 0.240$ dollars, where each later small-model turn costs $(100{,}000\times0.10 + 2{,}000\times1 + 1{,}000\times3)/10^6$. Under these assumptions the switch pays back on the second turn. Real histories grow, cache entries expire, and outputs vary, so replay actual task traces rather than extrapolating a one-turn comparison.
 
+![Total cost over ten turns: staying on the strong endpoint grows by 0.075 dollars a turn to 0.750, while switching to the small endpoint starts at 0.105 and grows by 0.015 a turn to 0.240, passing below staying at turn 2.](figures/router-switch-payback.svg)
+
 In production, add disjoint input categories for uncached, cache-read, and cache-write tokens, each with its applicable rate, plus output, storage, routing, verification, and tool costs. Provider usage fields differ in whether they include or exclude cached tokens; normalize those counts before billing. Sum every attempt, including rejected cascade answers and canceled calls that were still billed. Compare cost per successful task at an agreed quality and latency target, not only mean cost per request.
 
 ## Put each decision where its information lives

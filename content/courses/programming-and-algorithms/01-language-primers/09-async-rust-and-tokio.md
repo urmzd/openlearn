@@ -97,6 +97,8 @@ The body is exactly `data: {"i":0}\n\ndata: {"i":1}\n\ndata: {"i":2}\n\ndata: [D
 
 Now a disconnect. With `n=1000`, the client reads two events and closes. hyper notices the closed socket and drops the body, which drops `rx`. The producer is sleeping in `select!`; `tx.closed()` completes, and it returns `Cancelled`. `/stats` shows `cancelled` up by one and `active` back to 0.
 
+![The producer task sends events into a bounded channel of capacity 4, the body reads them for hyper and the client; when the client closes, hyper drops the body and tx.closed() wakes the producer.](diagrams/tokio-ticks-pipeline.svg)
+
 Finally, admission. Send three `POST /jobs {"ms": 600}` at once. The first two take the two permits and sleep 600 ms; the third finds no permit and gets `429` with `Retry-After: 1` at once, without waiting for a slot.
 
 ## Designing the API

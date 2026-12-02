@@ -77,6 +77,8 @@ That is about 3 seconds from save to the new gateway answering. Now edit `rust/c
 | `forge-engine` | `kind load`, new ReplicaSet, readiness on `/healthz` | 12 s |
 | `forge-gateway` | unchanged; its upstream is the Service, so it follows the new Pod | 0 s |
 
+![Time from save to the new code serving: a Go edit takes 2.1 s to build and 0.6 s to sync and restart, about 3 s; a Rust edit takes 70 s to rebuild the image and 12 s to load and roll out, 82 s.](figures/tilt-two-paths.svg)
+
 **The name match.** The engine chart renders `image: "forge-engine:0.1.0"`. The ref `forge-engine` has the same repository, so Tilt deploys `forge-engine:tilt-<hash>` instead. Had the Tiltfile said `docker_build('engine', ...)`, Tilt would build `engine`, find no container using it, and deploy `forge-engine:0.1.0`, the image from the last manual build. Your edit would never run, and no error would say so.
 
 **The guard.** With `kubectl config use-context prod-east`, evaluating the solution Tiltfile stops at the guard with `deploy/Tiltfile deploys only to kind-forge; current context is prod-east (kubectl config use-context kind-forge)`.

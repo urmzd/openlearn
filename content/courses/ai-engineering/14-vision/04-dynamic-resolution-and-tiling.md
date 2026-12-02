@@ -85,6 +85,8 @@ Run SmolVLM ($E = 2048$, $T = 512$, $n_\text{seq} = 64$) on a photo with $h = 10
 3. `rows` $= 1536/512 = 3$, `cols` $= 2048/512 = 4$: 12 tiles plus the global image.
 4. Tokens: $(12 + 1) \cdot 64 = 832$. With `detail="low"`: 64.
 
+![The 1000 by 1500 photo grown to 1536 by 2048 and cut into 3 rows by 4 columns of 512-pixel tiles, with the 1366-pixel height of step 1 marked, plus one 512 global image: 13 times 64 is 832 tokens.](figures/smolvlm-tile-grid.svg)
+
 Now run LLaVA-NeXT ($T = 336$, $p = 14$, $g = 24$) on $h = 500$, $w = 1000$ with pinpoints $(336, 672), (672, 336), (672, 672), (1008, 336), (336, 1008)$; $wh = 500000$. Each candidate scores as follows.
 
 | $(H, W)$ | $s$ | $\text{int}(ws) \times \text{int}(hs)$ | eff | waste |

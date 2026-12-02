@@ -23,6 +23,8 @@ $$\text{replicas} = \lceil 20 / (6 \times 0.7) \rceil = \lceil 4.76 \rceil = 5, 
 
 The pod requests `nvidia.com/gpu: 2`. Kubernetes places all of a pod's GPUs on one node, which is exactly what TP needs, since its all-reduces must stay on NVLink. An 8-GPU H100 node fits four such pods, so the fleet needs two nodes, with six GPUs left over. The default scheduler spreads the five pods about three and two; a bin-packing scoring policy, or consolidation by Karpenter, packs them four and one. That leftover is the next design question: run a second, smaller model there, keep them as warm spare capacity for scale-out, or accept the cost. Fragmentation like this is why replica shapes should divide the node: on 8-GPU nodes, prefer TP of 1, 2, 4, or 8.
 
+![Five TP=2 pods on two 8-GPU nodes: the default spread places three and two pods with two and four GPUs free, and bin-packing places four and one with six GPUs free on the second node.](figures/fleet-gpu-node-packing.svg)
+
 The GPU is not the only resource the pod needs. Budget, per pod:
 
 | Resource | Why the engine needs it | Rule of thumb |

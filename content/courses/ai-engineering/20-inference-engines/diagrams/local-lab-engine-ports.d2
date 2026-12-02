@@ -1,0 +1,24 @@
+# The local lab: one artifact, three engines on distinct loopback ports,
+# one client contract, then the same validation layers for each engine.
+# Render: uv run --group figures python scripts/figures/d2.py --fonts DIR local-lab-engine-ports.d2
+
+direction: down
+
+hf: "local-model/\nmodel directory" { class: accent }
+gguf: "local-model.gguf" { class: accent }
+
+vllm: "vLLM\nport 8000" { class: soft }
+sglang: "SGLang\nport 30000" { class: soft }
+llama: "llama-server\nport 8080" { class: soft }
+
+hf -> vllm
+hf -> sglang
+gguf -> llama
+
+client: "Same client contract\n/v1/models\n/v1/chat/completions" { class: highlight }
+vllm -> client
+sglang -> client
+llama -> client
+
+checks: "Same checks per engine\n1. rendered token IDs\n2. fixed-prefix logits\n3. greedy output, task suite\n4. batch-invariance matrix\n5. open-loop load test"
+client -> checks

@@ -76,6 +76,8 @@ Each rule fits in a small example.
 
 **Llama 3.** Use the same $\theta$ with $s = 8$ and $L_0 = 1024$. The wavelengths are $(6.28, 62.8, 628.3, 6283)$, and the bands are below 256 (keep) and above 1024 (divide). Pairs 0 and 1 keep, pair 3 becomes $0.000125$, and pair 2 blends with $\sigma = (1024 / 628.3 - 1) / 3 = 0.209916$: $0.01 \cdot (0.790084 / 8 + 0.209916) = 0.003087$.
 
+![How each rule scales the four frequencies of the r = 8 example: linear divides all by 4, NTK-aware keeps the fastest pair, YaRN keeps pairs 0 and 1 and ramps the rest, and Llama 3 (s = 8) keeps pairs 0 and 1, blends pair 2 and divides pair 3.](figures/extension-frequency-scaling.svg)
+
 **ALiBi.** With 2 heads (slopes $1/16$, $1/256$) and 2 queries over 3 keys, the distances are $(1, 0, -1)$ and $(2, 1, 0)$, so head 0's biases are $(-0.0625, 0, 0.0625)$ and $(-0.125, -0.0625, 0)$.
 
 ## The interface

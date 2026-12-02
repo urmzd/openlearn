@@ -30,6 +30,8 @@ Three paired tool-success differences `[0, 1, 0]` have mean `1/3`. The sample is
 
 The interval shows why. A percentile bootstrap (the runner's `BootstrapCI`) resamples three differences with replacement, so a resample mean is one of $0, 1/3, 2/3, 1$. All three draws are 0 with probability $(2/3)^3 = 8/27 \approx 0.30$, and all three are 1 with probability $1/27 \approx 0.037$. Both exceed the 2.5% tails, so with 2000 resamples the lower bound (index 50) is 0 and the upper bound (index 1949) is 1: the 95% interval is about $[0, 1]$. It contains 0, so the experiment has not been shown to help.
 
+![Resampling 0, 1, 0 gives means 0, 1/3, 2/3 and 1; both end values have more than 2.5% probability, so the 95% interval is 0 to 1 and contains 0.](figures/bootstrap-three-diffs.svg)
+
 ## What the suite must contain
 
 `go/tests/agent-evals/suite.json` holds a fixed seed; disjoint train, validation, and held-out example ids; and distinct citation, tool outcome, state-diff, prompt-injection, and latency scorers. Each observation names its split, scenario, expected tool, and expected state. Semantic agent mutants are run one at a time and compared with paired outcomes and a 95% interval; the held-out cases are never used for tuning.

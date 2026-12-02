@@ -1,0 +1,19 @@
+# How to work through the book: read the handbook chapter, attempt each CSES
+# problem against the clock, and upsolve every problem you cannot solve.
+# Render: uv run --group figures python scripts/figures/d2.py --fonts DIR upsolve-loop.d2
+
+direction: down
+
+read: "Read the handbook chapter\nfor the topic"
+attempt: "Attempt the next CSES problem\ntimed: 30 minutes, down to 15" { class: accent }
+solved: "Solved in time?"
+editorial: "Read the editorial" { class: soft }
+implement: "Implement the solution" { class: soft }
+again: "A week later: solve it again\nfrom scratch" { class: highlight }
+
+read -> attempt
+attempt -> solved
+solved -> attempt: "yes" { style.stroke-dash: 4 }
+solved -> editorial: "no"
+editorial -> implement -> again
+again -> attempt: "next problem" { style.stroke-dash: 4 }

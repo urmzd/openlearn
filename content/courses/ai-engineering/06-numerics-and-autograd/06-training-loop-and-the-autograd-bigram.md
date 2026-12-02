@@ -86,6 +86,8 @@ Now the bigram, from zeros. Take `BigramLogits(3)` on the text `abbacab` (ids `[
 2. Row `a` makes three predictions (the next tokens are `b`, `c`, `b`). Each contributes $p - e_{\text{next}}$, and the mean divides by 6: $\big(3 \cdot [\tfrac13, \tfrac13, \tfrac13] - [0, 2, 1]\big)/6 = [\tfrac16, -\tfrac16, 0]$. Descent raises $W_{ab}$ and lowers $W_{aa}$; $W_{ac}$ is already right on average.
 3. The floor: row `a` goes to $b$ twice and $c$ once ($2/3$, $1/3$), row `b` to $a$ and $b$ once each, row `c` to $a$ always. The NLL is $\frac{1}{6}\big(2\ln\tfrac32 + \ln 3 + 2\ln 2 + 0\big) = \frac{3\ln 3}{6} = 0.5493$, below the add-one model's $0.8351$.
 
+![The 3 by 3 bigram table trained on abbacab from zeros with full-batch AdamW at learning rate 0.5: its NLL starts 0.5493 nats above the floor at ln 3, passes the add-one model, and is within 0.001 nats of the floor after about 10 steps, never below it.](figures/bigram-descent-to-the-counts.svg)
+
 These numbers are the first cases a correct solution must reproduce.
 
 ## Designing the API

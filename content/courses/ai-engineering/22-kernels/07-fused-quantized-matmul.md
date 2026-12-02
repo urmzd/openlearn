@@ -79,6 +79,8 @@ $$y_0 = 0.5\,(1 \cdot 1 + 2 \cdot (-2)) + 2\,(3 \cdot 3 + 4 \cdot (-8)) = 0.5 \c
 
 $$y_1 = 1\,(1 \cdot 7 + 2 \cdot 0) + 0.25\,(3 \cdot (-1) + 4 \cdot 4) = 7 + 0.25 \cdot 13 = 10.25$$
 
+![Row 0 of the worked example: byte 0xE1 holds column 0 (code 1) in its low nibble and column 1 (code −2) in its high nibble, byte 0x83 holds 3 and −8, and the group partials −3 and −23 times the scales 0.5 and 2 give y0 = −47.5.](figures/int4-nibble-layout.svg)
+
 Every value is exact in float32. With the same codes as int8 and one scale per row ($0.5$ and $0.25$), $y = [0.5 \cdot (1 - 4 + 9 - 32), 0.25 \cdot (7 + 0 - 3 + 16)] = [-13, 5]$. A correct kernel returns these values exactly.
 
 ## The interface
