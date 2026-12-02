@@ -306,6 +306,8 @@ Flight software is a control loop with safety systems wrapped around every stage
               [Voting (TMR)]     [Autonomous Abort]  [Hardware Limits]
 ```
 
+![Flight software as a chain from sensors through the state estimator, guidance and control to the actuators, with redundancy voting, autonomous abort and hardware limits beside the three middle stages.](diagrams/flight-software.svg)
+
 The mechanisms to name are these. Triple modular redundancy (TMR) runs three computers that vote on every decision, and disagreement detection triggers a fallback when one of them diverges. Execution must be deterministic: no dynamic allocation, no garbage collection, and no unbounded loops, so that worst-case timing is known. Watchdog timers detect a hung process and trigger a reset. And because cosmic rays flip bits in memory, the software must be designed to tolerate radiation-induced faults rather than assume the hardware is perfect.
 
 ### Designing satellite constellation management
