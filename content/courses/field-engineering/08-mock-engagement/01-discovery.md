@@ -73,7 +73,7 @@ This sentence protects the engagement. The platform's own measurements are evide
 
 The record closes with success conditions for the next meeting, the next action, and what is unresolved. There are four numbered conditions: a redacted sample with a data dictionary and length distribution; written approval of transfer and retention; an agreed baseline and peak window; and a named budget owner. They are followed by one action with an owner and a date, and an explicit list of unresolved items: budget owner, measured impact, retention period, production data boundary.
 
-![The discovery record leads to four numbered success conditions, each with an owner and the budget owner not yet identified; when all four are met, qualification leads to the decision on a bounded POC by 2026-10-23.](diagrams/discovery-conditions.svg)
+![The discovery record leads to four numbered success conditions, with Priya on written approval and the budget owner not yet identified; when all four are met, qualification leads to the decision on a bounded POC by 2026-10-23.](diagrams/discovery-conditions.svg)
 
 ## Why this shape and not another
 

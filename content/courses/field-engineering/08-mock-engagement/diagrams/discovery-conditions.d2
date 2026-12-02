@@ -1,5 +1,4 @@
-# Northstar discovery ends with four numbered success conditions, each with an
-# owner; they gate qualification, which leads to the decision and its date.
+# Northstar discovery ends with four numbered success conditions; they gate qualification, which leads to the decision and its date.
 # Render: uv run --group figures python scripts/figures/d2.py --fonts DIR discovery-conditions.d2
 
 vars: {
@@ -15,10 +14,10 @@ record: "Discovery record\nstatus: qualification pending"
 conditions: "Success conditions" {
   class: boundary
   label.near: top-left
-  grid-columns: 2
-  c1: "1. Redacted sample\nand data dictionary\nowner: Maya"
+  grid-rows: 2
+  c1: "1. Redacted sample\nand data dictionary"
   c2: "2. Written approval\nof transfer, retention\nowner: Priya"
-  c3: "3. Agreed baseline\nand peak window\nowner: both teams"
+  c3: "3. Agreed baseline\nand peak window"
   c4: "4. Named budget owner\nowner: not yet\nidentified" { class: muted }
 }
 
