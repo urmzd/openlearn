@@ -102,6 +102,38 @@ This produces a site containing only that course's published lessons and referen
 
 CI builds one PDF and pack per course and attaches them to releases. Course pages link to those release artifacts and their source files. PDFs and generated website pages are outputs, never editing targets. `--path` remains available for an optional PDF of one LLM course pass.
 
+## Figures
+
+A figure is an SVG that code draws. It sits beside its lesson in a `figures/` folder, in two files: `name.svg` for light surfaces and `name-dark.svg` for dark surfaces. Both have a transparent background, and their text is converted to paths, so they need no installed font.
+
+The Markdown references only the light file:
+
+```markdown
+![One sentence that says what the figure shows.](figures/name.svg)
+```
+
+GitHub, the PDF, and the source packs show that file. The web reader looks for a tracked `name-dark.svg` beside it. When it finds one, `apps/web/scripts/figures.mjs` publishes both images, and `img.figure-light` and `img.figure-dark` in `apps/web/src/styles/custom.css` show one for each theme. An SVG with no dark file is published as before.
+
+`scripts/figures/mathematics.py` draws every figure of the Mathematics book. Labels use Instrument Sans (SIL Open Font License), which is not committed. Download it once, then draw all figures again:
+
+```bash
+mkdir -p /tmp/instrument-sans
+base=https://raw.githubusercontent.com/google/fonts/main/ofl/instrumentsans
+curl -fsSL -o '/tmp/instrument-sans/InstrumentSans[wdth,wght].ttf' "$base/InstrumentSans%5Bwdth%2Cwght%5D.ttf"
+curl -fsSL -o '/tmp/instrument-sans/InstrumentSans-Italic[wdth,wght].ttf' "$base/InstrumentSans-Italic%5Bwdth%2Cwght%5D.ttf"
+uv run --group figures python scripts/figures/mathematics.py --fonts /tmp/instrument-sans
+```
+
+The script prints the font file it used and stops if the font is missing, so a figure never falls back to another face. Add `--only name` to draw one figure. A second run with no code change writes the same bytes.
+
+Rules for a figure:
+
+- Use the numbers and names of the text beside it.
+- Use only the reader palette: ink, muted, rule, green, and gold. The script holds the same values as the `--book-*` tokens in `apps/web/src/styles/custom.css`.
+- Put no title in the figure. The lesson heading is the title.
+- Place the image after the paragraph that introduces the idea.
+- Look at both files before you commit. `rsvg-convert -w 360 -b white name.svg -o /tmp/name.png` shows the figure at phone width.
+
 ## Add a course
 
 1. Write its curriculum or study plan only where it adds information beyond existing lessons.
