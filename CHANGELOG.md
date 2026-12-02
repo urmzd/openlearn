@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.33.0 (2026-12-02)
+
+### Features
+
+- **interface-design**: add the Interface Design field guide (#73) ([215bca1](https://github.com/urmzd/openlearn/commit/215bca1ecd71b1b2d1b699de98bd0d1a91204005))
+
+[Full Changelog](https://github.com/urmzd/openlearn/compare/v0.32.1...v0.33.0)
+
+
 ## 0.32.1 (2026-12-01)
 
 ### Refactoring

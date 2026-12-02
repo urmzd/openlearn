@@ -85,7 +85,7 @@ test('the library separates six books from guides and retains old home routes', 
   const library = await json('app/catalog.json');
   if (library.courses.length === 1) { t.skip('independent publication'); return; }
   assert.equal(library.courses.filter((c) => c.kind === 'book').length, 6);
-  assert.equal(library.courses.filter((c) => c.kind === 'field-guide').length, 2);
+  assert.equal(library.courses.filter((c) => c.kind === 'field-guide').length, 3);
   assert.equal(library.courses.filter((c) => c.kind === 'reading-path').length, 2);
   for (const [old, current] of [['ml', 'ai-engineering'], ['courses/build-an-llm', 'ai-engineering'], ['software-craftsmanship', 'software-engineering'], ['algorithms', 'programming-and-algorithms'], ['math', 'mathematics']]) {
     assert.match((await read(`${old}/index.html`)).toString(), new RegExp(`url=/${current}/`, 'i'));

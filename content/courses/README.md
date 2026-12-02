@@ -13,7 +13,7 @@ Six primary books organize the library by what you need to understand and build.
 
 ## Field guides
 
-[Field Engineering](field-engineering/README.md) applies the books to discovery, delivery, and customer work. [Interview Preparation](interview-preparation/README.md) organizes preparation by role and interview. They have their own practical material and remain separate from the six books.
+[Field Engineering](field-engineering/README.md) applies the books to discovery, delivery, and customer work. [Interface Design](interface-design/README.md) teaches UI and UX from how people see and decide through design systems, Storybook, testing, and the senior design interview loop. [Interview Preparation](interview-preparation/README.md) organizes preparation by role and interview. They have their own practical material and remain separate from the six books.
 
 ## Reading paths
 

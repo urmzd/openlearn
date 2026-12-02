@@ -179,6 +179,7 @@ def test_six_books_and_separate_guides_have_canonical_aliases():
     }
     assert {m["id"] for m in courses if m["kind"] == "field-guide"} == {
         "field-engineering",
+        "interface-design",
         "interview-preparation",
     }
     assert {m["id"] for m in courses if m["kind"] == "reading-path"} == {

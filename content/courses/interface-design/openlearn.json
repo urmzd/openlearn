@@ -1,0 +1,81 @@
+{
+  "id": "interface-design",
+  "title": "Interface Design",
+  "tagline": "UI and UX from first principles: how people see and decide, how to design a screen, and how to keep a whole product consistent.",
+  "repo": "https://github.com/urmzd/openlearn",
+  "start": [
+    {
+      "file": "content/courses/interface-design/README.md",
+      "title": "Start here"
+    }
+  ],
+  "tracks": [
+    {
+      "dir": "content/courses/interface-design/01-the-work-and-the-bar",
+      "title": "The Work and the Bar",
+      "part": "Think"
+    },
+    {
+      "dir": "content/courses/interface-design/02-how-people-see-and-decide",
+      "title": "How People See and Decide",
+      "part": "Think"
+    },
+    {
+      "dir": "content/courses/interface-design/03-research-and-problem-framing",
+      "title": "Research and Problem Framing",
+      "part": "Think"
+    },
+    {
+      "dir": "content/courses/interface-design/04-layout-type-and-color",
+      "title": "Layout, Type, and Color",
+      "part": "Design"
+    },
+    {
+      "dir": "content/courses/interface-design/05-states-flows-and-words",
+      "title": "States, Flows, and Words",
+      "part": "Design"
+    },
+    {
+      "dir": "content/courses/interface-design/06-accessibility",
+      "title": "Accessibility",
+      "part": "Design"
+    },
+    {
+      "dir": "content/courses/interface-design/07-the-design-process",
+      "title": "The Design Process",
+      "part": "Design"
+    },
+    {
+      "dir": "content/courses/interface-design/08-design-systems",
+      "title": "Design Systems",
+      "part": "Standardize"
+    },
+    {
+      "dir": "content/courses/interface-design/09-storybook",
+      "title": "Storybook",
+      "part": "Standardize"
+    },
+    {
+      "dir": "content/courses/interface-design/10-testing-designs",
+      "title": "Testing Designs",
+      "part": "Standardize"
+    },
+    {
+      "dir": "content/courses/interface-design/11-consistency-at-scale",
+      "title": "Consistency at Scale",
+      "part": "Standardize"
+    },
+    {
+      "dir": "content/courses/interface-design/12-portfolio-and-interviews",
+      "title": "Portfolio and Interviews",
+      "part": "Career"
+    }
+  ],
+  "reference": [
+    {
+      "dir": "content/references",
+      "title": "Sources"
+    }
+  ],
+  "kind": "field-guide"
+}
