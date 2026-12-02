@@ -83,7 +83,7 @@ function slugOf(repoPath) {
 		.replace(/^content\/courses\/machine-learning\/(?!openlearn|study-plan)/, 'ml/')
 		.replace(/^content\/courses\/interview-preparation\/(?!openlearn)/, 'interviews/')
 		.replace(/^content\/courses\/case-studies\/(?!study-plan|openlearn)/, 'case-studies/')
-		.replace(/^content\/courses\/(ai-platform-engineering|algorithms|competitive-programming|data-engineering|field-engineering|infrastructure|responsible-ai|software-craftsmanship|systems)\/(?!study-plan)/, '$1/')
+		.replace(/^content\/courses\/(ai-platform-engineering|algorithms|competitive-programming|data-engineering|field-engineering|infrastructure|interface-design|responsible-ai|software-craftsmanship|systems)\/(?!study-plan)/, '$1/')
 		.replace(/^content\/tracks\//, '')
 		.replace(/^content\//, '');
 	const noExt = publicPath.replace(/\.md$/, '');
