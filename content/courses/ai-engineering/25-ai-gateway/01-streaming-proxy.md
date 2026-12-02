@@ -66,6 +66,8 @@ $$T_1 = \frac{\lceil B / e \rceil}{r} = \frac{\lceil 4096 / 160 \rceil}{20} = \f
 
 instead of the 50 ms the engine needed for one token. The client sees nothing, then 26 tokens at once. Flushing after every write sends each chunk as soon as the engine's chunk arrives.
 
+![Tokens the client has over time for 48 tokens at 20 per second: with a flush per write they arrive one every 50 ms, without a flush nothing arrives until 1.3 s, then 26 tokens at once and the last 22 at 2.4 s.](figures/proxy-flush-timeline.svg)
+
 The gateway also never parses and re-emits events. It copies bytes, so whatever framing the engine produced, including the empty-text chunks the v0 contract sends while a UTF-8 character is incomplete, reaches the client unchanged.
 
 ## Failures before and after the first byte

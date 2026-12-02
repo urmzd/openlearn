@@ -13,6 +13,8 @@ $$D(c) = \underbrace{\text{(overload/clipping error for } |x| > c)}_{\text{clipp
 
 A smaller $c$ shrinks the granular noise but raises the clipping error. **Calibration** picks $c$, and there are three common strategies. **Min-max** sets $c = \max|x|$: there is no clipping, but a single outlier blows up $\Delta$ for everything else. **Percentile** sets $c$ to, say, the 99.9th percentile, deliberately clipping the tail. **MSE-optimal** calibration runs a grid or golden-section search over $c$ to minimize the measured $D(c)$, which is what AWQ and GPTQ calibration and `compressed-tensors` do.
 
+![Distortion of a 4-bit quantizer on a Gaussian source against the clipping threshold: clipping error falls, granular noise rises, and the total is lowest near 2.5 standard deviations.](figures/quant-calibration-clipping-tradeoff.svg)
+
 Stated abstractly, this is a [rate-distortion](../../../mathematics/17-information-theory/README.md) problem: at a fixed rate $b$, choose the quantizer that minimizes expected distortion for the source distribution.
 
 ## Where the speed comes from: dequant-fused GEMM

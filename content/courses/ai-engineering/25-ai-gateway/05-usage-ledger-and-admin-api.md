@@ -99,6 +99,8 @@ Four requests reach the meter (times are 2026-10-01, UTC):
 
 Start with the stream, `req-1`. The client sends `{"model":"smol","stream":true,"messages":[{"role":"user","content":"Once"}]}`. The meter forwards `{"messages":[...],"model":"smol","stream":true,"stream_options":{"include_usage":true}}`. The engine answers with three content chunks, then `data: {...,"choices":[],"usage":{"prompt_tokens":12,"completion_tokens":30,"total_tokens":42}}`, then `data: [DONE]`. The meter reads 12 and 30 from the usage chunk and drops that chunk, so the client receives the three content chunks and `[DONE]`: exactly what it would have received from an engine it asked directly.
 
+![The stream of req-1 through the meter: the meter adds include_usage to the request, passes the three content chunks and [DONE] to the client, and turns the usage chunk, 12 prompt and 30 completion tokens, into the ledger row instead of sending it.](figures/meter-usage-chunk.svg)
+
 With the four rows stored, run four queries:
 
 1. `acme`, no grouping: the rows are `req-1`, `req-2`, `req-3`. Requests $3$; errors $1$ (`req-3`, status 429); prompt $12 + 20 + 0 = 32$; completion $30 + 10 + 0 = 40$.

@@ -15,6 +15,8 @@ The remaining decisions are about the fleet rather than one engine: how many mod
 
 For an illustrative dedicated cost of USD 2.50/hour and shared price of USD 0.20 per million output tokens, the price-only break-even is $2.50/0.20\times10^6=12.5\times10^6$ output tokens/hour, about 3,470 tokens/sec. This assumes matched output quality and excludes input-token charges and other service costs. Dedicated capacity must actually sustain that rate under the required SLO; below it, the shared service is cheaper under these assumptions.
 
+![Hourly cost against output tokens per second: dedicated capacity is flat at USD 2.50 per hour, the shared price grows with tokens, and the two cross at about 3,470 tokens per second.](figures/elastic-break-even-cost.svg)
+
 **Cold start** is $t \approx \text{image pull} + \text{weights}/\text{storage\_BW} + \text{engine init}$, where init covers profiling, CUDA graphs, and `torch.compile`. 140 GB of 70B BF16 weights at 1 GB/s from object storage takes 140 s; at 7 GB/s from local NVMe, 20 s. The mitigations are weights cached on node NVMe, streaming loaders (vLLM `--load-format runai_streamer`), precompiled graph caches, warm pools, and LoRA instead of full fine-tunes so the base model stays resident. [Model Loading: Hub to GPU](../03-model-loading/README.md) works through these terms in detail.
 
 **Autoscaling** should key on queue depth (`vllm:num_requests_waiting`, `sglang:num_queue_reqs`), KV utilization (`vllm:kv_cache_usage_perc`, `sglang:token_usage`), and TTFT p99 against the SLO.

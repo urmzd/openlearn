@@ -42,6 +42,8 @@ The runner sends request $i$ at $s_i$ in its own goroutine, whether or not earli
 
 The second half of being open loop is how latency is charged. Charge a request from $s_i$, not from when the client got around to sending it, and not from when the server answered the headers. If request $i$ is sent late because the client was busy, the user still waited from $s_i$. If the server stalls for one second at 10 rps, ten requests each see the stall, and all ten latencies record it.
 
+![At 10 requests per second with a 1 s stall, the open loop records ten latencies from about 1 s down to 0.15 s, while the closed loop records one 1 s latency and sends nothing else during the stall.](figures/loadgen-coordinated-omission.svg)
+
 ## What one request measures
 
 Each request reads an SSE stream: `data: <json>\n\n` events, with `[DONE]` last. Each event is stamped as it is read, because TTFT and ITL are differences of arrival times, and stamping after parsing a batch of lines would inflate them. From those stamps:

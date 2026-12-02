@@ -87,6 +87,8 @@ The reads where something observable happens are these:
 
 The client received exactly the 628 bytes, `OnFirstByte` was called once, `OnChunk` five times (the last with `[DONE]`), and `OnDone` once. A correct solution must reproduce this table exactly, whatever the read size.
 
+![The 628 bytes of the hand example as five events above sixteen 40-byte reads: read 1 fires the first byte, and reads 5, 8, 12 and 16 complete events, so OnChunk fires there, twice in read 16.](figures/sse-read-boundaries.svg)
+
 ## The interface
 
 The package keeps the tracer's surface and adds the streaming pieces:

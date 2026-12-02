@@ -22,6 +22,8 @@ Serving architecture decides where weights and request state live and which comp
 
 A “replica” may use eight GPUs internally. Eight replicas and TP=8 describe very different memory, request routing, and failure behavior. Quantify both independent replica count and devices per replica.
 
+![On the same eight GPUs, eight TP=1 replicas each hold the full weights and one failed GPU loses one replica of eight, while one TP=8 replica holds an eighth of the weights per GPU with an all-reduce on every layer and one failed GPU loses the only replica.](figures/replicas-versus-tp8-layout.svg)
+
 ## Disaggregation must move real state
 
 The prefill worker reads the prompt and creates attention state. The decode worker needs the compatible KV blocks, positions, model/adapter revision, request history, and sampler state. If the first output token was already sampled, specify whether it is transferred or sampled by the receiver. Duplicate sampling changes the RNG stream and can duplicate output.

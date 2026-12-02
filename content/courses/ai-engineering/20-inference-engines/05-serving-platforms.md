@@ -59,6 +59,8 @@ Application -> OpenRouter -> selected provider endpoint -> provider's engine
 
 The provider chooses its own engine; this diagram does not imply OpenRouter's providers all use vLLM. Neither path requires a learned model router. The sections that follow walk the self-hosted path from the managed platform (Anyscale) through orchestration (Ray) to the engines (vLLM, SGLang, and others), and then turn to model selection and gateways.
 
+![The self-hosted path runs from the application through Ray Serve and a model replica to vLLM and the GPU, with the Anyscale control plane managing the cluster only, and the hosted path runs from the application through OpenRouter to a provider endpoint and that provider's own engine.](diagrams/platform-request-paths.svg)
+
 ## Anyscale: managed operations for Ray workloads
 
 **How it works.** You configure a container environment and compute resources, then develop in a workspace or submit a job or service. Anyscale manages Ray clusters and provides its optimized runtime, dashboards, and developer tools. Jobs suit finite work such as batch inference; services expose Ray Serve applications as production endpoints. [Platform overview](https://docs.anyscale.com/get-started/what-is-anyscale)

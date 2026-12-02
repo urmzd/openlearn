@@ -45,6 +45,8 @@ handler / SSE task  <--Ev::Token-------  one unbounded channel per request  --
 
 `Engine::step` is the whole of continuous batching: the scheduler's `schedule`, chunked prefill's `plan` over the block manager's tables, `ModelRunner::forward`, one `sample` per sampled row with the request's own parameters and generator `stream(seed, sample)`, then `on_step`. A token in `stop_ids` (EOS) finishes the request with `stop`. Because the requests meet only in channels, eight concurrent streams give the same answers as eight serial ones.
 
+![A request goes from a tokio handler task through the bounded admission queue to the engine thread, and its tokens come back through a per-request channel to the SSE task.](diagrams/engine-thread-channels.svg)
+
 ## The admission queue is bounded
 
 An unbounded queue turns overload into unbounded latency: every new request waits behind all the others and times out at the client anyway. The admission channel and the scheduler's waiting queue therefore have capacity `queue_capacity`. A request that does not fit is answered **at once** with 429 `rate_limit_exceeded` and `Retry-After: 1`, which load balancers and [the SSE streaming proxy](../25-ai-gateway/03-sse-streaming-proxy.md) understand. A request admitted but kept waiting for KV blocks past `queue_deadline_ms` gets 503 `no_capacity`.

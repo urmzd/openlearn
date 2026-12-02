@@ -18,6 +18,8 @@ Prompts may contain personal or confidential data. The gateway must not place pr
 
 The response includes the rule id and reason. Operators review a report that includes request id, tenant id, model id, policy revision, decision, and timestamp. Users can contact the system owner with the request id to ask for review. Reviewers must not request that the user resend sensitive prompt text unless necessary and authorized.
 
+![The recourse path: a denied request returns 451 with a rule id, the user asks for review with the request id, the operator reviews the audit report, which holds no prompt text, and a substantiated error feeds the next rule review.](diagrams/usage-recourse-path.svg)
+
 ## Review cadence
 
 Review rules and held-out classifier metrics before each model or policy release, after a substantiated false positive or false negative, and at least quarterly. Record the policy revision and decision in the release notes. Retire rules that no longer have an owner or evidence for their scope.

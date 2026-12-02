@@ -1,0 +1,21 @@
+# tl-serve: HTTP on tokio tasks, the model on one OS thread, joined by a
+# bounded admission queue in and one event channel per request out.
+# Render: uv run --group figures python scripts/figures/d2.py engine-thread-channels.d2
+
+direction: down
+
+client: "Client" { class: person }
+handler: "Handler task (tokio)\nvalidate, template, tokenize"
+full: "429, Retry-After: 1" { class: muted }
+queue: "Admission queue\nqueue_capacity" { class: highlight }
+engine: "Engine thread (OS)\ntake commands,\nabort closed channels,\nEngine::step" { class: accent }
+events: "Per-request channel\nEv::Token" { class: highlight }
+sse: "SSE task (tokio)\nTextStream, data: events"
+
+client -> handler: "POST"
+handler -> full: "queue full"
+handler -> queue: "try_send"
+queue -> engine
+engine -> events: "one token per step"
+events -> sse
+sse -> client: "SSE chunks"

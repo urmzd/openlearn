@@ -134,6 +134,8 @@ At 2 bits, outliers defeat even careful per-group scaling. QuIP#'s assumption is
 
 **Step 1: random rotation.** Apply a randomized Hadamard transform $R = \frac{1}{\sqrt{d}} H D$, where $D$ is a random $\pm 1$ diagonal and $H$ is the Hadamard matrix. Computing $Rx$ costs $O(d \log d)$ with a Fast Walsh–Hadamard Transform, *not* $O(d^2)$. For any input vector, $Rx$ is distributed like a uniform random vector on the sphere of the same norm.
 
+![A 16-coordinate vector with one outlier of 1.27 before and after a random-sign Hadamard rotation: the length stays the same and the absmax falls from 1.27 to 0.46.](figures/quant-rotation-spreads-outlier.svg)
+
 **Step 2: known marginals.** On the sphere in $\mathbb{R}^d$, each coordinate follows a **concentrated Beta distribution**, with density proportional to $(1 - t^2)^{(d-3)/2}$, which is approximately $\mathcal{N}(0, 1/d)$ for large $d$, and distinct coordinates are *nearly independent* in high dimension. Crucially, this marginal is **the same for every vector and known in advance**, so no calibration data is needed.
 
 **Step 3: an optimal scalar quantizer per coordinate.** Because the marginal is known, you can apply the **Lloyd–Max optimal scalar quantizer** for that distribution to every coordinate independently. This provably reaches the MSE distortion-rate bound within a constant factor of about **2.7**, across *all* bit-widths and dimensions.

@@ -79,6 +79,8 @@ Scan `SELECT * FROM t WHERE name = 'a;b' -- drop` (positions 0 to 41). The lexer
 
 The masked text has no `;`, so there is one statement. Its words are SELECT, FROM, T, WHERE, NAME: no admin or write word, and the leading keyword is SELECT, so it is a read. There is no top-level LIMIT, so the cleared SQL is `SELECT * FROM t WHERE name = 'a;b'` + `\nLIMIT 100`. The comment is gone and the literal is intact.
 
+![The 42 positions of the example query as cleaned and masked copies of equal length: the literal 'a;b' keeps its quotes but is blank inside when masked, and the comment is blank in both.](figures/sql-cleaned-masked.svg)
+
 Now the gate, with `query_usage` as the SQL tool and `send_email` as a send:
 
 | Call | Context | Verdict |

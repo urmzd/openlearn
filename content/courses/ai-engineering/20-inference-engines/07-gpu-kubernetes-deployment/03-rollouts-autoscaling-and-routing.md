@@ -39,6 +39,8 @@ KEDA computes replicas as the query's value divided by the threshold, so four or
 
 The decisive number is **lead time**. When no GPU node is free, a new replica waits for the cluster autoscaler or Karpenter to provision a node (3 to 6 minutes on most clouds), for the GPU Operator to make the node schedulable (1 to 2 minutes), and then for the pod's own cold start. That is 6 to 12 minutes from the decision to the first token. Traffic that doubles in five minutes will breach the SLO before help arrives, whatever the autoscaler does. The defenses come from that number: keep a `minReplicaCount` that covers the expected peak during business hours, scale out on a threshold well before saturation, keep a warm spare node, and shrink the cold start with a node-local cache. Scale-to-zero is correct only when the users can tolerate the whole lead time on their first request.
 
+![Lead time from the scale-out decision to the first token is 3 minutes for a new node, 1 for the GPU Operator and 2 for the cold start in the short case, and 6, 2 and 4 minutes in the long case, so both end after traffic that doubles in five minutes.](figures/scale-out-lead-time.svg)
+
 ## Multi-node replicas: LeaderWorkerSet
 
 A replica that needs more GPUs than one node has, such as a 405B model in BF16 or a large MoE, is a group of pods that must start, stop, and fail together: if one pod of a pipeline dies, the others are useless. A Deployment cannot express that; **LeaderWorkerSet** (LWS) can. Each LWS replica is a leader pod plus `size - 1` worker pods, created and restarted as a unit, with the leader's address injected into every worker:
