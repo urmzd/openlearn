@@ -94,6 +94,8 @@ Take the pattern `(cat|car|dog)s?`. After the subset construction and minimizati
 
 "cat", "car", and "dog" reach the same state because they have the same futures ("" or "s"): that is what minimization merged. From state 0 the first byte `c` is seen before `d`, so "c" gets 1.
 
+![The minimal DFA of (cat|car|dog)s?: state 0 reads c to 1 or d to 2, then a to 3 or o to 4, then r, t or g to the accepting state 5, and s to the accepting state 6.](figures/cat-car-dog-dfa.svg)
+
 Now the masks, for the vocabulary `c a t r d o g s ca cat dog ts x <eos> ""` (ids 0 to 14; EOS is 13; the last token is empty):
 
 | State | Allowed ids | Why |

@@ -47,6 +47,8 @@ on 1,024 GPUs                       ≈ 20.6 days
 assuming $2-3 per H100-hour               ≈ $1.0-1.5M of pure compute
 ```
 
+![Training tokens on a log scale for the 8.03B model: the Chinchilla-optimal budget of 20N is about 1.6e11 tokens, while Llama 3 8B trained on 15e12, about 93 times as many.](figures/token-budget-8b.svg)
+
 This is an analytical scenario using a fixed MFU and an illustrative GPU-hour price, not a current quote or a reconstructed training bill. Actual wall time also depends on attention work, achieved utilization, data loading, evaluations, checkpointing, failures, and the scope of the reported run. A difference from a published GPU-hour figure does not identify which of those causes dominated.
 
 ## Summary

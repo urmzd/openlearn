@@ -33,6 +33,8 @@ Each method consumes a different shape of data, in different amounts:
 | RFT / GRPO | prompts + grader (no answers needed) | 100s of prompts the model sometimes solves | 1K-20K |
 | Distillation | prompts (teacher writes responses) | 1K | 10K-1M |
 
+![Example counts on a log scale: typical ranges are 1K to 50K for SFT, 5K to 100K pairs for DPO, 1K to 20K prompts for RFT or GRPO, and 10K to 1M for distillation, with practical minimums from 100s of prompts to about 1K.](figures/fine-tune-data-sizes.svg)
+
 > **Warning:** GRPO needs a base pass rate strictly between 0 and 1 on the training prompts. If every sample in a group gets the same reward, then $\hat{A}_i = 0$ for all of them and nothing is learned. Prompts the model always solves or never solves are wasted.
 
 ### Evaluate first

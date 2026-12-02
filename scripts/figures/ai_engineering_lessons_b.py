@@ -1468,5 +1468,484 @@ def sign_flip_patterns(c):
     return fig
 
 
+# ---------- 19 training methods ----------
+
+
+@figure("19-training-methods", "token-budget-8b")
+def token_budget_8b(c):
+    fig, ax = canvas(2.3)
+    n = 8.03e9
+    rows = (
+        ("Chinchilla-optimal\n20N", 20 * n, c.green_low, c.green),
+        ("Llama 3 8B\ntrained", 15e12, c.green, c.green),
+    )
+    for y, (label, tokens, face, edge) in enumerate(rows):
+        ax.barh(y, tokens, height=0.55, color=face, edgecolor=edge, lw=0.9)
+    note(ax, "1.6e11 tokens", (20 * n, 0), (6, 0), ha="left", color=c.ink, size=9.5)
+    note(
+        ax,
+        "15e12 tokens: about 93 × 20N",
+        (15e12, 1),
+        (-6, 0),
+        ha="right",
+        color=c.paper,
+        size=9.5,
+    )
+    ax.set_xscale("log")
+    ax.set_xlim(1e10, 3e13)
+    ax.set_ylim(-0.6, 1.6)
+    ax.set_yticks([0, 1], [r[0] for r in rows])
+    ax.tick_params(axis="y", length=0)
+    ax.set_xlabel("training tokens D, log scale (N = 8.03e9)")
+    ax.xaxis.set_major_formatter(lambda v, _p: f"$10^{{{int(round(math.log10(v)))}}}$")
+    return fig
+
+
+@figure("19-training-methods", "training-state-8b")
+def training_state_8b(c):
+    fig, ax = canvas(2.4)
+    items = (
+        ("weights", 16, "soft"),
+        ("grads", 16, "soft"),
+        ("master", 32, "green"),
+        ("Adam m", 32, "green"),
+        ("Adam v", 32, "green"),
+    )
+    left = 0
+    for label, gb, kind in items:
+        face = c.green if kind == "green" else c.green_low
+        ax.barh(1, gb, left=left, height=0.6, color=face, edgecolor=c.green, lw=0.9)
+        note(
+            ax,
+            f"{label}\n{gb} GB",
+            (left + gb / 2, 1),
+            color=c.paper if kind == "green" else c.ink,
+            size=8.5 if gb < 20 else 9,
+        )
+        left += gb
+    note(
+        ax,
+        "128 GB of state: 16 bytes per parameter",
+        (128, 1),
+        (0, 16),
+        ha="right",
+        va="bottom",
+        size=9.5,
+    )
+    ax.barh(0, 18, left=0, height=0.6, color=c.gold, edgecolor=c.gold, lw=0.9)
+    note(
+        ax,
+        "activations, s = 4096, b = 1: about 18 GB",
+        (18, 0),
+        (6, 0),
+        ha="left",
+        size=9.5,
+    )
+    ax.barh(-1, 2.1, left=0, height=0.6, color=c.gold, edgecolor=c.gold, lw=0.9)
+    note(
+        ax,
+        "FP32 logits, V = 128K: 2.1 GB per sequence",
+        (2.1, -1),
+        (6, 0),
+        ha="left",
+        size=9.5,
+    )
+    ax.set_yticks([1, 0, -1], ["state", "activations", "logits"])
+    ax.tick_params(axis="y", length=0)
+    ax.set_xlim(0, 132)
+    ax.set_ylim(-1.5, 1.9)
+    ax.set_xlabel("GB for an 8B model")
+    return fig
+
+
+@figure("19-training-methods", "fine-tune-data-sizes")
+def fine_tune_data_sizes(c):
+    fig, ax = canvas(2.7)
+    rows = (
+        ("SFT (LoRA)", (1e3, 5e4), "a few hundred", 300),
+        ("DPO", (5e3, 1e5), "~1K pairs", 1e3),
+        ("RFT / GRPO", (1e3, 2e4), "100s of prompts", 100),
+        ("Distillation", (1e4, 1e6), "1K", 1e3),
+    )
+    for y, (label, (lo, hi), minimum, at) in enumerate(reversed(rows)):
+        ax.plot([lo, hi], [y, y], color=c.green, lw=7, solid_capstyle="butt")
+        dot(ax, at, y, c.ink, 6, hollow=True)
+        note(ax, minimum, (at, y), (0, 9), va="bottom", color=c.muted, size=9)
+    ax.set_yticks(range(4), [r[0] for r in reversed(rows)])
+    ax.tick_params(axis="y", length=0)
+    ax.set_xscale("log")
+    ax.set_xlim(50, 2e6)
+    ax.set_ylim(-0.5, 3.7)
+    ax.xaxis.set_major_formatter(lambda v, _p: f"$10^{{{int(round(math.log10(v)))}}}$")
+    ax.set_xlabel("examples: green bar typical, open circle practical minimum")
+    return fig
+
+
+@figure("19-training-methods", "step-in-two-frameworks")
+def step_in_two_frameworks(c):
+    fig, ax = board(3.3, xlim=(0, 10), ylim=(0, 7.4))
+    rows = (
+        ("forward", "model(inputs)", "forward(p, inputs)"),
+        (
+            "masked loss",
+            "cross_entropy(ignore_index=-100)",
+            "(nll * mask).sum() / mask.sum()",
+        ),
+        ("clear grads", "opt.zero_grad(set_to_none=True)", None),
+        ("gradients", "loss.backward()", "jax.value_and_grad(loss_fn)"),
+        (
+            "clip at 1.0",
+            "clip_grad_norm_(params, 1.0)",
+            "optax.clip_by_global_norm(1.0)",
+        ),
+        ("update", "opt.step(): in place", "apply_updates: new params"),
+    )
+    note(ax, "PyTorch: eager, mutable", (4.0, 7.1), color=c.muted, size=9.5)
+    note(ax, "JAX + Optax: one pure function", (8.05, 7.1), color=c.muted, size=9.5)
+    for i, (step, torch_call, jax_call) in enumerate(rows):
+        y = 5.95 - i * 1.0
+        note(ax, step, (0.05, y + 0.4), ha="left", size=9.5)
+        cell(ax, 2.0, y, 3.95, 0.8, c, "plain", torch_call, size=8.5)
+        if jax_call:
+            cell(ax, 6.1, y, 3.9, 0.8, c, "soft", jax_call, size=8.5)
+        else:
+            cell(ax, 6.1, y, 3.9, 0.8, c, "idle", "no tape to clear", size=8.5)
+    ax.plot([6.0, 6.0], [0.9, 6.85], color=c.green, lw=2.0, solid_capstyle="butt")
+    note(
+        ax,
+        "inside jax.jit",
+        (6.0, 0.9),
+        (4, -2),
+        ha="left",
+        va="top",
+        color=c.ink,
+        size=9,
+    )
+    return fig
+
+
+@figure("19-training-methods", "token-mean-accounting")
+def token_mean_accounting(c):
+    fig, ax = canvas(2.8)
+    losses = [1, 1, 3, 3, 3, 3, 3, 3]
+    for i, loss in enumerate(losses):
+        first = i < 2
+        ax.bar(
+            i,
+            loss,
+            0.8,
+            color=c.green_low if first else c.green,
+            edgecolor=c.green,
+            lw=0.9,
+        )
+    note(
+        ax,
+        "micro-batch 1\n2 tokens, mean 1",
+        (-0.45, 1),
+        (0, 6),
+        ha="left",
+        va="bottom",
+        size=9,
+    )
+    note(ax, "micro-batch 2: 6 tokens, mean 3", (4.5, 3), (0, 6), va="bottom", size=9)
+    ax.plot([-0.5, 7.5], [2.5, 2.5], color=c.ink, lw=1.4)
+    note(ax, "token mean 20 / 8 = 2.5", (7.5, 2.5), (4, 0), ha="left", size=9.5)
+    guide(ax, [-0.5, 7.5], [2, 2], c, color=c.muted)
+    note(ax, "mean of means 2", (7.5, 2), (4, 0), ha="left", color=c.muted, size=9.5)
+    ax.set_xticks(range(8), [str(i + 1) for i in range(8)])
+    ax.set_xlabel("valid target token")
+    ax.set_ylabel("token loss")
+    ax.set_xlim(-0.6, 10.6)
+    ax.set_ylim(0, 4.2)
+    ax.spines["bottom"].set_bounds(-0.5, 7.5)
+    return fig
+
+
+# ---------- 21 inference ----------
+
+
+@figure("21-inference", "kv-cache-fill")
+def kv_cache_fill(c):
+    fig, ax = board(2.6, xlim=(0, 10), ylim=(0, 6.2))
+    rows = (
+        ("prefill 2 positions: s = 2", ("[1, 2]", "[3, 4]", None, None), (), 3.7),
+        ("decode 1 position: s = 3", ("[1, 2]", "[3, 4]", "[5, 6]", None), (2,), 1.1),
+    )
+    w = 2.0
+    note(ax, "max_len 4", (0.1, 5.85), ha="left", color=c.muted, size=9)
+    for j in range(4):
+        note(ax, f"pos {j}", (1.6 + j * w + w / 2, 5.85), color=c.muted, size=9)
+    for title, keys, new, y in rows:
+        note(ax, title, (0.1, y + 1.3), ha="left", color=c.muted, size=9.5)
+        for j, key in enumerate(keys):
+            kind = "gold" if j in new else ("green" if key else "idle")
+            cell(ax, 1.6 + j * w, y, w, 0.95, c, kind, key or "", size=9.5)
+        s = len([k for k in keys if k])
+        ax.plot([1.6 + s * w] * 2, [y - 0.25, y + 1.2], color=c.ink, lw=1.6)
+        note(ax, "s", (1.6 + s * w, y - 0.25), (0, -3), va="top", size=9.5)
+    return fig
+
+
+@figure("21-inference", "radix-block-matches")
+def radix_block_matches(c):
+    fig, ax = board(3.3, xlim=(0, 10), ylim=(0, 8.4))
+    rows = (
+        (
+            "A inserts 1 2 3 4 5: blocks 10, 11",
+            (1, 2, 3, 4, 5),
+            4,
+            ("green", "green", "green", "green", "idle"),
+            None,
+        ),
+        (
+            "B 1 2 3 4 9 9: u = 4, matches 4 tokens",
+            (1, 2, 3, 4, 9, 9),
+            4,
+            ("green",) * 4 + ("gold",) * 2,
+            4,
+        ),
+        (
+            "C 1 2 3 4: u = 2, matches 2 tokens",
+            (1, 2, 3, 4),
+            2,
+            ("green",) * 2 + ("gold",) * 2,
+            2,
+        ),
+        ("D 7 7 7: u = 2, a miss", (7, 7, 7), 0, ("gold",) * 3, 2),
+    )
+    w = 1.1
+    x0 = 0.3
+    for r, (title, tokens, matched, kinds, u) in enumerate(rows):
+        y = 7.6 - r * 2.3
+        note(ax, title, (0.1, y + 1.2), ha="left", color=c.muted, size=9.5)
+        for i, (tok, kind) in enumerate(zip(tokens, kinds)):
+            cell(ax, x0 + i * w, y, w, 0.8, c, kind, str(tok), size=9.5)
+        for b in range(matched // 2):
+            note(
+                ax,
+                f"block {10 + b}",
+                (x0 + (2 * b + 1) * w, y),
+                (0, -7),
+                va="top",
+                color=c.muted,
+                size=8.5,
+            )
+        if u is not None:
+            ax.plot([x0 + u * w] * 2, [y - 0.15, y + 0.95], color=c.ink, lw=1.6)
+        if r == 0:
+            note(
+                ax,
+                "partial: A keeps it",
+                (x0 + 4.5 * w, y),
+                (0, -7),
+                va="top",
+                color=c.muted,
+                size=8.5,
+            )
+    card(ax, 7.4, 5.0, 2.5, 1.3, c, "plain", "hit rate\n6 / 13", size=10)
+    cell(ax, 7.5, 2.9, 0.45, 0.4, c, "green")
+    note(ax, "cached", (8.05, 3.1), ha="left", size=9)
+    cell(ax, 7.5, 2.2, 0.45, 0.4, c, "gold")
+    note(ax, "prefilled", (8.05, 2.4), ha="left", size=9)
+    ax.plot([7.72, 7.72], [1.45, 1.95], color=c.ink, lw=1.6)
+    note(ax, "u", (8.05, 1.7), ha="left", size=9)
+    return fig
+
+
+@figure("21-inference", "int4-rounding-steps")
+def int4_rounding_steps(c):
+    fig, ax = canvas(2.9)
+    s = 0.25
+    rows = (
+        ("row 0", (1.75, -0.6, 0.1, 0.3), (1.75, -0.5, 0.0, 0.25), ()),
+        ("row 1", (0.375, -0.125, 0.625, 1.75), (0.5, 0.0, 0.5, 1.75), (0, 1, 2)),
+    )
+    for code in range(-3, 8):
+        x = code * s
+        ax.plot([x, x], [-0.45, 1.45], color=c.rule, lw=0.9, zorder=0)
+        note(
+            ax,
+            str(code).replace("-", "\N{MINUS SIGN}"),
+            (x, 1.45),
+            (0, 4),
+            va="bottom",
+            color=c.muted,
+            size=9,
+        )
+    for y, (_, w, w_hat, ties) in zip((1, 0), rows):
+        ax.plot([-0.8, 1.8], [y, y], color=c.line, lw=0.8, zorder=1)
+        for i, (a, b) in enumerate(zip(w, w_hat)):
+            if abs(a - b) > 1e-9:
+                arrow(
+                    ax,
+                    (a, y),
+                    (b + (0.03 if b < a else -0.03), y),
+                    c.gold if i in ties else c.muted,
+                    1.4,
+                    head_size=8,
+                )
+            dot(ax, a, y, c.ink, 6, hollow=True)
+            dot(ax, b, y, c.green, 5.5)
+    ax.set_yticks([1, 0], ["row 0", "row 1"])
+    ax.tick_params(axis="y", length=0)
+    ax.spines["left"].set_visible(False)
+    ax.set_xticks([-0.5, 0, 0.5, 1, 1.5])
+    ax.set_xlim(-0.85, 1.9)
+    ax.set_ylim(-0.6, 1.85)
+    ax.set_xlabel(
+        "weight value; grid lines are codes q at s = 0.25\nopen circle W, filled circle q·s, gold arrow a tie to even"
+    )
+    return fig
+
+
+@figure("21-inference", "speculative-exactness")
+def speculative_exactness(c):
+    fig, ax = canvas(2.9)
+    p = (0.5, 0.25, 0.25)
+    q = (0.25, 0.5, 0.25)
+    width = 0.42
+    for v in range(3):
+        kept = min(p[v], q[v])
+        extra = max(0.0, p[v] - q[v])
+        ax.bar(v, kept, width, color=c.green, edgecolor=c.green, lw=0.9)
+        note(ax, "kept", (v, kept / 2), color=c.paper, size=9)
+        if extra:
+            ax.bar(v, extra, width, bottom=kept, color=c.gold, edgecolor=c.gold, lw=0.9)
+            note(ax, "replaced", (v, kept + extra / 2), color=c.on_gold, size=9)
+        ax.plot([v - 0.34, v + 0.34], [q[v], q[v]], color=c.ink, lw=1.2, ls=(0, (3, 2)))
+    note(ax, "p = 1/2, q = 1/4", (0, 0.5), (0, 4), va="bottom", size=9.5)
+    note(ax, "p = 1/4, q = 1/2", (1, 0.5), (0, 4), va="bottom", size=9.5)
+    note(ax, "p = q = 1/4", (2, 0.25), (0, 4), va="bottom", size=9.5)
+    note(
+        ax,
+        "kept: min(p, q)   replaced: max(0, p \N{MINUS SIGN} q)   dashed: draft q",
+        (1, 0.66),
+        color=c.muted,
+        size=9,
+    )
+    ax.set_xticks(range(3), ["token 0", "token 1", "token 2"])
+    ax.tick_params(axis="x", length=0)
+    ax.set_yticks([0, 0.25, 0.5], ["0", "1/4", "1/2"])
+    ax.set_ylim(0, 0.7)
+    ax.set_xlim(-0.55, 2.55)
+    ax.set_ylabel("probability of emitting")
+    return fig
+
+
+@figure("21-inference", "kv-pool-block-states")
+def kv_pool_block_states(c):
+    fig, ax = board(3.6, xlim=(0, 10), ylim=(0, 7.9))
+    # (label, [(kind, text) for blocks 0, 1, 2], counts)
+    steps = (
+        (
+            "alloc 2",
+            [("green", "ref 1"), ("green", "ref 1"), ("idle", "free")],
+            "free 1, used 2",
+        ),
+        (
+            "register h0, fork",
+            [("green", "ref 2, h0"), ("green", "ref 2"), ("idle", "free")],
+            "free 1, used 2",
+        ),
+        (
+            "child writes pos 3: cow",
+            [("green", "ref 2, h0"), ("green", "ref 1"), ("soft", "ref 1, copy")],
+            "free 0, used 3",
+        ),
+        (
+            "parent finishes",
+            [("green", "ref 1, h0"), ("idle", "free"), ("soft", "ref 1")],
+            "free 1, used 2",
+        ),
+        (
+            "child finishes",
+            [("gold", "cached, h0"), ("idle", "free"), ("idle", "free")],
+            "free 2, cached 1",
+        ),
+        (
+            "new prompt 1 2: lookup h0",
+            [("green", "ref 1, h0"), ("idle", "free"), ("idle", "free")],
+            "block 0 reused",
+        ),
+    )
+    for b in range(3):
+        note(ax, f"block {b}", (3.3 + b * 1.6 + 0.75, 7.6), color=c.muted, size=9.5)
+    for i, (label, blocks, counts) in enumerate(steps):
+        y = 6.35 - i * 1.15
+        note(ax, label, (0.05, y + 0.45), ha="left", size=9)
+        for b, (kind, text) in enumerate(blocks):
+            cell(ax, 3.3 + b * 1.6, y, 1.5, 0.9, c, kind, text, size=8.5)
+        note(ax, counts, (8.2, y + 0.45), ha="left", color=c.muted, size=8.5)
+    return fig
+
+
+@figure("21-inference", "cat-car-dog-dfa")
+def cat_car_dog_dfa(c):
+    fig, ax = board(2.3, xlim=(0, 10), ylim=(-0.2, 4.1))
+    ax.set_aspect("equal")
+    states = {
+        0: (0.7, 2.0, '""'),
+        1: (2.6, 3.2, '"c"'),
+        2: (2.6, 0.8, '"d"'),
+        3: (4.5, 3.2, '"ca"'),
+        4: (4.5, 0.8, '"do"'),
+        5: (6.6, 2.0, '"cat", "car", "dog"'),
+        6: (8.9, 2.0, '"cats", "cars", "dogs"'),
+    }
+    r = 0.42
+    for s, (x, y, text) in states.items():
+        accept = s >= 5
+        ax.add_patch(
+            matplotlib.patches.Circle(
+                (x, y),
+                r,
+                fc=c.green if accept else c.card,
+                ec=c.green if accept else c.line,
+                lw=1.0,
+            )
+        )
+        if accept:
+            ax.add_patch(
+                matplotlib.patches.Circle(
+                    (x, y), r + 0.09, fc="none", ec=c.green, lw=1.0
+                )
+            )
+        note(ax, str(s), (x, y), color=c.paper if accept else c.ink, size=10.5)
+        below = y < 1.5 or s >= 5
+        note(
+            ax,
+            text,
+            (x, y + (-1 if below else 1) * (r + 0.12)),
+            (0, -2 if below else 2),
+            va="top" if below else "bottom",
+            color=c.muted,
+            size=8.5,
+        )
+    edges = (
+        (0, 1, "c"),
+        (0, 2, "d"),
+        (1, 3, "a"),
+        (2, 4, "o"),
+        (3, 5, "r, t"),
+        (4, 5, "g"),
+        (5, 6, "s"),
+    )
+    for a, b, label in edges:
+        (xa, ya, _), (xb, yb, _) = states[a], states[b]
+        d = math.hypot(xb - xa, yb - ya)
+        ux, uy = (xb - xa) / d, (yb - ya) / d
+        rb = r + (0.12 if b >= 5 else 0.03)
+        arrow(
+            ax,
+            (xa + ux * (r + 0.03), ya + uy * (r + 0.03)),
+            (xb - ux * rb, yb - uy * rb),
+            c.muted,
+            1.1,
+        )
+        mx, my = (xa + xb) / 2, (ya + yb) / 2
+        note(ax, label, (mx, my), (-uy * 9, ux * 9), size=10)
+    return fig
+
+
 if __name__ == "__main__":
     raise SystemExit(BOOK.main(__doc__.split("\n\n")[0]))

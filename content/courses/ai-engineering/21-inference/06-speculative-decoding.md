@@ -80,6 +80,8 @@ One request generator (`request_rng(seed)`) serves the draft and the verifier in
 
 With $u_{accept} = 0.3 < 0.5$ the draft is kept, $u_{resample}$ is drawn and ignored, and the bonus token comes from the target's next row with a third uniform. Averaged over the draft as well ($x \sim q$): token 1 comes out only when $x = 1$ is kept, with probability $q_1 \cdot \tfrac12 = \tfrac14 = p_1$; token 0 comes out when $x = 0$ (always kept, $\tfrac14$) or when $x = 1$ is rejected ($\tfrac12 \cdot \tfrac12$), total $\tfrac12 = p_0$. That is the exactness identity; enumerating every outcome on a larger example gives the same equality as exact fractions.
 
+![For p = [1/2, 1/4, 1/4] and draft q = [1/4, 1/2, 1/4], the kept part min(p, q) is 1/4 for every token and the replaced part max(0, p − q) adds 1/4 to token 0, so the output is exactly p.](figures/speculative-exactness.svg)
+
 **Greedy.** Target rows with argmax 2, 0, 1 (`[[0, 1, 3], [2, 1, 0], [0, 5, 1]]`) and draft `[2, 1]`: at position 0, draft 2 equals argmax 2, keep; at position 1, draft 1 $\ne$ argmax 0, emit 0 and stop. The result is `[2, 0]`, one accepted, no uniform drawn. Draft `[2, 0]` matches twice and the bonus is row 2's argmax, giving `[2, 0, 1]`.
 
 **Prompt lookup.** Context `1 2 3 9 1 2`, $k = 3$, `max_ngram = 3`: the last 3-gram `9 1 2` never occurred earlier; the last 2-gram `1 2` occurred at the start, followed by `3 9 1`: that is the draft.

@@ -1,0 +1,19 @@
+# Each post-training tool needs its own kind of data and teaches its own
+# kind of behavior: demonstrations, comparisons, a grader, or a teacher.
+# Render: uv run --group figures python scripts/figures/d2.py --fonts DIR signal-to-method.d2
+
+direction: right
+
+d1: "demonstrations" {class: highlight}
+m1: "SFT\nteaches format" {class: accent}
+d2: "chosen and\nrejected pairs" {class: highlight}
+m2: "DPO\nteaches taste" {class: accent}
+d3: "a grader:\ntests, answer, schema" {class: highlight}
+m3: "GRPO / RLVR\nteaches checkable skills" {class: accent}
+d4: "a teacher's\noutputs or logits" {class: highlight}
+m4: "distillation\ncompresses into a student" {class: accent}
+
+d1 -> m1
+d2 -> m2
+d3 -> m3
+d4 -> m4
