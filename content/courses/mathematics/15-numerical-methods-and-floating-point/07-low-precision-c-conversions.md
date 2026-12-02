@@ -35,7 +35,7 @@ Special values are format rules applied around that rounding core. Here E4M3 sat
 
 For E4M3, $M=3$, $B=7$, and $e_{min}=-6$. The float32 value 0.3 lies between $2^{-2}=0.25$ and $2^{-1}=0.5$, so its binade exponent is $-2$. Thus $q_e=-2-3=-5$ and one destination step is $2^{-5}=0.03125$. Dividing gives $0.3 / 0.03125 = 9.6$, which rounds to 10. The retained significand is 10, or binary `1010`. The low 3 bits are the fraction, `010`; the carry into the exponent makes the final code `0x2A`, whose decoded value is 0.3125.
 
-![The E4M3 values in [0.25, 0.5) are steps of 2^-5: 0.3 is 9.6 steps and rounds to 10, the value 0.3125 with code 0x2A.](figures/e4m3-rounding.svg)
+![The E4M3 values from 0.25 up to 0.5 are steps of 2^-5: 0.3 is 9.6 steps and rounds to 10, the value 0.3125 with code 0x2A.](figures/e4m3-rounding.svg)
 
 The solution does the same computation in integers. `0.3f` has bits `0x3E99999A`, exponent field 125 and fraction `0x19999A`, so $s = $ `0x99999A` (with the implicit bit) and $e_2 = 125 - 150 = -25$. $s$ has 24 bits, so $\lfloor\log_2 v\rfloor = -25 + 23 = -2$ and $q_e = -5$. The shift is $q_e - e_2 = 20$: $n = s \gg 20 = 9$, and the 20 discarded bits are `0x9999A`, more than half (`0x80000`), so $n = 10$. The code is $((q_e + M + B - 1) \ll M) + n = (4 \ll 3) + 10 = 42 = $ `0x2A`.
 

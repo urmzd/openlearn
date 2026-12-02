@@ -108,7 +108,7 @@ For checkpointing, take a six-layer stack, $n = 6$, and compare five schedules:
 
 The least peak is 3, because $3 \cdot 4/2 = 6 \ge 6 > 2 \cdot 3/2$, and `[0, 3, 5]` reaches it. With a budget of 4: one segment needs 6 units, too many; two segments can keep a last segment of $\min(4 - 1, 6 - 1) = 3$ layers if the first covers the other 3 within $C(1, 4) = 4$, which it does. So `checkpoint_schedule(6, 4) == [0, 3]`: the same peak as uniform segments and one recomputed layer fewer.
 
-![The five schedules for six layers, with each segment's saved input, the layers rerun in backward and the last segment kept: [0, 3, 5] reaches the least peak 3, and [0, 3] meets a budget of 4 with 3 recomputed layers.](figures/checkpoint-schedules.svg)
+![The five schedules for six layers, with each segment's saved input, the layers rerun in backward and the last segment kept: starts 0, 3, 5 reach the least peak 3, and starts 0, 3 meet a budget of 4 with 3 recomputed layers.](figures/checkpoint-schedules.svg)
 
 ## Designing the interface
 
