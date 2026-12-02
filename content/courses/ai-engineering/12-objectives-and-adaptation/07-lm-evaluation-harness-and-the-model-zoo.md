@@ -84,6 +84,8 @@ Start with **strided windows**. Take six tokens, $C = 4$, and a model that gives
 
 With stride 2 the mean is $(\ln 2 + 2 \ln 3 + 2 \ln 4) / 5$, so $\mathrm{ppl} = (2 \cdot 3^2 \cdot 4^2)^{1/5} = 288^{1/5} = 3.1037$. The larger stride is cheaper and gives tokens 4 and 5 less context.
 
+![Strided windows over six tokens with C = 4: stride 2 scores tokens 4 and 5 with 2 and 3 tokens of context, stride 3 with only 1 and 2, so their NLLs differ.](figures/strided-windows.svg)
+
 Next, **multiple choice**. The context is "a", the choices are "bb" and "c", and $p(b \mid a) = 0.4$, $p(b \mid b) = 0.9$, $p(c \mid a) = 0.45$.
 
 | choice | LL | bytes | LL per byte |

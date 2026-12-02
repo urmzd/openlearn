@@ -61,6 +61,8 @@ Take ScalarMix over two layers, $s = (0, \ln 3)$, $\gamma = 2$, with $R^0 = (1, 
 
 With the raw scalars as weights instead of their softmax ($0 \cdot R^0 + 1.0986 \cdot R^1$) the result would be $(10.99, 13.18)$. A correct `ScalarMix` must give exactly $(8, 10)$ here.
 
+![ScalarMix in the plane: weights 1/4 and 3/4 put the mix (4, 5) on the segment from R⁰ = (1, 2) to R¹ = (5, 6), γ = 2 scales it to (8, 10), and the raw scalars would give (10.99, 13.18).](figures/scalarmix-plane.svg)
+
 ## Designing the interface
 
 The module exposes two classes and three functions:

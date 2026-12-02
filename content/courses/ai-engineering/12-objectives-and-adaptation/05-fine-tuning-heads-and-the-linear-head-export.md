@@ -75,6 +75,8 @@ The last step is getting the numbers into Go unchanged. The export writes every 
 
 Start with **pooling**. Take one row of hidden states $(1, 2)$, $(3, 4)$, $(5, 6)$ with the third position padding, $m = (1, 1, 0)$. Then `cls` $= (1, 2)$; `mean` $= ((1 + 3)/2, (2 + 4)/2) = (2, 3)$; and `last` $= (3, 4)$, the last real token, not $(5, 6)$. With an identity classifier and no bias, the mean-pooled logits are $(2, 3)$; for label 1 the cross-entropy is $-\log \frac{e^3}{e^2 + e^3} = \log(1 + e^{-1}) = 0.313262$.
 
+![Three hidden states, the third padding: cls takes (1, 2), last takes the last real row (3, 4), and mean takes (2, 3), the midpoint of the real rows.](figures/pooling-modes.svg)
+
 Next, the **policy head**. Take $e = (3, 4)$, so $\lVert e \rVert = 5$ and $u = (0.6, 0.8)$. With $W = \begin{pmatrix} 0 & 0 \\ 1 & 2 \end{pmatrix}$ and $b = (0, -1)$, the logits are $(0,\ 0.6 + 1.6 - 1) = (0, 1.2)$, and $p_{\text{unsafe}} = \sigma(1.2) = 0.768525$. The embeddings $(0.03, 0.04)$ and $(300, 400)$ have the same $u$, so they get the same score. The zero vector stays $u = 0$ and scores $\mathrm{softmax}(b) = (0.731059, 0.268941)$.
 
 Finally, a **reward pair**. With $r_c = 2$ and $r_r = 0$, $L = \log(1 + e^{-2}) = 0.126928$, and the pair $(5, 3)$ gives the same loss.

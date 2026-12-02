@@ -71,6 +71,8 @@ The backward pass with $\bar{y} = [[1, 1, 1]]$ gives three gradients:
 2. $\bar{b} = [1, 1, 1]$: the bias is added once per output.
 3. $\bar{x} = \bar{y}W = [1 + 3 + 5, 2 + 4 + 6] = [[9, 12]]$: each input feeds all three outputs.
 
+![The worked Linear(2, 3): forward, x = (1, 1) times the transposed weight plus b gives y = (3.5, 6.5, 12); backward, an upstream gradient of ones times W gives (9, 12).](figures/linear-forward-backward.svg)
+
 Now LayerNorm on a nearly constant row, $x = [0, 0.002]$. Here $\mu = 0.001$ and $\sigma^2 = 10^{-6}$. With $\epsilon = 10^{-5}$ inside the root, $\hat{x} = \pm 0.001/\sqrt{1.1 \times 10^{-5}} = \pm 0.30151$, torch's value. With $\epsilon$ added after the root, $\pm 0.001/(0.001 + 10^{-5}) = \pm 0.990$.
 
 These two hand results are the first cases a correct solution must reproduce.

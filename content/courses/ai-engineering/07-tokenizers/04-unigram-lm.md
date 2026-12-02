@@ -94,6 +94,8 @@ Viterbi picks `▁a` + `bc` ($0.03$), so `encode("abc")` is `[5, 7]`, and `decod
 
 The likelihood is the sum, $Z = 0.0001 + 0.002 + 0.0015 + 0.0015 + 0.03 + 0.01 = 0.0451$, so `log_likelihood(["abc"])` is $\ln 0.0451$, not the Viterbi path's $\ln 0.03$.
 
+![The six segmentations of ▁abc and their probabilities: Viterbi keeps ▁a bc at 0.03, and all six sum to Z = 0.0451.](figures/unigram-segmentations.svg)
+
 Now one EM step. Each piece's expected count is the sum of $P(s)/Z$ over the segmentations that use it. In units of $10^{-3}/Z$:
 
 | piece | `▁` | a | b | c | `▁a` | ab | bc | `▁ab` | total |

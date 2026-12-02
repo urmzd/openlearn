@@ -936,5 +936,499 @@ def tbptt_lanes(c):
     ax.set(xlim=(-1.6, 10.2), ylim=(-0.7, 3.2), aspect="equal")
     return fig
 
+
+# ---------- 10 attention ----------
+
+
+@figure("10-attention", "bahdanau-masked-weights")
+def bahdanau_masked_weights(c):
+    fig, (left, right) = canvas(2.7, ncols=2)
+    xs = np.arange(3)
+    scores = [0.0, math.tanh(1), math.tanh(2)]
+    left.bar(xs[:2], scores[:2], width=0.6, color=c.line, lw=0)
+    left.bar([2], [scores[2]], width=0.6, fc="none", ec=c.muted, lw=1.0, ls=(0, (3, 2)))
+    for x, v in zip(xs, scores):
+        note(left, f"{v:.3f}", (x, v), (0, 5), va="bottom", size=10)
+    left.set(ylim=(0, 1.2), yticks=[0, 0.5, 1])
+    left.set_title("scores tanh(q + k)", fontsize=10.5, color=c.ink, pad=6)
+    weights = [1 / (1 + math.exp(scores[1])), math.exp(scores[1]) / (1 + math.exp(scores[1])), 0.0]
+    right.bar(xs, weights, width=0.6, color=c.green, lw=0)
+    for x, v in zip(xs, weights):
+        note(right, f"{v:.4f}", (x, v), (0, 5), va="bottom", size=10)
+    right.set(ylim=(0, 1.0), yticks=[0, 0.5, 1])
+    right.set_title("weights after the softmax", fontsize=10.5, color=c.ink, pad=6)
+    for ax in (left, right):
+        ax.set_xticks(xs, ["k = 0", "k = 1", "k = 2,\npadding"])
+        ax.tick_params(axis="x", length=0)
+    fig.supxlabel(
+        "context c = 0.3183 \N{MULTIPLICATION SIGN} 0 + 0.6817 \N{MULTIPLICATION SIGN} 1 = 0.6817",
+        fontsize=10,
+        color=c.muted,
+    )
+    return fig
+
+
+@figure("10-attention", "luong-dot-context")
+def luong_dot_context(c):
+    fig, ax = canvas(3.2, 4.4)
+    weights = (math.e / (math.e + 1), 1 / (math.e + 1))
+    context = np.array(weights)
+    tilde = np.tanh(context + np.array([1.0, 0.0]))
+    for point, text, offset, ha, color in (
+        ((0, 1), "$k_2 = (0, 1)$, weight 0.2689", (8, 0), "left", c.ink),
+        ((2, 0), "$k_3 = (2, 0)$, padding", (0, 10), "center", c.muted),
+    ):
+        arrow(ax, (0, 0), point, color, width=1.2)
+        note(ax, text, point, offset, ha=ha, va="bottom" if ha == "center" else "center", color=color, size=10)
+    arrow(ax, (0, 0), (1, 0), c.ink, width=2.0)
+    note(ax, "$h = k_1 = (1, 0)$,\nweight 0.7311", (1, 0), (0, -8), va="top", size=10)
+    guide(ax, [1, 0], [0, 1], c)
+    dot(ax, *context, c.gold, size=8)
+    note(ax, "context c = (0.731, 0.269)", context, (0, -10), va="top", size=10)
+    dot(ax, *tilde, c.green, size=8)
+    note(ax, r"$\tilde h = \tanh(c + h)$" + "\n= (0.939, 0.263)", tilde, (6, 10), ha="left", va="bottom", color=c.green, size=10)
+    ax.set(xlim=(-0.15, 2.3), ylim=(-0.55, 1.25), aspect="equal")
+    ax.set_xticks([0, 1, 2])
+    ax.set_yticks([0, 1])
+    return fig
+
+
+@figure("10-attention", "bleu-precisions")
+def bleu_precisions(c):
+    fig, ax = canvas(2.8)
+    ns = np.arange(1, 5)
+    values = [5 / 6, 3 / 5, 1 / 4, 1 / 6]
+    texts = ["5/6", "3/5", "1/4", "1/6, smoothed"]
+    ax.bar(ns[:3], values[:3], width=0.6, color=c.green, lw=0)
+    ax.bar([4], [values[3]], width=0.6, color=tint(c.gold, 0.7), ec=c.gold, lw=1.0, hatch="///")
+    for n, v, t in zip(ns, values, texts):
+        note(ax, t, (n, v), (0, 5), va="bottom", size=10)
+    mean = (1 / 48) ** 0.25
+    guide(ax, [0.5, 4.5], [mean, mean], c, color=c.ink)
+    note(ax, "geometric mean 0.3799: BLEU 37.99", (4.5, mean), (0, 5), ha="right", va="bottom", size=10)
+    ax.set_xticks(ns, ["1-grams", "2-grams", "3-grams", "4-grams"])
+    ax.tick_params(axis="x", length=0)
+    ax.set(xlim=(0.5, 4.5), ylim=(0, 1.0), yticks=[0, 0.5, 1])
+    ax.set_ylabel("clipped precision $p_n$")
+    return fig
+
+
+# ---------- 11 transformer ----------
+
+
+@figure("11-transformer", "sdpa-soft-lookup")
+def sdpa_soft_lookup(c):
+    fig, ax = canvas(3.2, 4.0)
+    values = np.array([[1, 0], [0, 1], [1, 1]], float)
+    scores = np.array([1, 0, 2], float)
+    p = np.exp(scores) / np.exp(scores).sum()
+    out = p @ values
+    ax.add_patch(Polygon(values, closed=True, fc=tint(c.green, 0.12), ec=c.line, lw=0.8))
+    for k, (v, w) in enumerate(zip(values, p)):
+        dot(ax, *v, c.ink, size=4 + 14 * w)
+    note(ax, f"$v_1 = (1, 0)$\nweight {p[0]:.4f}", values[0], (10, 0), ha="left", size=10)
+    note(ax, f"$v_2 = (0, 1)$\nweight {p[1]:.4f}", values[1], (-10, 0), ha="right", size=10)
+    note(ax, f"$v_3 = (1, 1)$\nweight {p[2]:.4f}", values[2], (10, 0), ha="left", size=10)
+    dot(ax, *out, c.gold, size=9)
+    note(ax, "O = (0.9100, 0.7553)", out, (-10, -4), ha="right", va="top", size=10)
+    ax.set(xlim=(-0.75, 1.75), ylim=(-0.25, 1.3), aspect="equal")
+    ax.set_xticks([0, 1])
+    ax.set_yticks([0, 1])
+    return fig
+
+
+@figure("11-transformer", "heads-versus-one-head")
+def heads_versus_one_head(c):
+    fig, ax = canvas(2.8)
+    groups = [
+        ("head 0, features 0 and 1", (0.669762, 0.330238)),
+        ("head 1, features 2 and 3", (0.055817, 0.944183)),
+        ("one head of width 4", (0.182426, 0.817574)),
+    ]
+    xs = np.arange(len(groups))
+    for k, (_, (w1, w2)) in enumerate(groups):
+        color = c.line if k == 2 else c.green
+        ax.bar(k - 0.17, w1, width=0.32, color=color, lw=0)
+        ax.bar(k + 0.17, w2, width=0.32, fc="none" if k == 2 else tint(c.green, 0.35), ec=color, lw=1.0)
+        note(ax, f"{w1:.3f}", (k - 0.17, w1), (0, 4), va="bottom", size=9.5)
+        note(ax, f"{w2:.3f}", (k + 0.17, w2), (0, 4), va="bottom", size=9.5)
+    ax.set_xticks(xs, [g for g, _ in groups])
+    ax.tick_params(axis="x", length=0, labelsize=9.5)
+    ax.set(ylim=(0, 1.15), yticks=[0, 0.5, 1])
+    ax.set_ylabel("weight")
+    note(ax, "left bar: key 1; right bar: key 2", (2.45, 1.1), ha="right", color=c.muted, size=9.5)
+    return fig
+
+
+@figure("11-transformer", "sinusoid-pair-rotation")
+def sinusoid_pair_rotation(c):
+    fig, axes = canvas(3.0, ncols=2)
+    for ax, omega, title in ((axes[0], 1.0, r"pair 0, $\omega = 1$"), (axes[1], 0.01, r"pair 1, $\omega = 0.01$")):
+        theta = np.linspace(0, 2 * np.pi, 200)
+        ax.plot(np.cos(theta), np.sin(theta), color=c.rule, lw=1.0)
+        for p in range(6):
+            x, y = math.sin(omega * p), math.cos(omega * p)
+            color = c.green if p in (1, 2) else c.ink
+            dot(ax, x, y, color, size=5 if p not in (1, 2) else 7)
+            if omega == 1.0:
+                r = 1.2
+                note(ax, f"p = {p}", (r * x, r * y), size=9.5, color=c.muted)
+        if omega == 1.0:
+            a = np.linspace(math.pi / 2 - 1, math.pi / 2 - 2, 30)
+            ax.plot(0.72 * np.cos(a), 0.72 * np.sin(a), color=c.gold, lw=2.0)
+            note(ax, "shift k = 1:\nrotate by 1", (0.05, 0.05), size=9.5)
+        else:
+            note(ax, "p = 0 to 5 move\n0.05 radian in all", (0, 0), size=9.5)
+        ax.set_title(title, fontsize=10.5, color=c.ink, pad=4)
+        ax.set(xlim=(-1.45, 1.45), ylim=(-1.45, 1.45), aspect="equal")
+        bare(ax)
+    fig.supxlabel(
+        r"$(\sin \omega p, \cos \omega p)$ for p = 0 to 5; green: p = 1 and 2",
+        fontsize=9.5,
+        color=c.muted,
+    )
+    return fig
+
+
+@figure("11-transformer", "noam-schedule")
+def noam_schedule(c):
+    d, warm = 16, 4
+    s = np.arange(0, 31)
+    n = s + 1
+    rate = d**-0.5 * np.minimum(n**-0.5, n * warm**-1.5)
+    fig, ax = canvas(2.8)
+    ax.plot(s, rate, color=c.green, lw=1.6, marker="o", ms=3.5)
+    for step, text, off, ha in ((0, "update 0: 0.03125", (8, -2), "left"), (3, "update 3: 0.125, the peak", (8, 2), "left"), (15, "update 15: 0.0625", (6, 6), "left")):
+        r = d**-0.5 * min((step + 1) ** -0.5, (step + 1) * warm**-1.5)
+        dot(ax, step, r, c.gold, size=8)
+        note(ax, text, (step, r), off, ha=ha, va="bottom", size=10)
+    ax.axvspan(-0.5, 3.5, color=tint(c.green, 0.1), lw=0)
+    note(ax, "warmup,\nw = 4", (1.5, 0.137), size=9.5, color=c.muted)
+    ax.set(xlim=(-0.5, 30.5), ylim=(0, 0.145))
+    ax.set_xticks([0, 3, 10, 15, 20, 30])
+    ax.set_yticks([0, 0.05, 0.1])
+    ax.set_xlabel("update s, with d = 16, w = 4, f = 1")
+    ax.set_ylabel("learning rate")
+    return fig
+
+
+# ---------- 12 objectives and adaptation ----------
+
+
+@figure("12-objectives-and-adaptation", "causal-lm-shift")
+def causal_lm_shift(c):
+    fig, ax = canvas(2.9)
+    bare(ax)
+    w = 2.2
+    rows = [
+        ("input id", ["0", "1", "1"], None),
+        ("target", ["1", "1", "none"], None),
+        ("softmax", ["(1/4, 3/4)", "(1/2, 1/2)", "(any)"], None),
+        ("loss", ["0.287682", "0.693147", "dropped"], None),
+    ]
+    for r, (label, values, _) in enumerate(rows):
+        y = (len(rows) - 1 - r) * 1.0
+        note(ax, label, (-0.2, y + 0.35), ha="right", color=c.muted, size=10)
+        for k, v in enumerate(values):
+            last = k == 2 and r > 0
+            fill = c.paper if last else (tint(c.green, 0.2) if label == "loss" else None)
+            cell(ax, k * w, y, w, 0.7, c, v, fill=fill, color=c.muted if last else None, size=10)
+    for k in range(2):
+        arrow(ax, ((k + 1) * w + w / 2, 3.0), (k * w + w / 2 + 0.25, 2.72), c.gold, width=1.2)
+    note(ax, "position 0", (w / 2, 3.95), color=c.muted, size=9.5)
+    note(ax, "position 1", (1.5 * w, 3.95), color=c.muted, size=9.5)
+    note(ax, "position 2", (2.5 * w, 3.95), color=c.muted, size=9.5)
+    note(
+        ax,
+        "mean 0.490415; with the third token as padding, 0.287682",
+        (1.5 * w, -0.45),
+        color=c.muted,
+        size=9.5,
+    )
+    note(ax, "gold: the next\ninput is the target", (3 * w + 0.25, 2.85), ha="left", color=c.muted, size=9.5)
+    ax.set(xlim=(-2.2, 3 * w + 2.9), ylim=(-0.8, 4.2), aspect="equal")
+    return fig
+
+
+@figure("12-objectives-and-adaptation", "mlm-masking-trace")
+def mlm_masking_trace(c):
+    fig, ax = canvas(3.1)
+    bare(ax)
+    w = 1.55
+    green = tint(c.green, 0.3)
+    gold = tint(c.gold, 0.55)
+    tokens = ["[CLS]", "the", "cat", "sat", "[SEP]", "[PAD]"]
+    rows = [
+        ("token", tokens, [None] * 6, 0.7),
+        ("id", ["2", "5", "6", "7", "3", "0"], [None] * 6, 0.7),
+        ("draws", ["none", "u 0.05\na 0.50", "u 0.90", "u 0.10\na 0.85", "none", "none"], [None] * 6, 1.0),
+        ("shown", ["2", "4", "6", "9", "3", "0"], [None, green, None, gold, None, None], 0.7),
+        ("label", ["-100", "5", "-100", "7", "-100", "-100"], [None, green, None, gold, None, None], 0.7),
+    ]
+    y = 4.3
+    for label, values, fills, h in rows:
+        y -= h + 0.08
+        note(ax, label, (-0.2, y + h / 2), ha="right", color=c.muted, size=10)
+        for k, (v, f) in enumerate(zip(values, fills)):
+            special = k in (0, 4, 5)
+            color = c.muted if special and label != "id" else None
+            cell(ax, k * w, y, w, h, c, signed(v), fill=f, color=color, size=9.5 if "\n" in v else 10)
+    note(ax, "green: [MASK], id 4", (0, y - 0.4), ha="left", size=9.5, color=c.muted)
+    note(ax, "gold: random token, below(40) = 9", (2.6 * w, y - 0.4), ha="left", size=9.5, color=c.muted)
+    ax.set(xlim=(-1.6, 6 * w + 0.1), ylim=(y - 0.75, 4.35), aspect="equal")
+    return fig
+
+
+@figure("12-objectives-and-adaptation", "t5-span-corruption")
+def t5_span_corruption(c):
+    fig, ax = canvas(2.8)
+    bare(ax)
+    gold = tint(c.gold, 0.55)
+    green = tint(c.green, 0.3)
+    noise = {4, 5, 6, 9}
+    note(ax, "tokens", (-0.2, 3.95), ha="right", color=c.muted, size=10)
+    for k in range(10):
+        cell(ax, k, 3.6, 1, 0.7, c, str(k), fill=gold if k in noise else None, size=10.5)
+    inputs = ["0", "1", "2", "3", "S0", "7", "8", "S1"]
+    note(ax, "inputs", (-0.2, 2.25), ha="right", color=c.muted, size=10)
+    for k, v in enumerate(inputs):
+        cell(ax, k, 1.9, 1, 0.7, c, v, fill=green if v.startswith("S") else None, size=10.5)
+    targets = ["S0", "4", "5", "6", "S1", "9"]
+    note(ax, "targets", (-0.2, 0.55), ha="right", color=c.muted, size=10)
+    for k, v in enumerate(targets):
+        fill = green if v.startswith("S") else gold
+        cell(ax, k, 0.2, 1, 0.7, c, v, fill=fill, size=10.5)
+    note(
+        ax,
+        "keep 4, noise 3, keep 2, noise 1; each span becomes one sentinel",
+        (5.0, -0.3),
+        color=c.muted,
+        size=9.5,
+    )
+    ax.set(xlim=(-1.8, 10.1), ylim=(-0.6, 4.4), aspect="equal")
+    return fig
+
+
+def t5_bucket(delta, buckets=32, max_distance=128):
+    half = buckets // 2
+    offset = half if delta > 0 else 0
+    r = abs(delta)
+    exact = half // 2
+    if r < exact:
+        return offset + r
+    big = exact + int(math.log(r / exact) / math.log(max_distance / exact) * (half - exact))
+    return offset + min(half - 1, big)
+
+
+@figure("12-objectives-and-adaptation", "t5-relative-buckets")
+def t5_relative_buckets(c):
+    deltas = np.arange(-210, 211)
+    buckets = [t5_bucket(int(d)) for d in deltas]
+    fig, ax = canvas(2.9)
+    ax.step(deltas, buckets, where="mid", color=c.green, lw=1.4)
+    ax.axvspan(-7.5, 7.5, color=tint(c.green, 0.12), lw=0)
+    for d, text, off, ha in (
+        (-3, "-3: 3", (-6, 4), "right"),
+        (3, "+3: 19", (6, -2), "left"),
+        (-20, "-20: 10", (-6, -4), "right"),
+        (200, "+200: 31", (-6, 4), "right"),
+    ):
+        b = t5_bucket(d)
+        dot(ax, d, b, c.gold, size=7)
+        note(ax, signed(text), (d, b), off, ha=ha, va="bottom", size=10)
+    for x in (-128, 128):
+        guide(ax, [x, x], [0, 32], c)
+    note(ax, r"$|\delta| = 128$", (128, 2), (4, 0), ha="left", color=c.muted, size=9.5)
+    note(ax, r"exact below $|\delta| = 8$", (-14, 29), ha="right", color=c.muted, size=9.5)
+    ax.set(xlim=(-210, 210), ylim=(0, 33))
+    ax.set_xticks([-200, -128, 0, 128, 200])
+    ax.tick_params(axis="x", labelsize=9)
+    ax.set_yticks([0, 8, 16, 24, 31])
+    ax.set_xlabel(r"relative distance $\delta$, bidirectional, 32 buckets")
+    ax.set_ylabel("bucket")
+    return fig
+
+
+@figure("12-objectives-and-adaptation", "pooling-modes")
+def pooling_modes(c):
+    fig, ax = canvas(3.0, 4.0)
+    states = [(1, 2), (3, 4), (5, 6)]
+    for k, point in enumerate(states):
+        dot(ax, *point, c.muted if k == 2 else c.ink, size=6, hollow=k == 2)
+    note(ax, "position 2, padding", (5, 6), (-8, 0), ha="right", color=c.muted, size=10)
+    note(ax, "cls = position 0 = (1, 2)", (1, 2), (8, -4), ha="left", va="top", size=10)
+    note(ax, "last real = position 1 = (3, 4)", (3, 4), (8, -2), ha="left", va="top", size=10)
+    ax.plot([1, 3], [2, 4], color=c.line, lw=1.0, zorder=1)
+    dot(ax, 2, 3, c.green, size=9)
+    note(ax, "mean of the real rows = (2, 3)", (2, 3), (10, 0), ha="left", color=c.green, size=10)
+    ax.set(xlim=(-0.5, 6.5), ylim=(0.5, 7), aspect="equal")
+    ax.set_xticks([0, 2, 4, 6])
+    ax.set_yticks([2, 4, 6])
+    return fig
+
+
+@figure("12-objectives-and-adaptation", "strided-windows")
+def strided_windows(c):
+    fig, axes = canvas(3.4, nrows=2)
+    layouts = [
+        (2, [(0, [(1, 0), (2, 1), (3, 2)]), (2, [(4, 1), (5, 2)])]),
+        (3, [(0, [(1, 0), (2, 1), (3, 2)]), (3, [(4, 0), (5, 1)])]),
+    ]
+    for ax, (stride, windows) in zip(axes, layouts):
+        bare(ax)
+        for w, (start, scored) in enumerate(windows):
+            y = 1 - w
+            end = min(start + 4, 6)
+            for t in range(start, end):
+                hit = dict(scored).get(t)
+                fill = tint(c.green, 0.25) if hit is not None else c.paper
+                cell(ax, t, y * 0.9, 1, 0.7, c, "", fill=fill)
+                if hit is not None:
+                    note(ax, rf"$\ln {hit + 2}$", (t + 0.5, y * 0.9 + 0.35), size=10)
+                else:
+                    note(ax, "context", (t + 0.5, y * 0.9 + 0.35), color=c.muted, size=9)
+            note(ax, f"[{start}, {end})", (-0.15, y * 0.9 + 0.35), ha="right", color=c.muted, size=10)
+        note(ax, f"stride {stride}", (6.2, 0.8), ha="left", size=10.5)
+        ax.set(xlim=(-1.4, 7.6), ylim=(-0.15, 1.7), aspect="equal")
+    for t in range(6):
+        note(axes[0], f"token {t}" if t == 0 else str(t), (t + 0.5, 1.82), color=c.muted, size=9.5)
+    return fig
+
+
+# ---------- 13 decoder block ----------
+
+
+@figure("13-decoder-block", "glu-gates")
+def glu_gates(c):
+    x = np.linspace(-3, 3, 300)
+    silu = x / (1 + np.exp(-x))
+    gelu = 0.5 * x * (1 + np.tanh(np.sqrt(2 / np.pi) * (x + 0.044715 * x**3)))
+    fig, ax = canvas(2.9)
+    ax.plot(x, np.maximum(x, 0), color=c.line, lw=1.2, ls=(0, (4, 3)), label="ReLU, the 2017 MLP")
+    ax.plot(x, silu, color=c.green, lw=1.8, label="silu, in SwiGLU")
+    ax.plot(x, gelu, color=c.gold, lw=1.8, label="gelu (tanh), in GeGLU")
+    for value, color, text, off in (
+        (1 / (1 + math.exp(-1)), c.green, "silu(1) = 0.731059", (1.12, 0.5)),
+        (0.841192, c.gold, "gelu(1) = 0.841192", (0.88, 1.25)),
+    ):
+        dot(ax, 1, value, color, size=7)
+        note(ax, text, off, ha="left" if off[0] > 1 else "right", size=10)
+    ax.axhline(0, color=c.rule, lw=0.8, zorder=0)
+    ax.set(xlim=(-3, 3), ylim=(-0.6, 3.0))
+    ax.set_xticks([-3, -2, -1, 0, 1, 2, 3])
+    ax.set_yticks([0, 1, 2, 3])
+    ax.set_xlabel("gate input g = x W_g")
+    ax.legend(loc="upper left", frameon=False, fontsize=9.5, handlelength=2.0)
+    return fig
+
+
+@figure("13-decoder-block", "rope-layouts")
+def rope_layouts(c):
+    fig, ax = canvas(3.0)
+    bare(ax)
+    green = tint(c.green, 0.3)
+    gold = tint(c.gold, 0.55)
+    w = 1.6
+    layouts = [
+        ("half", [0, 1, 0, 1], ["0.540302", "-0.010000", "0.841471", "0.999950"]),
+        ("interleaved", [0, 0, 1, 1], ["0.540302", "0.841471", "-0.010000", "0.999950"]),
+    ]
+    note(ax, "x", (-0.2, 4.35), ha="right", color=c.muted, size=10)
+    for k, v in enumerate(["1", "0", "0", "1"]):
+        cell(ax, k * w, 4.0, w, 0.7, c, v, size=10.5)
+        note(ax, f"entry {k}", (k * w + w / 2, 4.95), color=c.muted, size=9.5)
+    for r, (name, pairs, out) in enumerate(layouts):
+        y = 2.3 - r * 1.75
+        note(ax, name, (-0.2, y + 0.35), ha="right", color=c.muted, size=10)
+        for k, (pair, v) in enumerate(zip(pairs, out)):
+            cell(ax, k * w, y, w, 0.7, c, signed(v), fill=green if pair == 0 else gold, size=10)
+        cols = [[k for k, p in enumerate(pairs) if p == q] for q in (0, 1)]
+        for q, (a, b) in enumerate(cols):
+            yy = y + 0.85 + q * 0.18
+            color = c.green if q == 0 else c.gold
+            ax.plot(
+                [a * w + w / 2, a * w + w / 2, b * w + w / 2, b * w + w / 2],
+                [y + 0.72, yy, yy, y + 0.72],
+                color=color,
+                lw=1.3,
+            )
+    note(ax, "green: pair 0, rotated by 1;  gold: pair 1, rotated by 0.01", (2 * w, -1.0), color=c.muted, size=9.5)
+    ax.set(xlim=(-2.0, 4 * w + 0.1), ylim=(-1.3, 5.2), aspect="equal")
+    return fig
+
+
+@figure("13-decoder-block", "extension-frequency-scaling")
+def extension_frequency_scaling(c):
+    pairs = np.arange(4)
+    wavelength = 2 * np.pi / np.array([1, 0.1, 0.01, 0.001])
+    rows = [
+        ("linear, s = 4", [0.25] * 4, c.line, (0, (4, 3))),
+        ("NTK-aware, s = 4", [4 ** (-i / 3) for i in pairs], c.muted, "-"),
+        ("YaRN, s = 4", [1, 1, 0.625, 0.25], c.green, "-"),
+        ("Llama 3, s = 8", [1, 1, 0.003087 / 0.01, 0.125], c.gold, "-"),
+    ]
+    fig, ax = canvas(3.0)
+    ax.set_xscale("log")
+    for label, factors, color, ls in rows:
+        ax.plot(wavelength, factors, color=color, lw=1.6, ls=ls, marker="o", ms=4.5, label=label)
+    ax.set(xlim=(4, 10000), ylim=(0, 1.1))
+    ax.set_xticks(wavelength, ["6.28", "62.8", "628", "6283"])
+    ax.minorticks_off()
+    ax.set_yticks([0, 0.25, 0.5, 1])
+    ax.set_xlabel(r"wavelength $2\pi/\theta_i$ of pairs 0 to 3, base $10^4$, r = 8")
+    ax.set_ylabel(r"new $\theta_i$ / old $\theta_i$")
+    ax.legend(loc="upper right", frameon=False, fontsize=9.5, handlelength=2.0)
+    return fig
+
+
+@figure("13-decoder-block", "repeat-kv-groups")
+def repeat_kv_groups(c):
+    fig, ax = canvas(3.3)
+    bare(ax)
+    fills = [tint(c.green, 0.35), tint(c.gold, 0.55), c.panel]
+    names = "abc"
+    step = 1.1
+    for r, (label, reads) in enumerate(
+        (
+            ("repeat_kv: (a, a, a, b, b, b, c, c, c)", [h // 3 for h in range(9)]),
+            ("tiling: (a, b, c, a, b, c, a, b, c), loads but wrong", [h % 3 for h in range(9)]),
+        )
+    ):
+        base = 3.3 - r * 3.3
+        note(ax, label, (0, base + 2.45), ha="left", color=c.muted if r else c.ink, size=10)
+        kv_x = [(3 * k + 1) * step for k in range(3)]
+        for h, kv in enumerate(reads):
+            x = h * step
+            ax.plot([x + 0.5, kv_x[kv] + 0.5], [base + 1.5, base + 0.7], color=c.line, lw=0.9, zorder=1)
+            cell(ax, x, base + 1.5, 1, 0.65, c, f"q{h}", fill=fills[kv], size=10)
+        for k in range(3):
+            cell(ax, kv_x[k], 0.0 + base, 1, 0.7, c, names[k], fill=fills[k], size=10.5)
+        note(ax, "query heads", (9 * step + 0.05, base + 1.82), ha="left", color=c.muted, size=9.5)
+        note(ax, "kv heads", (9 * step + 0.05, base + 0.35), ha="left", color=c.muted, size=9.5)
+    ax.set(xlim=(-0.1, 11.8), ylim=(-0.2, 6.1), aspect="equal")
+    return fig
+
+
+@figure("13-decoder-block", "smollm2-parameters")
+def smollm2_parameters(c):
+    parts = [
+        ("MLP: gate, up, down", 30 * 2654208, c.green),
+        ("embedding, tied head", 49152 * 576, c.gold),
+        ("q_proj, o_proj", 30 * 663552, c.line),
+        ("k_proj, v_proj", 30 * 221184, c.line),
+        ("RMSNorms", 30 * 1152 + 576, c.line),
+    ]
+    fig, ax = canvas(2.8)
+    for k, (name, count, color) in enumerate(parts):
+        y = len(parts) - 1 - k
+        ax.barh(y, count / 1e6, height=0.6, color=color, lw=0)
+        note(ax, f"{count:,}", (count / 1e6, y), (6, 0), ha="left", size=10)
+    ax.set_yticks(range(len(parts) - 1, -1, -1), [p[0] for p in parts])
+    ax.tick_params(axis="y", length=0)
+    ax.set(xlim=(0, 105), ylim=(-0.6, len(parts) - 0.4))
+    ax.set_xticks([0, 25, 50, 75, 100])
+    ax.set_xlabel("parameters, millions; total 134,515,008")
+    return fig
+
 if __name__ == "__main__":
     raise SystemExit(BOOK.main(__doc__.split("\n\n")[0]))

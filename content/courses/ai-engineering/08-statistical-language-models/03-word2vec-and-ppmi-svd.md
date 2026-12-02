@@ -95,6 +95,8 @@ One step with $\eta = 0.1$ gives $v_c = (0.6, -0.976894)$, $u_o = (2.025, 0.95)$
 
 Next, the pairs. Take ids 0 1 2 3, no subsampling, window $L = 2$, and a generator whose `below(2)` returns 1, 0, 0, 1, so $r = 2, 1, 1, 2$. Center 0 pairs with 1 and 2; center 1 with 0 and 2; center 2 with 1 and 3; center 3 with 1 and 2. The tests drive `pairs` with exactly such a scripted generator (a small class whose `uniform()` and `below()` return listed values), which is how they can pin the dynamic windows.
 
+![Dynamic windows over ids 0 to 3 with L = 2 and r = 2, 1, 1, 2: each center pairs with the ids within its own r, and the dashed cells are within L but past r.](figures/sgns-dynamic-windows.svg)
+
 For co-occurrence, take ids 0 1 2 0 with $L = 1$. The adjacent pairs (0, 1), (1, 2), (2, 0) and their mirrors give
 
 $$\begin{pmatrix} 0 & 1 & 1 \\ 1 & 0 & 1 \\ 1 & 1 & 0 \end{pmatrix};$$

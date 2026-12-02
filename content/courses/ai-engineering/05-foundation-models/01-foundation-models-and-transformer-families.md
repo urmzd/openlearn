@@ -45,6 +45,8 @@ Of all those components, attention has changed the most, because it is the archi
 | **GQA** (grouped-query) | a few groups | The standard compromise (Llama 2+, Gemma) |
 | **MLA** (multi-head latent) | low-rank latent | DeepSeek: compress KV into a latent, big cache savings |
 
+![KV cache per token for a SmolLM2-sized model (9 query heads of width 64, 30 layers, BF16): 67.5 KiB with MHA, 22.5 KiB with GQA and 3 kv heads, and 7.5 KiB with MQA.](figures/kv-cache-by-attention.svg)
+
 Other variants attack the $O(n^2)$ cost instead, trading global context for linear cost. **Sliding-window or local attention** has each token attend to a fixed window, making cost linear in length; Mistral uses it, and Gemma alternates local and global layers. **Sparse or block attention** attends to a structured subset of positions (Longformer, BigBird). **Linear and sub-quadratic** methods such as Performer approximate attention, and their state-space cousins such as Mamba drop attention entirely for a linear recurrence.
 
 Two more entries complete the picture. **Cross-attention** takes queries from one stream and keys and values from another, as when a decoder attends to an encoder (T5) or image generation attends to text (diffusion conditioning). And **FlashAttention** is not a new mechanism at all but the systems realization that makes exact attention memory-efficient; it is covered in [LLM Systems & Inference](../20-inference-engines/README.md#attention-and-kernel-optimization).

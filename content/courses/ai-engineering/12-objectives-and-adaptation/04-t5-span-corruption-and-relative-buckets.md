@@ -64,6 +64,8 @@ Now **two spans, with scripted draws**. Take tokens 0 to 9, $\rho = 0.4$, $\mu =
 
 The layout is keep 4, noise 3, keep 2, noise 1, so tokens 4, 5, 6, and 9 are noise. The inputs are $(0, 1, 2, 3, S_0, 7, 8, S_1)$ and the targets $(S_0, 4, 5, 6, S_1, 9)$.
 
+![Span corruption of tokens 0 to 9: the noise tokens 4, 5, 6 and 9 become the sentinels S0 and S1 in the inputs, and the targets list each sentinel followed by its span.](figures/t5-span-corruption.svg)
+
 Finally, **buckets**. With bidirectional attention, 32 buckets ($n = 16$, exact below 8), and $D = 128$:
 
 | $\delta$ | $r$ | bucket |
@@ -75,6 +77,8 @@ Finally, **buckets**. With bidirectional attention, 32 buckets ($n = 16$, exact 
 | 0 | 0 | 0 |
 
 With causal attention and 32 buckets, $\delta = +5$ gives bucket 0 and $\delta = -5$ gives 5.
+
+![Bidirectional buckets by relative distance: exact below 8, logarithmic up to 128, positive distances offset by 16; the table's distances −3, +3, −20 and +200 land in buckets 3, 19, 10 and 31.](figures/t5-relative-buckets.svg)
 
 ## Designing the interface
 

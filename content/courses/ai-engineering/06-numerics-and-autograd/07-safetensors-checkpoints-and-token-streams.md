@@ -104,6 +104,8 @@ Now token windows. Take one shard holding the ids $10, 11, \dots, 19$ ($n = 10$)
 2. The next window would start at 7 and need ids up to index 10, past the end. The second pass starts at phase 0, with windows at 0 and 3 and inputs $[[10, 11, 12], [13, 14, 15]]$.
 3. The cursor is now shard 0, offset 6 (the next window), plus the generator state.
 
+![Windows of T + 1 = 4 ids over the shard 10 to 19: pass 1 at phase 1 reads windows at offsets 1 and 4, pass 2 at phase 0 reads windows at 0 and 3, and the cursor points at offset 6, the next window.](figures/token-stream-windows.svg)
+
 The `.bin` header for the ids $[1, 2, 3]$ as version 1, vocabulary 256, is `88 d8 34 01` ($20240520$), `01 00 00 00`, `03 00 00 00`, `00 01 00 00`, 1008 zero bytes, then `01 00 02 00 03 00`: 1030 bytes.
 
 Finally a checkpoint. A `Linear(2, 1)` trained two AdamW steps and saved at step 7 produces `step-000007/` holding `model.safetensors` (`weight`, `bias`), `optimizer.safetensors` (`weight.exp_avg`, `weight.exp_avg_sq`, `bias.exp_avg`, `bias.exp_avg_sq`), `trainer_state.json`, and `MANIFEST.json`; `LATEST` holds `step-000007` and a newline.

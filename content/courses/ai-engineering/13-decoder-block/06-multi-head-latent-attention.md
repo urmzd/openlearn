@@ -46,6 +46,8 @@ Each head's query is `[nope | rope]` with the nope part first, and `kv_b_proj` s
 
 The cache receives $c_t$ after the norm and $k^R_t$ after the rotation: $r + d_r$ numbers per token per layer. `ConcatLatentCache.update(layer, c, k_rope)` appends a chunk and returns everything held. A query of a chunk of $T$ new tokens sits at key index $T_k - T + t$, exactly as in grouped-query attention, so prefilling in chunks equals one full forward.
 
+![What MLA caches: the normed latent c (r numbers) and one rotated rope key (d_r numbers) per token per layer; the per-head keys and values are rebuilt from the latent and never cached.](diagrams/mla-latent-cache.svg)
+
 ## Weight absorption
 
 The naive form rebuilds every head's keys and values from every cached latent at every step. Linearity lets you avoid that. Rewrite the nope score and the output with the matrix products moved around:

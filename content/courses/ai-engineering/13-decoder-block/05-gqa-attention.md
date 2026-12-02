@@ -38,6 +38,8 @@ Multi-query attention (Shazeer 2019) keeps one key/value head for all query head
 
 `repeat_kv` expands $[B, H_{kv}, T, d_h]$ to $[B, H, T, d_h]$ with output head $h$ reading input head $\lfloor h / n_\text{rep} \rfloor$: $(a, b) \to (a, a, a, b, b, b)$, the order the checkpoints were trained with. Tiling, $(a, b, a, b, a, b)$, loads without error and is wrong. Seen another way, GQA is MHA whose kv heads come in identical groups, so an MHA layer with repeated kv weights gives the same output. Because indexing accumulates gradients, a kv head's gradient is the sum over its copies.
 
+![SmolLM2's 9 query heads reading 3 kv heads: repeat_kv gives each contiguous group of three query heads one kv head, and tiling loads without error but pairs the heads wrongly.](figures/repeat-kv-groups.svg)
+
 ## Who may see whom
 
 Once a cache is involved, positions within a call and positions in the sequence differ, so the visibility rule has to be stated carefully. Query $t$ of this call sits at key index $i = T_k - T + t$ (with no cache, $T_k = T$ and $i = t$). Key $j$ is visible when all of these hold:

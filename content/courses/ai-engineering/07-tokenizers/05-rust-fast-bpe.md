@@ -93,6 +93,8 @@ For ` pug`, the symbols are `Ġ p u g`, and the only ranked pair is `(u, g)` at 
 
 Lazy removal shows up on `aaaa` with merges rank 0 `a a` (256) and rank 1 `aa aa` (257). The heap holds $(0,0), (0,1), (0,2)$. Pop $(0,0)$: positions 0 and 1 merge, and the queued pair at position 1 (`a` at 1 with `a` at 2) no longer exists, so it is removed by its handle. Pop $(0, 2)$: positions 2 and 3 merge, and the new pair `(aa, aa)` at 0 is pushed with rank 1. Pop $(1, 0)$: one token, 257. Without the removal, the stale $(0, 1)$ would pop second and merge a symbol that is already gone.
 
+![The merge loop on aaaa: popping (0, 0) merges positions 0 and 1 and removes the stale entry (0, 1), popping (0, 2) pushes (1, 0), and the last pop leaves one token, id 257.](figures/lazy-heap-merges.svg)
+
 Streaming the emoji: push 47249, and the pending bytes are `f0 9f 98`, a 4-byte lead and two continuations, incomplete, so the chunk is empty. Push 222: `80` completes the character and the chunk is `😀`.
 
 ## Designing the Rust interface

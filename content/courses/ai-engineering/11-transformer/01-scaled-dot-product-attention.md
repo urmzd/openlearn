@@ -76,6 +76,8 @@ Now put numbers through every formula. Take one query, three keys, and $d = 4$, 
 | $P$ | $(e, 1, e^2)/(1 + e + e^2)$, $1 + e + e^2 = 11.107$ | $(0.244728, 0.090031, 0.665241)$ |
 | $O$ | $0.244728(1, 0) + 0.090031(0, 1) + 0.665241(1, 1)$ | $(0.909969, 0.755272)$ |
 
+![Attention as a weighted average of the values: the weights 0.2447, 0.0900 and 0.6652 put the output O = (0.9100, 0.7553) inside the triangle of v₁, v₂ and v₃, nearest v₃.](figures/sdpa-soft-lookup.svg)
+
 The backward with $dO = (1, 0)$ follows the derivation line by line:
 
 | Step | Computation | Value |

@@ -62,6 +62,8 @@ Take one unit ($D = H = B = 1$), $x = 1$, $h_{t-1} = 0$, $c_{t-1} = 0.5$. The we
 3. $h_t = 0.75 \times \tanh(0.675) = 0.75 \times 0.588259 = 0.441194$.
 4. Backward from $\partial L/\partial h_t = 1$: $\partial h_t/\partial c_t = o\,(1 - \tanh^2 c_t) = 0.75 \times 0.653952 = 0.490463$, and through the cell path $\partial c_t/\partial c_{t-1} = f = 0.75$, so $\partial L/\partial c_{t-1} = 0.367847$.
 
+![The one-unit LSTM step: the gates i = 0.5, f = 0.75, g = 0.6 and o = 0.75 give the cell 0.75 · 0.5 + 0.5 · 0.6 = 0.675 and h = 0.441194, and the gradient reaches the previous cell through f as 0.367847.](diagrams/lstm-cell-step.svg)
+
 With the gate order $i, f, o, g$ the same weights give $g = \tanh(\ln 3) = 0.8$ and $o = \sigma(\ln 2) = 2/3$, so $c_t = 0.775$ and $h_t = 0.433$: one swapped block, every number different.
 
 The model tests in [`test_lstm.py`](../../../../course/solutions/learner-tests/L3.2/python/tests/l3-2-lstm/test_lstm.py) start from this example (`lstm_cell` with $W_{ih} = [0, 0, \ln 2, 0]^\top$ and $b_{ih} = [0, \ln 3, 0, \ln 3]$ must give $c' = 0.675$ and $h' = 0.75 \tanh 0.675$). They then compare the cell with a numpy formula under random weights and two nonzero biases, and check the `state_dict` keys of a 2-layer LSTM, the forget bias and orthogonal blocks, a padded batch, a 2-layer LSTM against stacked numpy cells from a nonzero $(h_0, c_0)$, dropout ignored by a 1-layer LSTM, and bad arguments.

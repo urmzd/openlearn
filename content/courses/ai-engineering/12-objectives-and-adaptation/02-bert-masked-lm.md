@@ -75,6 +75,8 @@ The op order is easiest to internalize by running it. Take ids `[CLS] the cat sa
 
 The result is inputs $(2, 4, 6, 9, 3, 0)$ and labels $(-100, 5, -100, 7, -100, -100)$, using exactly five uniforms and one `below`.
 
+![The masking trace for [CLS] the cat sat [SEP] [PAD]: the is replaced by [MASK], sat by the random id 9, and only those two positions get labels.](figures/mlm-masking-trace.svg)
+
 ## Designing the interface
 
 ```python

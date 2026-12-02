@@ -77,6 +77,8 @@ Before writing code, it helps to pin down the shift with numbers everyone can ag
 
 The loss is $\mathcal{L} = (0.287682 + 0.693147)/2 = 0.490415$. Now mark the third token as padding. Position 1's target is padding, so only position 0 counts and $\mathcal{L} = 0.287682$. The gradient on $z_0$ is $\operatorname{softmax}(z_0) - \text{onehot}(1) = (0.25, -0.25)$, and it is zero on the other rows.
 
+![The causal LM shift on ids (0, 1, 1): position 0 predicts the next id 1 with loss 0.287682, position 1 predicts 1 with loss 0.693147, and position 2 has no target and is dropped.](figures/causal-lm-shift.svg)
+
 ## Designing the interface
 
 The public surface is small: a config, the model with a shared trunk and a forward pass, a standalone loss, the loader, a training loop, and save/load.
