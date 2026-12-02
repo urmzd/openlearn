@@ -1,0 +1,41 @@
+# One generic function, three runtime stories: monomorphization emits a copy
+# per type, erasure keeps one class over boxed values, and dictionary passing
+# keeps one body that receives a record of operations.
+# Render: uv run --group figures python scripts/figures/d2.py --fonts DIR generics-three-runtimes.d2
+
+direction: down
+grid-columns: 1
+grid-gap: 36
+
+mono: "monomorphization: Rust, C++" {
+  class: boundary
+  direction: down
+  c: "total_area<Circle>"
+  r: "total_area<Rectangle>"
+  cc: "copy for Circle\ndirect, inlinable calls" { class: accent }
+  rc: "copy for Rectangle\ndirect, inlinable calls" { class: accent }
+  c -> cc
+  r -> rc
+}
+
+erase: "type erasure: Java" {
+  class: boundary
+  direction: down
+  s: "List<String>"
+  i: "List<Integer>"
+  one: "one List class\nboxed values, no T at runtime" { class: accent }
+  s -> one
+  i -> one
+}
+
+dict: "dictionary passing: Haskell" {
+  class: boundary
+  direction: down
+  c: "area for a Circle"
+  r: "area for a Rectangle"
+  cd: "Shape Circle\ndictionary" { class: highlight }
+  rd: "Shape Rectangle\ndictionary" { class: highlight }
+  one: "one body\ncalls through the dictionary" { class: accent }
+  c -> cd -> one
+  r -> rd -> one
+}

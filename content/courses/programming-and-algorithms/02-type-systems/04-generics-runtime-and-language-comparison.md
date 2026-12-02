@@ -15,6 +15,8 @@ Everything so far has been about what a type system accepts. The final question 
 
 **Dictionary passing and GC-shape stenciling** (Haskell, and Go for pointer-shaped types) keep one copy parameterized by a runtime record of operations, the dictionary, or share one copy across all types with the same memory layout. This is the middle path: modest code size with some indirection.
 
+![Monomorphization emits one copy of total_area per shape, erasure maps List<String> and List<Integer> to one class over boxed values, and dictionary passing sends one body a dictionary per shape.](diagrams/generics-three-runtimes.svg)
+
 The lesson for engineers is that "does this language have generics?" is the wrong question. "*How* are they implemented?" predicts your binary size, startup time, inlining behavior, and whether you can introspect types at runtime. [`code/generics.go`](code/generics.go) and [`code/traits.rs`](code/traits.rs) make the static-versus-dynamic choice explicit.
 
 ## Comparing mechanisms and languages

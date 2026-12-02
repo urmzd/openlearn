@@ -1,0 +1,18 @@
+# GET /ticks: a producer task feeds the response body through a bounded
+# channel; a client that leaves drops the body, and tx.closed() wakes the producer.
+# Render: uv run --group figures python scripts/figures/d2.py --fonts DIR tokio-ticks-pipeline.d2
+direction: down
+
+producer: "producer task\nproduce(n, interval, tx)" { class: accent }
+chan: "bounded channel\ncapacity 4" { class: highlight }
+body: "ChannelBody (rx)\npoll_frame"
+hyper: "hyper connection task"
+client: "client\ncurl -N" { class: muted }
+
+producer -> chan: "tx.send(event).await\npauses while 4 are queued"
+chan -> body: "rx.poll_recv"
+body -> hyper: "one frame per event"
+hyper -> client: "one chunk per event"
+client -> hyper: "closes" { style.stroke-dash: 3 }
+hyper -> body: "drops the body" { style.stroke-dash: 3 }
+body -> producer: "rx dropped:\ntx.closed() completes" { style.stroke-dash: 3 }

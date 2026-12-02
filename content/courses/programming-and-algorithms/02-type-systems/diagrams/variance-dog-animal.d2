@@ -1,0 +1,41 @@
+# Variance with Dog <: Animal. Each arrow points from the subtype to the
+# supertype. Producer keeps the direction, Consumer reverses it, and a mutable
+# Array relates in neither direction.
+# Render: uv run --group figures python scripts/figures/d2.py --fonts DIR variance-dog-animal.d2
+
+direction: down
+grid-rows: 2
+grid-columns: 2
+grid-gap: 40
+
+base: "given" {
+  class: boundary
+  direction: down
+  dog: "Dog" { class: accent }
+  animal: "Animal" { class: soft }
+  dog -> animal: "<:" { style.font-size: 22 }
+}
+
+co: "covariant: only outputs" {
+  class: boundary
+  direction: down
+  dog: "Producer<Dog>" { class: accent }
+  animal: "Producer<Animal>" { class: soft }
+  dog -> animal: "<:" { style.font-size: 22 }
+}
+
+contra: "contravariant: only inputs" {
+  class: boundary
+  direction: down
+  animal: "Consumer<Animal>" { class: soft }
+  dog: "Consumer<Dog>" { class: accent }
+  animal -> dog: "<:" { style.font-size: 22 }
+}
+
+inv: "invariant: read and write" {
+  class: boundary
+  direction: down
+  dog: "Array<Dog>" { class: accent }
+  animal: "Array<Animal>\ncould store a Cat" { class: soft }
+  dog -> animal: "neither way" { style.stroke-dash: 4; target-arrowhead.shape: none }
+}

@@ -29,6 +29,8 @@ That best type is the **principal type**: every typeable HM term has a single mo
 
 `let`-generalization is the whole trick. A lambda parameter stays monomorphic, because inside the body you do not yet know how it will be used, but a `let`-bound value is **generalized** so it can be reused at many types. That is why `let id = \x.x in (id 1, id "a")` typechecks while `(\id. (id 1, id "a")) (\x.x)` does not.
 
+![A let-bound id is generalized to a scheme and instantiated fresh at int and at string, while a lambda-bound id keeps one variable and unification fails on int against string.](diagrams/let-generalization.svg)
+
 > **Warning:** Generalization interacts badly with mutation. With mutable references, naive generalization is *unsound*: you could store an `int` in a polymorphic reference and read it back as a `string`. ML's fix is the **value restriction**, which generalizes only syntactic values. It is a small, famous patch that keeps HM plus mutation sound.
 
 [`code/hindley_milner.py`](code/hindley_milner.py) is Algorithm W end to end, and [`code/inference.ml`](code/inference.ml) shows OCaml inferring the same principal types in real code. Read them together: one *is* the inference engine, the other *uses* it.

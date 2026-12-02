@@ -1,0 +1,32 @@
+# The Northstar handoff's five escalation steps: record, fall back first,
+# assign the leads, preserve only approved evidence, resume on verified recovery.
+# Render: uv run --group figures python scripts/figures/d2.py --fonts DIR northstar-escalation.d2
+
+vars: {
+  d2-config: {
+    layout-engine: elk
+  }
+}
+
+direction: down
+
+alert: "Availability alert" { class: highlight }
+s1: "1. Record alert, cohort,\nstart time, revision"
+s2: "2. Route to fallback,\ndeclare an incident" { class: accent }
+
+leads: "3. Assign the leads" {
+  class: boundary
+  label.near: top-left
+  grid-columns: 2
+  ic: "Incident commander:\ncustomer updates"
+  maya: "Maya: product,\nsecurity decisions"
+  alex: "Alex: supports\ndiagnosis"
+  priya: "Priya: suspected\ndata exposure"
+}
+
+s4: "4. Preserve approved logs\nand trace identifiers"
+raw: "Raw prompts, unless\nretention permits" { class: muted }
+s5: "5. Resume: repair\nverified, customer\nowner accepts,\ncommander records" { class: soft }
+
+alert -> s1 -> s2 -> leads -> s4 -> s5
+s4 -> raw: "not kept" { style.stroke-dash: 4 }

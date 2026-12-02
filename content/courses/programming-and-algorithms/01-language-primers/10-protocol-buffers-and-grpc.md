@@ -104,6 +104,8 @@ Every other field is at its default, so it takes no bytes. The message is `0a 01
 
 Now a newer writer adds field 99 as a varint with value 7. The tag is $(99 \ll 3) \mid 0 = 792 = 110\,0011000_2$, varint `98 06`, and the value is `07`. Appended, the message is `0a 01 68 18 02 98 06 07`. `evolve`, built from today's schema, decodes `h` and 2, keeps `98 06 07`, and writes the same eight bytes back.
 
+![The eight bytes 0a 01 68 18 02 98 06 07 split into three records: field 1 as tag, length and value, field 3 as tag and value, and the unknown field 99 kept as it came.](figures/protobuf-record-bytes.svg)
+
 ### A push with deduplication
 
 Finally, a push. The client has three blocks with hashes $h_0, h_1, h_2$. `HasBlocks([h0, h1, h2], kv_format 1)` answers `[false, false, false]`; `PushKv` sends three chunks with payloads and CRCs; the ack is `received 3, deduped 0`. Pushing five blocks of the same prompt next, `HasBlocks` answers `[true, true, true, false, false]`: three chunks go with empty payloads (the receiver uses its copy) and two with payloads, giving `received 2, deduped 3`. The real KV transfer saves exactly this bandwidth when a prompt shares its prefix with an earlier one.

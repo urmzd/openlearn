@@ -216,6 +216,8 @@ Finally, trace `curl http://127.0.0.1:31008/` with the cluster config mapping 31
 
 If step 3 has no ready endpoint (the image was never loaded, the selector is wrong, the readiness probe fails), the connection is accepted at step 2 and then reset. `kubectl get endpointslices -l kubernetes.io/service-name=page-page` shows which.
 
+![The request from curl on the laptop goes through Docker's port mapping to NodePort 31008 on the kind node container, then the Service page-page sends it to one ready Pod, where httpd answers.](diagrams/kind-request-path.svg)
+
 ## The layout and its rules
 
 The exercise lives at `primers/lang.07/` and is not part of the system; paths are relative to the repo root. Each file has a precise job:
