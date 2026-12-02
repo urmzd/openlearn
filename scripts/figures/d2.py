@@ -99,15 +99,19 @@ def prelude(c) -> str:
         "soft": f'fill: "{c.green_low}"; stroke: "{c.green}"; font-color: "{c.ink}"',
         "highlight": f'fill: "{c.gold}"; stroke: "{c.gold}"; font-color: "{c.on_gold}"',
         "muted": f'fill: "{c.paper}"; stroke: "{c.line}"; font-color: "{c.muted}"; stroke-dash: 3',
-        "boundary": f'fill: "transparent"; stroke: "{c.line}"; font-color: "{c.ink}"; stroke-dash: 4',
+        "boundary": f'fill: "transparent"; stroke: "{c.line}"; font-color: "{c.ink}"; stroke-dash: 4; font-size: 16; bold: true',
         "plain": f'fill: "{c.card}"; stroke: "{c.line}"; font-color: "{c.ink}"',
     }
     lines = ["vars: {", "  d2-config: {", "    theme-overrides: {"]
     lines += [f'      {key}: "{value}"' for key, value in overrides.items()]
     lines += ["    }", "  }", "}", "classes: {"]
+    # A group's title sits at its top left, clear of the arrows that enter it.
+    extra = {"boundary": "label.near: top-left; "}
     for role, names in ROLES.items():
         for name in names:
-            lines.append(f"  {name}: {{ style: {{ {styles[role]} }} }}")
+            lines.append(
+                f"  {name}: {{ {extra.get(role, '')}style: {{ {styles[role]} }} }}"
+            )
     lines.append("}")
     return "\n".join(lines) + "\n"
 

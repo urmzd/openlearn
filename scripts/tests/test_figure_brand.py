@@ -14,7 +14,9 @@ def test_every_role_name_gets_colours_in_both_themes():
         text = d2.prelude(palette)
         for names in d2.ROLES.values():
             for name in names:
-                assert f"  {name}: {{ style: {{ fill:" in text
+                line = next(l for l in text.splitlines() if l.startswith(f"  {name}: "))
+                assert "style: { fill:" in line
+        assert "  boundary: { label.near: top-left; style:" in text
         assert palette.paper in text
 
 
