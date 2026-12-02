@@ -142,7 +142,7 @@ function themedFigure(from, target) {
 const escapeHtml = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const stripInline = (s) =>
 	s
-		.replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1')
+		.replace(/!?\[((?:[^\[\]]|\[[^\[\]]*\])*)\]\([^)]*\)/g, '$1')
 		.replace(/[`*]/g, '')
 		// Underscores mark emphasis only at word edges; keep snake_case names.
 		.replace(/(^|[\s(])_+|_+(?=[\s).,:;!?]|$)/g, '$1')
@@ -253,7 +253,7 @@ function transform(repoPath, text) {
 		}
 		out.push(
 			themedFigures(escapeLoneDollars(line), (target) => themedFigure(repoPath, target))
-				.replace(/(!?\[[^\]]*\]\()([^)\s]+)((?:\s+"[^"]*")?\))/g, (_, a, t, b) => a + rewriteTarget(repoPath, t) + b)
+				.replace(/(!?\[(?:[^\[\]]|\[[^\[\]]*\])*\]\()([^)\s]+)((?:\s+"[^"]*")?\))/g, (_, a, t, b) => a + rewriteTarget(repoPath, t) + b)
 				.replace(/^(\[[^\]]+\]:\s*)(\S+)/, (_, a, t) => a + rewriteTarget(repoPath, t))
 				.replace(/\b(href|src)="([^"]+)"/g, (_, attr, t) => `${attr}="${rewriteTarget(repoPath, t)}"`),
 		);
