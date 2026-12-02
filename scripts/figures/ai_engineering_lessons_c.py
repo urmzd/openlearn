@@ -987,7 +987,14 @@ def pooled_wer_word_cells(c):
 
 @figure("35-model-and-data-cards", "card-intervals-thresholds")
 def card_intervals_thresholds(c):
-    fig, axes = canvas(3.6, nrows=3, gridspec_kw={"height_ratios": [1, 1.7, 1]})
+    # A fixed layout: constrained layout gives this grid float jitter between
+    # runs, which changes the SVG clip ids.
+    fig, axes = plt.subplots(
+        3, figsize=(WIDTH, 3.6), gridspec_kw={"height_ratios": [1, 1.7, 1]}
+    )
+    fig.subplots_adjust(left=0.19, right=0.97, top=0.98, bottom=0.15, hspace=0.55)
+    for ax in axes:
+        ax.xaxis.set_major_formatter(plain_number)
     quality, safety, bias = axes
 
     def _row(ax, y, value, lo, hi):
