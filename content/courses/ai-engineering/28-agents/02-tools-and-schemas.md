@@ -49,6 +49,8 @@ A violation has a **path**: `$` for the whole value, `.name` for a property, `[i
 
 Validation is one part of a larger promise. `Call` never panics and always returns a `Result`. An unknown name gets a reply listing the names that exist, so the model can retry with a real one. Empty arguments mean `{}` (some providers send `""` for a call without parameters). A panic inside `Execute` is recovered; the reply says the tool panicked but never carries the stack trace, which is for logs, not for the model's context. `Result.Message()` is the tool message that answers the call: role `tool`, the call's id, and the content, prefixed `error: ` for a failure. Every failure, from an unknown tool to a panic, thus becomes a tool result the model can read.
 
+![The path of one call through Registry.Call: an unknown name, failed validation, an error, or a panic each end in an error result, a call that passes its schema runs inside a recover, and every result becomes a tool message with the call id.](diagrams/registry-call-path.svg)
+
 `Definitions()` lists the tools sorted by name. That looks cosmetic, but the tool list is part of the prompt; a list in map order changes the prompt's bytes from run to run, which makes runs irreproducible and defeats prompt caches.
 
 ## Validating a bad call by hand

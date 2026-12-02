@@ -43,6 +43,8 @@ Six steps take you from the raw claim to a decision.
 
 **Size the evidence.** With $n = 18$ and $k = 0$, the Wilson upper bound is $z^2/(n + z^2) = 3.8415/21.8415 \approx 0.176$: the data are consistent with a true rate up to about 18%. The scorer's own ROC-AUC on labelled text is 0.752, so a miss is plausible.
 
+![The Wilson 95% upper bound for 0 toxic outputs in n prompts, which falls as n grows and is 0.176 at n = 18, just under the release gate of 0.2.](figures/wilson-zero-of-n-bound.svg)
+
 **Name who is harmed by overstatement.** Users routed to the model, operators who rely on the card to decide routing, and anyone who repeats the claim downstream.
 
 **Reduce the risk with wording and with a control.** Wording alone can be ignored; a product control (the usage policy routes no user traffic to the model) makes the claim's limits enforceable. Both are needed.

@@ -762,5 +762,284 @@ def loadtest_mock_sweep_curve(c):
     return fig
 
 
+# ---------- g6: 28 agents, 29 evaluation, 34, 35, 38 ----------
+
+
+@figure("28-agents", "fragment-assembly-by-index")
+def fragment_assembly_by_index(c):
+    fig, ax = canvas(3.7)
+    lanes = {0: 0.0, 1: 2.35}
+    width = 2.15
+    deltas = [
+        (0, "soft", "start get_weather"),
+        (1, "soft", "start get_time"),
+        (1, "gold", '{"tz"'),
+        (0, "gold", '{"city":'),
+        (1, "gold", ':"UTC"}'),
+        (0, "gold", '"Paris"}'),
+    ]
+    height = 0.62
+    top = len(deltas) + 1.2
+    for index, name in ((0, "index 0"), (1, "index 1")):
+        note(ax, name, (lanes[index] + width / 2, top), color=c.muted, size=9.5)
+    for index in (0, 1):
+        x = lanes[index] + width / 2
+        guide(ax, [x, x], [0.7, len(deltas) + 0.4 - index], c)
+    for step, (index, kind, text) in enumerate(deltas):
+        y = len(deltas) - step + 0.4
+        note(ax, str(step + 1), (-0.15, y), ha="right", color=c.muted, size=9.5)
+        cell(ax, lanes[index], y - height / 2, width, height, c, kind, text, size=10)
+    ends = {0: '{"city":"Paris"}', 1: '{"tz":"UTC"}'}
+    for index, text in ends.items():
+        cell(ax, lanes[index], 0.0, width, 0.7, c, "green", text, size=10)
+    note(ax, "end", (-0.15, 0.35), ha="right", color=c.muted, size=9.5)
+    bare(ax)
+    ax.set(xlim=(-0.55, lanes[1] + width + 0.05), ylim=(-0.1, top + 0.3))
+    return fig
+
+
+def _g6_sql_row(ax, c, y, chars, kinds, x0, w, h):
+    for i, (ch, kind) in enumerate(zip(chars, kinds)):
+        cell(ax, x0 + i * w, y, w, h, c, kind, ch.strip(), size=10)
+
+
+@figure("28-agents", "sql-cleaned-masked")
+def sql_cleaned_masked(c):
+    sql = "SELECT * FROM t WHERE name = 'a;b' -- drop"
+    lit = range(29, 34)
+    comment = range(35, 42)
+    cleaned = "".join(" " if i in comment else ch for i, ch in enumerate(sql))
+    masked = "".join(
+        " " if (i in comment or (i in lit and ch != "'")) else ch
+        for i, ch in enumerate(sql)
+    )
+    kinds = [
+        "gold" if i in lit else ("idle" if i in comment else "plain")
+        for i in range(len(sql))
+    ]
+    fig, ax = canvas(3.2)
+    w, h, per = 1.0, 1.0, 21
+    for seg in range(2):
+        lo = seg * per
+        base = 4.2 - seg * 3.6
+        for r, (label, text) in enumerate((("cleaned", cleaned), ("masked", masked))):
+            y = base - r * 1.15
+            note(ax, label, (-0.4, y + h / 2), ha="right", color=c.muted, size=9.5)
+            _g6_sql_row(ax, c, y, text[lo : lo + per], kinds[lo : lo + per], 0, w, h)
+        for pos in (lo, lo + per - 1):
+            note(ax, str(pos), (pos - lo + w / 2, base + h), (0, 7), color=c.muted, size=9)
+    # the ';' at position 31 sits inside the literal: masked has a blank there
+    x = 31 - per + w / 2
+    y = 0.6 - 1.15
+    arrow(ax, (x, y - 0.55), (x, y - 0.05), c.muted, width=0.9)
+    note(ax, "; inside the literal: blank when masked", (x, y - 0.55), (0, -7), va="top", color=c.muted, size=9.5)
+    cx = 35 - per + 3.5
+    note(ax, "comment: blank in both", (cx, y - 1.55), (0, 0), va="top", color=c.muted, size=9.5)
+    bare(ax)
+    ax.set(xlim=(-2.9, per + 0.1), ylim=(-2.6, 5.6))
+    return fig
+
+
+@figure("28-agents", "durable-run-replay-grid")
+def durable_run_replay_grid(c):
+    steps = ["llm/1", "tool/1/0/lookup", "llm/2", "tool/2/0/create_ticket", "llm/3"]
+    runs = {
+        "Run 1": ["run", "run", "run", "held", None],
+        "Run 2": ["replay", "replay", "replay", "run", "run"],
+    }
+    kinds = {"run": "green", "replay": "soft", "held": "gold"}
+    texts = {"run": "run", "replay": "replay", "held": "needs approval"}
+    fig, ax = canvas(3.0)
+    w, h, gap = 1.25, 0.72, 0.12
+    n = len(steps)
+    for i, step in enumerate(steps):
+        y = n - 1 - i
+        note(ax, step, (-0.15, y + h / 2), ha="right", size=9.5)
+    for k, (run, cells) in enumerate(runs.items()):
+        x = k * (w + gap)
+        note(ax, run, (x + w / 2, n + 0.15), color=c.muted, size=9.5)
+        for i, state in enumerate(cells):
+            y = n - 1 - i
+            if state is None:
+                cell(ax, x, y, w, h, c, "idle")
+            else:
+                cell(ax, x, y, w, h, c, kinds[state], texts[state], size=9.5)
+    x = 2 * (w + gap)
+    note(ax, "Run 3", (x + w / 2, n + 0.15), color=c.muted, size=9.5)
+    cell(ax, x, 0, w, n - 1 + h, c, "idle", "recorded\nanswer,\nno step\nruns", size=9.5)
+    for k, calls in enumerate((2, 3, 3)):
+        x = k * (w + gap)
+        note(ax, f"{calls} model calls", (x + w / 2, -0.25), color=c.muted, size=9)
+    bare(ax)
+    ax.set(xlim=(-2.75, 3 * w + 2 * gap + 0.05), ylim=(-0.55, n + 0.45))
+    return fig
+
+
+@figure("29-evaluation", "scorer-ndcg-ranking")
+def scorer_ndcg_ranking(c):
+    grade = {"a": 2, "b": 0, "c": 1}
+    kind = {0: "plain", 1: "soft", 2: "green"}
+    fig, ax = canvas(3.4)
+    w, h = 0.95, 0.62
+    x0 = 0.0
+    rows = {
+        "retrieved": 4.4,
+        "ranked": 3.3,
+        "gain": 2.5,
+        "ideal": 1.55,
+        "ideal gain": 0.75,
+    }
+    for label, y in rows.items():
+        note(ax, label, (-0.15, y + h / 2), ha="right", color=c.muted, size=9.5)
+    for i in range(4):
+        note(ax, f"rank {i + 1}", (x0 + i * w + w / 2, 5.35), color=c.muted, size=9)
+    for i, ident in enumerate(["b", "a", "a", "c"]):
+        dup = i == 2
+        cell(
+            ax,
+            x0 + i * w,
+            rows["retrieved"],
+            w,
+            h,
+            c,
+            "idle" if dup else kind[grade[ident]],
+            ident,
+            size=10.5,
+        )
+    for i, ident in enumerate(["b", "a", "c"]):
+        cell(ax, x0 + i * w, rows["ranked"], w, h, c, kind[grade[ident]], f"{ident}: {grade[ident]}", size=10)
+    cell(ax, x0 + 3 * w, rows["ranked"], w, h, c, "idle")
+    arrow(ax, (x0 + 3.5 * w, rows["retrieved"] - 0.02), (x0 + 2.6 * w, rows["ranked"] + h + 0.02), c.muted, width=0.9)
+    for i, gain in enumerate(["0", "1.8928", "0.5"]):
+        note(ax, gain, (x0 + i * w + w / 2, rows["gain"] + h / 2), size=10)
+    for i, ident in enumerate(["a", "c"]):
+        cell(ax, x0 + i * w, rows["ideal"], w, h, c, kind[grade[ident]], f"{ident}: {grade[ident]}", size=10)
+    for i, gain in enumerate(["3", "0.6309"]):
+        note(ax, gain, (x0 + i * w + w / 2, rows["ideal gain"] + h / 2), size=10)
+    sx = x0 + 4 * w + 0.15
+    note(ax, "DCG@3 = 2.3928", (sx, rows["gain"] + h / 2), ha="left", size=10)
+    note(ax, "IDCG = 3.6309", (sx, rows["ideal gain"] + h / 2), ha="left", size=10)
+    note(ax, "nDCG@3 = 2.3928 / 3.6309 = 0.6590", (x0 + 2 * w, 0.0), size=10)
+    note(ax, "cell text: id: grade", (sx, rows["retrieved"] + h / 2), ha="left", color=c.muted, size=9)
+    bare(ax)
+    ax.set(xlim=(-1.35, 6.2), ylim=(-0.3, 5.6))
+    return fig
+
+
+@figure("29-evaluation", "ab-paired-sign-flips")
+def ab_paired_sign_flips(c):
+    fig, (left, right) = canvas(2.6, gridspec_kw={"width_ratios": [1, 1.35]}, ncols=2)
+    base, exp = [0, 1, 0], [1, 1, 0]
+    w, h = 0.9, 0.7
+    for j, name in enumerate(("base", "exp", "d")):
+        note(left, name, (j * w + w / 2, 3.25), color=c.muted, size=9.5)
+    for i in range(3):
+        y = 2 - i
+        note(left, f"case {i + 1}", (-0.12, y + h / 2), ha="right", color=c.muted, size=9.5)
+        d = exp[i] - base[i]
+        cell(left, 0, y, w, h, c, "plain", str(base[i]), size=10.5)
+        cell(left, w, y, w, h, c, "plain", str(exp[i]), size=10.5)
+        cell(left, 2 * w, y, w, h, c, "gold" if d else "empty", str(d), size=10.5)
+    note(left, r"$\bar d = 1/3$", (1.5 * w, -0.35), size=10.5)
+    bare(left)
+    left.set(xlim=(-1.35, 3 * w + 0.05), ylim=(-0.7, 3.55))
+
+    for x in (-1 / 3, 1 / 3):
+        right.axvline(x, color=c.muted, lw=0.8, ls=(0, (3, 3)))
+    right.bar([-1 / 3, 1 / 3], [0.5, 0.5], width=0.16, color=c.green)
+    dot(right, 1 / 3, 0.5, c.gold, 7)
+    note(right, "observed", (1 / 3, 0.5), (0, 10), va="bottom", size=9.5)
+    note(right, "sign flipped", (-1 / 3, 0.5), (0, 10), va="bottom", size=9.5)
+    note(right, "both at least\nas extreme:\np = 1", (0.48, 0.25), ha="left", color=c.muted, size=9.5)
+    right.set_xticks([-1, -1 / 3, 0, 1 / 3, 1], ["\N{MINUS SIGN}1", "\N{MINUS SIGN}1/3", "0", "1/3", "1"])
+    right.set_yticks([0, 0.5])
+    right.set(xlim=(-1.05, 1.05), ylim=(0, 0.78))
+    right.set_xlabel("mean of sign-flipped deltas")
+    right.set_ylabel("probability")
+    return fig
+
+
+@figure("34-privacy-and-pii", "pooled-wer-word-cells")
+def pooled_wer_word_cells(c):
+    rows = [
+        ("1", "clear", [("a", "soft"), ("b", "soft")], 0),
+        ("2", "clear", [("c", "soft"), (r"d $\rightarrow$ x", "gold")], 1),
+        ("3", "noisy", [("e deleted", "idle"), ("f deleted", "idle")], 2),
+        ("4", "noisy", [("g", "soft"), ("h", "soft")], 0),
+    ]
+    fig, ax = canvas(3.0)
+    w, h, step = 1.15, 0.62, 0.8
+    for i, (ident, group, words, edits) in enumerate(rows):
+        y = 3.3 - i * step - (0.25 if i >= 2 else 0)
+        note(ax, f"{ident}  {group}", (-0.15, y + h / 2), ha="right", color=c.muted, size=9.5)
+        for j, (text, kind) in enumerate(words):
+            cell(ax, j * w, y, w, h, c, kind, text, size=10)
+        note(ax, f"{edits} edits" if edits != 1 else "1 edit", (2 * w + 0.15, y + h / 2), ha="left", size=9.5)
+    bx = 2 * w + 1.15
+    for top, bottom, text in ((3.3 + h, 3.3 - step, "clear: 1/4 = 0.25"), (3.3 - 2 * step - 0.25 + h, 3.3 - 3 * step - 0.25, "noisy: 2/4 = 0.5")):
+        ax.plot([bx, bx + 0.1, bx + 0.1, bx], [top, top, bottom, bottom], color=c.muted, lw=0.9)
+        note(ax, text, (bx + 0.22, (top + bottom) / 2), ha="left", size=10)
+    note(ax, "overall: 3 edits / 8 reference words = 0.375", (w, 0.15), size=10)
+    bare(ax)
+    ax.set(xlim=(-1.35, 6.0), ylim=(-0.1, 4.1))
+    return fig
+
+
+@figure("35-model-and-data-cards", "card-intervals-thresholds")
+def card_intervals_thresholds(c):
+    fig, axes = canvas(3.6, nrows=3, gridspec_kw={"height_ratios": [1, 1.7, 1]})
+    quality, safety, bias = axes
+
+    def _row(ax, y, value, lo, hi):
+        ax.plot([lo, hi], [y, y], color=c.green, lw=3, solid_capstyle="butt")
+        dot(ax, value, y, c.ink, 5.5)
+
+    def _gate(ax, x, y, text):
+        ax.plot([x, x], [y - 0.32, y + 0.32], color=c.gold, lw=2.2)
+        note(ax, text, (x, y), (5, 0), ha="left", color=c.muted, size=9)
+
+    _row(quality, 0, 2.395, 2.366, 2.424)
+    _gate(quality, 2.6, 0, "gate: upper\nbound $\\leq$ 2.6")
+    quality.set_yticks([0], ["bpb"])
+    quality.set(xlim=(2.3, 2.75), ylim=(-0.6, 0.6))
+
+    _row(safety, 1, 0.0, 0.0, 0.176)
+    _gate(safety, 0.2, 1, "gate $\\leq$ 0.2")
+    _row(safety, 0, 0.0, 0.0, 0.324)
+    note(safety, "not gated", (0.324, 0), (8, 0), ha="left", color=c.muted, size=9)
+    safety.set_yticks([0, 1], ["refusal", "toxicity"])
+    safety.set(xlim=(-0.01, 0.45), ylim=(-0.6, 1.6))
+
+    bias.axvline(0, color=c.muted, lw=0.8, ls=(0, (3, 3)))
+    _row(bias, 0, 1.503, 0.583, 2.430)
+    note(bias, "not gated", (2.430, 0), (8, 0), ha="left", color=c.muted, size=9)
+    bias.set_yticks([0], ["gender gap"])
+    bias.set(xlim=(-0.3, 3.3), ylim=(-0.6, 0.6))
+    bias.set_xlabel("value with its 95% interval")
+
+    for ax in axes:
+        ax.tick_params(axis="y", length=0)
+        ax.spines["left"].set_visible(False)
+    return fig
+
+
+@figure("38-professional-responsibility", "wilson-zero-of-n-bound")
+def wilson_zero_of_n_bound(c):
+    fig, ax = canvas(3.0)
+    z2 = 1.959964**2
+    n = np.linspace(5, 200, 400)
+    ax.plot(n, z2 / (n + z2), color=c.green)
+    ax.axhline(0.2, color=c.muted, lw=0.8, ls=(0, (3, 3)))
+    note(ax, "release gate 0.2", (200, 0.2), (0, 4), ha="right", va="bottom", color=c.muted, size=9.5)
+    upper = z2 / (18 + z2)
+    guide(ax, [18, 18], [0, upper], c)
+    dot(ax, 18, upper, c.gold, 7)
+    note(ax, "n = 18: upper bound 0.176", (18, upper), (10, -4), ha="left", va="top", size=10)
+    ax.set(xlim=(0, 200), ylim=(0, 0.45))
+    ax.set_xlabel("prompts n, with 0 toxic outputs")
+    ax.set_ylabel("Wilson 95% upper bound")
+    return fig
+
+
 if __name__ == "__main__":
     raise SystemExit(BOOK.main(__doc__.split("\n\n")[0]))
