@@ -40,5 +40,14 @@ test('alt text and titles are escaped for HTML attributes', () => {
 test('SVG point sizes convert to CSS pixels', () => {
 	assert.deepEqual(svgSize('<?xml version="1.0"?>\n<svg xmlns="x" width="388.8pt" height="237.6pt" viewBox="0 0 388.8 237.6">'), { width: 518, height: 317 });
 	assert.deepEqual(svgSize('<svg width="640" height="480">'), { width: 640, height: 480 });
-	assert.equal(svgSize('<svg viewBox="0 0 10 10">'), null);
+	assert.deepEqual(svgSize('<svg viewBox="0 0 10 10">'), { width: 10, height: 10 });
+	assert.deepEqual(svgSize('<svg xmlns="x" data-d2-version="0.7.1" preserveAspectRatio="xMinYMin meet" viewBox="0 0 1248 1103"><svg width="1248">'), { width: 1248, height: 1103 });
+	assert.equal(svgSize('<svg xmlns="x">'), null);
+});
+
+test('alt text may hold brackets', () => {
+	const lookup = () => ({ light: '/l.svg', dark: '/d.svg' });
+	const html = themedFigures('![The array [1, 2, 3] and x[0, 1].](figures/strides.svg)', lookup);
+	assert.match(html, /class="figure-light"/);
+	assert.match(html, /alt="The array \[1, 2, 3\] and x\[0, 1\]\."/);
 });
