@@ -44,6 +44,24 @@ def test_book_does_not_repeat_overview_also_present_in_track(tmp_path):
     assert text.count("UNIQUE_EXPLANATION") == 1
 
 
+def test_book_keeps_an_image_local_after_a_stray_bracket(tmp_path):
+    (tmp_path / "lessons/figures").mkdir(parents=True)
+    (tmp_path / "lessons/figures/line.svg").write_text("<svg/>")
+    (tmp_path / "lessons/README.md").write_text(
+        "# A lesson\n\nId 0 owns $[0, 0.1)$.\n\n![A line.](figures/line.svg)\n"
+        "\n[The lesson](README.md)\n"
+    )
+    manifest = {
+        "start": [{"file": "lessons/README.md", "title": "Overview"}],
+        "tracks": [{"dir": "lessons", "title": "Lessons"}],
+    }
+    text, _ = assemble_course(tmp_path, manifest)
+    image = (tmp_path / "lessons/figures/line.svg").resolve()
+    assert f"![A line.]({image})" in text
+    assert "blob/main/lessons/figures/line.svg" not in text
+    assert "(https://github.com/urmzd/openlearn/blob/main/lessons/README.md)" in text
+
+
 def test_export_can_be_opened_without_source_tree_and_excludes_ignored_files(tmp_path):
     root = tmp_path / "source"
     root.mkdir()

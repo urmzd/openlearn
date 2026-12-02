@@ -46,6 +46,8 @@ Because $b^x$ is strictly increasing (or strictly decreasing) and takes every po
 
 $$\log_b y = x \quad\Longleftrightarrow\quad b^x = y, \qquad y > 0 .$$
 
+![The curves y = 2 to the power x and y = log base 2 of x are mirror images across the line y = x: the point (3, 8) on the first matches (8, 3) on the second.](figures/exp-and-log.svg)
+
 So $\log_2 8 = 3$, $\log_{10} 0.001 = -3$, and $\log_b 1 = 0$ in every base. Taking $\log_b$ of both sides turns each law of exponents into a law of logarithms:
 
 $$\log_b(xy) = \log_b x + \log_b y, \qquad \log_b(x^k) = k \log_b x, \qquad \log_b(x/y) = \log_b x - \log_b y .$$

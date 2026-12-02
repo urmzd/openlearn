@@ -115,7 +115,7 @@ def stages(
 SHARED_APPENDICES = ("content/references/",)
 
 # Folders inside a chapter that hold code or figures, not sections.
-SUPPORT_DIRS = {"code", "diagrams", "assets", "images", "img"}
+SUPPORT_DIRS = {"code", "diagrams", "figures", "assets", "images", "img"}
 
 
 def section_labels(root: Path, directory: str, files: list[str], number: str) -> dict:

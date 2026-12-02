@@ -84,6 +84,8 @@ Take $p = (0.1, 0.2, 0.3, 0.4, 0.0)$, five ids, and run each method on it.
 | 0.35 | $0.35 < 0.6$ | 2 |
 | 0.99 | $0.99 < 1.0$ | 3 |
 
+![The interval from 0 to 1 cut at the running sums 0.1, 0.3, 0.6 and 1.0 into the intervals of ids 0 to 3; the draws 0.05, 0.10, 0.25, 0.35 and 0.99 land in ids 0, 1, 1, 2 and 3.](figures/inverse-cdf.svg)
+
 **Alias table (Vose).** Scaled mass $m = 5p = (0.5, 1.0, 1.5, 2.0, 0.0)$. Small (below 1): $[0, 4]$. Large: $[1, 2, 3]$. Popping from the end of each list gives these steps.
 
 | step | small $s$ | large $g$ | set | $g$ keeps | $g$ goes to |

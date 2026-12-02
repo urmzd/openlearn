@@ -34,6 +34,8 @@ To see what the average hides, consider just two registrants. If their attendanc
 
 The probabilities sum to 1. The expected attendance is $0(0.0625)+1(0.375)+2(0.5625)=1.5$, even though an actual event cannot have one and a half attendees.
 
+![Bar chart of the attendance of two registrants: probability 0.0625 for neither, 0.375 for exactly one and 0.5625 for both, with the expected attendance 1.5 marked between one and two.](figures/two-registrants.svg)
+
 Independence means one person's attendance does not change the other's probability. Shared transport or weather can make this assumption unreasonable. Expected counts still add without independence, but this probability table requires it.
 
 ## Try it

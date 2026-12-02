@@ -89,6 +89,8 @@ One reflector suffices ($j = 0$), since a $2 \times 2$ matrix has one entry belo
 | $H \cdot$ column 0 | $(-0.6 \cdot 3 - 0.8 \cdot 4,\ -0.8 \cdot 3 + 0.6 \cdot 4) = (-5, 0)$ |
 | $H \cdot$ column 1 | $(-0.6 - 1.6,\ -0.8 + 1.2) = (-2.2, 0.4)$ |
 
+![The reflection H sends x = (3, 4) to (-5, 0): the two points are mirror images across the line orthogonal to x minus alpha e1 = (8, 4).](figures/householder-reflection.svg)
+
 So $R = \begin{pmatrix} -5 & -2.2 \\ 0 & 0.4 \end{pmatrix}$ and $Q = H$. The sign rule flips row 0 of $R$ and column 0 of $Q$ (only $R_{00}$ is negative):
 
 $$Q = \begin{pmatrix} 0.6 & -0.8 \\ 0.8 & 0.6 \end{pmatrix}, \qquad R = \begin{pmatrix} 5 & 2.2 \\ 0 & 0.4 \end{pmatrix}.$$

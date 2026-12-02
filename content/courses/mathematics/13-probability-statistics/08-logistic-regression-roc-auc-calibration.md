@@ -98,6 +98,8 @@ The optimum satisfies $g = 0$: $2(1 - \sigma(w)) = w$, so $w^\star = 0.6748\ldot
 
 The area is $\frac12 \cdot \frac13 + \frac12 \cdot 1 = \frac23$. Check it by pairs: positive 0.9 beats both negatives, 0.6 beats only 0.3, and 0.4 beats only 0.3, which is 4 of 6 pairs.
 
+![The ROC staircase through (0, 0), (0, 1/3), (1/2, 1/3), (1/2, 2/3), (1/2, 1) and (1, 1), each corner labelled with its threshold; the shaded area under it is 2/3.](figures/roc-staircase.svg)
+
 **ECE.** Take probabilities $(0.9, 0.8, 0.3, 0.6)$, labels $(1, 0, 0, 1)$, and $B = 5$. The predictions are $(1, 1, 0, 1)$, the confidences $(0.9, 0.8, 0.7, 0.6)$, and the correctness (yes, no, yes, yes). Bin indices $\lceil 5c \rceil - 1$ are $4, 3, 3, 2$. Bin 4 has confidence 0.9, accuracy 1, gap 0.1; bin 3 has confidence 0.75, accuracy 0.5, gap 0.25; bin 2 has confidence 0.6, accuracy 1, gap 0.4. So ECE $= \frac14 (0.1) + \frac24 (0.25) + \frac14 (0.4) = 0.25$.
 
 **Temperature.** Take three items with logits $(0, 1)$ and labels $(1, 1, 0)$. Here $\mathbb{E}_p[z] = \sigma(\beta)$, so $\ell'(\beta) = \sigma(\beta) - \frac23$: the calibrated confidence is the observed $\frac23$, $\beta = \ln 2$, and $T = 1/\ln 2 = 1.4427$. With logits $(0, 2)$ the same confidence needs $2\beta = \ln 2$, so $T$ doubles.

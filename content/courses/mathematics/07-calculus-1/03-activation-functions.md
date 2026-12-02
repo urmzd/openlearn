@@ -25,6 +25,8 @@ $$\sigma'(x) = \frac{e^{-x}}{(1 + e^{-x})^2} = \frac{1}{1 + e^{-x}} \cdot \frac{
 
 The hyperbolic tangent, $\tanh x = \frac{e^x - e^{-x}}{e^x + e^{-x}}$, is a rescaled sigmoid, $\tanh x = 2\sigma(2x) - 1$, with range $(-1, 1)$. By the quotient rule, $\tanh' x = 1 - \tanh^2 x$.
 
+![The sigmoid rises from 0 to 1 and passes through 1/2 at x = 0; tanh has the same shape, stretched to rise from -1 to 1 through 0.](figures/sigmoid-and-tanh.svg)
+
 The formulas are easy. Evaluating them safely in floating point takes two more ideas.
 
 ### Evaluating without overflow

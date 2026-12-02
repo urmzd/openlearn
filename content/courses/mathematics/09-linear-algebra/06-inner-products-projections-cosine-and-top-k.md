@@ -86,6 +86,8 @@ Take $a = (3, 4)$ and $b = (4, 3)$. Every quantity from the section follows in a
 | $\operatorname{proj}_b a = \frac{24}{25} (4, 3)$ | $(3.84, 2.88)$ |
 | residual $a - \operatorname{proj}_b a$ | $(-0.84, 1.12)$; check: $-0.84 \cdot 4 + 1.12 \cdot 3 = -3.36 + 3.36 = 0$ |
 
+![The projection of a = (3, 4) onto the line through b = (4, 3) is (3.84, 2.88); the residual (-0.84, 1.12) meets that line at a right angle.](figures/projection-onto-a-line.svg)
+
 Now find the top 3 for the query $q = (3, 4)$ among five rows:
 
 | Row | Vector | $q \cdot M_i$ | $\lVert M_i \rVert$ | cosine |

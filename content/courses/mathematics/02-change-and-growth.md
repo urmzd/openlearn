@@ -30,6 +30,8 @@ $$
 
 At rounds 0, 1, 2, and 3, the model gives 10, 20, 40, and 80 people. The additions get larger even though the multiplier stays the same.
 
+![Two step charts side by side: C(n) = 60 + 4n rises by 4 at every step, and R(r) = 10 times 2 to the power r rises by 10, then 20, then 40.](figures/addition-and-multiplication.svg)
+
 This assumes each round reaches distinct new people. Real sharing overlaps and eventually slows, so this rule should not be extended indefinitely.
 
 ## Try it

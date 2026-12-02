@@ -137,6 +137,16 @@ def rewrite_links(text: str, base_dir: Path, root: Path) -> str:
     return LINK_RE.sub(repl, text)
 
 
+def localize(text: str, base_dir: Path, root: Path) -> str:
+    """Images first, then links.
+
+    The link pattern can start at a stray `[`, such as the interval `[0, 1)`,
+    and end at a later image. An image target that is already absolute is
+    left alone, so the image stays a local file that pandoc can embed.
+    """
+    return rewrite_links(rewrite_images(text, base_dir), base_dir, root)
+
+
 def latex_escape(title: str) -> str:
     for char, repl in (
         ("\\", r"\textbackslash{}"),
@@ -276,8 +286,7 @@ def chapter_text(
                 text = retitle(text, f"{label} {title}", 1 + depth)
         if concepts and concepts.get(rel):
             text = with_concepts(text, concepts_block(rel, concepts[rel]))
-        text = rewrite_links(text, path.parent, root)
-        chunks.append(substitute_glyphs(rewrite_images(text, path.parent)))
+        chunks.append(substitute_glyphs(localize(text, path.parent, root)))
         chunks.append("\n\n")
     return chunks
 
@@ -387,8 +396,7 @@ def stage_text(root: Path, stage: str, files: list[str], note: str) -> list[str]
         text = single_chapter(path.read_text(encoding="utf-8"))
         if i == 0 and note:
             text = after_title(text, note)
-        text = rewrite_links(text, path.parent, root)
-        chunks.append(substitute_glyphs(rewrite_images(text, path.parent)))
+        chunks.append(substitute_glyphs(localize(text, path.parent, root)))
         chunks.append("\n\n")
     return chunks
 

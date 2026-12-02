@@ -45,6 +45,8 @@ $$S_n - rS_n = a - ar^n \quad\Longrightarrow\quad S_n = a\,\frac{1 - r^n}{1 - r}
 
 and $S_n = na$ when $r = 1$, since every term is $a$. When $|r| < 1$, $r^n$ approaches 0 as $n$ grows, so the infinite sum converges: $a + ar + ar^2 + \cdots = a/(1 - r)$. That is why $1 + \tfrac12 + \tfrac14 + \cdots = 2$, and why a repeating decimal is a fraction: $0.2727\ldots = 27/100 + 27/100^2 + \cdots = (27/100)/(1 - 1/100) = 3/11$.
 
+![A bar of length 2 cut into pieces of length 1, 1/2, 1/4, 1/8 and so on: the first four pieces reach 1.875, and the pieces never pass 2.](figures/geometric-sum.svg)
+
 ## The exponential moving average is a geometric series
 
 The first place this sum does real work is the exponential moving average (EMA). With decay $\beta$, it updates $m_t = \beta m_{t-1} + (1 - \beta) g_t$, starting from $m_0 = 0$. Unrolling the recursion,

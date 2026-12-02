@@ -61,6 +61,8 @@ The **two-pass** method computes $\mu$ first, then $\sum_i p_i (x_i - \mu)^2$. T
 
 With expectation and variance in hand, you can describe the distribution the rest of the section is about. The **standard normal** $\mathcal{N}(0, 1)$ has density $f(z) = \frac{1}{\sqrt{2\pi}} e^{-z^2/2}$: mean 0, variance 1, symmetric, with about 68% of its mass within one standard deviation and 99.7% within three. $\mu + \sigma Z$ is $\mathcal{N}(\mu, \sigma^2)$. The constant $\frac{1}{\sqrt{2\pi}}$ comes from the Gaussian integral $\int_{-\infty}^{\infty} e^{-z^2/2}\,dz = \sqrt{2\pi}$, computed by squaring it and switching to polar coordinates, and the same trick in reverse is how normals are generated.
 
+![The standard normal density, a bell curve centred at 0: about 68% of the area lies within 1 of the mean and 99.7% within 3.](figures/standard-normal.svg)
+
 ## Box-Muller
 
 Two independent standard normals $(Z_0, Z_1)$ form a point in the plane whose density $\frac{1}{2\pi} e^{-(z_0^2 + z_1^2)/2}$ depends only on the distance from the origin. In polar coordinates $(r, \theta)$, two facts follow:

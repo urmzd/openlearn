@@ -42,6 +42,10 @@ The **gradient** lists every partial derivative: $\nabla f(x, y) = (2xy,\; x^2 +
 
 Two facts make the gradient the right object. First, for a small change $\Delta$ in the inputs, $f$ changes by about $\sum_{k,i} \frac{\partial f}{\partial X_k[i]}\,\Delta_k[i]$, the dot product of the gradient with $\Delta$. That is a first-order Taylor expansion, as in [Taylor series, remainder bounds, and range reduction](../08-calculus-2/01-taylor-series.md). Second, among all directions of length 1 that dot product is largest along the gradient, so $-\nabla f$ is the direction of steepest descent, which [gradient descent](../16-optimization/01-gradient-descent-and-line-search.md) exploits. Note that a gradient is only defined for a **scalar** $f$. The derivative of a vector-valued function is a matrix, the Jacobian, which is the subject of [the next section](02-jacobians-and-the-chain-rule.md).
 
+At $(1, 2)$ the gradient of $f(x, y) = x^2 y + 3y$ is $(4, 4)$, and the figure shows it crossing the level curve $f = 8$ at a right angle: along the curve $f$ does not change, and along the gradient it rises fastest.
+
+![Level curves of f(x, y) = x squared y + 3y with the gradient (4, 4) at the point (1, 2), drawn at one quarter of its length, at a right angle to the level curve f = 8.](figures/gradient-and-level-curves.svg)
+
 ## Central differences, one coordinate at a time
 
 The numerical gradient follows directly from the definition. For each input $k$ and each element $i$,
