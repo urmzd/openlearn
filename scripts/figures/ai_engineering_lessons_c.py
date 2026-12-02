@@ -153,5 +153,149 @@ def hbar(ax, y, left, width, c, kind, text="", height=0.62, size=9.5):
 # ---------- FIGURES ----------
 
 
+# ---------- 25 AI gateway and 27 retrieval (group g5) ----------
+
+
+@figure("25-ai-gateway", "proxy-flush-timeline")
+def proxy_flush_timeline(c):
+    # 48 tokens, one every 50 ms (r = 20 per second), 160-byte events,
+    # a 4096-byte response buffer: without a flush, 26 events fill it.
+    times = 0.05 * np.arange(1, 49)
+    fig, ax = canvas(3.0)
+    ax.step(
+        np.concatenate([[0], times, [2.6]]),
+        np.concatenate([[0], np.arange(1, 49), [48]]),
+        where="post",
+        color=c.green,
+        lw=1.6,
+    )
+    ax.step(
+        [0, 1.3, 2.4, 2.6], [0, 26, 48, 48], where="post", color=c.ink, lw=1.6
+    )
+    dot(ax, 1.3, 26, c.ink, 5)
+    note(ax, "flush every write", (0.75, 15), (-6, 8), ha="right", size=9.5)
+    note(ax, "no flush", (0.75, 0), (0, 8), size=9.5)
+    note(ax, "26 tokens at once", (1.4, 26), (0, -6), ha="left", va="top", size=9.5)
+    guide(ax, [1.3, 1.3], [0, 26], c)
+    ax.set(xlim=(0, 2.6), ylim=(0, 50))
+    ax.set_xticks([0, 0.5, 1, 1.3, 2, 2.4])
+    ax.set_yticks([0, 12, 24, 36, 48])
+    ax.set_xlabel("seconds since the engine started")
+    ax.set_ylabel("tokens the client has")
+    return fig
+
+
+@figure("25-ai-gateway", "sse-read-boundaries")
+def sse_read_boundaries(c):
+    events = [("role", 163), ("Hel", 147), ("lo", 148), ("usage", 156), ("", 14)]
+    fig, ax = canvas(2.3)
+    left = 0
+    ends = []
+    for text, width in events:
+        cell(ax, left, 1.0, width, 0.6, c, "soft", text, size=9.5)
+        left += width
+        ends.append(left)
+    note(ax, "[DONE]", (621, 1.6), (0, 4), va="bottom", size=9)
+    marks = {1: "green", 5: "gold", 8: "gold", 12: "gold", 16: "gold"}
+    for i in range(16):
+        start = 40 * i
+        width = min(40, 628 - start)
+        kind = marks.get(i + 1, "plain")
+        cell(ax, start, 0, width, 0.6, c, kind, str(i + 1) if kind != "plain" else "", size=9)
+    for end in ends[:-1]:
+        guide(ax, [end, end], [0.6, 1.0], c)
+    note(ax, "first byte", (0, 0), (0, -4), ha="left", va="top", size=9.5)
+    for x in (180, 300, 460):
+        note(ax, "OnChunk", (x, 0), (0, -4), va="top", size=9.5)
+    note(ax, "OnChunk $\\times 2$", (628, 0), (0, -4), ha="right", va="top", size=9.5)
+    ax.set_yticks([1.3, 0.3], ["events", "reads"])
+    ax.tick_params(axis="y", length=0)
+    ax.spines["left"].set_visible(False)
+    ax.spines["bottom"].set_visible(False)
+    ax.set_xticks([])
+    ax.set(xlim=(0, 630), ylim=(-0.55, 1.85))
+    return fig
+
+
+@figure("25-ai-gateway", "meter-usage-chunk")
+def meter_usage_chunk(c):
+    fig, ax = canvas(3.5)
+    bare(ax)
+    ax.set(xlim=(0, 10), ylim=(0, 7.2))
+    w, h = 2.6, 0.55
+    lx, rx = 0.1, 7.3
+    note(ax, "client", (lx + w / 2, 6.9), color=c.muted, size=9.5)
+    note(ax, "meter", (5, 6.9), color=c.muted, size=9.5)
+    note(ax, "engine", (rx + w / 2, 6.9), color=c.muted, size=9.5)
+    # the request: the meter adds include_usage
+    y = 5.9
+    cell(ax, lx, y, w, h, c, "plain", "stream: true", size=9.5)
+    cell(ax, rx, y, w, h, c, "plain", "+ include_usage", size=9.5)
+    arrow(ax, (lx + w, y + h / 2), (rx, y + h / 2), c.muted)
+    # the answer, chunk by chunk, from the engine back to the client
+    rows = [("content 1", True), ("content 2", True), ("content 3", True),
+            ("usage 12 / 30", False), ("[DONE]", True)]
+    for i, (text, passes) in enumerate(rows):
+        y = 4.6 - 0.95 * i
+        kind = "plain" if passes else "gold"
+        cell(ax, rx, y, w, h, c, kind, text, size=9.5)
+        if passes:
+            cell(ax, lx, y, w, h, c, "plain", text, size=9.5)
+            arrow(ax, (rx, y + h / 2), (lx + w, y + h / 2), c.muted)
+        else:
+            cell(ax, 3.55, y - 0.2, 2.9, h + 0.4, c, "green", "ledger row\nreq-1: 12 / 30", size=9.5)
+            arrow(ax, (rx, y + h / 2), (6.45, y + h / 2), c.green)
+            note(ax, "not sent", (lx + w / 2, y + h / 2), color=c.muted, size=9.5)
+    return fig
+
+
+@figure("25-ai-gateway", "policy-softmax-threshold")
+def policy_softmax_threshold(c):
+    z = np.linspace(-1, 5, 300)
+    p = 1 / (1 + np.exp(-z))
+    fig, ax = canvas(3.0)
+    ax.plot(z, p, color=c.green, lw=1.6)
+    for level, label in ((0.9, "threshold 0.9: allow"), (0.85, "threshold 0.85: deny")):
+        ax.axhline(level, color=c.muted, lw=0.8, ls=(0, (3, 3)))
+        note(ax, label, (-0.9, level), (0, 3 if level == 0.9 else -3),
+             ha="left", va="bottom" if level == 0.9 else "top", size=9.5)
+    dot(ax, 2, 0.881, c.ink, 6)
+    note(ax, "logit 2: $p = 0.881$", (2, 0.881), (8, -6), ha="left", va="top", size=9.5)
+    guide(ax, [2, 2], [0.25, 0.881], c)
+    ax.set(xlim=(-1, 5), ylim=(0.25, 1.0))
+    ax.set_xticks([-1, 0, 1, 2, 3, 4, 5])
+    ax.set_yticks([0.25, 0.5, 0.75, 1.0])
+    ax.set_xlabel(r"logit of unsafe (safe $= 0$)")
+    ax.set_ylabel(r"$p$(unsafe)")
+    return fig
+
+
+@figure("27-retrieval-and-rag", "context-skip-packing")
+def context_skip_packing(c):
+    fig, ax = canvas(2.4)
+    rows = [
+        ("rank 1", [("[1] a.md", 6, "green")], "6, keep"),
+        ("rank 2", [("[1]", 6, "soft"), ("[2] b.md", 10, "idle")], "16, skip"),
+        ("rank 3", [("[1]", 6, "soft"), ("[2] c.md", 4, "green")], "10, keep"),
+    ]
+    for i, (_, parts, verdict) in enumerate(rows):
+        y = 2 - i
+        left = 0
+        for text, width, kind in parts:
+            hbar(ax, y, left, width, c, kind, height=0.58)
+            note(ax, text, (left + min(width, 6) / 2, y), color=c.paper if kind == "green" else c.ink, size=9.5)
+            left += width
+        note(ax, verdict, (16.4, y), ha="left", color=c.muted, size=9.5)
+    ax.axvline(12, color=c.ink, lw=1, ls=(0, (4, 3)))
+    note(ax, "budget $B = 12$", (12, 2.5), (5, 0), ha="left", size=9.5)
+    ax.set_yticks([2, 1, 0], [r[0] for r in rows])
+    ax.tick_params(axis="y", length=0)
+    ax.spines["left"].set_visible(False)
+    ax.set(xlim=(0, 22), ylim=(-0.45, 2.7))
+    ax.set_xticks([0, 4, 8, 12, 16])
+    ax.set_xlabel("words in the whole context")
+    return fig
+
+
 if __name__ == "__main__":
     raise SystemExit(BOOK.main(__doc__.split("\n\n")[0]))

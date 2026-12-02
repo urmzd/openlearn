@@ -77,6 +77,8 @@ The header line `[1] docs/a.md` is two words. Now pack:
 2. Append `[2] docs/b.md` and its text: the whole context would count 16 > 12. Skip it; dropped = 1. The number 2 is still free.
 3. Append `[2] docs/c.md` and its text: the whole context counts 10. Keep it.
 
+![The three packing steps under a budget of 12 words: block [1] a.md brings the context to 6 and is kept, b.md would bring it to 16 and is skipped, and c.md, numbered [2], brings it to 10 and is kept.](figures/context-skip-packing.svg)
+
 The context is
 
 ```
