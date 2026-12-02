@@ -1,6 +1,6 @@
 [project]
 name = "openlearn"
-version = "0.34.0"
+version = "0.37.0"
 description = "A free manual for mathematics, algorithms, and engineering: worked solutions explained from first principles"
 readme = "README.md"
 requires-python = ">=3.11"

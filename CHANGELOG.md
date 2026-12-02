@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.37.0 (2026-12-02)
+
+### Features
+
+- **mathematics**: figures for chapters 06 to 18 (#80) ([856779d](https://github.com/urmzd/openlearn/commit/856779de620e0133058b7bc928b72b1dd9d96fe5))
+
+### Bug Fixes
+
+- **figures**: put D2 group titles at the top left, in 16px bold (#81) ([9e6ac30](https://github.com/urmzd/openlearn/commit/9e6ac306b6db35a7f105c14d02ccf1a4733491b4))
+
+[Full Changelog](https://github.com/urmzd/openlearn/compare/v0.36.0...v0.37.0)
+
+
 ## 0.34.0 (2026-12-02)
 
 ### Features
