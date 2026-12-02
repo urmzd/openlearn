@@ -68,6 +68,8 @@ Push the gateway image and follow the bytes:
 4. The layers come from the registry container's port 5000 over plain HTTP, which is allowed because `hosts.toml` names an `http://` host.
 5. The Pod starts. Then `curl http://127.0.0.1:30080/healthz` from your machine reaches the node container's port 30080 through the mapping `127.0.0.1:30080 -> 30080`, then the NodePort Service, then the Pod.
 
+![The push goes from your machine to kind-registry on 127.0.0.1:5001; on the node, the kubelet asks containerd to pull, containerd reads hosts.toml and fetches from kind-registry:5000 on the kind network; curl reaches the gateway Pod through the port mapping and NodePort 30080.](diagrams/kind-registry-path.svg)
+
 Two links in that chain are the ones a correct setup must get right. Without step 3's file, the pull fails with `ErrImagePull: dial tcp 127.0.0.1:5001: connect: connection refused`, because the node dialed its own localhost. Without the mapping of step 5, `curl` gets `connection refused` even though `kubectl get svc` shows the NodePort.
 
 ## The three files

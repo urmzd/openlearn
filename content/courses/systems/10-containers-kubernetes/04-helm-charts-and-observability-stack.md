@@ -91,6 +91,8 @@ For the third, Helm merges `values.yaml` with `role=decode` and `replicaCount=2`
 
 Apply the PDB arithmetic with $r = 2$ and $u = 1$: $a = \min(1, 2) = 1$, so a drain moves one decode Pod at a time and the other keeps serving. The workload name `deploy/forge-engine-decode` is how the decode-kill drill finds the Pod to kill. And `--set image.tag=latest` on any of the three stops at validation with `at '/image/tag': 'not' failed`, before Kubernetes sees anything.
 
+![Three PodDisruptionBudgets: the gateway with u = 1 lets a drain evict its one Pod, with u = 0 the drain hangs, and the decode engine with r = 2 and u = 1 moves one Pod while the other keeps serving.](figures/pdb-evictions.svg)
+
 ## The files and what they must do
 
 | Path | Holds |

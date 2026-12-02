@@ -1,0 +1,35 @@
+# The five spans of the worked request in trace 4bf92f35. Each arrow points
+# from a parent to its child; a child across a process names the CLIENT span
+# that made the call, not the gateway's SERVER span.
+
+direction: down
+*.style.font-size: 20
+*.*.style.font-size: 20
+(** -> **)[*].style.font-size: 18
+
+caller: "client span 00f067aa" { class: muted }
+
+gateway: "Gateway" {
+  class: boundary
+  s1: "1 SERVER a1b2c3d4\nPOST /v1/chat/completions" { class: accent }
+  s2: "2 CLIENT 51e2f3a4\nEngineControl/Prefill" { class: soft }
+  s4: "4 CLIENT 77aa88bb\nPOST" { class: soft }
+  s1 -> s2
+  s1 -> s4
+}
+
+prefill: "Prefill engine" {
+  class: boundary
+  label.near: bottom-center
+  s3: "3 SERVER 9c8d7e6f\nEngineControl/Prefill"
+}
+
+decode: "Decode engine" {
+  class: boundary
+  label.near: bottom-center
+  s5: "5 SERVER 0d0e0f10\nPOST /v1/chat/completions"
+}
+
+caller -> gateway.s1: "traceparent\n...-00f067aa...-01"
+gateway.s2 -> prefill.s3: "gRPC metadata\n...-51e2f3a4...-01"
+gateway.s4 -> decode.s5: "HTTP header\n...-77aa88bb...-01"

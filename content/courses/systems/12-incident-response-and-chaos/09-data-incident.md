@@ -42,6 +42,8 @@ Contain before investigating. Every job that reads the corpus can spread the pro
 
 The ledger is the map. Each row records a source's `url`, `license_spdx`, `sha256`, `n_docs`, `allowed_uses`, and what was kept. A changed hash or a license not on the allowlist (verification fails with exit 65) names the source; manifests then map it to shards and the runs that consumed them.
 
+![A license failure or a changed sha256 names a ledger row; the corpus manifest leads to shards, the token manifest to token streams, and from there to checkpoints, evaluations and released models, all quarantined.](diagrams/data-incident-lineage.svg)
+
 Rebuild, do not patch. The last verified snapshot is known good; rebuilding from it and re-verifying is deterministic, while editing shards in place cannot be verified.
 
 Release gates enforce it. A model release refuses a model trained on a source whose `allowed_uses` lacks `train`, so the ledger fix also blocks the bad model from shipping.

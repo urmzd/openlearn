@@ -90,6 +90,8 @@ The signal handler only sets a flag; the training loop calls `check_cancel()` at
 
 In `run` the order of the steps is the whole protocol: lock, then the `DONE.json` check, then `main`, then `done` (Listing 15).
 
+![run takes the lock and exits 75 if another attempt holds it, re-emits done when DONE.json is already present, and otherwise runs main, which ends in DONE.json and exit 0 or in the exit code of the exception it raised.](diagrams/helper-run-order.svg)
+
 ```python
 def run(main, argv=None, env=None) -> int:
     try:

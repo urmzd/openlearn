@@ -1,0 +1,34 @@
+# One TrainRun is one trace across four processes. Each arrow carries the
+# context to the next hop; the two links that break most often are
+# TRACEPARENT into the Python child and the child's export to port 4318.
+
+direction: down
+*.style.font-size: 20
+*.*.style.font-size: 20
+(** -> **)[*].style.font-size: 18
+
+cli: "{ctl} train\nCLI span, the root" { class: accent }
+
+server: "Durable server\nstores the context in\nWorkflowExecutionStarted"
+
+worker: "Worker" {
+  class: boundary
+  wf: "workflow TrainRun"
+  act: "activity train"
+}
+
+python: "Python child" {
+  class: boundary
+  label.near: bottom-center
+  run: "train.run" { class: soft }
+  step: "train.step\nevery 50th step" { class: soft }
+  run -> step
+}
+
+collector: "Collector :4318\nOTLP/HTTP" { class: muted }
+
+cli -> server: "StartWorkflow metadata"
+server -> worker.wf: "stored context,\non every replay"
+server -> worker.act: "ActivityTask.trace_context"
+worker.act -> python.run: "TRACEPARENT" { class: highlight }
+python -> collector: "spans, 4318 not 4317"

@@ -93,6 +93,8 @@ Run `wf start Echo --id demo-1 --input '"hi"'` at 2026-01-01T00:00:00Z on an emp
 5. The effect of `e2` enqueues task `run-1/wt/2` on queue `wf:default`; the queue appends its own record (log seq 2).
 6. The answer is `{run_id: "run-1", started: true}`.
 
+![The commit for wf start demo-1: the batch of started and wt_scheduled is appended to run/run-1 as the commit point, then applied, then its effect enqueues run-1/wt/2; recovery runs the same apply and redoes pending effects.](diagrams/workflow-commit.svg)
+
 Run the same command again. It finds `origin["demo-1"] = run-1`, compares type `Echo` and input `"hi"` with that run's start (equal), and answers `{run_id: "run-1", started: false}` without appending anything. `wf describe demo-1` now reports RUNNING, 2 events.
 
 ## Designing the API

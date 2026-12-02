@@ -42,6 +42,8 @@ Remove variables. Use the same machine class, model, request mix, warm-up, and n
 
 Search, do not guess. Between a good and a bad revision, `git bisect` halves the range each step, so $n$ commits need about $\log_2 n$ measurements. A script that runs the profile and exits 0 (good) or 1 (bad) lets `git bisect run` do it unattended.
 
+![Bisecting 200 commits: each measurement halves the suspect range, 200, 100, 50, 25, 12, 6, 3, 2, 1, so 8 measurements find the first bad commit.](figures/bisect-halving.svg)
+
 Confirm the verdict. Re-run base, head, and the first bad commit (and its parent) several times; the shift must reproduce at that boundary.
 
 Fix and prove it. Revert or fix the commit and measure again with the same profile.

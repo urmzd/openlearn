@@ -1,0 +1,23 @@
+# The order of run(main) in the Python helper: the lock, then the DONE.json
+# check, then main, then DONE.json and the done event. Each exit is a verdict.
+
+direction: down
+*.style.font-size: 20
+(** -> **)[*].style.font-size: 18
+
+start: "run(main)" { class: accent }
+lock: "flock .lock,\nnon-blocking"
+held: "exit 75" { class: muted }
+check: "DONE.json\npresent?"
+dup: "re-emit done,\nexit 0" { class: soft }
+main: "main(act)"
+finish: "publish DONE.json,\nemit done, exit 0" { class: soft }
+raised: "SpecError: 65\nRetryableError: 75\nCancelled: 130\nother: 1" { class: muted }
+
+start -> lock
+lock -> held: "held"
+lock -> check: "acquired"
+check -> dup: "yes"
+check -> main: "no"
+main -> finish: "returns"
+main -> raised: "raises"

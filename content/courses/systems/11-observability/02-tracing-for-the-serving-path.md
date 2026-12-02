@@ -93,6 +93,8 @@ Now follow the hops. Span ids below are the first 4 bytes, and every span is in 
 
 Check the inject rule on each row: every child's parent is the span that **made** the call, so rows 3 and 5 name the CLIENT spans, not row 1. If the gateway had injected its SERVER span's id (`a1b2c3d4`) in row 4, row 5 would hang directly under row 1, beside row 4 instead of under it, and the network time of the call would be unaccounted for.
 
+![The five spans as a tree: the client span is the parent of the gateway's SERVER span 1, which is the parent of CLIENT spans 2 and 4; span 2 is the parent of the prefill engine's span 3 over gRPC, and span 4 of the decode engine's span 5 over HTTP.](diagrams/serving-span-tree.svg)
+
 Next, work the sampling decision at the gateway for a root request whose fresh trace id happened to be this one, at $r = 0.25$ and $r = 0.75$:
 
 | Step | Value |
@@ -104,6 +106,8 @@ Next, work the sampling decision at the gateway for a root request whose fresh t
 | $0.75 \cdot 2^{63}$ | 6 917 529 027 641 081 856, so $x$ is below it: **kept** |
 
 Since $x / 2^{63} \approx 0.640$, this trace is kept by every ratio above 0.640 and dropped by every ratio below, in every process. In the actual request, though, the header carried `-01`, so ParentBased skips the ratio entirely and keeps it.
+
+![On a line from 0 to 1, this trace sits at 0.640: above r = 0.25, so that ratio drops it, and below r = 0.75, so that ratio keeps it.](figures/trace-ratio-sampling.svg)
 
 ## Designing the kit's API
 

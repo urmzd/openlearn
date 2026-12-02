@@ -64,6 +64,8 @@ Suppose a pull request changes `go/gateway/route/route.go`. With the solution's 
 
 Wall time is 22 minutes, because the jobs that can run in parallel do. If `images` had no `needs:` relationship, `kind-e2e` would start at minute 0 and fail on an image that does not build, after paying for the cluster.
 
+![The jobs of one pull request over time: lint passes at 2 minutes, unit at 6 and images at 9; kind-e2e waits until 9, runs tilt ci for 9 minutes and the smoke run for 4, so the wall time is 22 minutes; perf-gate is skipped.](figures/ci-job-timeline.svg)
+
 After merge, the push to main runs `perf-gate`. The last green main run's report says `ttft_p95` = 410 ms; this run measures 445 ms:
 
 $$\frac{445 - 410}{410} = 0.085 = 8.5\% > 5\%$$

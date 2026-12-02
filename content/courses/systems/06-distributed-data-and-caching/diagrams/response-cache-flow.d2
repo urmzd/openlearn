@@ -1,0 +1,39 @@
+# The response cache stage of the gateway: only deterministic requests are
+# cached, the key is scoped, and concurrent misses for one key make one
+# upstream call.
+
+direction: down
+*.style.font-size: 26
+(** -> **)[*].style.font-size: 24
+
+req: "Chat request\nfrom tenant acme" { class: person }
+
+cacheable: "temperature 0,\nor a fixed seed?"
+
+pass: "Pass through\nto routing; no\nX-TL-Cache header" { class: muted }
+
+key: "key = SHA256(\ntenant, rev, path,\ncanonical body)"
+
+get: "LRU Get: live\nwhile now <\nt_p + ttl"
+
+hit: "Replay the\nstored bytes\nX-TL-Cache: hit" { class: accent }
+
+lock: "Take the in-flight\nlock, check the\ncache again"
+
+wait: "Later requests\nwait for\nthe leader" { class: highlight }
+
+leader: "Leader: one\ncall upstream" { class: soft }
+
+store: "Store only\na whole 200\nX-TL-Cache: miss" { shape: cylinder }
+
+req -> cacheable
+cacheable -> pass: "no"
+cacheable -> key: "yes"
+key -> get
+get -> hit: "hit"
+get -> lock: "miss"
+lock -> hit: "stored\nmeanwhile"
+lock -> wait: "in flight"
+lock -> leader: "first"
+leader -> store
+wait -> hit: "leader\nstored it"

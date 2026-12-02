@@ -73,6 +73,8 @@ With the pieces named, trace one signal and one saga event by event.
 
 **A saga that unwinds.** A booking workflow registers $C_1$ = `gpu.release` and runs $T_1$ = `gpu.reserve`; registers $C_2$ = `data.delete` and runs $T_2$ = `data.copy`; registers $C_3$ = `job.stop` and runs $T_3$ = `job.start`, which fails for good (`QuotaExceeded`). `Fail` runs `job.stop`, `data.delete`, `gpu.release`, in that order, with keys `book-1/compensate-3`, `-2`, `-1`, and returns the `QuotaExceeded` failure. The execution order is `gpu.reserve data.copy job.start job.stop data.delete gpu.release`. If the worker dies while `data.delete` runs, the replay answers `job.stop` from history and runs `data.delete` again with the same key, and the storage service deduplicates it.
 
+![The booking saga runs gpu.reserve, data.copy and job.start; job.start fails with QuotaExceeded, so job.stop, data.delete and gpu.release run newest first, each under its book-1/compensate key.](figures/saga-unwind.svg)
+
 ## Designing the API
 
 The interface spans the server, the SDK, the Runtime seam, and the saga. Listing 1 collects every signature.

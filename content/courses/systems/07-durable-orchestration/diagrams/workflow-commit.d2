@@ -1,0 +1,26 @@
+# The workflow service's commit for `wf start Echo --id demo-1`: append is the
+# commit point, then apply, then effects; recovery reuses apply and redoes the
+# effects of whatever is still pending.
+
+direction: down
+*.style.font-size: 20
+(** -> **)[*].style.font-size: 18
+
+start: "StartWorkflow demo-1\nEcho, input \"hi\"" { class: person }
+
+batch: "Batch for run-1\ne1 started, e2 wt_scheduled"
+
+append: "Append to stream run/run-1\none record, log seq 1\nthe commit point" { shape: cylinder; class: accent }
+
+apply: "apply: status RUNNING,\npending workflow task = event 2"
+
+effect: "Effect: enqueue run-1/wt/2\non wf:default, log seq 2" { class: highlight }
+
+recover: "Recovery after a restart:\nfold every run/ stream\nthrough the same apply" { class: soft }
+
+start -> batch: "1. started is a trigger:\nadd wt_scheduled"
+batch -> append: "2. expected = history length"
+append -> apply: "3"
+apply -> effect: "4"
+recover -> apply: "same code path"
+recover -> effect: "redo pending effects;\nan id already queued is a no-op" { style.stroke-dash: 3 }
