@@ -41,6 +41,8 @@ because the last move copied fewer than $n$ elements and each earlier one at mos
 
 Growing by a constant $a$ instead moves at sizes $a, 2a, 3a, \dots$, a total of $a(1 + 2 + \dots + n/a) \approx n^2 / (2a)$ copies: quadratic. Geometric growth has one more pleasant property: the capacity stays within a factor $g$ of the length, so at most half the block is wasted.
 
+![Element copies for 64 pushes from a first capacity of 4: doubling makes 60 copies, below the 2n line, while growing by 4 each time makes 480.](figures/vec-growth-copies.svg)
+
 ### Reserving ahead
 
 Sometimes the caller knows the final size. A request's `max_tokens` fixes its block table's maximum length, for instance. `tl_vec_reserve(v, n)` then allocates once for exactly $n$ elements, and the next $n - $ `len` pushes never move. Reserve never shrinks: asking for less than the capacity is a no-op, because a caller holding a pointer into the block must be able to keep it.

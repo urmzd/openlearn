@@ -172,4 +172,8 @@ Interviewers favor different variants. As a rough guide:
 
 - [AVL tree with range queries](example-7.py): a self-balancing binary search tree in Python. Each node tracks its height; after every insertion, the balance factor decides between a single rotation (left or right) and a double rotation, keeping the tree height-balanced. The comparison logic is passed in as a `comparator` with configurable keys, so the same tree can order tuples by any field. The program uses the tree to find the longest subsequence of its input in which each element is at least the previous one and at most 3 more: for each value it queries the best chain ending in the range `[S[i] - 3, S[i]]`, inserts the extended chain, and reconstructs the answer through each node's link to its predecessor. The comments document two known limitations: inserting duplicate values loses them, and `range_max` runs in $O(n)$ rather than the $O(\log n)$ an augmented tree would give. Run it with `python3 05-trees/example-7.py`, optionally followed by integers to use as input; without arguments it uses `[1, 9, 2, 3, 7, 6, 5]`.
 
+In an AVL tree, the first three default values, 1, 9 and 2, already need a double rotation.
+
+![Inserting 1, 9 and 2 leaves balance factors −2 and +1, so the tree rotates right at 9 and then left at 1, which makes 2 the root.](figures/avl-double-rotation.svg)
+
 The systems chapter builds a production tree over token ids in [the radix tree](../15-systems-data-structures/07-radix-tree.md).

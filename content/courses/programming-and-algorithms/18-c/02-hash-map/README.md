@@ -38,6 +38,10 @@ Add `-g -fsanitize=address,undefined` to check for leaks and out-of-bounds acces
 
 In a chained map you unlink a node and you are done. In an open-addressed map, entries that collided with the deleted one were placed *after* it in the probe run, and a lookup stops at the first empty slot. Clear a slot to empty and you have not deleted one entry; you have made every entry behind it unreachable while it still sits in the table taking space. So deletion writes a tombstone: a slot that says "keep probing, but you may insert here."
 
+In the figure, keys A, B and C share home slot 2, so they sit in slots 2, 3 and 4.
+
+![Deleting B from the run A, B, C: clearing its slot makes a lookup for C stop early and miss it, while a tombstone lets the lookup continue to slot 4.](figures/tombstone-probe.svg)
+
 That in turn means the load factor has to count tombstones. A tombstone costs a probe step forever but holds nothing, so a table that resizes on live-entry count alone will fill with tombstones under a delete-heavy workload and decay to a linear scan while reporting a low load factor. That is what the churn test (`test_churn_does_not_explode`) measures. Growing on live-plus-tombstones is what reclaims them, because rehashing simply drops them.
 
 ## Power-of-two tables and the hash they need

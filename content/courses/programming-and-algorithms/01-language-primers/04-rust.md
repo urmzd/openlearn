@@ -50,6 +50,8 @@ let t = s;                      // moved: t owns the buffer now
 println!("{s}");                // compile error: borrow of moved value `s`
 ```
 
+![After let t = s, the stack variable t owns the 5-byte heap buffer that holds hello, and the moved s can no longer reach it.](diagrams/rust-move.svg)
+
 To use a value without taking it, you **borrow** it with a **reference**: `&s` is a shared (read-only) reference, `&mut s` an exclusive (read-write) one. At any moment a value has either any number of shared references or exactly one exclusive reference, never both, and no reference may outlive the value. Those two rules rule out use-after-free and data races before the program runs, which is how Rust frees memory without a garbage collector. The server below relies on this when it moves each socket into its own thread.
 
 Two pairs of types follow from these rules:

@@ -69,6 +69,8 @@ Insert `cat`: $h_1 = \text{fnv1a64}(\texttt{cat}) = \texttt{f5e307190ce4a327}$ a
 
 Query `bird`: it probes $14, 7, 16$. Bit 7 is clear, so `contains(b"bird")` is false. Six of 20 bits are set, $f = 0.3$, and a fresh item's chance of a false positive is $0.3^3 = 2.7\%$.
 
+![The 20-bit filter after inserting cat (bits 11, 14, 17) and dog (bits 13, 0, 3): bird probes 14, 7 and 16, finds bit 7 clear, and is reported absent.](figures/bloom-bits.svg)
+
 `to_bytes` is the 35 bytes
 
 ```text

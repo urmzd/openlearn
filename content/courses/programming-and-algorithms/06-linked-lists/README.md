@@ -73,6 +73,8 @@ while curr:
 return prev  # new head
 ```
 
+![Reversing 1, 2, 3, 4 in place: after two steps nodes 1 and 2 point back, with prev at 2 and curr at 3, and at the end prev is the new head, 4.](figures/list-reversal.svg)
+
 Reversing only the nodes between positions $m$ and $n$ combines reversal with a dummy head. Walk `pre` to the node before position $m$; then repeatedly take the node after `tail` and move it to the front of the sublist:
 
 ```

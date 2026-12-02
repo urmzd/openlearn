@@ -80,6 +80,8 @@ Use an identity hasher `Id`, whose hash is the key itself, and 8 slots, so the h
 
 The longest probe reads 3 slots (D and C, $d + 1 = 3$). Plain linear probing would have left C at slot 4 ($d = 1$) and D at slot 5 ($d = 3$): a probe of 4.
 
+![Slots 0 to 7 after inserting A, B and C, then D: Robin Hood puts D in slot 4 and carries C to slot 5, so the longest probe reads 3 slots instead of 4.](figures/robin-hood-insert.svg)
+
 Now look up D. Start at slot 2 with distance 0: A(0) is not D, $0 < 0$ is false; slot 3, distance 1: B(1), $1 < 1$ false; slot 4, distance 2: D. Found. A lookup for an absent key E with home 3 reads slot 3 (B, $1 < 0$ false), slot 4 (D, $2 < 1$ false), slot 5 (C, $2 < 2$ false), slot 6: empty, absent.
 
 Remove B. Slot 3 is emptied; slot 4 holds D(2) with $d > 0$: it moves back to slot 3 as D(1); slot 5 holds C(2): it moves to slot 4 as C(1); slot 6 is empty, stop. Slots 2, 3, 4 now hold A(0), D(1), C(1). Removing A next shifts the run again, to D(0), C(0) at slots 2 and 3.

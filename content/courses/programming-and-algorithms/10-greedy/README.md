@@ -30,6 +30,10 @@ for start, finish in intervals:
 
 Sorting by start time or by length both fail on small counterexamples, which is exactly why the criterion matters. Non-overlapping Intervals, Meeting Rooms II, Merge Intervals, and Minimum Number of Arrows to Burst Balloons use this pattern.
 
+The figure runs the loop on eight intervals, sorted by end time.
+
+![Eight intervals sorted by end time: the loop keeps (1, 4), (5, 7) and (8, 11) and rejects every interval that starts before the last kept one ends.](figures/interval-schedule.svg)
+
 ## Greedy with a heap
 
 When you need to repeatedly pick the best available option, and taking an option can make new options available, keep the options in a priority queue:

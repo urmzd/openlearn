@@ -71,6 +71,10 @@ while left <= right:
 
 The careful comparisons with `mid` are what preserve correctness. Search in Rotated Sorted Array and Find Minimum in Rotated Sorted Array are the canonical problems; the solutions below take two different approaches to them.
 
+The figure searches `[4, 5, 6, 7, 0, 1, 2]` for 0.
+
+![Searching [4, 5, 6, 7, 0, 1, 2] for 0: the sorted half around each mid decides the side, and the range shrinks from 7 cells to 3 to 1.](figures/rotated-search.svg)
+
 ## Searching on the answer
 
 Now drop the array entirely. For "find the minimum (or maximum) value $x$ such that some condition holds," the search space is the range of possible answers. If a `feasible(x)` check is monotone (once a capacity is large enough, every larger capacity is too), binary search finds the boundary:

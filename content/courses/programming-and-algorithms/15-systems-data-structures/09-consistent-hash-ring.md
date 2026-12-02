@@ -75,6 +75,8 @@ Sorted, the ring reads `a 10, b 30, c 50, a 60, b 80, c 95`, then wraps to `a 10
 | `k4` | 97 | none, wrap to `a#0` at 10 | a |
 | `k5` | 30 | `b#0` at 30 (equal counts) | b |
 
+![The ring with a, b and c at two positions each: every key walks clockwise to the first point at or past its hash, so k1, k2 and k4 go to a, k3 to c and k5 to b.](figures/hash-ring.svg)
+
 Now apply bounded loads with $c = 1.25$ and current loads `a = 2`, `b = 0`, `c = 1`. Then $m = 3$, $n = 3$, so $\mathrm{cap} = \lceil 1.25 \cdot 4 / 3 \rceil = \lceil 1.667 \rceil = 2$. Key `k1`'s owner `a` has load 2, not below 2, so the walk continues clockwise from `a#0` at 10 to `b#0` at 30: `b` has load 0, so `GetBounded(k1) = b`. Key `k3`'s owner `c` has load 1 < 2 and keeps it.
 
 ## The interface

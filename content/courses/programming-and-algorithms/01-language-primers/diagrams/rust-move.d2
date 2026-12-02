@@ -1,0 +1,18 @@
+# After `let t = s;`: t owns the heap buffer, s is moved and may not be used.
+# Render: uv run --group figures python scripts/figures/d2.py --fonts DIR rust-move.d2
+direction: down
+
+stack: "stack" {
+  class: boundary
+  direction: right
+  s: "s: moved\nptr, len 5, cap 5" { class: muted }
+  t: "t: the owner\nptr, len 5, cap 5" { class: accent }
+}
+
+heap: "heap" {
+  class: boundary
+  buf: "h e l l o\n5 bytes" { class: highlight }
+}
+
+stack.t -> heap.buf: "owns"
+stack.s -> heap.buf: "no longer usable" { style.stroke-dash: 3 }

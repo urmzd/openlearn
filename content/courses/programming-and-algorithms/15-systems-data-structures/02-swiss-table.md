@@ -83,6 +83,8 @@ Finally, one SWAR match. Take 8 control bytes (byte 0 first) `2A 80 13 2A FE 05 
 
 So a lookup compares three keys here, and if none matches, the EMPTY at slot 1 ends the probe: the key is absent, and the DELETED byte at slot 4 did not stop it.
 
+![The 8 control bytes 2A 80 13 2A FE 05 2A 80: the fingerprint match marks slots 0, 3 and 6, and the EMPTY match marks slots 1 and 7.](figures/swiss-swar-match.svg)
+
 ## The interface
 
 ```c

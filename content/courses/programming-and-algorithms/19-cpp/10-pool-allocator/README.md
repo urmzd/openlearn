@@ -37,6 +37,8 @@ The free list is intrusive, and that is why the overhead is zero. The "next" poi
 
 Building the free list backwards is a deliberate small choice. Threading a new chunk from the last block to the first leaves the list in ascending address order, so consuming blocks in sequence walks memory forwards.
 
+![A chunk of six blocks after two allocations: head points at block 2, and each free block stores the address of the next free block, ending in null.](figures/pool-free-list.svg)
+
 ## Allocators in the standard library
 
 An allocator is a handle, not an owner. Containers copy their allocator freely, rebind it to their internal node type, and compare copies for equality, so an allocator must be cheap to copy and two copies must be interchangeable. `test_allocator_is_a_handle` frees through a different copy than it allocated from.
