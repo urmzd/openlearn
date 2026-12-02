@@ -89,6 +89,13 @@ mark { background: var(--book-gold); color: oklch(0.2 0.04 87); }
 img.figure-light { display: none; }
 :root[data-theme='light'] img.figure-light { display: block; }
 :root[data-theme='light'] img.figure-dark { display: none; }
+/* A figure fits the column on a wide screen. On a phone it keeps at least 60%
+   of its laid-out width, so its labels stay readable, and the frame scrolls. */
+.sl-markdown-content .figure-frame { display: block; max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; }
+.sl-markdown-content .figure-frame img { width: min(var(--figure-w), 100%); max-width: none; height: auto; }
+@media (max-width: 50rem) {
+  .sl-markdown-content .figure-frame img { width: min(var(--figure-w), max(100%, calc(var(--figure-w) * .6))); }
+}
 
 /* Header: the urmzd mark, the site name and bordered icon controls. */
 .site-title { align-items: center; gap: .75rem; min-width: 0; font-size: 1.125rem; font-weight: 700; letter-spacing: -.02em; color: var(--book-ink); text-decoration: none; white-space: nowrap; }
