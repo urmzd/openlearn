@@ -77,7 +77,7 @@ x_seconds_sum{op="chat"} 2.45
 x_seconds_count{op="chat"} 4
 ```
 
-![The observations 0.05, 0.1, 0.3 and 2.0 s fall in the buckets up to 0.1, (0.1, 0.5], (0.5, 1] and above 1, giving per-bucket counts 2, 1, 0, 1 and cumulative wire counts 2, 3, 3, 4.](figures/metrics-histogram-buckets.svg)
+![The observations 0.05, 0.1, 0.3 and 2.0 s fall in the buckets up to 0.1, from 0.1 to 0.5, from 0.5 to 1, and above 1, giving per-bucket counts 2, 1, 0, 1 and cumulative wire counts 2, 3, 3, 4.](figures/metrics-histogram-buckets.svg)
 
 **TPOT.** TTFT 0.2 s, E2E 1.0 s, 5 tokens: TPOT $= 0.8/4 = 0.2$ s, counted in the `le="0.2"` bucket and not in `le="0.15"`.
 
