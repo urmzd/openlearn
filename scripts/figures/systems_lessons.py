@@ -1106,10 +1106,11 @@ def decode_kill_detection(c):
     )
     note(
         ax,
-        f"pages at about {d_clock(cross)}",
+        f"pages at about\n{d_clock(cross)}",
         (cross, threshold),
-        (-14, 20),
+        (-6, 5),
         ha="right",
+        va="bottom",
         size=9.5,
     )
     for x, label in ((kill, "kill"), (ready, "replacement\nReady")):
