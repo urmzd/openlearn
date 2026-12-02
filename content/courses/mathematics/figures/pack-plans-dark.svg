@@ -636,8 +636,8 @@ L -3.5 0
      </g>
     </g>
     <g id="text_13">
-     <!-- larger packs, $l$ -->
-     <g style="fill: #a1a1a1" transform="translate(13.18524 158.9125) rotate(-90) scale(0.105 -0.105)">
+     <!-- larger packs, $\ell$ -->
+     <g style="fill: #a1a1a1" transform="translate(13.18524 160.6975) rotate(-90) scale(0.105 -0.105)">
       <defs>
        <path id="InstrumentSans-Regular-ca" d="M 512 0 
 L 512 4608 
@@ -713,11 +713,34 @@ Q 3098 454 2723 195
 Q 2349 -64 1850 -64 
 z
 " transform="scale(0.015625)"/>
-       <path id="InstrumentSans-Italic-ca" d="M 134 0 
-L 1197 4608 
-L 1709 4608 
-L 646 0 
-L 134 0 
+       <path id="STIXGeneral-Regular-370" d="M 493 2490 
+L 582 2656 
+Q 813 2496 1184 2496 
+Q 1728 3296 2301 3846 
+Q 2874 4397 3245 4397 
+Q 3654 4397 3654 3968 
+Q 3654 3450 3036 2938 
+Q 2419 2426 1594 2304 
+Q 678 826 678 397 
+Q 678 122 909 122 
+Q 1120 122 1398 365 
+Q 1677 608 2182 1190 
+L 2317 1082 
+Q 1773 448 1462 189 
+Q 1152 -70 864 -70 
+Q 627 -70 467 74 
+Q 307 218 307 486 
+Q 307 1024 800 1882 
+Q 877 2022 1056 2304 
+Q 742 2317 493 2490 
+z
+M 1715 2534 
+L 1722 2528 
+Q 2470 2694 2966 3113 
+Q 3462 3533 3462 3994 
+Q 3462 4192 3238 4192 
+Q 3002 4192 2714 3891 
+Q 2342 3514 1715 2534 
 z
 " transform="scale(0.015625)"/>
       </defs>
@@ -735,7 +758,7 @@ z
       <use xlink:href="#InstrumentSans-Regular-e7" transform="translate(509.999527 0)"/>
       <use xlink:href="#InstrumentSans-Regular-159" transform="translate(557.299484 0)"/>
       <use xlink:href="#InstrumentSans-Regular-155" transform="translate(582.799454 0)"/>
-      <use xlink:href="#InstrumentSans-Italic-ca" transform="translate(602.799438 0)"/>
+      <use xlink:href="#STIXGeneral-Regular-370" transform="translate(602.799438 0)"/>
      </g>
     </g>
    </g>
@@ -951,7 +974,7 @@ z
     </g>
    </g>
    <g id="text_16">
-    <!-- $s + l = 20$ -->
+    <!-- $s + \ell = 20$ -->
     <g style="fill: #a1a1a1" transform="translate(87.068646 56.866949) scale(0.11 -0.11)">
      <defs>
       <path id="InstrumentSans-Regular-1b4" d="M 1478 979 
@@ -983,10 +1006,10 @@ z
      </defs>
      <use xlink:href="#InstrumentSans-Italic-e7"/>
      <use xlink:href="#InstrumentSans-Regular-1b4" transform="translate(65.139932 0)"/>
-     <use xlink:href="#InstrumentSans-Italic-ca" transform="translate(136.679858 0)"/>
-     <use xlink:href="#InstrumentSans-Regular-1b8" transform="translate(179.119824 0)"/>
-     <use xlink:href="#InstrumentSans-Regular-141" transform="translate(250.65975 0)"/>
-     <use xlink:href="#InstrumentSans-Regular-13f" transform="translate(305.159705 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-370" transform="translate(136.679858 0)"/>
+     <use xlink:href="#InstrumentSans-Regular-1b8" transform="translate(213.019788 0)"/>
+     <use xlink:href="#InstrumentSans-Regular-141" transform="translate(284.559714 0)"/>
+     <use xlink:href="#InstrumentSans-Regular-13f" transform="translate(339.059668 0)"/>
     </g>
    </g>
    <g id="text_17">
@@ -1133,7 +1156,7 @@ z
     </g>
    </g>
    <g id="text_18">
-    <!-- $60 + 4s + 6l \leq 160$ -->
+    <!-- $60 + 4s + 6\ell \leq 160$ -->
     <g style="fill: #fafafa" transform="translate(52.396375 203.751856) scale(0.11 -0.11)">
      <defs>
       <path id="InstrumentSans-Regular-143" d="M 2509 0 
@@ -1177,11 +1200,11 @@ z
      <use xlink:href="#InstrumentSans-Italic-e7" transform="translate(276.479724 0)"/>
      <use xlink:href="#InstrumentSans-Regular-1b4" transform="translate(341.619656 0)"/>
      <use xlink:href="#InstrumentSans-Regular-145" transform="translate(413.159583 0)"/>
-     <use xlink:href="#InstrumentSans-Italic-ca" transform="translate(473.059531 0)"/>
-     <use xlink:href="#STIXGeneral-Regular-477" transform="translate(515.499496 0)"/>
-     <use xlink:href="#InstrumentSans-Regular-140" transform="translate(602.439417 0)"/>
-     <use xlink:href="#InstrumentSans-Regular-145" transform="translate(641.539377 0)"/>
-     <use xlink:href="#InstrumentSans-Regular-13f" transform="translate(701.439325 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-370" transform="translate(473.059531 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-477" transform="translate(549.39946 0)"/>
+     <use xlink:href="#InstrumentSans-Regular-140" transform="translate(636.33938 0)"/>
+     <use xlink:href="#InstrumentSans-Regular-145" transform="translate(675.43934 0)"/>
+     <use xlink:href="#InstrumentSans-Regular-13f" transform="translate(735.339288 0)"/>
     </g>
    </g>
    <g id="line2d_15">

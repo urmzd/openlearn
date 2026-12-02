@@ -77,19 +77,19 @@ def oklch(lightness: float, chroma: float, hue: float) -> str:
     return "#" + "".join(f"{encode(x):02x}" for x in linear)
 
 
-# The tokens of apps/web/src/styles/custom.css: ink, muted, rule, green, gold.
+# The --book-* tokens of apps/web/src/styles/custom.css, light and dark.
 PALETTES = {
     "light": SimpleNamespace(
         ink=oklch(0.145, 0, 0),
         muted=oklch(0.46, 0, 0),
-        rule=oklch(0.87, 0, 0),
+        rule=oklch(0.922, 0, 0),
         green=oklch(0.5, 0.15, 145),
         gold=oklch(0.84, 0.18, 87),
     ),
     "dark": SimpleNamespace(
         ink=oklch(0.985, 0, 0),
         muted=oklch(0.708, 0, 0),
-        rule=oklch(0.32, 0, 0),
+        rule="#282828",
         green=oklch(0.72, 0.15, 145),
         gold=oklch(0.86, 0.18, 87),
     ),
@@ -254,12 +254,12 @@ def pack_plans(c):
     dot(ax, 12, 8, c.ink, 5.5)
     note(ax, "$(10, 10)$ costs 160", (10, 10), (8, 7), ha="left")
     note(ax, "$(12, 8)$ costs 156", (12, 8), (8, 7), ha="left")
-    note(ax, "$s + l = 20$", (3, 17), (8, 6), color=c.muted, ha="left")
+    note(ax, r"$s + \ell = 20$", (3, 17), (8, 6), color=c.muted, ha="left")
     note(ax, "within budget:", (1, 6.6), ha="left")
-    note(ax, r"$60 + 4s + 6l \leq 160$", (1, 4.4), ha="left")
+    note(ax, r"$60 + 4s + 6\ell \leq 160$", (1, 4.4), ha="left")
     ax.set(xlim=(0, 26), ylim=(0, 22))
     ax.set_xlabel("standard packs, $s$")
-    ax.set_ylabel("larger packs, $l$")
+    ax.set_ylabel(r"larger packs, $\ell$")
     ax.set_xticks([0, 5, 10, 15, 20, 25])
     ax.set_yticks([0, 5, 10, 15, 20])
     return fig
@@ -956,9 +956,13 @@ def load_fonts(folder: Path) -> str:
     for file in files:
         font_manager.fontManager.addfont(str(file))
     found = font_manager.findfont(FAMILY, fallback_to_default=False)
-    if Path(found).resolve().parent != folder.resolve():
-        sys.exit(f"{FAMILY} resolved to {found}, not to a file in {folder}")
-    return found
+    italic = font_manager.findfont(f"{FAMILY}:italic", fallback_to_default=False)
+    for file in (found, italic):
+        if Path(file).resolve().parent != folder.resolve():
+            sys.exit(f"{FAMILY} resolved to {file}, not to a file in {folder}")
+    if "Italic" not in Path(italic).name:
+        sys.exit(f"No italic {FAMILY} in {folder}; mathtext variables need it")
+    return f"{found}\nfont: {italic}"
 
 
 def style(c) -> dict:
