@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.35.0 (2026-12-02)
+
+### Features
+
+- **figures**: one palette for plots, D2 diagrams and Mermaid (#74) ([a0f034b](https://github.com/urmzd/openlearn/commit/a0f034b9532d04d42b62a28718de135031ad2c45))
+
+[Full Changelog](https://github.com/urmzd/openlearn/compare/v0.34.0...v0.35.0)
+
+
 ## 0.34.0 (2026-12-02)
 
 ### Features
