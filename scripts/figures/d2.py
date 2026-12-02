@@ -132,7 +132,9 @@ def static_fonts(folder: Path, out: Path) -> dict[str, Path]:
         ("bold", roman, 700),
         ("italic", italic, 400),
     ):
-        font = instantiateVariableFont(TTFont(source), {"wght": weight, "wdth": 100})
+        font = instantiateVariableFont(
+            TTFont(source, recalcTimestamp=False), {"wght": weight, "wdth": 100}
+        )
         fonts[key] = out / f"{key}.ttf"
         font.save(fonts[key])
     return fonts
