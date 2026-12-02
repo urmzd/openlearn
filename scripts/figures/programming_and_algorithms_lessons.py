@@ -186,10 +186,10 @@ def trap_wait_timeline(c):
     note(ax, "stop 143", (10, 0), (-4, -13), ha="right", fontsize=9.5)
     # SIGTERM and the 3 s budget.
     ax.axvline(10, color=c.ink, lw=1.1, zorder=1)
-    note(ax, "SIGTERM", (10, 1.72), (3, 0), ha="left", fontsize=9.5)
+    note(ax, "SIGTERM at t", (10, 1.72), (3, 0), ha="left", fontsize=9.5)
     guide(ax, [13, 13], [-0.6, 1.4], c)
-    note(ax, "3 s limit", (13, -0.42), (3, 0), ha="left", color=c.muted, fontsize=9)
-    ax.set_xticks([0, 10, 20, 30])
+    note(ax, "t + 3 s limit", (13, -0.42), (3, 0), ha="left", color=c.muted, fontsize=9)
+    ax.set_xticks([0, 10, 30], ["0", "t", "30"])
     ax.set_xlabel("seconds since the last tick")
     return fig
 

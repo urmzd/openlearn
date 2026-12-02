@@ -421,7 +421,7 @@ def deprecation_exit_clock(c):
 @figure("09-security", "revocation-window")
 def revocation_window(c):
     fig, ax = canvas(2.7)
-    cached, revoked, expires, end = -1, 0, 29, 36
+    cached, revoked, expires, end = -1, 0, 4, 9
     rows = [
         (
             2.0,
@@ -431,35 +431,35 @@ def revocation_window(c):
                     cached,
                     expires,
                     tint(c.green, 0.3),
-                    "cached at t \N{MINUS SIGN} 1, TTL 30 s",
+                    "cached at t \N{MINUS SIGN} 1, TTL 5 s",
                 )
             ],
         ),
         (
             1.0,
             "keys file",
-            [(-8, revoked, c.rule, "valid"), (revoked, end, c.rule, "revoked")],
+            [(-4, revoked, c.rule, "valid"), (revoked, end, c.rule, "revoked")],
         ),
         (
             0.0,
             "answer",
             [
-                (-8, revoked, c.rule, "accepted"),
-                (revoked, expires, tint(c.gold, 0.55), "accepted from the cache"),
+                (-4, revoked, c.rule, "accepted"),
+                (revoked, expires, tint(c.gold, 0.55), "accepted, cached"),
                 (expires, end, tint(c.green, 0.3), "rejected"),
             ],
         ),
     ]
     for y, name, spans in rows:
-        note(ax, name, (-8, y), (-6, 0), ha="right", color=c.muted)
+        note(ax, name, (-4, y), (-6, 0), ha="right", color=c.muted)
         for start, stop, color, label in spans:
             ax.barh(y, stop - start, left=start, height=0.56, color=color, lw=0)
             if label:
                 note(ax, label, (start, y), (5, 0), ha="left")
     for x in (revoked, expires):
         guide(ax, [x, x], [-0.4, 2.4], c, color=c.ink)
-    ax.set(xlim=(-8, end), ylim=(-0.45, 2.45))
-    ax.set_xticks([revoked, expires], ["t", "t + 29"])
+    ax.set(xlim=(-4, end), ylim=(-0.45, 2.45))
+    ax.set_xticks([revoked, expires], ["t", "t + 4"])
     ax.set_yticks([])
     ax.spines["left"].set_visible(False)
     ax.set_xlabel("seconds; the key is revoked at t")

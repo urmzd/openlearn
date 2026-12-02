@@ -27,9 +27,9 @@ The review starts from three concrete checks: an infer-only key cannot call admi
 
 Walk through the first check. An infer-only key calls `GET /admin/v1/...`. The gateway's `RequiredScope` maps any `/admin/` path to the `admin` scope. `Authorize` finds that the principal lacks it and returns `ErrInsufficient`. The middleware answers 403 `insufficient_scope` and logs the key id and route, not the key.
 
-Now the third. With `key_cache_ttl_s = 30`, a key revoked at time $t$ may still be accepted by a gateway that cached it at $t - 1$, until $t + 29$. The cache window is that TTL, and the review must both state it and measure it.
+Now the third. With `key_cache_ttl_s = 5`, the most the schema allows, a key revoked at time $t$ may still be accepted by a gateway that cached it at $t - 1$, until $t + 4$. The cache window is that TTL, and the review must both state it and measure it.
 
-![A key cached at t minus 1 with a 30-second TTL is still accepted from the cache after its revocation at t, until t plus 29.](figures/revocation-window.svg)
+![A key cached at t minus 1 with a 5-second TTL is still accepted from the cache after its revocation at t, until t plus 4.](figures/revocation-window.svg)
 
 ## What the review must contain
 

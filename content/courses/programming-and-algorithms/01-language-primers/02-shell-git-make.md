@@ -44,7 +44,7 @@ Exit status is how a process reports its end; signals are how other processes as
 
 In bash, `trap 'commands' TERM` replaces the default action with your commands. The rule that surprises everyone: **bash runs a trap only after the command it is currently running finishes.** While a foreground `sleep 30` runs, a SIGTERM waits. The builtin `wait`, however, returns as soon as a trapped signal arrives. So a script that must stop promptly starts its long waits in the background (`sleep 30 &`) and then `wait`s for them. Once the trap runs, the background child is still alive; the trap must kill it (`jobs -p` lists the PIDs of the shell's background children), or it lives on as an **orphan**.
 
-![Two timelines after a SIGTERM at 10 s: with a foreground sleep 30 the trap waits until 30 s; with sleep in the background and wait, stop 143 runs at once and kills the sleep.](figures/trap-wait-timeline.svg)
+![Two timelines after a SIGTERM partway through a 30 s sleep: with a foreground sleep 30 the trap waits until 30 s; with sleep in the background and wait, stop 143 runs at once, inside the 3 s limit, and kills the sleep.](figures/trap-wait-timeline.svg)
 
 ## Environment
 
