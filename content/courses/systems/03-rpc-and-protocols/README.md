@@ -98,6 +98,8 @@ The rule underneath all of these is binary and schema inside the system, where b
 | Zero-parse, latency-critical | FlatBuffers / Cap'n Proto |
 | Compact schemaless blob | MessagePack |
 
+![The browser speaks REST and JSON with tokens back as SSE; inside, the gateway calls services over gRPC, and services publish Avro records to Kafka and the data lake.](diagrams/protocol-boundaries.svg)
+
 ## RPC in an AI platform
 
 An AI platform uses every one of these patterns. **Internal model calls**, such as feature service to ranking model to re-ranker, are often gRPC unary calls with tight deadlines, and the embedding service is a high-QPS gRPC endpoint. **Streaming generation between services** combines two protocols: a gateway calls an inference service with gRPC server-streaming to receive tokens, then re-emits them to the browser as SSE. gRPC handles the east-west hop and SSE the last mile.

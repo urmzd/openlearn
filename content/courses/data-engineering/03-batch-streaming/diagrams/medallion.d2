@@ -1,0 +1,28 @@
+# The Streamflow orders pipeline as medallion layers: Kafka lands raw events in
+# bronze, the Spark job writes silver, and dbt builds the gold mart.
+
+direction: down
+*.style.font-size: 20
+*.*.style.font-size: 20
+*.*.*.style.font-size: 20
+(** -> **)[*].style.font-size: 18
+
+kafka: "Kafka: order events\n(at least once)" { class: topic; shape: queue }
+
+bronze: "Bronze: raw JSON\ningest_date=2026-06-14/" { shape: cylinder }
+
+spark: "Spark job\nschema, dedup per order_id,\nclean and conform" { class: accent }
+
+silver: "Silver: Parquet\npartitioned by order_date" { shape: cylinder }
+
+stg: "dbt: stg_orders"
+int: "dbt: int_orders_enriched"
+stg -> int: "ref()"
+
+gold: "Gold: daily_revenue\n(order_date, currency)" { class: highlight; shape: cylinder }
+
+kafka -> bronze: "land"
+bronze -> spark: "read one date"
+spark -> silver: "overwrite one\npartition"
+silver -> stg: "source()"
+int -> gold: "ref()"

@@ -58,6 +58,8 @@ The lakehouse depends on one piece of technology, so it deserves a closer look. 
 
 Open table formats (Apache Iceberg, Delta Lake, and Apache Hudi) solve this by adding a metadata layer over the data files: manifest files or a transaction log that records exactly which files make up each version of the table. A write produces new data files and then atomically commits a new version of the metadata. Readers always see a complete version.
 
+![A writer adds c.parquet, then commits version 2 atomically, while a reader can still query version 1, which lists only a and b.](diagrams/table-format.svg)
+
 From that one mechanism you get a long list of warehouse features on lake storage: ACID transactions; **time travel**, which lets you query a past snapshot; schema and partition evolution; safe concurrent readers and writers; and efficient upserts and deletes through `MERGE`.
 
 The three formats differ in emphasis. Iceberg is engine-agnostic and is the emerging open standard. Delta Lake is Databricks-native. Hudi specializes in fast upserts and incremental processing.
@@ -81,6 +83,8 @@ Partitioning decides how a table is stored. Dimensional modeling, from Kimball's
 The central pattern is the **star schema**: a *fact* table of measurements (sales, clicks) in the middle, surrounded by *dimension* tables that give context (customer, product, date). Analysts filter and group by dimension attributes and aggregate fact measures.
 
 The first and most important design decision is the **grain**: the level of detail one fact row represents, such as one row per order line or one row per session. Declare the grain first. Everything else follows from it, and most modeling bugs are grain confusion.
+
+![A star schema for retail orders: the fact_order_line table, one row per order line, joins to the date, customer and product dimensions.](diagrams/star-schema.svg)
 
 Facts are classified by how they can be aggregated. *Additive* facts, such as sales amount, can be summed across every dimension. *Semi-additive* facts, such as an account balance, can be summed across some dimensions but not across time. *Non-additive* facts, such as ratios, cannot be summed at all; you recompute them from their additive parts.
 

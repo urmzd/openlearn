@@ -82,6 +82,8 @@ Long-polling is the fallback: the client sends a request, the server holds it un
 
 With the transport chosen, you can trace the canonical streaming path of an AI platform. The client opens an SSE request to the gateway. The gateway calls the inference engine (vLLM or TGI), which yields tokens through its own streaming API, often a gRPC server stream or an async generator. The gateway re-emits each token as an SSE `data:` event, and a final `data: [DONE]` sentinel closes the stream.
 
+![The browser opens an SSE request to the gateway, the gateway reads a gRPC token stream from the engine and re-emits each token as a data event, and a disconnect is propagated back as a cancel.](diagrams/token-stream.svg)
+
 Framing the payload follows a de facto convention set by OpenAI-style APIs: each event carries a JSON delta such as `{"choices":[{"delta":{"content":"Hel"}}]}`, and the stream ends with the `[DONE]` marker. When the stream carries more than tokens, such as tool calls or errors, use named SSE `event:` types (`token`, `tool_call`, `error`, `done`) so the client can branch on the event type without sniffing payloads.
 
 > **Warning:** Cancellation is the part teams forget. When the client disconnects (closes the tab, presses stop), propagate the cancellation down to the serving engine so it evicts the request and frees its KV cache and GPU slot immediately. If you do not, the GPU keeps generating for nobody, and you leak work. This ties directly to continuous batching in [LLM Systems & Inference](../../ai-engineering/20-inference-engines/).

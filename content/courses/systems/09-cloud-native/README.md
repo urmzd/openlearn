@@ -35,6 +35,8 @@ The same model extends to harder workloads. **StatefulSets** give Pods stable ne
 
 **Helm charts** are templated Kubernetes manifests with versioned releases, configured through `values.yaml`. **GitOps** goes one step further: a tool such as ArgoCD or Flux watches a git repository and syncs the cluster to it, so git becomes the source of truth for infrastructure. The payoff is that infrastructure inherits git's workflow: an audit trail (`git log`), rollback (`git revert`), and review (pull requests for infrastructure changes). GitOps is the modern deployment standard for exactly this reason.
 
+![An engineer merges a change into git, Argo CD or Flux syncs it to the API server, and controllers move the Pods toward the desired state.](diagrams/gitops-loop.svg)
+
 ## CI/CD pipelines
 
 A pipeline, whether in GitHub Actions, GitLab CI, or Jenkins, runs the same sequence: build, test, scan, push the image, deploy. How the new version reaches users is a separate choice. A **canary** deployment routes a small percentage of traffic to the new version first. A **blue-green** deployment switches all traffic at once between two complete environments. **Feature flags** decouple deploying code from releasing behavior, so a deploy can ship dark and be turned on later.

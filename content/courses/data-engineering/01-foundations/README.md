@@ -33,6 +33,8 @@ The lifecycle is the mental map for the entire field. Data moves through five st
 
 Running underneath all five stages are the *undercurrents*: security, data management and governance, DataOps, data architecture, orchestration, and software engineering. They are not stages you pass through once; they are concerns you carry through every stage.
 
+![Data moves from generation through ingestion, storage and transformation to serving, with the undercurrents under every stage.](diagrams/lifecycle.svg)
+
 ## OLTP versus OLAP
 
 With the map in hand, the next question is what kind of system sits at each point on it. The foundational split is between systems that *run* the business and systems that *analyze* it. The following table summarizes the two.

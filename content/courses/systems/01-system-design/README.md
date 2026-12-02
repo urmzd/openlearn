@@ -23,6 +23,8 @@ There are two ways to add capacity. **Vertical scaling** means a bigger machine:
 
 Caching sits at every level of the stack: browser, CDN, reverse proxy, application, database. Adding a cache is easy; cache invalidation is the hard part. A **CDN** serves static content from edge locations, either pulling from the origin on demand or having content pushed to it, and is controlled by `Cache-Control` headers. When a single database can no longer hold the data or the write load, you **shard** it, partitioning horizontally by range, by hash, or through a directory. Resharding later is painful, so the choice deserves care up front.
 
+![A read request passes through a load balancer to one of several stateless instances, which reads the cache first and a hash-sharded database on a miss.](diagrams/request-path.svg)
+
 All of this rests on back-of-envelope numbers you should know cold: QPS for common services (100K to 1M), storage per record (about 1 KB), monthly storage growth, and the read/write ratio.
 
 ## Databases

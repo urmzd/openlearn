@@ -1,0 +1,19 @@
+# The data engineering lifecycle: five stages, with the undercurrents that
+# run under every stage rather than being passed through once.
+
+direction: down
+*.style.font-size: 20
+*.*.style.font-size: 20
+*.*.*.style.font-size: 20
+(** -> **)[*].style.font-size: 18
+
+gen: "Generation\napp databases, APIs, events, files" { class: external }
+ing: "Ingestion\nbatch or streaming, CDC"
+sto: "Storage\nobject storage, lake, warehouse" { class: accent }
+tra: "Transformation\nclean, join, aggregate, model"
+ser: "Serving\nBI, ML features, reverse ETL" { class: soft }
+
+under: "Undercurrents, under every stage:\nsecurity, governance, DataOps,\narchitecture, orchestration,\nsoftware engineering" { class: boundary }
+
+gen -> ing -> sto -> tra -> ser
+ser -> under: { style.opacity: 0 }
