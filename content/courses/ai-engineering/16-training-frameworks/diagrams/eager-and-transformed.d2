@@ -1,0 +1,27 @@
+# PyTorch runs each op as Python reaches it and compiles on request; JAX stages a
+# pure function and composes transformations into one compiled function.
+# Render: uv run --group figures python scripts/figures/d2.py --fonts DIR eager-and-transformed.d2
+
+direction: down
+grid-columns: 2
+grid-gap: 24
+
+pytorch: "PyTorch: eager" {
+  class: boundary
+  op: "each op runs when\nPython reaches it"
+  tape: "autograd records a tape"
+  backward: "loss.backward() walks\nthe tape in reverse"
+  step: "AdamW steps\nthe parameters" {class: soft}
+  compile: "torch.compile: trace,\ncapture graphs, compile\nfused kernels" {class: muted}
+  op -> tape -> backward -> step
+  op -> compile: "opt in" {style.stroke-dash: 3}
+}
+
+jax: "JAX: staged" {
+  class: boundary
+  f: "pure function f,\nparams as a pytree\nin and out"
+  grad: "grad(f): differentiate"
+  vmap: "vmap: batch"
+  jit: "jit: one fused,\ncompiled function" {class: accent}
+  f -> grad -> vmap -> jit
+}
