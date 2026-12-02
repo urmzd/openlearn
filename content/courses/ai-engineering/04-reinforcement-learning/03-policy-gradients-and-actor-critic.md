@@ -30,6 +30,8 @@ $$L = -\,(R - b)\sum_t \log \pi_\theta(a_t \mid s_t).$$
 
 5. Backpropagation runs through that forward pass exactly as in supervised fine-tuning. Rollouts that scored above the baseline become more likely, and the others become less likely.
 
+![One update: the sampler's rollout goes to a reward function that is never differentiated and to the trainer's forward pass; the reward weights the log probabilities in the loss, and backpropagation runs through the trainer only.](diagrams/reward-to-gradient.svg)
+
 A single reward carries little information. A score of $0.7$ becomes a signal only beside other attempts at the same prompt that scored $0.4$, which is why rollouts are sampled in groups and compared with a baseline.
 
 Compared with supervised fine-tuning, only the loss differs: reward-weighted log probabilities replace cross-entropy against a label. The same holds when the trainable parameters are [LoRA adapters](../19-training-methods/05-parameter-efficient-fine-tuning.md).

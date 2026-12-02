@@ -216,5 +216,126 @@ def polynomial_fits(c):
     return fig
 
 
+# ---------- 03 neural architectures ----------
+
+
+@figure("03-neural-architectures", "xor-two-lines")
+def xor_two_lines(c):
+    fig, ax = canvas(3.6, 4.2)
+    xs = np.linspace(-0.35, 1.5, 200)
+    ax.fill_between(
+        xs,
+        np.clip(0.5 - xs, -0.35, 1.5),
+        np.clip(1.5 - xs, -0.35, 1.5),
+        color=tint(c.green, 0.16),
+        lw=0,
+    )
+    ax.plot(xs, 0.5 - xs, color=c.green, lw=1.6)
+    ax.plot(xs, 1.5 - xs, color=c.gold, lw=1.6)
+    for x, y in ((0, 0), (1, 1)):
+        ax.plot([x], [y], "o", ms=9, mfc="none", mec=c.ink, mew=1.6, zorder=6)
+    for x, y in ((0, 1), (1, 0)):
+        ax.plot([x], [y], "o", ms=9, color=c.green, zorder=6)
+    note(ax, "(0, 0)", (0, 0), (-10, -12), ha="right")
+    note(ax, "(1, 1)", (1, 1), (10, 12), ha="left")
+    note(ax, "(0, 1)", (0, 1), (-10, 12), ha="right")
+    note(ax, "(1, 0)", (1, 0), (10, -12), ha="left")
+    for text, at, color, shift, va in (
+        ("$h_1$: $x_1 + x_2 = 0.5$, OR", (0.25, 0.25), c.green, (5, 5), "bottom"),
+        ("$h_2$: $x_1 + x_2 = 1.5$, AND", (0.75, 0.75), c.gold, (-5, -5), "top"),
+    ):
+        ax.annotate(
+            text,
+            at,
+            xytext=shift,
+            textcoords="offset points",
+            rotation=-45,
+            rotation_mode="anchor",
+            ha="center",
+            va=va,
+            color=color,
+            size=9.5,
+        )
+    note(ax, "$y = 1$", (0.5, 0.5), (0, 0), color=c.green)
+    ax.set(xlim=(-0.35, 1.5), ylim=(-0.35, 1.5), aspect="equal")
+    ax.set_xticks([0, 1])
+    ax.set_yticks([0, 1])
+    ax.set_xlabel("$x_1$")
+    ax.set_ylabel("$x_2$")
+    return fig
+
+
+# ---------- 04 reinforcement learning ----------
+
+
+@figure("04-reinforcement-learning", "sarsa-and-q-learning-targets")
+def sarsa_and_q_learning_targets(c):
+    fig, ax = canvas(2.3)
+    ax.barh([1, 0], [1, 3], height=0.5, color=[c.green, c.gold], lw=0)
+    note(ax, "taken by the agent: SARSA target $0 + 1 = 1$", (1, 1), (8, 0), ha="left")
+    note(
+        ax,
+        "greedy: Q-learning target $0 + 3 = 3$",
+        (3, 0),
+        (-8, 0),
+        ha="right",
+        color=c.on_gold,
+    )
+    ax.set_yticks([1, 0], ["first action", "second action"])
+    ax.tick_params(axis="y", length=0)
+    ax.set(xlim=(0, 4.6), ylim=(-0.5, 1.5))
+    ax.set_xticks([0, 1, 2, 3, 4])
+    ax.set_xlabel("value Q(s', a) of each next action, with R = 0 and $\gamma = 1$")
+    return fig
+
+
+# ---------- 06 numerics and autograd ----------
+
+
+@figure("06-numerics-and-autograd", "byte-bigram-table")
+def byte_bigram_table(c):
+    fig, ax = canvas(3.3)
+    bare(ax)
+    text = "abbacab"
+    for k, ch in enumerate(text):
+        box(ax, 0.9 + k * 1.0, 5.2, 0.8, 0.8, c, ch, size=12)
+    for k in range(6):
+        x0, x1 = 1.3 + k, 2.3 + k
+        y = 6.15 + (0.35 if k % 2 else 0)
+        ax.plot([x0, x0, x1, x1], [6.05, y, y, 6.05], color=c.muted, lw=0.9)
+    labels = ["a", "b", "c"]
+    counts = [[0, 2, 1], [1, 1, 0], [1, 0, 0]]
+    probs = [["1/6", "3/6", "2/6"], ["2/5", "2/5", "1/5"], ["2/4", "1/4", "1/4"]]
+    pv = [[1 / 6, 3 / 6, 2 / 6], [2 / 5, 2 / 5, 1 / 5], [2 / 4, 1 / 4, 1 / 4]]
+    grid(
+        ax,
+        counts,
+        1.0,
+        0.2,
+        c,
+        shade=lambda i, j: tint(c.green, 0.12 + 0.3 * counts[i][j]),
+    )
+    grid(
+        ax,
+        probs,
+        5.6,
+        0.2,
+        c,
+        shade=lambda i, j: tint(c.green, 0.1 + 1.1 * pv[i][j]),
+        size=10,
+    )
+    for k, ch in enumerate(labels):
+        note(ax, ch, (1.5 + k, 3.45), color=c.muted)
+        note(ax, ch, (0.7, 2.7 - k), color=c.muted)
+        note(ax, ch, (6.1 + k, 3.45), color=c.muted)
+        note(ax, ch, (5.3, 2.7 - k), color=c.muted)
+    note(ax, "counts", (2.5, 4.15))
+    note(ax, r"add one, $P(\mathrm{next} \mid \mathrm{current})$", (7.1, 4.15))
+    note(ax, "next", (2.5, -0.35), color=c.muted, size=9.5)
+    note(ax, "next", (7.1, -0.35), color=c.muted, size=9.5)
+    ax.set(xlim=(0, 9.2), ylim=(-0.6, 7.0), aspect="equal")
+    return fig
+
+
 if __name__ == "__main__":
     raise SystemExit(BOOK.main(__doc__.split("\n\n")[0]))

@@ -103,15 +103,7 @@ The catch Minsky and Papert exposed is that **XOR is not linearly separable**. N
 
 The fix is depth. A network with **one hidden layer** can carve the input space into regions, and two hidden units, two lines, are enough for XOR. You can check this by hand with step activations. Let hidden unit $h_1 = \text{step}(x_1 + x_2 - 0.5)$, which computes OR, and $h_2 = \text{step}(x_1 + x_2 - 1.5)$, which computes AND, and let the output be $y = \text{step}(h_1 - h_2 - 0.5)$. On $(0,0)$ both hidden units are 0, so $y = 0$. On $(0,1)$ or $(1,0)$, $h_1 = 1$ and $h_2 = 0$, so $y = \text{step}(0.5) = 1$. On $(1,1)$ both are 1, so $y = \text{step}(-0.5) = 0$. That is XOR: "OR but not AND".
 
-```mermaid
-graph LR
-    subgraph "1 perceptron: 1 line"
-      A["✗ XOR unsolvable"]
-    end
-    subgraph "MLP: 2 hidden units = 2 lines"
-      B["✓ XOR solved"]
-    end
-```
+![The four XOR inputs in the unit square: the OR line and the AND line bound a band that holds (0, 1) and (1, 0), where y = 1.](figures/xor-two-lines.svg)
 
 Hand-chosen weights prove the network *can* represent XOR. Learning those weights needs a way to assign credit to the internal neurons, and that is exactly what backpropagation provided in 1986. [`code/perceptron.c`](code/perceptron.c) shows the perceptron learning AND and OR and *failing* on XOR; [`code/backprop_xor.c`](code/backprop_xor.c) shows a two-layer MLP learning to solve it.
 

@@ -47,6 +47,8 @@ The paradigms differ only in *where the training signal comes from*, and each ow
 
 The paradigms are applied in a fixed order, looping back on every iteration: data curation, pretraining, mid-training, SFT, preference optimization, evaluation, deployment, and monitoring.
 
+![The eight lifecycle stages: data curation, pretraining and mid-training build the base model, then SFT, preference optimization, evaluation, deployment and monitoring, which feeds the next SFT or preference round.](diagrams/llm-lifecycle.svg)
+
 1. **Data curation** (unsupervised): crawl, deduplicate, filter, decontaminate against evals, and balance the mixture. *Data is the source code now*; most of the quality lives here.
 2. **Pretraining** (self-supervised): next-token loss over trillions of tokens. This stage dominates compute and is governed by [scaling laws](../02-deep-learning/README.md#transformers-and-modern-architectures), such as Chinchilla-optimal data-to-parameter ratios.
 3. **Mid-training or continued pretraining**: long-context extension, up-weighting of domain or code data, and annealing on high-quality data.
