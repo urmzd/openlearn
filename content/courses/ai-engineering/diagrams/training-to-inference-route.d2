@@ -1,0 +1,33 @@
+# The route from a learning objective to a measured service. The adaptation
+# stages are branches: a model takes the ones its problem needs, not all of them.
+# Render: uv run --group figures python scripts/figures/d2.py --fonts DIR training-to-inference-route.d2
+
+direction: down
+
+learn: "Understand learning"
+arch: "Choose or build the architecture"
+local: "Train locally"
+scale: "Fit and scale training" {class: accent}
+
+adapt: "Branches: take only what the problem needs" {
+  class: boundary
+  signal: "Adapt with the available signal\nSFT, preference" {class: soft}
+  actions: "Learn from actions\nreward optimization" {class: soft}
+  rollout: "Scale rollout learning" {class: soft}
+  compress: "Compress if needed\ndistillation" {class: soft}
+  actions -> rollout
+}
+
+serve: "Serve and validate locally" {class: accent}
+optimize: "Optimize execution"
+deploy: "Deploy at scale"
+operate: "Operate and revisit" {class: highlight}
+
+learn -> arch -> local -> scale
+scale -> adapt.signal
+scale -> adapt.actions
+scale -> adapt.compress
+adapt.signal -> serve
+adapt.rollout -> serve
+adapt.compress -> serve
+serve -> optimize -> deploy -> operate

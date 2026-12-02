@@ -35,6 +35,8 @@ def train_step(params, opt_state, inputs, targets, mask):
     return optax.apply_updates(params, updates), opt_state, loss
 ```
 
+![The same step in PyTorch and in JAX with Optax: forward, masked loss, gradients, clipping at 1.0 and the update, where PyTorch also clears gradients and updates in place, and JAX returns new parameters from one function inside jax.jit.](figures/step-in-two-frameworks.svg)
+
 In **Keras 3**, one model definition runs on three backends, selected with `KERAS_BACKEND=jax|torch|tensorflow` before import, and `fit()` compiles to the backend's step (XLA under JAX):
 
 ```python

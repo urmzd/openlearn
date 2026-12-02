@@ -82,6 +82,8 @@ Take int4 with one group of 4 per row. The table follows two rows from weights t
 
 Every error is at most $s / 2 = 0.125$ (the largest, 0.125, is the tie $0.375 \to 0.5$).
 
+![Both rows of the worked example on a grid of int4 codes at s = 0.25: each weight moves to its nearest code, and the ties 0.375, −0.125 and 0.625 go to the even codes 2, 0 and 2.](figures/int4-rounding-steps.svg)
+
 For int8, take scale 1 (row amax 127): `127 -3.5 2.5 0.4` becomes `127 -4 2 0` ($-3.5$ and $2.5$ are ties, to the even $-4$ and $2$). A row of zeros has scale 0 and codes 0.
 
 ## Designing the API

@@ -1,0 +1,15 @@
+# The platform owns the whole lifecycle: each stage of the chapter feeds the
+# next, and what monitoring finds goes back into the data.
+# Render: uv run --group figures python scripts/figures/d2.py --fonts DIR platform-loop.d2
+
+direction: down
+
+data: "data, versioned"
+train: "training: distributed, checkpointed"
+eval: "evaluation: held-out data, task benchmarks" {class: soft}
+registry: "model registry: versioned, signed weights" {class: highlight}
+serve: "serving: vLLM in front of traffic" {class: accent}
+monitor: "monitoring: drift, quality, cost" {class: soft}
+
+data -> train -> eval -> registry -> serve -> monitor
+monitor -> data: "findings go back into the data"

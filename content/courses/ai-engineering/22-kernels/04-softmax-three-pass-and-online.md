@@ -81,6 +81,8 @@ Online, start with $m = -\infty$, $s = 0$ and read the elements one at a time:
 
 You arrive at the same $m$ and $s$ as the three-pass version, and pass 2 writes the same $y$. Both kernels must reproduce these numbers.
 
+![The online pass over x = [1, 2, 3] as stacked terms: each new maximum shrinks the old sum by e^−1 and adds a term of 1, so s goes 1, 1.3678794, 1.5032147, the same s as the three-pass kernel.](figures/online-softmax-steps.svg)
+
 ## The interface
 
 ```c

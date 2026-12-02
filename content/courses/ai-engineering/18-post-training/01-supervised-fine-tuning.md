@@ -31,6 +31,8 @@ Here $x_t$ is the token id at position $t$, $m_t$ selects the token at that same
 
 The attention mask allows position $j$ to attend to position $i \le j$ only when both have the same nonnegative document id, so token 21 cannot see 11 or 12, and padding is neither a target nor context. After the causal target shift, suppress any prediction whose input and target belong to different documents. Token 21 needs an in-document predecessor such as BOS to be predicted, or its boundary target must be excluded; attention isolation alone does not prevent a cross-document training label.
 
+![The packed row of the worked example: ids 11, 12, 21 and padding 0, loss mask F, T, T, F, document ids 0, 0, 1, −1, and the attention mask that lets positions 0 and 1 see each other causally while position 2 sees only itself and padding sees nothing.](figures/sft-packed-row.svg)
+
 ## Designing the API
 
 The contract fixes three functions. `render_chat(messages, tokenizer)` returns the serving template's token ids. `assistant_loss_mask(messages, tokenizer)` returns `(ids, mask)` with one boolean per id. `pack(examples, seq_len)` takes `(tokens, mask)` pairs and returns three length-`seq_len` arrays: token ids (`int64`), loss mask (`bool`), and document ids (`int64`, -1 for padding).

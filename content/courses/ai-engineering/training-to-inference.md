@@ -25,6 +25,8 @@ For the high-level explanation, read [how models learn](19-training-methods/08-h
 
 This is a branching route. SFT, preference learning, reward optimization, and distillation can solve different problems; running them all in sequence is not a requirement. Architecture, data rights, privacy, and evaluation constraints apply throughout. [Data Engineering](../data-engineering/README.md) covers corpus construction and provenance; the responsible-deployment chapters in this book cover release obligations.
 
+![The route from understanding learning to operating a service: after fitting and scaling training, a model takes only the branches it needs (adapt with the available signal, learn from actions and scale rollout learning, or compress) before it is served, optimized, deployed and operated.](diagrams/training-to-inference-route.svg)
+
 ## A reusable experiment record
 
 ```text

@@ -1,0 +1,16 @@
+# Encoded image bytes to the tower's float32 tensor, in the lesson's order,
+# with the worked examples at the steps they belong to.
+# Render: uv run --group figures python scripts/figures/d2.py --fonts DIR image-preprocess-pipeline.d2
+
+direction: down
+
+bytes: "encoded image bytes\n(untrusted)" {class: muted}
+header: "read the header: width × height ≤ max_pixels\nreject color space and bit depth"
+decode: "decode one frame, keep EXIF orientation"
+pixels: "own code: orientation, palette to RGB,\nalpha over white: red at α 128 → [255, 127, 127]" {class: soft}
+geometry: "geometry by processor family\nIdefics3 9 × 17 → 16 × 24: 2 × 3 tiles\n+ global = 7 frames × 4 = 28 tokens" {class: soft}
+norm: "rescale, − mean, ÷ std, HWC → CHW\n[0, 127, 255] → [−0.2, 0.298, 0.35]" {class: accent}
+hash: "media hash: FNV-1a over\nkind byte + original bytes" {class: highlight}
+
+bytes -> header -> decode -> pixels -> geometry -> norm
+bytes -> hash

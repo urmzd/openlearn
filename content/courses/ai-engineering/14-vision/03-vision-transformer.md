@@ -96,6 +96,8 @@ $$\begin{bmatrix} 0 & 2 \\ 4 & 6 \\ 8 & 10 \end{bmatrix}$$
 
 and the ten padded ones get 0 (the whole fourth row reads `[0, 0, 0, 0]`). The image never touches table row 3 or table columns 1 and 3. A full $4 \times 4$ mask gives $0, 1, \dots, 15$.
 
+![A 4 by 4 patch grid with 3 by 2 real patches gets ids 0, 2, 4, 6, 8 and 10 and zeros for the padding, so it reads table rows from every quarter of the side-4 table instead of one corner.](figures/bucketed-position-ids.svg)
+
 A second check, for `sincos2d` with $d = 8$: $q = 2$, $\omega = (10000^0, 10000^{-1/2}) = (1, 0.01)$. The patch at $(r, c) = (1, 2)$ gets $[\sin 1, \sin 0.01, \cos 1, \cos 0.01, \sin 2, \sin 0.02, \cos 2, \cos 0.02] = [0.8415, 0.0100, 0.5403, 1.0000, 0.9093, 0.0200, -0.4161, 0.9998]$.
 
 ## Designing the API

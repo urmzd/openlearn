@@ -76,6 +76,8 @@ Block id 1 holds position 2; its slot 1 is empty and not visible. The score is 1
 
 Finally $o = a / \ell = [3, 4]$, the same answer as the contiguous example. A correct kernel computes this exact result through the C interface.
 
+![The sequence of 3 positions in blocks of 2: table [3, 1] maps logical block 0 (positions 0 and 1) to physical block 3 and logical block 1 (position 2 and an empty slot) to physical block 1, and the kernel walks block 3 first, then block 1.](figures/paged-decode-blocks.svg)
+
 ## The interface
 
 ```c

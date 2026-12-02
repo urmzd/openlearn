@@ -35,6 +35,8 @@ This recurrence is generalized advantage estimation. $\lambda$ trades shorter bo
 
 **Work it by hand.** Rewards are $[0,1]$, old values $[0.2,0.4]$, the final next value is zero, and the last action truly terminates. With $\gamma=1$, $\lambda=0.5$, residuals are $[0.2,0.6]$. Backward recursion gives advantages $[0.5,0.6]$. Fixed critic targets $\hat A+V_{\mathrm{old}}$ are $[0.7,1.0]$. These are detached targets, not numbers recomputed through the changing critic on every minibatch.
 
+![The two-step GAE example: residuals 0.2 and 0.6, advantages computed backward as 0.6 and 0.2 + 0.5 · 0.6 = 0.5, and fixed critic targets 0.7 and 1.0.](figures/gae-backward.svg)
+
 ## Derive the clipped actor objective
 
 At each valid action token, the ratio is

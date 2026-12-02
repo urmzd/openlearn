@@ -35,6 +35,8 @@ For serving, quantization with GPTQ, AWQ, or bitsandbytes shrinks the model furt
 
 Each part of this chapter is one stage of a lifecycle, and the platform owns the whole loop. Data is versioned; training runs distributed and checkpointed; evaluation measures held-out data and task benchmarks; a **model registry** stores versioned, signed weights; serving (vLLM) puts the model in front of traffic; **monitoring** watches drift, quality, and cost; and what monitoring finds goes back into the data.
 
+![The platform loop: versioned data, distributed training, evaluation, the model registry, vLLM serving and monitoring, whose findings go back into the data.](diagrams/platform-loop.svg)
+
 Experiment tracking with Weights & Biases or MLflow records runs, metrics, and artifacts. Orchestration is the hard operational part: training and data pipelines are multi-step, long-running, and failure-prone, which is exactly what [Durable Orchestration and Workers](../../systems/07-durable-orchestration/) is for. Reproducibility is the discipline that makes the loop trustworthy: pin the data, the seed, the framework, and the CUDA version, because a model you cannot rebuild is a liability. And evaluation is part of the loop, not its end; a model you cannot measure is a model you cannot improve, which is why [LLM Evaluation](../29-evaluation/) gets its own chapter.
 
 ## Choosing the right tool

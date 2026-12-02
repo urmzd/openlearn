@@ -53,6 +53,8 @@ A metric over a few hundred clips is uncertain, and a number without an interval
 
 Take the reference "the cat sat on the mat" (6 words) and the hypothesis "the bat sat the mat too now" (7 words). Align them: the = the; cat to bat is a substitution; sat = sat; "on" has no partner, a deletion; the = the; mat = mat; "too" and "now" are insertions. So $S, D, I, N = 1, 1, 2, 6$ and $\text{WER} = 4/6 = 0.667$. No cheaper alignment exists: the hypothesis is one word longer, so $I - D = 1$, and "cat" cannot match anything.
 
+![The edit-distance table for the worked pair, with the backtrace from 4 in the corner through one substitution (cat to bat), one deletion (on) and two insertions (too, now).](figures/wer-alignment-table.svg)
+
 Now the tie: "a b" against "b c". The table's last cell is 2. At $(2, 2)$, $r_2 = $ b and $h_2 = $ c differ and $d_{1,1} + 1 = 2$, so the diagonal is consistent and is taken, a substitution. At $(1, 1)$, a against b is again a substitution. The result is $(2, 0, 0, 2)$, where a deletion-first rule would give $(0, 1, 1, 2)$.
 
 ## Designing the API

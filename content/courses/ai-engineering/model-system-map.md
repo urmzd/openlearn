@@ -26,6 +26,8 @@ The **checkpoint** is the first cross-language contract. Python writes `model.sa
 
 You build all of this in [the byte bigram](06-numerics-and-autograd/01-byte-bigram.md) and serve it from [your first endpoint](23-model-serving/01-your-first-endpoint.md).
 
+![The tracer as a stack of contracts: in Python the byte tokenizer (256 ids) feeds the count bigram, which writes model.safetensors; the Rust engine on Candle reads the same weights and answers over an HTTP API.](diagrams/tracer-contracts.svg)
+
 ## The spine: upgrading one component at a time
 
 After the tracer, each part of the book replaces or extends one component behind the same contracts. In order, the parts are autograd and training ([Foundations](06-numerics-and-autograd/README.md)), [tokenizers](07-tokenizers/README.md), [statistical language models](08-statistical-language-models/README.md), [recurrent networks](09-recurrent-networks/README.md), [attention origins](10-attention/README.md), [the 2017 transformer](11-transformer/README.md), [objectives and adaptation](12-objectives-and-adaptation/README.md), [the modern decoder block](13-decoder-block/README.md), [inference](21-inference/README.md), [optional standalone C kernels](22-kernels/README.md), [serving in Rust](23-model-serving/README.md), [training at scale](17-training-at-scale/README.md), and an optional [post-training](18-post-training/README.md) part. [Vision foundations](14-vision/README.md) and [speech recognition](15-speech/README.md) then extend the system to images and audio, and the [capstones](capstones/README.md) run it on one goal.

@@ -47,6 +47,8 @@ Take SOT 6, French 4, translate 8 and no-timestamps 9. A French translation prom
 
 Let the timestamp vocabulary begin at 100. The generated sequence `[100, 7, 102, 102, 8]` has a completed segment ending at 40 ms and an incomplete next segment. Emit the text represented by token 7 over `[0, 0.04]`, and seek forward four 10 ms mel frames. The next window receives the completed segment's tokens as previous context. It must decode token 8 again from new audio context, rather than count the unfinished tail as part of a completed transcript.
 
+![The generated tokens 100, 7, 102, 102, 8: token 7 is emitted over 0 to 0.04 s, token 8 is unfinished, and the seek advances four 10 ms frames to 40 ms, where the next window decodes 8 again.](figures/long-form-seek.svg)
+
 For a scored two-token transcript followed by EOT, cumulative log probability `-1.5` gives average log probability `-0.5`, since the denominator counts EOT. Candidate ranking divides by two, the generated length excluding EOT, giving `-0.75`. A temperature of 0.6 changes the sampling probabilities, not either denominator. A high-temperature result clears context before the next window so repetition does not propagate.
 
 ## The shape of the solution

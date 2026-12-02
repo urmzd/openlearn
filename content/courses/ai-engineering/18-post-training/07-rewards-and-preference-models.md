@@ -36,6 +36,8 @@ Run generated code or tool actions in the exercise's defined environment and cap
 
 For an illustrative math task, write $R=R_{\mathrm{answer}}+0.1R_{\mathrm{format}}$. If a policy improves formatting while answer correctness remains flat, aggregate reward can rise without solving more tasks. Log both components, output length, truncation rate, and per-difficulty results. Hard requirements can be gates instead of small additive bonuses when the task contract demands them.
 
+![The four outcomes of R = answer reward + 0.1 × format reward: 0, 0.1, 1 and 1.1, so fixing only the format moves a wrong answer from 0 to 0.1 without solving the task.](figures/reward-components-grid.svg)
+
 Length penalties change the optimization problem. So does treating a capped completion as a failure or excluding it from training. Preserve the count and denominator of every excluded sample. Otherwise the training dashboard can improve simply by dropping hard prompts. For repeated generations, report pass@1 separately from success after many attempts and include generation cost.
 
 ## Audit before scaling rollouts

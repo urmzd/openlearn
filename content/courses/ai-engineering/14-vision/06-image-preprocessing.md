@@ -49,6 +49,8 @@ Next, geometry. For an Idefics3 image of 9 by 17, longest edge 24 and tile size 
 
 Finally, the per-pixel transforms. An alpha-128 red pixel over white becomes `[255,127,127]`. An orientation-6 image rotates clockwise: its old bottom-left pixel becomes its new top-left. All eight orientations agree with Pillow's own orientation implementation, even though the solution never imports that transform.
 
+![The pipeline from untrusted bytes: header check against max_pixels, one decoded frame, orientation, palette and alpha in the solution's own code, family geometry, then rescale and normalize to float32 CHW, with the media hash taken from the original bytes.](diagrams/image-preprocess-pipeline.svg)
+
 ## The contract
 
 The public entry points are `ProcessorConfig` (with `from_hf`, `validate`, and `tiling`), `decode_image`, `media_hash`, `preprocess_pixels`, and `preprocess`; their signatures are in the [Python contract](../../../../course/contracts/py/tinyllm/vision/preprocess.pyi), and the pixel-level rules are in the [pixel specification](../../../../course/contracts/formats/image-preprocess.md). The Hugging Face reference outputs are generated with the PIL backend, so their resize convention is the one taught in the resampling section. Expected pixels allow one uint8 unit of error; normalized values allow that error divided by `255*min(std)`.

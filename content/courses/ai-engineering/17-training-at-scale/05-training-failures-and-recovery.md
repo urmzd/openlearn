@@ -51,6 +51,8 @@ Publish a checkpoint as complete only after every required shard is durable and 
 
 Run 20 updates with a fixed environment and record per-step losses and final state. Repeat from the same initial state, save after update 10, stop, restore, and run updates 11–20. Compare consumed example IDs, schedule values, optimizer state, losses, and parameters under the stated equality criterion. Repeat with a save interrupted before completion: recovery should select the previous complete checkpoint rather than accepting missing shards.
 
+![Three runs of 20 updates: uninterrupted, saved at update 10 and restored for 11 to 20, and an interrupted later save, after which recovery restores the complete checkpoint at 10.](figures/recovery-experiment.svg)
+
 Changing only the topology is a separate experiment. Recompute global batch and token weighting, confirm the loader's supported resharding, and define a numerical rather than bitwise criterion if reduction order changes. A successful inference from the checkpoint proves neither optimizer restoration nor training continuation.
 
 ## Profile useful work
