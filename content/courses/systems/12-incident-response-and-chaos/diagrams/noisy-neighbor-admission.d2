@@ -1,0 +1,24 @@
+# Per-tenant admission at the gateway: the flooding tenant gets a fast 429
+# from its own limits, while the control tenant's requests reach the shared
+# engine queue as before.
+
+direction: down
+*.style.font-size: 20
+(** -> **)[*].style.font-size: 18
+
+flood: "Tenant A\nflood"
+control: "Tenant B\ncontrol workload"
+
+gateway: "Gateway\nper-tenant limits:\nrequests and tokens per minute" { class: accent }
+
+rejected: "Fast 429 to tenant A:\nrequests_limit_exceeded\nor tokens_limit_exceeded" { class: muted }
+
+queue: "Shared engine queue" { class: highlight }
+
+engines: "Engines"
+
+flood -> gateway
+control -> gateway
+gateway -> rejected: "over A's limits"
+gateway -> queue: "admitted within\neach tenant's limits"
+queue -> engines

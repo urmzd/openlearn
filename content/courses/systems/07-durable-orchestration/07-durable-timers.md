@@ -68,6 +68,8 @@ Push five timers, with sequence numbers 1 to 5 in this order: a at 5 s, b at 3 s
 
 The remaining pops come out b, d, a, c. Through the service on a fake clock, advancing to exactly 3 s fires e, b, d (in that order), and advancing to 8 s fires a, c.
 
+![The worked heap as a tree over its array: after push e(1), e rises from index 4 to the root; after one pop, d moves to the root and sinks below b, which ties at 3 s with the smaller sequence number.](figures/timer-heap.svg)
+
 ## Designing the API
 
 The timer package holds the heap, the service, and the test clock; the server adds `FireTimer` and two commands:

@@ -1,0 +1,36 @@
+# The whole-system review's request trace: a cited agent answer crosses the
+# gateway, the engine, retrieval and telemetry, each boundary with a contract.
+
+direction: down
+*.style.font-size: 26
+*.*.style.font-size: 26
+(** -> **)[*].style.font-size: 24
+
+agent: "Agent run" { class: person }
+
+gateway: "Gateway" {
+  class: boundary
+  auth: "authenticate\nthe key, apply\nrate limits"
+  policy: "ordered\nusage policy"
+  auth -> policy
+}
+
+audit: "Audit event:\nrequest id, tenant,\nmodel, rule id,\nreason" { class: muted }
+
+engine: "Engine" { class: soft }
+
+ledger: "Usage\nledger" { shape: cylinder }
+
+search: "search_docs\ntool: BM25 and\nvector, fused"
+
+cite: "Citation ledger:\none number\nper chunk for\nthe whole run" { class: highlight }
+
+otel: "One trace from\nthe agent through\nthe gateway\nto the engine" { class: muted }
+
+agent -> gateway.auth: "1. OpenAI-\ncompatible API"
+gateway.policy -> audit: "deny"
+gateway.policy -> engine: "2. route;\nSSE back"
+gateway -> ledger: "meter"
+agent -> search: "3. tool call"
+search -> cite: "number\neach chunk"
+engine -> otel: "4. spans and\nmetrics" { style.stroke-dash: 3 }

@@ -109,6 +109,8 @@ Now figure 8, with $\text{MaxEntries} = 1$ so each message carries one entry. Th
 3. Count: index 3 has term 4 but only node 1 holds it; index 2 is on 2 of 3 nodes but has term 2, not 4. **Commit stays 0.** (Had node 1 committed index 2 here and crashed, node 3 with last term 3 could win term 5 with node 2's vote and replace index 2 with $(2, t_3)$: a committed entry lost.)
 4. The next message carries [$(3, t_4)$] and is accepted, match 3. Index 3 is on a majority and of term 4: **commit 3**, and indexes 1 and 2 with it.
 
+![Figure 8 in three nodes: after step 2, index 2 of term 2 is on nodes 1 and 2 but commit stays 0; after step 4 the term-4 no-op is on a majority and commit becomes 3.](figures/raft-figure-eight.svg)
+
 ## Designing the API
 
 The package API is Listing 1.

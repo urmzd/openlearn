@@ -56,6 +56,8 @@ Take backoff without jitter (the worst case), each attempt failing in about 0.1 
 
 So the page arrives at most about 45 s after the first failure, well inside the drill's 600 s. Meanwhile shards 0 and 2 completed, and the build reports `RUNNING` with `dead_lettered: 1`. After the fix and the redrive, the one task runs once more and succeeds; the build completes with the same numbers as a clean run (169 documents, 3 shards).
 
+![Attempts at 0, 1, 3, 7 and 15 s all panic; the fifth dead-letters the task at 15 s, a scrape sees it by 30 s, and the alert fires by 45 s.](figures/poison-retry-schedule.svg)
+
 ## The incident: what is injected, detected, and resolved
 
 The drill runs in four steps:

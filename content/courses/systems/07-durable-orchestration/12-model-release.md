@@ -107,6 +107,8 @@ The route `tinystories` serves `tinystories-10m-v1` with weight 1. You release `
 
 **Burn, too fast.** 1,000 requests with 205 errors: $e = 0.205$, $B = 20.5 > 14.4$. Restore the snapshot. The route is again exactly `{"model":"tinystories","aliases":["ts"],"backends":[{"served_model":"tinystories-10m-v1","weight":1}],"x-owner":"ml-team"}`, and the cascade route `smart` never changed.
 
+![During the 600 s bake v2 holds 0.1 of route tinystories; at t0 + 600 s a burn rate of 0.8 promotes it to 1, and a burn rate of 20.5 restores the snapshot, back to 0.](figures/release-canary-burn.svg)
+
 **A crash.** The worker dies right after the canary `PUT`; another picks the run up 2 minutes later, replays steps 1 to 6 from history, and runs the canary activity again. The table already says `v2` 0.1, so there is no `PUT`. The timer starts at $t_0 + 2$ min. A second worker dies with the timer pending and comes back 2 minutes later; the timer keeps its deadline $t_0 + 2$ min $+ 600$ s, so the query is at Unix 1791547920.
 
 ## Designing the API

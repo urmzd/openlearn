@@ -76,6 +76,8 @@ Consider `Echo("hi")`: one workflow task schedules activity `Upper("hi")`, and t
 | 6 | `PollWorkflowTask` | 9 `wt_started{scheduled 8}` | history 1..9 |
 | 7 | `CompleteWorkflowTask([CompleteWorkflow{"HI"}])` | 10 `wt_completed{8, 9}`, 11 `completed{"HI"}` | the run is COMPLETED |
 
+![The eleven events of Echo("hi") in order, bracketed by the call that appended them; PollActivityTask appends nothing.](figures/task-protocol-history.svg)
+
 Notice step 4: polling an activity appends nothing. The start of an activity is recorded only when it completes, in step 5.
 
 ## Designing the API

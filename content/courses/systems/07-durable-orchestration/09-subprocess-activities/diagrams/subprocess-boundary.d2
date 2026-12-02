@@ -1,0 +1,38 @@
+# What crosses the boundary between the Go runner and its Python child:
+# argv and environment in; a progress file, DONE.json and an exit code out;
+# signals to the whole process group. Only the runner speaks gRPC.
+# The group shares one pgid, the child's pid. The three files sit in the
+# work directory activities/<k>/.
+
+direction: down
+*.style.font-size: 20
+*.*.style.font-size: 20
+(** -> **)[*].style.font-size: 18
+
+server: "Durable server" { class: soft }
+
+runner: "Go worker: the runner" { class: accent }
+
+spec: "spec.json"
+
+child: "process group" {
+  class: boundary
+  label.near: top-center
+  entry: "tinyllm train"
+  loader: "data loader" { class: muted }
+}
+
+progress: "progress.jsonl" { class: highlight }
+done: "DONE.json"
+collector: "OTLP collector" { class: muted }
+
+server -> runner: "task,\nlast details"
+runner -> server: "heartbeat:\ncheckpoint"
+runner -> spec: "writes"
+spec -> child.entry: "--spec"
+runner -> child: "argv, env,\nsignals to -pgid"
+child.entry -> progress: "appends"
+child.entry -> done: "last"
+child.entry -> collector: "spans"
+progress -> runner: "tailed" { style.stroke-dash: 3 }
+child.entry -> runner: "exit code" { style.stroke-dash: 3 }

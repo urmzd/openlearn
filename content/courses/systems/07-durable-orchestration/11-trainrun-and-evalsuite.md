@@ -72,6 +72,8 @@ eval-001200-ppl
 
 That is 1200 optimizer steps in all, with each checkpoint evaluated once. If the worker dies during a timer wait, replay reads the recorded sleep command and resumes with the same remaining timer, without repeating the evaluation. If it dies at step 740 of `train-001000` (last checkpoint 700), the activity is redelivered with `--resume runs/tiny/ckpt/step-000700`; steps 701 to 740 are redone, the run ends at the same final loss, and `eval-000500-ppl` is not rerun.
 
+![Segments(1200, 500) gives train-000500, train-001000 and train-001200, each followed by one eval; a kill at step 740 redelivers train-001000 with --resume step-000700 and redoes steps 701 to 740.](figures/trainrun-segments.svg)
+
 The code below shows where each of these steps comes from.
 
 ## Designing the API

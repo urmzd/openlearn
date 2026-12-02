@@ -84,6 +84,8 @@ Four requests reach the gateway, with first-token times 0.03 s, 0.07 s, 0.30 s, 
 
 The fraction within the 500 ms SLO threshold is $C_{0.5} / C_{+\infty} = 3/4 = 0.75$, exact. Had the engine used bounds 0.4 and 0.8, the 0.30 s and 0.60 s requests would fall in buckets that straddle 0.5, and no division of counters would give the answer.
 
+![The cumulative counter at each TTFT bound for the four requests at 0.03, 0.07, 0.30 and 0.60 s: it rises from 0 to 4, and at the 0.5 bound it is 3, so 3 of 4 requests are within 500 ms.](figures/ttft-cumulative-buckets.svg)
+
 Now the cardinality. After 80 requests with model names `model-000` to `model-079`, an uncapped gateway serves 81 values of `gen_ai_request_model` (the 80 plus `tracer`): $81 \times 19 = 1\,539$ TTFT series. Capped, it serves 64 named values plus `_other`: at most $65 \times 19 = 1\,235$, and that ceiling holds for a million names.
 
 Finally, correlation. One request carries `traceparent: 00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01`. The gateway logs:

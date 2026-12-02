@@ -85,6 +85,8 @@ comparison attached to the change.
 
 One change per deploy keeps attribution and rollback trivial. A load comparison against the last good image catches performance and timeout changes that functional tests miss. And the alternative, waiting for production to tell you, is expensive: a regression found under real traffic has already spent error budget, while the same load profile finds it on a branch.
 
+![One dependency and its lockfile on a scratch branch pass a clean build, the contract suites and the saved load profile against the last known good image before deploy; rollback redeploys that tagged image.](diagrams/dependency-upgrade-gates.svg)
+
 ## What can go wrong
 
 Three shortcuts account for most painful upgrades:

@@ -27,6 +27,8 @@ Four settings carry most of the meaning:
 
 The chart points `durableAddress` at `forge-durable:7233`, the Service from the durable chart. It points the provider at `http://forge-gateway:8080` with model `smollm2-135m-instruct`, mounts `/artifacts` read-write for run state, and reads `PROVIDER_API_KEY` from Secret `agent-provider`, key `api-key`.
 
+![The forge-agent Pod takes its key from Secret agent-provider, polls queue agent on forge-durable:7233, calls forge-gateway:8080 as its provider, and writes its run journal to /artifacts/agent-runs.](diagrams/agent-chart-wiring.svg)
+
 The worker resolves its settings in a fixed order: defaults first (queue `agent`, health on `:9464`, artifacts at `/artifacts`), then a `--config` file if given, then flags (`--queue agent --durable-address forge-durable:7233`), then the `PROVIDER_*` environment. Its run journal lands in `/artifacts/agent-runs`, so a retried activity replays the completed model and tool steps instead of repeating them. A readiness failure removes the Pod from service, while its durable workflow lease can expire and be reclaimed by another worker.
 
 ## What a correct image and chart must do

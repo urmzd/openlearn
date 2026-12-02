@@ -118,6 +118,8 @@ Handling the task whose history ends at 15 takes three steps:
 2. **Past task 2** ($s_2 = 9$): deliver events 3 to 8; event 7 resolves activity "1" with `"S1"`. Run: `Get` returns `"S1"`; the code calls `ExecuteActivity("Upper", "s2")`, sequence 2, and blocks. Command `"2"` matches event 11.
 3. **Current task** ($s_* = 15$): deliver events 9 to 14; event 13 resolves "2" with `"S2"`. Run: the code returns `["S1","S2"]`. The new command is `CompleteWorkflow{["S1","S2"]}`.
 
+![Replaying Sequence(2) at event 15: past task 1 sees events 1 and 2 and matches event 5, past task 2 sees 3 to 8 and matches event 11, and the current task sees 9 to 14.](figures/replay-task-windows.svg)
+
 Handling the earlier tasks (history up to 3, then up to 9) gives `ScheduleActivity{"1"}` and then `ScheduleActivity{"2"}`: the same function, run against more history.
 
 ## Designing the API

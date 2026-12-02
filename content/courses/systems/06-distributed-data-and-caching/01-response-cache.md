@@ -72,6 +72,8 @@ The last piece of the design is deciding what the leader stores. While the leade
 
 A hit replays the stored status, `Content-Type`, and body, so a streaming client receives the same SSE bytes it would have received from the engine, all at once. Hits set `X-TL-Cache: hit` and misses `X-TL-Cache: miss`. Hits record no usage on the `Exchange`, so the [rate limiter](../../software-engineering/10-authorization/02-rate-limiting.md) refunds their reserved tokens and the [usage ledger](../../ai-engineering/25-ai-gateway/05-usage-ledger-and-admin-api.md) records them as free.
 
+![The cache stage: a sampled request passes through; a cacheable one gets a scoped key, a hit replays stored bytes, and on a miss one leader goes upstream while later requests wait and only a whole 200 is stored.](diagrams/response-cache-flow.svg)
+
 ## Working it by hand
 
 Take two requests from tenant `acme`:

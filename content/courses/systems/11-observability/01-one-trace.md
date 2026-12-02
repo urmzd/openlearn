@@ -94,6 +94,8 @@ The sink then receives these spans:
 
 Check the two rules by hand. The trace id is `4bf92f35` twice, and the engine's parent `b7ad6b71` is the gateway's span id: one tree, rooted (from the system's side) at the client's span `00f067aa`. For nesting, $0.0 \le 0.6$ and $11.9 \le 12.4$, so the engine's interval lies inside the gateway's. The 0.6 ms before is the gateway's key check and its connection to the engine; the 0.5 ms after is the last flush back to the client.
 
+![The spans on one time axis: the client span 00f067aa is the parent of gateway.proxy, from 0.0 to 12.4 ms, which is the parent of the engine's POST /v1/completions, from 0.6 to 11.9 ms, inside it.](figures/one-trace-spans.svg)
+
 Write the gateway span's start and end as $[s_g, e_g]$ and the engine span's as $[s_e, e_e]$, in milliseconds here and in Unix nanoseconds on the wire. The nesting rule is
 
 $$s_g \le s_e \quad\text{and}\quad e_e \le e_g,$$

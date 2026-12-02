@@ -122,6 +122,8 @@ The header follows. $L = 32$ is `20 00 00 00`; $s = 1$ is `01 00 00 00 00 00 00 
 
 Now recovery. Suppose stream `s` received three appends of type `t` with data `one`, `two`, and `three`: records of 49, 49, and 51 bytes (16 + 15 + 18 + the data length). The process died while writing the third, after 20 of its 51 bytes. `Open` parses record 1 (seq 1, CRC ok) and record 2 (seq 2, CRC ok), then at offset 98 finds a header saying $L = 35$ with only 4 payload bytes left: `ErrShort`. This is the last segment, so `Open` truncates the file to 98 bytes, the stream is at version 2, and the next append writes seq 3 at offset 98. Had the same short record been in `00000000000000000001.log` with `00000000000000000004.log` after it, `Open` would have returned `ErrCorrupt` naming the first file.
 
+![The 48-byte record of the hand example with its 16-byte header, and a last segment whose third record was torn after 20 of its 51 bytes, so Open truncates the file to 98 bytes.](figures/wal-record-recovery.svg)
+
 ## Designing the API
 
 The hand example fixes the bytes; the interface fixes how the rest of the engine reaches them. Here is the whole package surface:

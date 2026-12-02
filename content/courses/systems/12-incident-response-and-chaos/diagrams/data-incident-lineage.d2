@@ -1,0 +1,29 @@
+# A data incident traced forward: the bad source's ledger row names it, the
+# manifests map it to shards and token streams, and from there to the
+# checkpoints, evaluations and releases built on them.
+
+direction: down
+*.style.font-size: 20
+*.*.style.font-size: 20
+(** -> **)[*].style.font-size: 18
+
+trigger: "License not on the allowlist (exit 65)\nor a changed sha256" { class: highlight }
+
+row: "Ledger row\nsource_id, license_spdx,\nsha256, allowed_uses" { class: accent }
+
+spread: "Quarantined: training and releases paused" {
+  class: boundary
+  label.near: bottom-center
+  shards: "Corpus shards"
+  tokens: "Token streams"
+  ckpt: "Checkpoints"
+  evals: "Evaluations"
+  release: "Released models"
+  shards -> tokens: "token manifest"
+  tokens -> ckpt: "trained on"
+  ckpt -> evals: "scored by"
+  ckpt -> release: "shipped as"
+}
+
+trigger -> row: "names the source"
+row -> spread.shards: "corpus manifest"

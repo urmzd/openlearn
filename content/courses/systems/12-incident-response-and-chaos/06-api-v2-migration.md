@@ -88,6 +88,8 @@ requests answer 410 `api_version_sunset`; watch for them for a week.
 
 Version routing by header gives per-request rollback without a deploy: the same pods serve both versions, so moving a cohort back is instant. Per-version signals make the decision honest: averaged over all traffic, a 5% failure in a 10% cohort is a 0.5% blip. A hard cutover would throw both advantages away. Every client would have to change in the same minute, and any strict parser or error-code switch would break at once with no path back.
 
+![Failed requests by share of traffic: the v2 cohort, 10% of traffic, fails 5%, and averaged over all traffic the same failures are a 0.5% line.](figures/api-v2-cohort-average.svg)
+
 ## What can go wrong
 
 Three mistakes turn a controlled migration into an argument or a surprise:

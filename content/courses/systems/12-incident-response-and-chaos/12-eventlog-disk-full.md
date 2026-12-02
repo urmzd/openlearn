@@ -44,6 +44,8 @@ What do clients see? The rpc fails, so no workflow is told its append succeeded;
 
 Detect early. `tl_durable_wal_bytes` compared with the quota (the WAL size panel of the control-plane dashboard from [Observability for the control plane](../11-observability/06-control-plane-observability.md)) shows the approach; alert at a fraction such as 80%.
 
+![WAL bytes rise past the alert at 1.6 GiB to the 2 GiB quota; appends then fail with RESOURCE_EXHAUSTED while reads work, until the raised cap lets writes resume, still below the volume size.](figures/wal-quota.svg)
+
 Recover without touching segments. Raise the cap or expand the volume and restart: writes resume. Deleting segments by hand would destroy acknowledged history.
 
 ### The model runbook

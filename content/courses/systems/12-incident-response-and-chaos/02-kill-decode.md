@@ -67,6 +67,8 @@ Here is a model timeline; the model postmortem has the same numbers. Take $\lamb
 
 Check the detection time by hand. From 10:00:30, a third of each second's requests are slow. The 5-minute window holds 30 s of baseline and $t$ seconds of incident, so $e(5m) \approx 0.33\, t / 300$, which exceeds 0.144 when $t > 131$ s, about 10:02:41 for a steady third. The model timeline's 10:02:31 has the slow share rising above a third as the queue grows; either way it is well inside 300 s. Under prod windows, $e(1h) \approx 0.33 \cdot 160 / 3600 = 0.015$: no page, which is the point of the drill profile.
 
+![With a third of requests slow from the kill at 10:00:30, the 25-second window jumps to 0.33 at once, the 5-minute window crosses 0.144 at about 10:02:41, inside the 300 s budget, and the prod 1-hour window stays under 0.02.](figures/decode-kill-detection.svg)
+
 The availability SLO does not move. Failover keeps 5xx near zero, and the 11 broken streams were already 200 responses when they failed. That gap becomes an action item: an SLI that counts streams ending in `error`.
 
 ## The incident: what is injected, detected, and resolved
