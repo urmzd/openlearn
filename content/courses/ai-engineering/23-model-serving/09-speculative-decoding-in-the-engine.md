@@ -63,6 +63,8 @@ Four small examples cover every rule.
 
 **Prompt lookup.** Context `[5 6 7 8 5 6]`, $k = 3$, $n$ from 3 down to 1. The 3-suffix `[8 5 6]` never occurred earlier. The 2-suffix `[5 6]` occurred at position 0, so the draft is what followed it: `[7 8 5]`.
 
+![In the context 5 6 7 8 5 6, the suffix 5 6 at positions 4 and 5 matches positions 0 and 1, so the draft copies positions 2 to 4, 7 8 5, which runs into the suffix.](figures/spec-prompt-lookup.svg)
+
 **A greedy round.** Four token ids, draft `[2 1]`, and these rows:
 
 | Row | Logits | Argmax |
@@ -76,6 +78,8 @@ The round emits `[2 3]` with one draft accepted and no draws. With draft `[2 3]`
 **A sampled step.** $p = [0.2, 0.5, 0.3]$, and the draft proposed $x = 0$ from $q = [0.6, 0.2, 0.2]$, so it is accepted with probability $0.2/0.6 = 1/3$. With $u_a = 0.3$: accept. With $u_a = 0.5$: reject. The residual is $\max(0, p - q) = [0, 0.3, 0.1]$, normalized $[0, 0.75, 0.25]$; $u_r = 0.8$ walks the running sum $0, 0.75, 1.0$ and lands on id 2.
 
 **A rollback.** $B = 4$; 10 cached positions fill three blocks (4, 4, 2). Keeping 5 positions needs $\lceil 5/4 \rceil = 2$ blocks, so block 3 is released and block 2's fill becomes 1.
+
+![With 4 tokens per block, 10 cached positions fill blocks of 4, 4 and 2; keeping 5 keeps block 1 full, cuts block 2 to a fill of 1 and releases block 3.](figures/spec-kv-rollback.svg)
 
 ## Designing the interface
 

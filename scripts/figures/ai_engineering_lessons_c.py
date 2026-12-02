@@ -1041,5 +1041,227 @@ def wilson_zero_of_n_bound(c):
     return fig
 
 
+# ---------- 23 model serving: metrics, speculation, load, regression gate ----------
+
+
+@figure("23-model-serving", "metrics-histogram-buckets")
+def metrics_histogram_buckets(c):
+    fig, ax = canvas(2.9)
+    heads = [
+        "up to 0.1",
+        "(0.1, 0.5]",
+        "(0.5, 1]",
+        "above 1",
+    ]
+    observed = [["0.05", "0.1"], ["0.3"], [], ["2.0"]]
+    counts = [2, 1, 0, 1]
+    wire = ["0.1", "0.5", "1", "+Inf"]
+    w = 0.92
+    running = 0
+    for j in range(4):
+        x = j * 1.0
+        note(ax, heads[j], (x + w / 2, 3.55), size=9)
+        values = observed[j]
+        if values:
+            chip = w / 2 - 0.04
+            start = x + (w - len(values) * chip - (len(values) - 1) * 0.06) / 2
+            for k, value in enumerate(values):
+                cell(ax, start + k * (chip + 0.06), 2.55, chip, 0.55, c, "gold", value, size=9.5)
+        else:
+            cell(ax, x, 2.55, w, 0.55, c, "idle", "none", size=9)
+        cell(ax, x, 1.55, w, 0.55, c, "plain", str(counts[j]), size=10)
+        running += counts[j]
+        cell(ax, x, 0.55, w, 0.55, c, "green", str(running), size=10)
+        note(ax, f'le="{wire[j]}"', (x + w / 2, 0.3), color=c.muted, size=9)
+    for y, text in ((2.82, "observed"), (1.82, "per bucket $c_j$"), (0.82, "on the wire $C_j$")):
+        note(ax, text, (-0.12, y), ha="right", size=9.5)
+    note(ax, "+Inf = _count = 4", (3.92, -0.05), ha="right", color=c.muted, size=9)
+    bare(ax)
+    ax.set(xlim=(-1.45, 3.95), ylim=(-0.25, 3.8))
+    return fig
+
+
+@figure("23-model-serving", "metrics-span-tree")
+def metrics_span_tree(c):
+    fig, ax = canvas(2.75)
+    marks = {"received": 0.0, "admitted": 0.22, "first token": 0.48, "end": 1.0}
+    rows = [
+        ("gateway span", -0.06, 1.06, "idle", ""),
+        ("SERVER", 0.0, 1.0, "green", "POST /v1/chat/completions"),
+        ("engine.queue", 0.0, 0.22, "soft", ""),
+        ("engine.prefill", 0.22, 0.48, "gold", ""),
+        ("engine.decode", 0.48, 1.0, "soft", ""),
+    ]
+    for i, (name, start, end, kind, text) in enumerate(rows):
+        y = 4 - i
+        hbar(ax, y, start, end - start, c, kind, text, height=0.6, size=9)
+        note(ax, name, (-0.1, y), ha="right", size=9.5)
+    note(ax, "span 00f0...02b7", (0.74, 4), color=c.muted, size=9)
+    for x in marks.values():
+        guide(ax, [x, x], [-0.45, 4.4], c)
+    for name, x in marks.items():
+        note(ax, name, (x, -0.75), size=9, color=c.muted)
+    note(ax, "trace 4bf9...4736 on every span", (1.06, 4.75), ha="right", color=c.muted, size=9)
+    bare(ax)
+    ax.set(xlim=(-0.47, 1.08), ylim=(-1.0, 4.9))
+    return fig
+
+
+@figure("23-model-serving", "spec-prompt-lookup")
+def spec_prompt_lookup(c):
+    fig, ax = canvas(2.5)
+    context = [5, 6, 7, 8, 5, 6]
+    w = 0.86
+    for i, token in enumerate(context):
+        kind = "green" if i >= 4 else "soft" if i < 2 else "plain"
+        cell(ax, i, 2.0, w, 0.7, c, kind, str(token), size=11)
+        note(ax, str(i), (i + w / 2, 2.95), color=c.muted, size=9)
+    for i, token in zip(range(2, 5), (7, 8, 5)):
+        cell(ax, i, 0.55, w, 0.7, c, "gold", str(token), size=11)
+        guide(ax, [i + w / 2, i + w / 2], [1.27, 1.98], c)
+    note(ax, "context", (-0.15, 2.35), ha="right", size=9.5)
+    note(ax, "draft, k = 3", (-0.15, 0.9), ha="right", size=9.5)
+    note(ax, "earlier match", (0.93, 1.72), color=c.muted, size=9)
+    note(ax, "suffix, n = 2", (4.93, 1.72), color=c.muted, size=9)
+    note(ax, "runs into the suffix", (4.43, 0.3), ha="center", color=c.muted, size=9)
+    bare(ax)
+    ax.set(xlim=(-1.55, 5.95), ylim=(0.1, 3.15))
+    return fig
+
+
+@figure("23-model-serving", "spec-kv-rollback")
+def spec_kv_rollback(c):
+    fig, ax = canvas(2.9)
+    slot = 0.34
+    gap = 0.3
+    rows = [
+        (1.6, "before", [range(4), range(4), range(2)], 10),
+        (0.4, "keep 5", [range(4), range(1), None], 5),
+    ]
+    for y, label, blocks, total in rows:
+        note(ax, label, (-0.12, y + slot / 2 + 0.06), ha="right", size=9.5)
+        for b, filled in enumerate(blocks):
+            left = b * (4 * slot + gap)
+            if filled is None:
+                cell(ax, left, y, 4 * slot, slot + 0.12, c, "idle", "released", size=9)
+                continue
+            for s in range(4):
+                position = b * 4 + s
+                if s in filled:
+                    kind = "green" if position < 5 else "gold"
+                else:
+                    kind = "empty"
+                cell(ax, left + s * slot + 0.015, y, slot - 0.03, slot + 0.12, c, kind,
+                     str(position) if kind != "empty" else "", size=9)
+            note(ax, f"fill {len(filled)}", (left + 2 * slot, y - 0.14), color=c.muted, size=9)
+    for b in range(3):
+        note(ax, f"block {b + 1}", (b * (4 * slot + gap) + 2 * slot, 2.42), size=9.5)
+    for x, kind, text in ((0.0, "green", "kept"), (0.9, "gold", "rejected draft")):
+        cell(ax, x, -0.42, 0.2, 0.2, c, kind)
+        note(ax, text, (x + 0.28, -0.32), ha="left", color=c.muted, size=9)
+    bare(ax)
+    ax.set(xlim=(-0.95, 3 * 4 * slot + 2 * gap + 0.05), ylim=(-0.5, 2.6))
+    return fig
+
+
+@figure("23-model-serving", "loadgen-coordinated-omission")
+def loadgen_coordinated_omission(c):
+    fig, axes = canvas(3.6, nrows=2, sharex=True)
+    sends = [round(0.1 * i, 1) for i in range(20)]
+    service = 0.05
+    open_loop = [(s, 1.5 - s + service if 0.5 <= s < 1.5 else service) for s in sends]
+    closed = [(s, service) for s in sends if s < 0.5 or s >= 1.6]
+    closed.append((0.5, 1.0 + service))
+    panels = [
+        (axes[0], open_loop, "open loop"),
+        (axes[1], closed, "closed loop"),
+    ]
+    for ax, points, title in panels:
+        ax.axvspan(0.5, 1.5, color=tint(c.gold, 0.28), lw=0, zorder=0)
+        for s, latency in points:
+            ax.plot([s, s], [0, latency], color=c.green, lw=1.4, zorder=3)
+            dot(ax, s, latency, c.green, 4.5)
+        note(ax, title, (-0.05, 1.32), ha="left", va="center", size=10)
+        ax.set(ylim=(0, 1.2), xlim=(-0.08, 2.0))
+        ax.set_yticks([0, 0.5, 1])
+        ax.set_ylabel("latency, s")
+    note(axes[0], "stall, 1 s", (1.0, 1.32), color=c.muted, size=9.5)
+    note(axes[1], "no requests sent", (1.05, 0.3), color=c.muted, size=9.5)
+    axes[1].set_xticks([0, 0.5, 1, 1.5, 2])
+    axes[1].set_xlabel("intended send time, s (10 per second)")
+    return fig
+
+
+@figure("23-model-serving", "gate-permutation-test")
+def gate_permutation_test(c):
+    fig, ax = canvas(2.7)
+    pool = [10, 20, 30, 40, 50, 60]
+    diffs = []
+    for i in range(6):
+        for j in range(i + 1, 6):
+            for k in range(j + 1, 6):
+                head = pool[i] + pool[j] + pool[k]
+                diffs.append(round((2 * head - sum(pool)) / 3, 6))
+    stacks = {}
+    for d in sorted(diffs):
+        stacks[d] = stacks.get(d, 0) + 1
+        observed = d == 30
+        dot(ax, d, stacks[d], c.gold if observed else c.green, 7.5 if observed else 6)
+    guide(ax, [30, 30], [0, 3.4], c, color=c.ink)
+    note(ax, "observed d = 30\n1 of 20 at or above", (30, 3.5), (-4, 0), ha="right", va="bottom", size=9.5)
+    ax.set(xlim=(-33, 33), ylim=(0, 4.6))
+    ax.set_xticks([-30, -20, -10, 0, 10, 20, 30])
+    ax.set_yticks([0, 1, 2, 3])
+    ax.set_xlabel("head mean minus base mean, ms")
+    ax.set_ylabel("relabelings")
+    return fig
+
+
+# ---------- 24 model routing ----------
+
+
+@figure("24-model-routing", "router-switch-payback")
+def router_switch_payback(c):
+    fig, ax = canvas(3.0)
+    turns = np.arange(1, 11)
+    stay = 0.075 * turns
+    switch = 0.105 + 0.015 * (turns - 1)
+    ax.plot(turns, stay, color=c.ink, lw=1.6)
+    ax.plot(turns, switch, color=c.green, lw=1.8)
+    for t, a, b in zip(turns, stay, switch):
+        dot(ax, t, a, c.ink, 4.5)
+        dot(ax, t, b, c.green, 4.5)
+    note(ax, "stay on strong, \\$0.750", (10, 0.75), (-6, 2), ha="right", va="bottom", size=9.5)
+    note(ax, "switch to small, \\$0.240", (10, 0.24), (-6, 8), ha="right", va="bottom", size=9.5)
+    note(ax, "turn 1: switch \\$0.105, stay \\$0.075", (1.2, 0.015), ha="left", va="bottom", color=c.muted, size=9)
+    ax.set(xlim=(0.6, 10.4), ylim=(0, 0.82))
+    ax.set_xticks([1, 2, 4, 6, 8, 10])
+    ax.set_yticks([0, 0.25, 0.5, 0.75])
+    ax.set_xlabel("turns")
+    ax.set_ylabel("total cost, USD")
+    return fig
+
+
+@figure("24-model-routing", "cache-round-trip-cost")
+def cache_round_trip_cost(c):
+    rows = [
+        ("stay on strong, cache hit", 0.05, "green", "\\$0.05"),
+        ("switch to cheap, cache miss", 0.05, "green", "\\$0.05"),
+        ("switch back, cache expired", 0.50, "gold", "\\$0.50"),
+    ]
+    fig, ax = canvas(2.1)
+    for i, (label, cost, kind, text) in enumerate(rows):
+        y = 2 - i
+        hbar(ax, y, 0, cost, c, kind, height=0.56)
+        note(ax, text, (cost, y), (6, 0), ha="left", size=9.5)
+    ax.set_yticks([2, 1, 0], [r[0] for r in rows])
+    ax.tick_params(axis="y", length=0)
+    ax.spines["left"].set_visible(False)
+    ax.set(xlim=(0, 0.6), ylim=(-0.45, 2.45))
+    ax.set_xticks([0, 0.2, 0.4, 0.6])
+    ax.set_xlabel("input cost of the next turn, 100K tokens, USD")
+    return fig
+
+
 if __name__ == "__main__":
     raise SystemExit(BOOK.main(__doc__.split("\n\n")[0]))
