@@ -45,6 +45,10 @@ Test error, in other words, comes from three separate sources. The last is out o
 
 A concrete case makes this vivid. Fit polynomials of degree 1, 5, and 15 to noisy data drawn from a cubic function. The degree-1 fit has high bias and low variance: it systematically undershoots the curve. The degree-15 fit has low bias and high variance: it passes through the training points almost perfectly but oscillates wildly between them, so its test error is poor. The degree-5 fit is balanced and achieves the best test error.
 
+![Polynomials of degree 1, 5 and 15 fitted to the same 20 noisy points from a cubic, with the true cubic dashed: degree 5 has the lowest test error.](figures/polynomial-fits.svg)
+
+![Expected test error split into bias squared, variance and noise for degree 1, 5 and 15: bias dominates at degree 1 and variance at degree 15.](figures/bias-variance-tradeoff.svg)
+
 *Exercises: ISLR Chapter 2, Conceptual 1-4 and Applied 8-10.*
 
 ## Linear regression
