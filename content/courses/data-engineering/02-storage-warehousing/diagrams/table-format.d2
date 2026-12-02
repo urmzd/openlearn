@@ -1,0 +1,32 @@
+# An open table format: a metadata layer records which data files make up each
+# version. A write adds files, then commits a new version atomically, so a
+# reader always sees one complete version.
+
+direction: down
+*.style.font-size: 20
+*.*.style.font-size: 20
+*.*.*.style.font-size: 20
+(** -> **)[*].style.font-size: 18
+
+reader: "Reader\n(time travel to v1)" { class: person }
+writer: "Writer" { class: person }
+
+v1: "metadata:\nversion 1\nfiles a, b"
+v2: "metadata:\nversion 2\nfiles a, b, c" { class: accent }
+
+files: "Object storage" {
+  class: boundary
+  label.near: bottom-center
+  a: "a.parquet"
+  b: "b.parquet"
+  c: "c.parquet" { class: highlight }
+}
+
+reader -> v1
+writer -> v2: "2. atomic commit"
+writer -> files.c: "1. write"
+v1 -> files.a
+v1 -> files.b
+v2 -> files.a
+v2 -> files.b
+v2 -> files.c

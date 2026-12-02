@@ -1,0 +1,30 @@
+# Binary and schema inside the system, text at the edge: the protocol chosen
+# at each boundary of an AI platform.
+
+direction: down
+*.style.font-size: 20
+*.*.style.font-size: 20
+*.*.*.style.font-size: 20
+(** -> **)[*].style.font-size: 18
+
+browser: "Browser" { class: external }
+
+gateway: "Gateway" { class: accent }
+
+inside: "Inside: both ends are yours" {
+  class: boundary
+  label.near: bottom-center
+  inference: "Inference\nservice"
+  ranking: "Ranking\nmodel"
+  embedding: "Embedding\nservice"
+}
+
+kafka: "Kafka topic" { class: topic; shape: queue }
+lake: "Data lake" { shape: cylinder }
+
+browser -> gateway: "REST + JSON,\ntokens back as SSE"
+gateway -> inside.inference: "gRPC server\nstreaming"
+gateway -> inside.ranking: "gRPC unary,\ntight deadline"
+gateway -> inside.embedding: "gRPC unary"
+inside -> kafka: "Avro, checked by\nthe schema registry"
+kafka -> lake: "Avro"

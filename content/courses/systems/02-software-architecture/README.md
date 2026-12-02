@@ -18,9 +18,13 @@ You need professional development experience: the patterns make most sense once 
 
 The layered pattern stacks presentation, business logic, persistence, and the database, and each layer calls only the layer directly below it. Closed layers enforce that separation strictly; open layers allow a request to bypass them. It suits CRUD applications and small-to-medium teams, and it is a sound choice when time-to-market matters more than scalability. It is a poor fit for high-performance systems, where the layers of indirection cost too much, and for microservices, where it reintroduces monolith coupling. Its characteristic anti-pattern is the **sinkhole**: requests that pass through layers adding no value at all.
 
+![Closed layers: a request goes from presentation to business logic to persistence to the database, each layer calling only the one below.](diagrams/layered.svg)
+
 ## Event-driven architecture
 
 Event-driven systems are asynchronous and highly decoupled, and they come in two topologies. In the **mediator topology**, a central mediator orchestrates event processing. In the **broker topology**, there is no central mediator, and events flow through channels from component to component. The pattern suits complex workflows, systems that must react to events in real time, and systems whose components evolve independently. Avoid it for simple CRUD, when you need synchronous request-response, and when event ordering is critical and hard to guarantee.
+
+![In the mediator topology one mediator sends each step to components A, B and C; in the broker topology component A publishes to a channel that B and C read.](diagrams/event-topologies.svg)
 
 ## Microkernel architecture
 

@@ -1,0 +1,27 @@
+# Two callers submit the same request at the same moment. Check-then-act lets
+# both pass the check; a primary key makes the check and the act one statement.
+
+shape: sequence_diagram
+*.style.font-size: 20
+*.*.style.font-size: 20
+*.*.*.style.font-size: 20
+(** -> **)[*].style.font-size: 18
+
+a: "Caller A"
+b: "Caller B"
+q: "events table"
+
+racy: "Check, then act" {
+  class: boundary
+  a -> q: "get: none"
+  b -> q: "get: none"
+  a -> q: "insert"
+  b -> q: "insert: 2nd event"
+}
+
+atomic: "One statement" {
+  class: boundary
+  a -> q: "INSERT: queued"
+  b -> q: "INSERT: IntegrityError"
+  q -> b: "no-op: 200, duplicate"
+}

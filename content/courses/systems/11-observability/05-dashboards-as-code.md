@@ -72,6 +72,8 @@ Two engine replicas are scraped every 10 s. Over the last minute the gateway's T
 
 The heatmap column for this minute has its mass in the two lowest rows and a separate small band near one second: about 5% of requests ($0.5 / 10$) are in a second mode, here the requests that queued behind a long prefill. The p95 line misses it entirely, because the 95th percentile ($0.95 \times 10 = 9.5$ per s) lands at the 0.5 s bound. With the default format, Grafana would draw 10.0, 9.9, 9.5, 9.5, 9.0, 5.0 stacked in the column, and the slow band would look like the busiest cell.
 
+![The same minute of TTFT buckets as heatmap cells, with a small second mode above 0.75 s, and as stacked cumulative rates, where the slowest bucket looks the busiest.](figures/heatmap-column.svg)
+
 The SLO status stat next to it shows the 1 h TTFT burn. If the hour looked like this minute, $e = 0.5 / 10 = 0.05$ of requests would be over 500 ms, and with $\beta = 0.01$ the burn is $5$: still green, one step below the orange line at 6 (the slow alert's factor); red starts at 14.4 (the fast alert's).
 
 ## Laying out the dashboard

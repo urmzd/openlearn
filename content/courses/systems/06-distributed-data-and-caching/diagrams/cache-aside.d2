@@ -1,0 +1,27 @@
+# Cache-aside (lazy loading): the application checks the cache first; on a
+# miss it reads the database and fills the cache for the next read.
+
+shape: sequence_diagram
+*.style.font-size: 20
+*.*.style.font-size: 20
+*.*.*.style.font-size: 20
+(** -> **)[*].style.font-size: 18
+
+app: "Application"
+cache: "Cache (Redis)"
+db: "Database"
+
+hit: "Hit" {
+  class: boundary
+  app -> cache: "get(key)"
+  cache -> app: "the copy"
+}
+
+miss: "Miss" {
+  class: boundary
+  app -> cache: "get(key)"
+  cache -> app: "none"
+  app -> db: "read"
+  db -> app: "row"
+  app -> cache: "set(key, row, TTL)"
+}

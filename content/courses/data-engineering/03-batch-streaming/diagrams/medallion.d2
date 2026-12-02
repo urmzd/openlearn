@@ -1,0 +1,34 @@
+# The Streamflow orders pipeline as medallion layers: Kafka lands raw events in
+# bronze, the Spark job writes silver, and dbt builds the gold mart.
+# Two columns keep the diagram near the reader's column width.
+
+grid-columns: 2
+grid-gap: 24
+*.style.font-size: 26
+*.*.style.font-size: 26
+*.*.*.style.font-size: 26
+(** -> **)[*].style.font-size: 22
+
+spark: "Bronze to silver: Spark" {
+  class: boundary
+  direction: down
+  kafka: "Kafka:\norder events" { class: topic; shape: queue }
+  bronze: "Bronze: raw JSON\ningest_date=\n2026-06-14/" { shape: cylinder }
+  job: "Spark job: dedup\nper order_id, clean" { class: accent }
+  kafka -> bronze: "land"
+  bronze -> job: "read\none date"
+}
+
+dbt: "Silver to gold: dbt" {
+  class: boundary
+  direction: up
+  silver: "Silver: Parquet\nby order_date" { shape: cylinder }
+  stg: "stg_orders"
+  int: "int_orders_\nenriched"
+  gold: "Gold:\ndaily_revenue" { class: highlight; shape: cylinder }
+  silver -> stg: "source()"
+  stg -> int: "ref()"
+  int -> gold: "ref()"
+}
+
+spark.job -> dbt.silver: "overwrite\none date"
