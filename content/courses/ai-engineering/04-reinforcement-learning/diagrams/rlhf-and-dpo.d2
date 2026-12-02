@@ -1,0 +1,23 @@
+# The RLHF pipeline of the lesson, and DPO, which skips the reward model.
+# Render: uv run --group figures python scripts/figures/d2.py --fonts DIR rlhf-and-dpo.d2
+
+direction: down
+
+base: "pretrained\nmodel" {class: muted}
+demos: "human\ndemonstrations" {class: highlight}
+sft: "supervised\nfine-tuning"
+prefs: "human comparisons\n\"A is better than B\"" {class: highlight}
+rm: "reward model" {class: soft}
+ppo: "PPO: optimize\nthe policy against\nthe reward model" {class: accent}
+dpo: "DPO: optimize\nthe policy on the\ncomparisons directly" {class: soft}
+policy: "aligned policy" {class: accent}
+
+base -> sft
+demos -> sft
+prefs -> rm: "trains"
+sft -> ppo: "starting policy"
+rm -> ppo: "reward"
+sft -> dpo: "starting policy" {style.stroke-dash: 4}
+prefs -> dpo {style.stroke-dash: 4}
+ppo -> policy
+dpo -> policy {style.stroke-dash: 4}

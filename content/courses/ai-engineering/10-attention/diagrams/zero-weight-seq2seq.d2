@@ -1,0 +1,21 @@
+# The lesson's zero-weights encoder-decoder: every GRU weight is 0, so the
+# encoder outputs 0, the bridge bias sets the first decoder state, and each
+# decoder step halves it.
+# Render: uv run --group figures python scripts/figures/d2.py --fonts DIR zero-weight-seq2seq.d2
+
+direction: down
+
+src: "source tokens, any" {class: muted}
+enc: "GRU encoder, every weight 0\noutputs 0 everywhere"
+bridge: "bridge: tanh(0 · h + (0.5, −0.5, 1, 0))\ns₀ = (0.462117, −0.462117, 0.761594, 0)" {class: accent}
+d1: "decoder step 1: s₁ = s₀ / 2\n(0.231059, −0.231059, 0.380797, 0)"
+d2: "decoder step 2: s₂ = s₁ / 2\n(0.115529, −0.115529, 0.190399, 0)"
+o1: "logits (0.231059, −0.231059)" {class: highlight}
+o2: "logits (0.115529, −0.115529)" {class: highlight}
+
+src -> enc
+enc -> bridge: "final state 0"
+bridge -> d1
+d1 -> d2
+d1 -> o1: "out: first two entries"
+d2 -> o2: "out: first two entries"
