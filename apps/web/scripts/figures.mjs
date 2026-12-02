@@ -7,7 +7,8 @@
 // keep the alt text; the hidden one is `display: none`, so a screen reader
 // meets one image.
 
-const IMAGE = /!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)/g;
+// Alt text may hold one level of brackets, as in "the array [1, 2, 3]".
+const IMAGE = /!\[((?:[^\[\]]|\[[^\[\]]*\])*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)/g;
 
 const escapeAttr = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
@@ -17,7 +18,11 @@ export function darkSibling(file) {
 	return file.replace(/\.svg$/i, '-dark.svg');
 }
 
-/** Width and height in CSS pixels from an SVG's root element, or null. */
+/**
+ * Width and height in CSS pixels from an SVG's root element, or null. A root
+ * with only a viewBox (D2 writes one) takes its size from the viewBox, so the
+ * reader never draws a diagram larger than it was laid out.
+ */
 export function svgSize(svg) {
 	const root = svg.match(/<svg\b[^>]*>/i)?.[0] ?? '';
 	const px = (name) => {
@@ -26,7 +31,9 @@ export function svgSize(svg) {
 	};
 	const width = px('width');
 	const height = px('height');
-	return width && height ? { width, height } : null;
+	if (width && height) return { width, height };
+	const box = root.match(/\sviewBox="[-\d.]+[\s,]+[-\d.]+[\s,]+([\d.]+)[\s,]+([\d.]+)"/);
+	return box ? { width: Math.round(Number(box[1])), height: Math.round(Number(box[2])) } : null;
 }
 
 /**
