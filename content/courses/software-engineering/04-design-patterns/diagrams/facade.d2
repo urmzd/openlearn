@@ -1,0 +1,29 @@
+# A facade: one call, client.generate(prompt), in front of the inference subsystem.
+# Render: uv run --group figures python scripts/figures/d2.py --fonts DIR facade.d2
+
+vars: {
+  d2-config: {
+    layout-engine: elk
+  }
+}
+
+direction: down
+
+caller: "Caller" { class: muted }
+facade: "client.generate(prompt)" { class: accent }
+
+subsystem: "Hidden subsystem" {
+  class: boundary
+  label.near: top-left
+  style.font-size: 18
+  grid-columns: 2
+  tokenize: "Tokenization"
+  schedule: "Scheduling"
+  kv: "KV cache"
+  batch: "Batching"
+  sample: "Sampling"
+  detok: "Detokenization"
+}
+
+caller -> facade: "one door"
+facade -> subsystem: "many rooms"

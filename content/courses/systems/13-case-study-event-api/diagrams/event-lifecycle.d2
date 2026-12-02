@@ -1,0 +1,20 @@
+# The event lifecycle: pending -> claimed -> completed | failed. Every state is
+# queryable. The dashed edge is the lease sweeper that at-least-once would add.
+
+direction: down
+*.style.font-size: 20
+*.*.style.font-size: 20
+*.*.*.style.font-size: 20
+(** -> **)[*].style.font-size: 18
+
+submit: "First submit" { class: person }
+pending: "pending" { class: highlight }
+claimed: "claimed" { class: accent }
+completed: "completed"
+failed: "failed\n(recorded, not lost)"
+
+submit -> pending: "INSERT: source is\nthe primary key"
+pending -> claimed: "one UPDATE ...\nRETURNING"
+claimed -> completed: "handler returns"
+claimed -> failed: "handler raises"
+claimed -> pending: "at-least-once only:\na sweeper returns\nexpired claims" { style.stroke-dash: 3 }

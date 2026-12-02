@@ -16,6 +16,8 @@ This section first lays out a time budget for the hour, then works through the m
 
 A design round goes wrong most often through pacing, so plan the hour before you start. Spend about five minutes **clarifying requirements**: scale, latency targets, and consistency needs. Spend about ten on the **high-level architecture**: components, data flow, and APIs. The bulk, about thirty minutes, is the **deep dive**, where the interviewer will steer you toward one or two areas. Reserve about ten minutes for **operational concerns** (monitoring, failure modes, scaling) and the last five for your questions.
 
+![The hour as a bar: 5 minutes to clarify, 10 for the high-level architecture, 30 for the deep dive, 10 for operations and 5 for your questions.](figures/hour-budget.svg)
+
 ## Designing an LLM inference API
 
 The most likely prompt is to design the infrastructure behind Anthropic's Claude API, from HTTP request to token output. Typical requirements are a time-to-first-token (TTFT) under 200 ms, 99.9% availability, support for both streaming (SSE) and non-streaming responses, graceful degradation under bursty traffic, and safety filtering that does not destroy latency.
@@ -44,6 +46,8 @@ Client Request
     v
 [Safety Filter] --> [SSE Streaming Layer] --> Client
 ```
+
+![The inference API in request order: load balancer, API gateway with auth and rate limits, request router, priority queue and batch scheduler with the KV cache manager, GPU cluster and model worker, then the safety filter and the SSE streaming layer back to the client.](diagrams/inference-api.svg)
 
 Walk the interviewer through it in request order. The **API gateway** handles authentication, rate limiting, and request validation. The **request router** sends each request to the right model version and GPU pool based on its properties: the model, `max_tokens`, and priority. Requests then wait in a **priority queue**, where paid tiers get higher priority and the queue depth doubles as an autoscaling signal. The **batch scheduler** groups queued requests into batches for efficient GPU utilization. The **model worker** runs inference on the GPU and produces tokens. The **safety filter** applies Constitutional AI checks to the generated content, and it can run in parallel with generation. Finally the **streaming layer** converts token output into SSE events and manages the connection's lifecycle.
 

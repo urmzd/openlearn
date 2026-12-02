@@ -29,6 +29,8 @@ Start with a position swap. For a pair of responses, the first prompt shows A th
 
 Now kappa. Human labels are `[good, good, bad, bad]` and judge labels are `[good, bad, bad, bad]`. Observed agreement is $p_o = 3/4$. The humans say good half the time and the judge a quarter of the time, so chance agreement is $p_e = (2 \cdot 1 + 2 \cdot 3)/16 = 0.5$ (both good, plus both bad). Then $\kappa = (0.75 - 0.5)/(1 - 0.5) = 0.5$: the judge agrees with humans halfway between chance and perfectly, even though raw agreement looks like 75%.
 
+![Human against judge labels for the four items: both good 1, human good and judge bad 1, human bad and judge good 0, both bad 2; observed agreement 3/4, chance agreement 1/2, kappa 0.5.](figures/judge-agreement.svg)
+
 ## Designing the API
 
 The package is small:

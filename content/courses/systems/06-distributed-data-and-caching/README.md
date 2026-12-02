@@ -49,6 +49,8 @@ You rarely build this yourself. Citus shards Postgres, Vitess shards MySQL, and 
 
 Replication keeps copies of each partition for availability and read scaling. Postgres uses a leader-follower design; Cassandra and Dynamo are leaderless and use quorums. With $N$ replicas, writes acknowledged by $W$ of them, and reads consulting $R$, choosing $R + W > N$ guarantees that every read overlaps the latest write, giving strong-ish consistency; relax it for speed. CAP and PACELC frame the tradeoff: under a network partition you choose consistency *or* availability, and even without a partition you trade latency against consistency. The depth is in [System Design](../01-system-design/) and in Kleppmann's *Designing Data-Intensive Applications*.
 
+![With five replicas, writes acknowledged by three and reads from three always share a replica; two and two can miss each other.](figures/quorum-overlap.svg)
+
 ## In-memory stores and Redis
 
 The third axis, data too slow to re-read, is where caching begins, and the tool is memory. RAM is roughly 100 to 1000 times faster than disk or SSD, and far faster than recomputing a result. An in-memory store such as **Redis**, Valkey, or Memcached keeps hot data in RAM so reads skip the slow path entirely, trading durability and memory for sub-millisecond latency.
@@ -62,6 +64,8 @@ Two operational facts follow. **Persistence is optional**: RDB snapshots and the
 "There are only two hard things in computer science: cache invalidation and naming things." The patterns divide into how you read, how you write, and how you decide a copy is no longer trustworthy.
 
 On the read side, **cache-aside** (lazy loading) is the default: the application checks the cache, and on a miss it reads the database and populates the cache. It is simple and resilient, because the cache being down does not take the application down, but the first read is slow and data can go stale. **Read-through** moves the loading into the cache itself (a library or provider loads from the database on a miss), which makes application code cleaner but couples the cache to the database.
+
+![Cache-aside: on a hit the cache returns the copy; on a miss the application reads the database and sets the key with a TTL.](diagrams/cache-aside.svg)
 
 The write patterns are, in effect, the invalidation strategy. **Write-through** writes the cache and the database synchronously, so the cache is always fresh but writes are slower. **Write-back** (write-behind) writes the cache now and flushes to the database asynchronously, which makes writes fast but risks losing data if the cache crashes before the flush. **Write-around** writes only the database and lets the cache populate on the next read, which avoids caching data that is written but never read, at the cost of a guaranteed first-read miss.
 

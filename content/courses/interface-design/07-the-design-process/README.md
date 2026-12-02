@@ -25,6 +25,8 @@ The Design Council's Double Diamond describes design as two rounds of widening a
  (research)    (brief)            (options)   (one design, built)
 ```
 
+![The Double Diamond: Discover widens and Define narrows to the brief for the problem; Develop widens to options and Deliver narrows to one built design.](figures/double-diamond.svg)
+
 To **diverge** is to produce options without judging them. To **converge** is to judge them and choose. The first diamond does this for the problem and ends in the brief ([Research and Problem Framing](../03-research-and-problem-framing/README.md)). The second does it for the solution and ends in something built.
 
 The diagram is tidy and real work is not; you will loop back. Its value is as a diagnostic. Two failures account for most wasted design effort, and each is a skipped half of a diamond.

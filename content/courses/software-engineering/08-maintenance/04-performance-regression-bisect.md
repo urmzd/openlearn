@@ -22,6 +22,8 @@ Here is the procedure in outline. Reproduce a 20% TTFT regression with the saved
 
 With the model record's numbers, the base median is 41 ms and the head median is 50 ms. The increase is $50 - 41 = 9$ ms, and $9/41 = 22.0\%$. The rule is "at least 15% slower **and** more than 3 ms", so the head is bad on both counts.
 
+![The regression region needs an increase of at least 15% and more than 3 ms; the head at 41 ms base and +9 ms falls inside it, and 0.3 ms on a 2 ms base does not.](figures/regression-rule.svg)
+
 Now the cost. If 128 commits separate base and head, bisection needs $\lceil \log_2 128 \rceil = 7$ tested revisions. At 7 runs each plus warm-up, that is the cost to budget, and it is the reason every run must be trustworthy: a wrong verdict at any one of the seven steps sends the rest of the search into the wrong half.
 
 ## What a complete record contains

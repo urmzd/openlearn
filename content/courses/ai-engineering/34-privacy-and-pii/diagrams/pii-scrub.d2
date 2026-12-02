@@ -1,0 +1,35 @@
+# The scrub for one source: five detectors, a per-source policy from the
+# ledger, and an audit span that records where, never what.
+# Render: uv run --group figures python scripts/figures/d2.py --fonts DIR pii-scrub.d2
+
+direction: down
+
+doc: "Document from a source" { class: external }
+
+detect: "Detectors" {
+  class: boundary
+  grid-columns: 2
+  email: "email"
+  phone: "phone"
+  card: "card: 13 to 19 digits,\nLuhn sum mod 10 = 0"
+  ip: "ip"
+  key: "key: known prefixes"
+}
+
+policy: "Ledger pii_policy\nfor this source" { shape: diamond; class: plain }
+
+scrub: "scrub: replace with\n<EMAIL>, <PHONE>, <CARD>,\n<IP> or <KEY>" { class: accent }
+drop: "drop: remove the document" { class: muted }
+none: "none: skip detection\nonly for a checked source" { class: muted }
+
+audit: "Audit span\ndoc id, kind, start, end\nnever the value" { class: highlight }
+corpus: "Corpus for training" { shape: cylinder }
+
+doc -> detect
+detect -> policy
+policy -> scrub: "scrub"
+policy -> drop: "drop"
+policy -> none: "none"
+scrub -> audit
+scrub -> corpus
+none -> corpus

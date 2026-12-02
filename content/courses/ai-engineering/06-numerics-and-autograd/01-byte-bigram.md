@@ -142,6 +142,8 @@ Now add one ($\alpha = 1$, so each row total grows by $\alpha V = 3$) and divide
 
 Every row sums to 1. The weight table is the natural log of each entry, for example $W_{ab} = \ln 0.5 = -0.6931$ and $W_{aa} = \ln(1/6) = -1.7918$.
 
+![The text abbacab with its six adjacent pairs bracketed, the 3 by 3 count table they fill, and the add-one probability table, darker where a count or probability is larger.](figures/byte-bigram-table.svg)
+
 The NLL scores the six predictions. Their costs $-\ln P$ are:
 
 | $t$ | context $\to$ next | $P$ | $-\ln P$ |

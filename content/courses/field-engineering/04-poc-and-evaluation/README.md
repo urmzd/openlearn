@@ -80,6 +80,8 @@ The criteria go into a plan that also fixes the workload, the configuration, the
 
 The benchmark runs are the standard matrix from [Performance Testing Engagements](../03-performance-testing-engagements/README.md), with the open-loop rates set to the customer's average, peak, and 30% over peak. The exit criteria are the part teams most often leave vague, and they are the part that turns the POC into a decision.
 
+![The readout has three exits: success leads to a migration recommendation, partial to one more week with the performance team, and stop to fine-tune scoping or stopping.](diagrams/poc-exit.svg)
+
 > **Tip:** If production data will enter the POC, start the security review (see [Commercials and Security](../06-commercials-and-security/README.md)) in week 1. It is usually the longest pole.
 
 ## Eval parity against the incumbent

@@ -1,0 +1,27 @@
+# How commit headers since the last tag set the next version, from v1.0.0.
+# Render: uv run --group figures python scripts/figures/d2.py --fonts DIR semver-bumps.d2
+
+vars: {
+  d2-config: {
+    layout-engine: elk
+  }
+}
+
+direction: down
+
+base: "v1.0.0" { class: accent }
+
+fix: "fix:\na bug fix"
+feat: "feat:\na new capability"
+breaking: "feat!: or\nBREAKING CHANGE:"
+
+patch: "1.0.1\npatch" { class: soft }
+minor: "1.1.0\nminor" { class: soft }
+major: "2.0.0\nmajor" { class: highlight }
+
+base -> fix
+base -> feat
+base -> breaking
+fix -> patch
+feat -> minor
+breaking -> major

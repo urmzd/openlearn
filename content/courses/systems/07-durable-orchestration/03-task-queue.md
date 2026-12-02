@@ -84,6 +84,8 @@ Take queue `data` with $V = 30$ s, $M = 3$, and a fake clock at $t = 0$. Tasks `
 
 Every rule in the section shows up somewhere in that timeline: FIFO order, a delayed retry, expiry as failure detection, fencing, the poison-task path to the DLQ, and a redrive with a fresh count.
 
+![Task a over time: attempt 1 fails at 10 s, waits until 15 s, attempt 2 expires at 45 s and its late Complete is fenced, attempt 3 expires at 75 s into the DLQ, and a redrive starts attempt 1 again.](figures/lease-timeline.svg)
+
 ## Designing the API
 
 The interface follows directly:

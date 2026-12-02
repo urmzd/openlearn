@@ -39,6 +39,8 @@ Mechanisms for consistency differ in how much they depend on someone remembering
 | 4 | **The right thing is written down.** A standard, guidelines, do and do not examples. | People, or agents, reading it |
 | 5 | **Someone catches it.** Design review, code review, audits. | A reviewer's attention and knowledge |
 
+![The five rungs from most to least reliable: cannot be expressed, fails automatically, right by default, written down, someone catches it.](diagrams/enforcement-ladder.svg)
+
 Push every rule as high up the ladder as it will go. A rule that can be a constraint in a component API should not be a lint rule. A rule that can be a lint rule should not be a line in a document. Reserve the lower rungs for what cannot be automated: judgment about whether this is the right component for this task, or whether the screen needs this element at all.
 
 Chapters 8 to 10 built rungs 1 and 2 for components. The rest of this chapter covers what remains.

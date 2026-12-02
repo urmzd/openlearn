@@ -69,6 +69,8 @@ Key `k` has RPM 3 and TPM 1000, and the clock starts at $t = 0$.
 3. Still at $t = 0$, a request needs 900 tokens. Since $880 < 900$, it must wait $w = (900 - 880) \cdot 60 / 1000 = 1.2$ s. The answer is 429 with `Retry-After: 2` and remaining tokens 880.
 4. At $t = 1.2$ s the token bucket has refilled $1000 \cdot 1.2 / 60 = 20$ tokens to exactly 900, so the request is admitted and leaves 0. The request bucket has refilled $3 \cdot 1.2/60 = 0.06$ to 2.06, and after this request holds 1.06: remaining requests 1.
 
+![The token bucket goes from 1000 to 700 on the reserve, back to 880 on the settle, refuses a 900-token request, refills to 900 by t = 1.2 s, and drops to 0 on the admit.](figures/token-bucket-steps.svg)
+
 ## Designing the package
 
 The API keeps the limiter ignorant of HTTP; the middleware and helpers handle the protocol:

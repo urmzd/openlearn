@@ -28,6 +28,8 @@ Vision organizes a scene into groups in a fraction of a second, before any word 
 
 Proximity is the strongest of these and the cheapest to use. Consider a form where each label is 16 pixels below the previous field and 16 pixels above its own field. The label belongs equally to both, and a person has to read to work out which. Change the spacing to 24 pixels above the label and 6 pixels below it. Nothing was added, and the form now reads as a stack of pairs.
 
+![With 16 pixels above and below each label, a label belongs to both fields; with 24 above and 6 below, the form reads as a stack of label and field pairs.](figures/proximity.svg)
+
 The same principle explains a common mistake. A border around every group is common region applied where proximity would have done the work. Each border is another line for the eye to process. Use space first, a background second, and a line last.
 
 ### Reasoning check
@@ -84,6 +86,8 @@ Work a case. A "Confirm" button is 600 pixels from the thumb's resting position.
 |---|---|---|
 | 24 px | 26 | $\log_2 26 = 4.70$ bits |
 | 48 px | 13.5 | $\log_2 13.5 = 3.75$ bits |
+
+![At 600 pixels of distance, the index of difficulty falls from 4.70 bits for a 24-pixel target to 3.75 bits for a 48-pixel target.](figures/fitts.svg)
 
 Doubling the width removes 0.95 bits. With an illustrative $b$ of 150 milliseconds per bit, that is about 140 milliseconds on every tap, and, more important on a phone, fewer misses. The law gives three practical rules: make frequent targets large, put them near where the hand already is, and remember that a target at a screen edge is effectively very wide for a mouse, because the pointer stops there.
 

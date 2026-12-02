@@ -43,6 +43,8 @@ Spark also handles streams through **Structured Streaming**, which treats a stre
 
 The runnable job [`spark/orders_bronze_to_silver.py`](spark/orders_bronze_to_silver.py) makes three of these ideas concrete. It reads one day of raw Streamflow order events that were landed from Kafka as JSON, cleans and deduplicates them, and writes a partitioned silver table that the [dbt project](../04-orchestration-modeling/01-dbt/) in the next chapter builds its marts on.
 
+![Kafka order events land as bronze JSON, the Spark job writes silver Parquet partitioned by order_date, and dbt builds the daily_revenue gold mart.](diagrams/medallion.svg)
+
 The job starts by declaring an explicit schema rather than inferring one. That schema is a data contract with the producer: if raw events stop matching it, the job fails visibly instead of silently shifting columns and producing wrong numbers.
 
 ```python
@@ -101,11 +103,15 @@ Every event has two times. **Event time** is when the event occurred. **Processi
 
 But if you aggregate on event time, when can you be sure you have seen all the events for, say, 10:00 to 10:05? A **watermark** is the system's estimate that event time has progressed to $T$: no more data older than $T$ is expected. Watermarks drive when windows can close.
 
+![Events by processing time and event time: the watermark trails the events, the 10:00 to 10:05 window closes when the watermark passes 10:05, and an event from 10:03 seen after that is late.](figures/event-time-watermark.svg)
+
 **Windowing** bounds an unbounded stream into finite chunks so that aggregates are defined. There are three common shapes:
 
 - *Tumbling* windows are fixed and non-overlapping, for example every 5 minutes.
 - *Sliding* windows have a fixed size and overlap, for example the last 5 minutes, recomputed every minute.
 - *Session* windows are gap-based and dynamic, capturing bursts of activity separated by idle time.
+
+![The same events grouped three ways: fixed 5-minute tumbling windows, overlapping 5-minute sliding windows every minute, and sessions split by a 3-minute idle gap.](figures/window-shapes.svg)
 
 Watermarks are estimates, so some data will arrive after them. **Triggers** decide when to emit a window's result (at the watermark, early and speculatively, or repeatedly), and a late-data policy decides what to do with data that arrives after the watermark: drop it, or keep the window open for an *allowed lateness* period and update the result, issuing retractions of the earlier value.
 

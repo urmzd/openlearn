@@ -1,0 +1,42 @@
+# A star schema for retail orders. The grain, declared first, is one row per
+# order line. Analysts filter and group by dimension attributes and sum the
+# additive facts.
+
+direction: right
+*.style.font-size: 20
+*.*.style.font-size: 20
+*.*.*.style.font-size: 20
+(** -> **)[*].style.font-size: 18
+
+fact_order_line: {
+  shape: sql_table
+  date_key: int {constraint: foreign_key}
+  customer_key: int {constraint: foreign_key}
+  product_key: int {constraint: foreign_key}
+  order_id: text
+  quantity: int
+  sales_amount: decimal
+}
+
+dim_date: {
+  shape: sql_table
+  date_key: int {constraint: primary_key}
+  month: text
+  year: int
+}
+
+dim_customer: {
+  shape: sql_table
+  customer_key: int {constraint: primary_key}
+  region: text
+}
+
+dim_product: {
+  shape: sql_table
+  product_key: int {constraint: primary_key}
+  category: text
+}
+
+fact_order_line.date_key -> dim_date.date_key
+fact_order_line.customer_key -> dim_customer.customer_key
+fact_order_line.product_key -> dim_product.product_key

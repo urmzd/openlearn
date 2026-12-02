@@ -86,6 +86,8 @@ Over an evaluation set, each threshold gives three numbers: the fraction escalat
 
 At $\tau = -0.5$ the cascade matches always-large accuracy (0.935) at 92% of its cost. Always-large costs 1.0, and the full sweep shows where the knee is for a given pair of models.
 
+![Accuracy against cost for the cascade sweep: tau from -3 to 0 moves from cost 0.1 and accuracy 0.54 to cost 1.1 and accuracy 0.935; at tau -0.5 the cascade reaches always-large accuracy, 0.935, at cost 0.92.](figures/cascade-sweep.svg)
+
 ## Disaggregated prefill and decode
 
 The last routing target splits one request across two workers. Prefill (processing the prompt) is compute-bound; decode (one token at a time) is memory-bound. Running them on different workers lets each be sized for its job. For a route with `targets = ["disaggregated"]` the gateway picks a decode worker D (by the policy) and a prefill worker P (least loaded), then:

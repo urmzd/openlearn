@@ -1,0 +1,25 @@
+# The four XACML roles: the PEP enforces, the PDP decides, the PAP manages
+# policy, and the PIP supplies attributes.
+# Render: uv run --group figures python scripts/figures/d2.py --fonts DIR xacml-roles.d2
+
+vars: {
+  d2-config: {
+    layout-engine: elk
+  }
+}
+
+direction: down
+
+request: "Request: subject, action,\nresource, context" { class: muted }
+pep: "PEP\nenforces" { class: accent }
+pdp: "PDP\ndecides" { class: soft }
+pap: "PAP\npolicy"
+pip: "PIP\nattributes"
+resource: "Resource" { class: muted }
+
+request -> pep
+pep -> pdp: "may it?"
+pap -> pdp
+pip -> pdp
+pdp -> pep: "allow or deny" { style.stroke-dash: 4 }
+pep -> resource: "only on allow"

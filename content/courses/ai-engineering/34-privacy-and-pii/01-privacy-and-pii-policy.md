@@ -55,6 +55,8 @@ For the corpus, the control is decided per source. The ledger's `pii_policy` fie
 
 Scrubbing replaces a value with a **typed placeholder** (`<EMAIL>`, `<CARD>`): the text keeps its shape for training and loses the value. **Data minimization** comes before all three options: the cheapest personal data to protect is the data never fetched or logged. What you never collect or keep cannot leak or need erasing.
 
+![The scrub for one document: five detectors (email, phone, card with the Luhn check, ip, key), then the source's pii_policy; scrub replaces values with typed placeholders and writes an audit span without the value, drop removes the document, and none skips detection for a checked source.](diagrams/pii-scrub.svg)
+
 ## Detectors are classifiers
 
 Once a detector is replacing strings, it is making decisions, and decisions can be wrong in two directions. A detector decides, for each candidate string, "personal data" or not. Compare its decisions with labels:

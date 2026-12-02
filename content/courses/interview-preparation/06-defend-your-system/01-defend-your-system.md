@@ -43,6 +43,8 @@ The defense is a document (in the reference layout, `docs/defense/answers.md`) t
 7. Rollout and rollback are described, including data and contract migrations.
 8. Open questions are listed with an owner.
 
+![The eight rubric lines in design order, from the problem and its constraints to open questions with owners, ending in a decision with a next action and an owner.](diagrams/rubric-order.svg)
+
 The defense ends with a decision or reflection that names the next action and its owner. With the rubric fixed, you can read a complete answer to it.
 
 ## The model defense

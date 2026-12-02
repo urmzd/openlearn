@@ -1,0 +1,19 @@
+# Closed layers: each layer calls only the layer directly below it. A request
+# that passes through a layer which adds nothing is the sinkhole anti-pattern.
+
+direction: down
+*.style.font-size: 20
+*.*.style.font-size: 20
+*.*.*.style.font-size: 20
+(** -> **)[*].style.font-size: 18
+
+request: "Request" { class: person }
+presentation: "Presentation layer" { width: 560 }
+business: "Business logic layer" { class: accent; width: 560 }
+persistence: "Persistence layer" { width: 560 }
+database: "Database" { shape: cylinder; width: 560 }
+
+request -> presentation
+presentation -> business: "calls only the layer below"
+business -> persistence
+persistence -> database

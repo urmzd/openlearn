@@ -62,6 +62,8 @@ The staged rollout is the heart of the plan:
 | 3: broad use | 50%, 5 days | Operations accepts alert load and runbook rehearsal; sponsor signs expansion |
 | 4: default route | gradual, at least 1 day per step | Customer approves each step and manual fallback remains available |
 
+![Exposure grows by stage: shadow for 1 day, 5 users for 2 days, 10% for 3 days, 50% for 5 days, then the default route at 1 day or more per step, with a gate before each stage.](figures/rollout-stages.svg)
+
 Each gate tests what the previous stage can reveal. Shadow tests plumbing; the canary tests quality with people who will report problems; 10% tests capacity; 50% tests operational load. Then the plan adds: "A gate is not passed by missing data", and every decision is recorded with times, revision, cohort, and approver.
 
 The last part is rollback and recovery. On any trigger, route new requests to the known-good path immediately; freeze expansion; preserve logs under the approved retention; notify Maya and Priya; open an incident. "Resume only after the cause is understood, a fix is reviewed, and the prior stage's gate passes again."

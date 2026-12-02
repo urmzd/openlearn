@@ -1,0 +1,38 @@
+# Where review sits: machines check style and tests first, then a person runs
+# the reviewer's loop and returns one of three verdicts.
+# Render: uv run --group figures python scripts/figures/d2.py --fonts DIR review-flow.d2
+
+vars: {
+  d2-config: {
+    layout-engine: elk
+  }
+}
+
+direction: down
+
+pr: "Pull request" { class: accent }
+ci: "CI gate: gofmt, go vet, tests" { class: soft }
+
+loop: "The reviewer's loop" {
+  class: boundary
+  label.near: top-left
+  style.font-size: 18
+  s1: "1. Read the description"
+  s2: "2. Read the tests first"
+  s3: "3. Run them, and yours"
+  s4: "4. Read the diff outside in"
+  s5: "5. Look for what is not in the diff"
+  s6: "6. Findings, then the verdict"
+  s1 -> s2 -> s3 -> s4 -> s5 -> s6
+}
+
+approve: "Approve" { class: soft }
+comment: "Comment" 
+changes: "Request changes" { class: highlight }
+
+pr -> ci
+ci -> loop.s1: "green"
+loop.s6 -> approve
+loop.s6 -> comment
+loop.s6 -> changes
+changes -> pr: "author revises" { style.stroke-dash: 4 }

@@ -52,6 +52,8 @@ Take budget $\beta = 8$, $\kappa = 4$, and blocks of 4. A has a 2-token prompt a
 
 B's first token comes at step 3, and no step exceeds 8 tokens. Without chunks (`WholePrompt`), B (10 > 8) cannot share a step with A's decodes, so it waits until A finishes and then runs alone in a 10-token step 4.
 
+![Tokens per step under a budget of 8: with chunks of 4, steps of 6, 5 and 3 tokens mix A's prefill and decodes with B's chunks 0..4, 4..8 and 8..10, and B's first token comes at step 3; with whole prompts, A runs alone for three steps and B runs alone in a 10-token step 4.](figures/chunked-prefill.svg)
+
 `split(10, 4)` gives the boundaries a prompt alone in the engine would use: $(0, 4), (4, 4), (8, 2)$, every token once, in order.
 
 ## Designing the interface

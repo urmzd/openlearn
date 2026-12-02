@@ -1,0 +1,17 @@
+# The worked example y = x ⊙ w + w. Arrows run forward; each label is the
+# gradient that comes back along that arrow. The two paths into w add up.
+# Render: uv run --group figures python scripts/figures/d2.py --fonts DIR broadcasting-backward.d2
+
+direction: down
+
+x: "x, shape (2, 3)\n[[1, 2, 3], [4, 5, 6]]" {class: soft}
+w: "w, shape (3,)\n[10, 20, 30]\nw̄ = [5, 7, 9] + [2, 2, 2] = [7, 9, 11]" {class: accent}
+mul: "m = x ⊙ w\n[[10, 40, 90], [40, 100, 180]]"
+add: "y = m + w\n[[20, 60, 120], [50, 120, 210]]" {class: highlight}
+seed: "ȳ = ones, shape (2, 3)" {class: muted}
+
+x -> mul: "back: x̄ = m̄ ⊙ w\n[[10, 20, 30], [10, 20, 30]]"
+w -> mul: "back: m̄ ⊙ x, rows summed\n[5, 7, 9]"
+w -> add: "back: ȳ, rows summed\n[2, 2, 2]"
+mul -> add: "back: m̄ = ȳ"
+add -> seed {style.stroke-dash: 4}

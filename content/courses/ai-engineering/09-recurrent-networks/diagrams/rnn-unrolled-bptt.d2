@@ -1,0 +1,21 @@
+# The lesson's two-step RNN unrolled in time. Arrows run forward; the labels
+# on the state arrows give the value forward and the gradient carried back.
+# Render: uv run --group figures python scripts/figures/d2.py --fonts DIR rnn-unrolled-bptt.d2
+
+direction: down
+
+start: "start state = 0" {class: muted}
+x0: "x = 1" {class: soft}
+x1: "x = 0" {class: soft}
+s0: "step 0\nh₀ = tanh(1 · 0.5 + 0)\n= 0.462117"
+s1: "step 1\nh₁ = tanh(0 · 0.5 + 0.462117 · 0.8)\n= 0.353724"
+loss: "L = h₁" {class: highlight}
+w: "shared weights\nW_xh = 0.5, W_hh = 0.8, b_h = 0" {class: accent}
+
+start -> s0
+x0 -> s0: "W_xh"
+s0 -> s1: "h₀ = 0.462117 forward\ncarry 0.699904 back"
+x1 -> s1: "W_xh"
+s1 -> loss: "back: h̄₁ = 1"
+w -> s0 {style.stroke-dash: 4}
+w -> s1 {style.stroke-dash: 4}

@@ -26,6 +26,8 @@ Serving assumes the model already exists. Producing it at scale raises the oppos
 
 Name the dimension you need to split, and the tool follows.
 
+![Four GPUs under each strategy: DDP gives each a batch shard, TP a slice of each weight matrix, PP a quarter of the layers in a chain, and EP a group of experts, each with its own communication.](figures/parallelism-axes.svg)
+
 ### Sharding the optimizer: ZeRO and FSDP
 
 The surprising fact about training memory is that the weights are not the dominant cost. The **optimizer state** is: Adam keeps two moments per parameter, and together with gradients and activations the total often runs four to eight times the size of the weights in fp32. A model whose weights fit comfortably on a GPU may be impossible to train there.

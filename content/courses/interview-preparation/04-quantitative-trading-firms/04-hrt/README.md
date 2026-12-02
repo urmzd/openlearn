@@ -225,6 +225,8 @@ L3 Cache:    ~10-40 ns  (shared, 10-100 MB)
 DRAM:        ~100 ns    (GBs, main memory)
 ```
 
+![Latency on a log scale: register 0.3 ns, L1 1 ns, L2 4 ns, L3 10 to 40 ns and DRAM 100 ns, then FPGA on the NIC 100 to 500 ns, kernel bypass 1 to 5 µs and the kernel network stack 10 to 50 µs.](figures/latency-ladder.svg)
+
 A DRAM access costs a hundred L1 hits, so the key principle is that data structure design should maximise L1 and L2 cache hits. In practice that means preferring arrays over linked lists for contiguous memory, keeping hot data small and together, avoiding pointer chasing, and using a struct-of-arrays (SoA) layout when access is column-oriented.
 
 ### FPGAs

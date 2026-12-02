@@ -1,0 +1,37 @@
+# A read request through the scaling building blocks of the chapter opening:
+# a load balancer, stateless instances scaled horizontally, a cache in front
+# of the database, and the database sharded by hash.
+
+direction: down
+*.style.font-size: 20
+*.*.style.font-size: 20
+*.*.*.style.font-size: 20
+(** -> **)[*].style.font-size: 18
+
+client: "Client" { class: person }
+
+lb: "Load balancer\n(layer 4 or 7)" { class: soft }
+
+app: "Stateless service" {
+  class: boundary
+  label.near: bottom-center
+  a1: "app 1"
+  a2: "app 2"
+  a3: "app 3"
+}
+
+cache: "Cache\n(Redis)" { class: highlight }
+
+db: "Database, sharded\nby hash(key)" {
+  class: boundary
+  label.near: bottom-center
+  s0: "shard 0" { shape: cylinder }
+  s1: "shard 1" { shape: cylinder }
+}
+
+client -> lb
+lb -> app.a1
+lb -> app.a2
+lb -> app.a3
+app -> cache: "1. read"
+app -> db: "2. on a miss"

@@ -50,6 +50,8 @@ Fireworks published an oracle analysis on DeepSWE v1.1: 113 agentic software-eng
 | Oracle over open-weight models only | 90.3% | $1.45 |
 | Oracle over all 18 models | 97.6% | $1.88 |
 
+![Success against cost per task for the four DeepSWE policies: the best fixed model at 74.1% for 6.52 USD and Claude Opus 5 at 73.8% for 11.84 USD sit low and right; the open-weight oracle at 90.3% for 1.45 USD and the all-model oracle at 97.6% for 1.88 USD sit high and left.](figures/oracle-cost-success.svg)
+
 The same analysis reported portfolio results: the best pair added 13.1 points over the best single model, the best trio reached 91.2%, and going from three models to eighteen added only 6.4 more points.
 
 Three things follow. First, **complementarity is real**: models fail on different tasks, so the union of a pool covers far more than its best member. Second, **curation beats count**: most of the gain arrives by the third model, so most of the value is in two or three complementary models. Third, **none of this measures a router**. The analysis modelled the simplest policy, one model chosen at the start of a task and held. Whether a deployed router captures the opportunity is a separate measurement.

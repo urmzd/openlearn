@@ -1,0 +1,32 @@
+# The corpus pipeline end to end. Streaming stages pass one Doc type; exact
+# dedup is a barrier. CorpusBuild runs fetch, shard and tokenize (green) as
+# durable activities. Two columns keep the diagram near the column width.
+
+grid-columns: 2
+grid-gap: 24
+*.style.font-size: 26
+*.*.style.font-size: 26
+*.*.*.style.font-size: 26
+(** -> **)[*].style.font-size: 22
+
+clean: "Fetch and clean" {
+  class: boundary
+  direction: down
+  fetch: "1. Fetch\nresume, sha256,\nledger row" { class: accent }
+  norm: "2. Normalize, filter\nNFC, language,\nGopher rules"
+  exact: "3. Exact dedup\nBloom screen,\nsort-merge (barrier)" { class: highlight }
+  neardup: "4. Near dedup\nMinHash, LSH,\nunion-find"
+  fetch -> norm -> exact -> neardup
+}
+
+write: "Scrub, write, verify" {
+  class: boundary
+  direction: up
+  pii: "5. PII scrub\ntyped placeholders"
+  shard: "6. Parquet shards\nhash split, manifest" { class: accent }
+  tok: "7. Tokenize, pack\nllm.c .bin files" { class: accent }
+  ledger: "8. Ledger check\nevery row traces to\nan allowed license" { class: soft }
+  pii -> shard -> tok -> ledger
+}
+
+clean.neardup -> write.pii

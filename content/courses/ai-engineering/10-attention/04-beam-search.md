@@ -83,6 +83,8 @@ Take three tokens, `eos` = 0, `a` = 1, `b` = 2, and a model that is a table of n
 
 It keeps `b eos` (finished) and `a b`, which is cut at $L = 2$ and returned unfinished. The result is `b eos` with $\ell = \ln 0.36 = -1.0217$, then `a b` with $\ln 0.35$. The model was called twice, with 1 and then 2 rows. With $\alpha = 1$ the scores are $\ln 0.36 / 2 = -0.5108$ and $\ln 0.35 / 2 = -0.5249$, the same order. A correct solution reproduces all three results: the beam, greedy, and the penalized scores.
 
+![The beam search tree: from the empty prefix, a and b survive step 1; at step 2 the beam keeps b eos (0.36, finished) and a b (0.35, greedy's answer) and prunes the other four extensions.](diagrams/beam-search-tree.svg)
+
 ## Designing the API
 
 ```python

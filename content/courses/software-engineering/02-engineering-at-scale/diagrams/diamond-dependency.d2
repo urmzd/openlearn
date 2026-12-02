@@ -1,0 +1,21 @@
+# The diamond dependency problem from the lesson: A and B both need C,
+# at versions that cannot both be satisfied.
+# Render: uv run --group figures python scripts/figures/d2.py --fonts DIR diamond-dependency.d2
+
+vars: {
+  d2-config: {
+    layout-engine: elk
+  }
+}
+
+direction: down
+
+project: "Your project" { class: accent }
+a: "Library A"
+b: "Library B"
+c: "Library C" { class: highlight }
+
+project -> a
+project -> b
+a -> c: "needs one version"
+b -> c: "needs an\nincompatible version"

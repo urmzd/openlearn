@@ -122,6 +122,8 @@ Product design loops at large technology companies usually have five kinds of st
 | **Design exercise** | 45 to 60 min | A whiteboard problem, solved aloud with an interviewer | Framing, structure, and collaboration under ambiguity |
 | **Cross-functional and behavioral** | 45 min each | Conversations with an engineer, a product manager, a researcher | How you work with others; conflict; feedback |
 
+![A typical design loop: recruiter and hiring manager screens, portfolio presentation, app critique, design exercise, then cross-functional and behavioral interviews, each with its length.](diagrams/design-loop.svg)
+
 Design engineer loops add or substitute coding stages: building a component from a specification, often with attention to states, keyboard behavior, and motion, and a review of code you have written. Some companies replace the live exercise with a take-home task. If you are given one, agree its size in hours beforehand and stop at that size.
 
 ### The portfolio presentation

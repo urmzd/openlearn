@@ -81,6 +81,8 @@ Backward through the multiply, $\bar{x} = \bar{m} \odot w = \begin{bmatrix}10&20
 
 Summing the two paths into $w$ gives $\bar{w} = [5, 7, 9] + [2, 2, 2] = [7, 9, 11]$.
 
+![The graph of y = x ⊙ w + w with the worked values: w feeds both the multiply and the add, so its gradient is the sum of (5, 7, 9) and (2, 2, 2), which is (7, 9, 11).](diagrams/broadcasting-backward.svg)
+
 You can check one entry by perturbation. Raise $w_0$ from 10 to $10 + h$: column 0 of $y$ becomes $(1 + 1)(10 + h)$ and $(4 + 1)(10 + h)$, so the summed output grows by $(2 + 5)h = 7h$. The slope is 7, the first entry of $\bar{w}$. These numbers are the first thing a correct implementation must reproduce, and the walkthrough below traces them through `backward`.
 
 ## Designing the API

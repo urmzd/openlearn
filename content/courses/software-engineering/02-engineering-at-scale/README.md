@@ -81,6 +81,8 @@ Culture and process describe what good engineering looks like. Tools are what ma
 
 **Dependency management** is, in the book's view, the hardest problem in software engineering at scale. The classic example is the diamond dependency problem: your project depends on libraries A and B, both of which depend on library C, but they need incompatible versions of it. Strategies such as minimum version selection, in which the build picks the lowest version that satisfies every requirement, make the outcome predictable rather than accidental.
 
+![Your project depends on libraries A and B, and both depend on library C at versions that cannot both be met.](diagrams/diamond-dependency.svg)
+
 **Continuous integration** runs in stages. Presubmit checks run before a change lands, post-submit testing runs on the trunk after it lands, and release qualification decides whether a build is fit to ship.
 
 **Large-scale changes (LSCs)** are changes that touch thousands of files, or many repositories, at once: renaming a widely used function, migrating off a deprecated API, or applying a new lint fix everywhere. They need dedicated tools to generate, test, review, and land the change atomically. Without such tools, codebase-wide improvements simply do not happen.

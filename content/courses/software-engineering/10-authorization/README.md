@@ -23,6 +23,8 @@ Start by separating two words that are constantly confused. **Authentication** (
 
 A request has a **subject** or **principal** (a user or a service), an **action** (read, write), a **resource** or **object** (a doc, a row, an endpoint), and a **context** (time, IP, device). The standard XACML architecture splits the machinery into four roles: the **Policy Enforcement Point** (PEP) intercepts requests and enforces decisions; the **Policy Decision Point** (PDP) evaluates policy; the **Policy Administration Point** (PAP) manages policy; and the **Policy Information Point** (PIP) supplies attributes. The key idea is to **separate deciding from enforcing**. Two principles apply everywhere: **least privilege** (grant the minimum) and **deny by default** (the absence of a grant is a denial).
 
+![A request reaches the PEP, which asks the PDP; the PAP supplies policy and the PIP supplies attributes; the PDP answers allow or deny, and the PEP reaches the resource only on allow.](diagrams/xacml-roles.svg)
+
 ## RBAC: permissions through roles
 
 In **role-based access control**, users are assigned **roles** and roles carry **permissions**: user, then role, then permission. Add **role hierarchies**, where a senior role inherits a junior one, and you have NIST RBAC. It is simple, auditable, and matches org charts, which is why it is the industry default.

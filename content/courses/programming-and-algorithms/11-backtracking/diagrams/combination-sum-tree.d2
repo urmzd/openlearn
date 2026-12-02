@@ -1,0 +1,45 @@
+# Combination Sum on candidates [2, 3, 6, 7] with target 7, sorted input.
+# Each node is the candidate added and the target left after it. A dashed
+# node is the `break` that prunes the rest of its loop.
+# Render: uv run --group figures python scripts/figures/d2.py --fonts DIR combination-sum-tree.d2
+direction: right
+*.style.font-size: 34
+
+root: "7" { class: soft }
+
+a: "+2 → 5"
+aa: "+2 → 3"
+aaa: "+2 → 1"
+aaa_stop: "2 > 1" { class: muted }
+aab: "+3 → 0\n[2, 2, 3]" { class: accent }
+aac: "6 > 3" { class: muted }
+ab: "+3 → 2"
+ab_stop: "3 > 2" { class: muted }
+a_stop: "6 > 5" { class: muted }
+
+b: "+3 → 4"
+ba: "+3 → 1"
+ba_stop: "3 > 1" { class: muted }
+b_stop: "6 > 4" { class: muted }
+
+c: "+6 → 1"
+c_stop: "6 > 1" { class: muted }
+
+d: "+7 → 0\n[7]" { class: accent }
+
+root -> a
+root -> b
+root -> c
+root -> d
+a -> aa
+a -> ab
+a -> a_stop
+aa -> aaa
+aa -> aab
+aa -> aac
+aaa -> aaa_stop
+ab -> ab_stop
+b -> ba
+b -> b_stop
+ba -> ba_stop
+c -> c_stop

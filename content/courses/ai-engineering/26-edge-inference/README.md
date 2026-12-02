@@ -67,6 +67,8 @@ That raises the question of what architectures make inference fast, long-context
 
 **State-space models such as Mamba**, used in Codestral Mamba, replace attention with a selective state-space recurrence. Inference is linear in sequence length with a fixed-size recurrent state: constant time and memory per token, and no growing KV cache. A transformer's per-token cost grows with context because of the KV cache; an SSM or RNN keeps a fixed-size state, which is exactly what streaming and very long contexts want.
 
+![Memory kept per sequence against context length: full attention's KV cache grows linearly, GQA grows with a smaller slope, sliding-window attention stops growing at the window W, and a state-space model keeps a fixed state.](figures/per-sequence-state.svg)
+
 Mistral also ships compact models for the edge, such as Ministral 3B and 8B and other small variants tuned to run quantized on edge hardware, and a multimodal audio model, Voxtral, which feeds a Whisper-style audio encoder into a language model for transcription and spoken-query understanding.
 
 The through-line is this. The quadratic, KV-cache-growing vanilla transformer is the baseline, and SWA, GQA, MoE, and SSMs are four different escapes from its cost curve, each trading something (context shape, heads, memory, exactness) for speed, footprint, or streaming-friendliness. Recognizing which curve a model bends is how you predict its serving behaviour. Reading the Mistral 7B and Mamba papers back to back, and listing why each choice helps latency, memory, or context length, is a good way to make this concrete.

@@ -85,7 +85,11 @@ Take a gate with $\beta = 0.25$ on one metric and four heads against the same ba
 | 8.0 ms | 10.0 ms | $+0.25$ | $10.0 > 10.0$: no | ok: the bound is inclusive |
 | 8.0 ms | 10.01 ms | $+0.25125$ | yes | regressed |
 
+![Four heads against an 8.0 ms base with a 10.0 ms bound: 9.6 and 10.0 ms pass, 16.0 and 10.01 ms regress.](figures/gate-budget.svg)
+
 Now see why the minimum matters. Five repetitions of one build give 8.0, 8.1, 12.7 (a background job), 8.0, 8.3 ms. The mean is 9.02 ms, 13% above the work; the minimum is 8.0 ms. Compare a head whose five runs give 8.2, 8.1, 8.4, 8.2, 8.3 ms. By means, $8.24 / 9.02 - 1 = -9\%$, so the noisy base made the head look faster; by minima, $8.1 / 8.0 - 1 = +1.3\%$.
+
+![Five base runs have a mean of 9.02 ms, pulled up by a 12.7 ms run, and a minimum of 8.0 ms; five head runs have a mean of 8.24 ms and a minimum of 8.1 ms.](figures/bench-minimum.svg)
 
 The gate's `regressed` must reproduce the four rows of the table exactly.
 

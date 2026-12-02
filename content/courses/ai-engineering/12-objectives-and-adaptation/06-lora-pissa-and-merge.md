@@ -83,6 +83,8 @@ Start with a **forward pass and merge**. Let $W = \begin{pmatrix} 1 & 2 \\ 3 & 4
 
 The merged layer gives the same output as the adapted one, as it must.
 
+![The worked LoRA forward pass: x = (2, 1) goes through the frozen W and b to (4.5, 9.5) and through the rank-1 adapter A, B and scale 2 to (1, 2), and the sum (5.5, 11.5) equals the merged layer's output.](diagrams/lora-forward.svg)
+
 Now a **PiSSA split**. Let $W = \mathrm{diag}(3, 1)$, $r = 1$, $\alpha = 4$, so $s = 4$. The SVD is $U = V = I$, $S = (3, 1)$, so $W_1 = \mathrm{diag}(3, 0)$, $P = (\sqrt 3, 0)^\top$, and $Q = (\sqrt 3, 0)$. Divide each by $\sqrt s = 2$: $B = (\sqrt 3 / 2, 0)^\top$, $A = (\sqrt 3 / 2, 0)$, and $s B A = 4 \cdot \tfrac{3}{4} \mathrm{diag}(1, 0) = \mathrm{diag}(3, 0)$. The frozen residual is $\mathrm{diag}(0, 1)$. (The pair $(-B, -A)$ is the same split.)
 
 ## Designing the interface

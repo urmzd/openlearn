@@ -1,0 +1,29 @@
+# Raft log replication with five nodes: the leader sends AppendEntries, and the
+# entry commits once a majority, three of five, holds it.
+# Render: uv run --group figures python scripts/figures/d2.py --fonts DIR raft-commit.d2
+
+vars: {
+  d2-config: {
+    layout-engine: elk
+  }
+}
+
+direction: down
+
+leader: "Leader\nappends the entry" { class: accent }
+
+followers: "Followers" {
+  class: boundary
+  label.near: top-left
+  style.font-size: 18
+  grid-columns: 2
+  f1: "Follower 1: ack" { class: soft }
+  f2: "Follower 2: ack" { class: soft }
+  f3: "Follower 3" { class: muted }
+  f4: "Follower 4" { class: muted }
+}
+
+commit: "Committed: leader plus 2 acks,\n3 of 5, a majority" { class: highlight }
+
+leader -> followers: "AppendEntries"
+followers -> commit: "majority"

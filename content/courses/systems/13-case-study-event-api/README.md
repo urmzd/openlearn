@@ -62,6 +62,8 @@ return True
 
 No interleaving defeats this, because uniqueness is enforced at the point of write by the only component that sees all writers. The constraint is the dedup. The dedup key is the request id the client already has; nothing is hashed or invented.
 
+![Two callers race: with check-then-act both checks see nothing and both insert; with one INSERT the second fails on the key and gets a 200 duplicate.](diagrams/submit-race.svg)
+
 ## Claiming is a transition
 
 Deduplicating the enqueue is not enough. Two workers draining the queue can both read the same pending row and both handle it. The fix has the same shape as before, one statement instead of two:
@@ -91,6 +93,8 @@ Moving to at-least-once is a small change: add `claimed_until`, and a sweeper th
 ## Failure is recorded, not lost
 
 An event whose handler raises is marked `failed`: not dropped, and not silently retried. The lifecycle is `pending -> claimed -> completed | failed`, and every state is queryable.
+
+![An event moves from pending to claimed with one UPDATE, then to completed or failed; at-least-once would add a sweeper back to pending.](diagrams/event-lifecycle.svg)
 
 "It disappeared" is the one outcome an operator cannot debug. A failed event that is visible in `GET /events?status=failed` is an incident with a work list; a swallowed exception is an unexplained gap in the data.
 

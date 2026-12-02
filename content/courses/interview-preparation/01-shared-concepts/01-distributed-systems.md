@@ -54,6 +54,8 @@ Raft is the most interview-relevant consensus algorithm, because it was designed
     +--- Committed when majority (3/5) acknowledges
 ```
 
+![The Raft leader sends AppendEntries to four followers; with two acknowledgements the entry is on 3 of 5 nodes, a majority, and is committed.](diagrams/raft-commit.svg)
+
 Leader election works like this. A follower that hears no heartbeat within its timeout becomes a candidate, votes for itself, and requests votes from the others. If it wins a majority it becomes leader, and it sends heartbeats to maintain its authority. Log replication then proceeds in four steps: the leader appends an entry to its log, sends it to all followers, marks it committed when a majority acknowledges, and applies it to the state machine.
 
 Three properties make Raft safe and practical. There is at most one leader per term, because a candidate needs a majority and two majorities always overlap. Committed entries survive leader changes, because a new leader must have every committed entry to win an election. And the algorithm is simple enough to implement correctly.

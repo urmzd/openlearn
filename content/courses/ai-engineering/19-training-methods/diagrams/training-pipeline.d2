@@ -1,0 +1,16 @@
+# The training pipeline in its fixed order, with each stage's typical scale
+# and learning signal from the lesson's table.
+# Render: uv run --group figures python scripts/figures/d2.py --fonts DIR training-pipeline.d2
+
+grid-columns: 1
+grid-gap: 18
+
+data: "Data: ~15T tokens kept from 10s of trillions\nsignal: none (curation)" {class: muted}
+pre: "Pretraining: 10²³ to 10²⁵⁺ FLOPs\nself-supervised" {class: accent}
+mid: "Mid-training: 1-10% of pretraining tokens\nself-supervised"
+sft: "SFT: 10⁴ to 10⁶ examples\nsupervised" {class: soft}
+pref: "Preference / RL: 10⁴ to 10⁶ prompts\npreference / reward" {class: soft}
+evals: "Evals: every checkpoint\nmeasurement" {class: highlight}
+release: "Release: quantize, convert, model card, ship"
+
+data -> pre -> mid -> sft -> pref -> evals -> release

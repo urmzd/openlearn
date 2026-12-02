@@ -1,0 +1,35 @@
+# The LLM lifecycle in its fixed order, with the monitoring loop back into
+# the next SFT or preference round.
+# Render: uv run --group figures python scripts/figures/d2.py --fonts DIR llm-lifecycle.d2
+
+direction: down
+grid-rows: 1
+grid-gap: 40
+
+base: "the base model" {
+  class: boundary
+  style.font-size: 16
+  direction: down
+  data: "1. Data curation\nunsupervised"
+  pre: "2. Pretraining\nself-supervised" {class: accent}
+  mid: "3. Mid-training or\ncontinued pretraining"
+  data -> pre -> mid
+}
+
+ship: "alignment and release" {
+  class: boundary
+  style.font-size: 16
+  grid-columns: 1
+  grid-gap: 22
+  sft: "4. SFT\nsupervised" {class: soft}
+  pref: "5. Preference\noptimization\nRL from feedback" {class: soft}
+  eval: "6. Evaluation"
+  deploy: "7. Deployment"
+  monitor: "8. Monitoring and\niteration: feeds the\nnext SFT or\npreference round" {class: highlight}
+}
+
+base.mid -> ship.sft
+ship.sft -> ship.pref
+ship.pref -> ship.eval
+ship.eval -> ship.deploy
+ship.deploy -> ship.monitor

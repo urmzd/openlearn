@@ -108,6 +108,8 @@ Dialogs need **focus management**, which the page does not do for you unless you
 
 Criterion 2.5.8, also new in version 2.2, sets a minimum **target size** of 24 by 24 CSS pixels at level AA, or enough spacing that a 24-pixel circle centered on each target does not overlap its neighbor. The AAA criterion 2.5.5 asks for 44 by 44, which matches the long-standing platform guidance for touch. Fitts's law in [How People See and Decide](../02-how-people-see-and-decide/README.md#fittss-law) gives the reason. For Fernhill's patients, treat 44 pixels as the working minimum for anything tapped on a phone, and 24 as the floor for dense desktop controls.
 
+![A 44 by 44 target meets AAA, a 24 by 24 target meets the AA floor, smaller targets pass AA when 24-pixel circles around them do not overlap, and fail when the circles overlap.](figures/target-size.svg)
+
 ## Perceivable: contrast, color, size, and motion
 
 Four checks cover most of this principle.

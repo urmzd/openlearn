@@ -35,6 +35,10 @@ If a buy and a sell could rest simultaneously at compatible prices, rule 1 was v
 
 It is also the property that makes the three-layer refactor safe. Any layer that breaks price-time priority produces a different fill log, and the cross-layer equivalence test fails immediately.
 
+The figure replays `test_sweeps_levels_in_price_order`: the buy for 80 at 10 takes 40 at 9 and then 40 of the 60 at 10, and the buy for 50 at 8 rests below the best ask.
+
+![The book before and after the two buy orders: the asks at 9 and 10 are swept until 20 remain at 10, and the bid of 50 at 8 rests strictly below the best ask.](figures/order-book-sweep.svg)
+
 ## Two orderings, two structures
 
 Rule 2 ranks by price, then by time. These are independent orderings, so the storage layer needs one structure for each:

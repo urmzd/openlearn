@@ -1,0 +1,21 @@
+# The canonical streaming path: SSE on the last mile, gRPC server streaming
+# between backend services, and cancellation propagated back to the engine.
+
+direction: down
+*.style.font-size: 20
+*.*.style.font-size: 20
+*.*.*.style.font-size: 20
+(** -> **)[*].style.font-size: 18
+
+browser: "Browser\n(EventSource)" { class: person }
+
+gateway: "Gateway" { class: accent }
+
+engine: "Inference engine\n(vLLM or TGI)" { class: soft }
+
+browser -> gateway: "1. SSE request"
+gateway -> engine: "2. gRPC stream"
+engine -> gateway: "3. tokens"
+gateway -> browser: "4. data: events,\nthen data: [DONE]"
+browser -> gateway: "disconnect" { style.stroke-dash: 3 }
+gateway -> engine: "cancel: free the\nKV cache and GPU slot" { style.stroke-dash: 3 }

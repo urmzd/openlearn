@@ -42,6 +42,8 @@ Isolating a follower leaves a majority with the leader: writes continue, and the
 
 Isolating the leader leaves it in a minority. It cannot commit, so writes through it must fail or time out, while the majority elects a new leader in a higher term. Recording that minority writes were rejected is the drill's key evidence.
 
+![With the leader isolated, node 1 alone cannot commit and its writes fail, while nodes 2 and 3 elect node 2 in term t + 1 and commit writes on 2 of 3.](diagrams/raft-partition.svg)
+
 Clients may be uncertain. A write that timed out may or may not have committed; reissuing it with the same idempotency key makes the retry safe.
 
 Heal, then verify. After connectivity returns, the old leader steps down on seeing the higher term, and logs converge. Every acknowledged write must be present in order. Changing membership before healing could remove the replicas that hold committed entries.

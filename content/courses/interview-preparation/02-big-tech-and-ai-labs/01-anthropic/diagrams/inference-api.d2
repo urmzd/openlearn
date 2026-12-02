@@ -1,0 +1,39 @@
+# The LLM inference API from the lesson, in request order: gateway and auth,
+# routing and queueing, batching on the GPU, then safety and SSE streaming.
+# Render: uv run --group figures python scripts/figures/d2.py --fonts DIR inference-api.d2
+
+vars: {
+  d2-config: {
+    layout-engine: elk
+  }
+}
+
+direction: down
+
+client: "Client request" { class: muted }
+lb: "Load balancer"
+gateway: "API gateway"
+auth: "Auth and rate limit"
+router: "Request router" { class: accent }
+queue: "Priority queue" { class: highlight }
+gpu: "GPU cluster" { class: soft }
+batch: "Batch scheduler"
+worker: "Model worker" { class: soft }
+kv: "KV cache manager"
+safety: "Safety filter"
+sse: "SSE streaming layer" { class: accent }
+out: "Client" { class: muted }
+
+client -> lb
+lb -> gateway
+gateway -> auth
+lb -> router
+auth -> queue
+router -> queue
+router -> gpu
+queue -> batch
+gpu -> worker
+batch -> kv
+worker -> safety
+safety -> sse
+sse -> out

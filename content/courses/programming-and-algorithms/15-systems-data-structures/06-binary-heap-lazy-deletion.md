@@ -64,6 +64,8 @@ Push 5, 3, 8, 1, 9, 2 into an empty min-heap and write the array after each push
 | 9 | index 4, parent 1 holds 3: stay | [1, 3, 8, 5, 9] |
 | 2 | index 5, parent 2 holds 8: swap; index 2, parent 0 holds 1: stay | [1, 3, 2, 5, 9, 8] |
 
+![The min-heap 1, 3, 2, 5, 9, 8 as a tree and as an array: the children of index i sit at 2i + 1 and 2i + 2.](figures/heap-as-array.svg)
+
 Now pop. Take 1 from the root and move the last item (8) to index 0: [8, 3, 2, 5, 9]. Its children are 3 and 2; the one that comes out first is 2 (index 2), and 2 comes out before 8: swap, giving [2, 3, 8, 5, 9]. Index 2 has no children: done.
 
 Finally, a lazy removal. Push 5, 3, 8 into a `LazyHeap`: the handles are $h_5 = (0, 0)$, $h_3 = (1, 0)$, $h_8 = (2, 0)$ as (slot, generation). `remove(h_3)` makes $g_1$ equal 1 and frees slot 1; the array still holds 3 at the root, so `stale_len` is 1. `peek` finds the root's handle $(1, 0)$ stale ($g_1 = 1$), pops it, and returns 5. Push 4: it reuses slot 1 with handle $(1, 1)$. `remove(h_3)` now compares $h_3.gen = 0$ with $g_1 = 1$: stale, so it returns false, and 4 stays.

@@ -18,6 +18,8 @@ A release tag points to an immutable commit. The version number on it is a promi
 
 Version 1.0.0 is a particular promise. It declares the first stable public API, and from then on a breaking change needs 2.0.0. That is why releasing from history rather than from memory matters: when commit headers say `feat`, `fix`, or `!`, the next version and the changelog are a function of the commits since the last tag.
 
+![From v1.0.0, a fix: commit leads to 1.0.1, a feat: commit to 1.1.0, and a feat!: or BREAKING CHANGE: commit to 2.0.0.](diagrams/semver-bumps.svg)
+
 ## Preparing v1.0.0 by hand
 
 Walk through a release before automating any of it. Start from a clean tree. Group the changes since the beginning by their effect on users rather than by commit, and compare that changelog against the commit history to make sure nothing is missing. Validate that CI is green at the commit you intend to tag. Record the migration prerequisites and the rollback instructions. Then create the annotated tag and write down the evidence: the tag name, the commit it targets, and the CI result, so an operator can verify which source was released.

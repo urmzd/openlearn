@@ -1,0 +1,22 @@
+# The POC plan's exit criteria: three outcomes, each with its next step.
+# Render: uv run --group figures python scripts/figures/d2.py --fonts DIR poc-exit.d2
+
+exit: "Readout: verdict per criterion" {
+  class: boundary
+  label.near: top-left
+  style.font-size: 18
+  grid-columns: 2
+  grid-gap: 40
+
+  # The grid fills by column: outcomes first, then their next steps.
+  success: "Success: 1-4 and 6\nmet, 5 within 10%" { class: soft }
+  partial: "Partial: quality\nmet, latency missed" { class: highlight }
+  stop: "Stop: quality gap\n> 3 pts after one\nprompt adaptation" { class: muted }
+  migrate: "Recommend\nmigration"
+  extend: "One week more\nwith the perf team"
+  scope: "Fine-tune\nscoping, or stop"
+
+  success -> migrate
+  partial -> extend
+  stop -> scope
+}

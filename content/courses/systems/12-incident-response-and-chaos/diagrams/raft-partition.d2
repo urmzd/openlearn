@@ -1,0 +1,27 @@
+# The drill's second partition: the leader is isolated from the quorum.
+# Only the majority side (2 of 3) can elect a leader and commit.
+
+direction: down
+*.style.font-size: 20
+*.*.style.font-size: 20
+*.*.*.style.font-size: 20
+(** -> **)[*].style.font-size: 18
+
+client: "Client\nretries with the same\nidempotency key" { class: person }
+
+minority: "Minority: 1 of 3" {
+  class: boundary
+  label.near: bottom-center
+  n1: "node 1\nold leader, term t\ncannot commit" { class: muted }
+}
+
+majority: "Majority: 2 of 3" {
+  class: boundary
+  label.near: bottom-center
+  n2: "node 2\nnew leader\nterm t + 1" { class: accent }
+  n3: "node 3\nfollower\nterm t + 1"
+  n2 -> n3: "AppendEntries"
+}
+
+client -> minority.n1: "write fails\nor times out" { style.stroke-dash: 3 }
+client -> majority.n2: "write committed\non 2 of 3"

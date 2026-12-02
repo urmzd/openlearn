@@ -40,6 +40,8 @@ Research methods differ on two axes. Some record what people **say** and some wh
 | How many do it, how often? | Analytics; records; survey | Size and frequency | Reasons |
 | Which of two designs performs better? | Experiment (A/B test) | A measured difference | Why it differs |
 
+![Research methods on two axes: interviews ask why from what people say, observation and usability tests ask why from what people do, surveys count what people say, and analytics, records and A/B tests count what people do.](figures/methods-map.svg)
+
 The most common error is using a say method for a do question. People are poor reporters of their own behavior and worse predictors of it. "Would you use online booking?" collects a polite yes. The appointment book, which records who booked how, cannot be polite.
 
 For Fernhill the riskiest assumptions are why questions about a small population, so interviews come first, backed by the one quantitative source the clinic already has: its appointment records. Usability tests and experiments come after there is something to test ([Testing Designs](../10-testing-designs/README.md)).

@@ -109,6 +109,8 @@ $$p_1(a) = \frac{3 - \frac12}{6} + \frac14 \cdot \frac13 = \frac12, \qquad p_1(b
 
 Notice that `b` is the most frequent token (4 raw occurrences, like `a`) but gets the least unigram mass, because it only ever follows `a`. With raw counts (4, 4, 3) the same formula would give $p_1(b) = \frac{3.5}{11} + \frac{3}{22} \cdot \frac13 = \frac{4}{11} \approx 0.36$, more than twice as much. That gap is the whole point of Kneser-Ney.
 
+![Unigram probabilities for a, b and c from raw counts (4/11, 4/11, 3/11) and from Kneser-Ney continuation counts (1/2, 1/6, 1/3): b falls because it follows only one context.](figures/kneser-ney-unigram.svg)
+
 Now condition on `b`. The bigrams after it are `b a` 1 and `b c` 2, so $T = 3$ and $\gamma = 2 \cdot \frac12 / 3 = \frac13$. The table below adds the discounted count to the interpolated unigram for each token:
 
 | $w$ | discounted count / $T$ | $+\ \gamma\, p_1(w)$ | $p(w \mid b)$ |

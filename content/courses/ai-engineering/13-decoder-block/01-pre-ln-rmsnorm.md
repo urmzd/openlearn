@@ -55,6 +55,8 @@ $$x + F(\operatorname{norm}(x)).$$
 
 The stream $x$ is never normalized; only the branch input is. The derivative of the step with respect to $x$ is $I + \frac{\partial F(\operatorname{norm}(x))}{\partial x}$, so the gradient always has a clean identity path from the loss to the embedding. Xiong et al. show this is why Pre-LN trains at full learning rate without warmup. The price is that the stream grows with depth, so a Pre-LN model applies one more RMSNorm after the last block, before the lm_head, as you will see in [The Llama-Family Model: Config, Weight Loading, and Download](09-llama-family-model.md).
 
+![A Pre-LN block: the residual stream runs straight down, each branch applies RMSNorm then attention or the MLP and adds back, and one final RMSNorm feeds the lm_head after the last block.](figures/pre-ln-block.svg)
+
 ## Working it by hand
 
 Take $d = 4$, $\epsilon = 0$, and $x = (3, 4, 0, 0)$.

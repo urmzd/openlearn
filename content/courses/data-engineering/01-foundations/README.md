@@ -33,6 +33,8 @@ The lifecycle is the mental map for the entire field. Data moves through five st
 
 Running underneath all five stages are the *undercurrents*: security, data management and governance, DataOps, data architecture, orchestration, and software engineering. They are not stages you pass through once; they are concerns you carry through every stage.
 
+![Data moves from generation through ingestion, storage and transformation to serving, with the undercurrents under every stage.](diagrams/lifecycle.svg)
+
 ## OLTP versus OLAP
 
 With the map in hand, the next question is what kind of system sits at each point on it. The foundational split is between systems that *run* the business and systems that *analyze* it. The following table summarizes the two.
@@ -48,6 +50,8 @@ With the map in hand, the next question is what kind of system sits at each poin
 Online transaction processing (OLTP) systems serve the application: fetch this user, update that order, many times per second, each touching a handful of rows. Online analytical processing (OLAP) systems serve questions about the business: total revenue by month over three years, which touches millions of rows but only a few columns.
 
 That access pattern is exactly why columnar storage wins for analytics. An analytical query reads a few columns across many rows. If you store each column contiguously, the engine reads only the columns the query names and skips the rest entirely. Storing columns together also compresses far better, because similar values (all the dates, all the country codes) sit next to each other. This is the single most important idea in analytical storage, and it dictates storage layout, file format, and system choice for everything that follows.
+
+![Revenue by month needs the amount and date columns: a row store reads all 30 values of six orders, a column store reads only the 12 it needs.](figures/row-vs-column.svg)
 
 ## ETL versus ELT
 

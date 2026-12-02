@@ -85,6 +85,8 @@ async function fetchWithRetry(url, attempts = 3) {
 }
 ```
 
+![For a 2,084-request run with no error handling, the share of runs that finish falls to 35% at a 0.05% failure rate; with three bounded attempts it stays near 100%.](figures/run-success.svg)
+
 ### Bound your concurrency, and rate-limit on purpose
 
 The same script got concurrency wrong in two opposite directions. It fetched one page at a time, and it fired those requests as fast as the network allowed. Sequential fetching wastes wall-clock time in proportion to the request count. Unbounded parallel fetching, the usual overcorrection, is rude to the server and reliably earns a rate limit or an IP ban.

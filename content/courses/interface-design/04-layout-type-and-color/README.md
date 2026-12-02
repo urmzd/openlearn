@@ -38,6 +38,8 @@ A **spacing scale** is a short list of distances used for every margin, padding,
 | `space-8` | 32 px | Between sections |
 | `space-12` | 48 px | Between major regions of a page |
 
+![The seven spacing tokens drawn to scale: 4, 8, 12, 16, 24, 32 and 48 pixels.](figures/spacing-scale.svg)
+
 The names carry the multiple of the base, so `space-6` is six times 4 pixels. Seven values are enough for most products.
 
 ### Space carries structure
@@ -60,6 +62,8 @@ Take one appointment card from Fernhill's schedule:
 ```
 
 Read the distances from the inside out: 4, 8, 12, 16, then 24 between cards. Each level of grouping uses a larger step than the level inside it, so the structure is visible with no lines at all. Now imagine the gap between cards reduced to 12 pixels. It would be smaller than the card's own padding, the cards would seem to merge, and you would reach for a heavier border to separate them again. The need for a border was created by a spacing mistake.
+
+![Two appointment cards drawn to scale: 4 pixels from time to name, 12 to the detail, 16 to the buttons, 8 between buttons, 16 of padding and 24 between cards.](figures/card-spacing.svg)
 
 ### Alignment and the grid
 
@@ -84,6 +88,8 @@ A **type scale** is the short list of font sizes a product uses. Generate it fro
 | +1 | 16 × 1.25 = 20 | 20 px | Card titles, subheadings |
 | +2 | 16 × 1.25² = 25 | 25 px | Page titles on a phone |
 | +3 | 16 × 1.25³ = 31.25 | 31 px | Page titles on a desktop |
+
+![The type scale drawn at size: 31, 25, 20, 16 and 13 pixels, from desktop page title to caption.](figures/type-scale.svg)
 
 A ratio keeps adjacent sizes clearly different. Sizes of 16, 17, and 18 pixels on one screen read as a mistake, not as hierarchy. Most product interfaces need four or five sizes. A dense tool for expert users, such as Fernhill's desktop schedule, may use a smaller ratio such as 1.2 and a 14-pixel body.
 
@@ -154,6 +160,8 @@ $$
 
 Work it for the gray `#767676` on white. Each channel is hexadecimal 76, which is 118, and $118 / 255 = 0.4627$. Linearized: $((0.4627 + 0.055) / 1.055)^{2.4} = 0.1812$. All three channels are equal, so $L = 0.1812$. White has $L = 1$. The ratio is $(1 + 0.05) / (0.1812 + 0.05) = 4.54$. This gray passes 4.5 to 1 with almost nothing to spare, which makes it a useful reference point: any gray lighter than `#767676` fails for body text on white.
 
+![Contrast ratio of gray text on white falls from 21 for black to 1 for white and crosses 4.5 at #767676, which gives 4.54; every lighter gray fails for body text.](figures/contrast-gray.svg)
+
 The green weight, 0.7152, explains a frequent surprise. Pure green and pure yellow are far lighter than they seem, so white text on a bright green button usually fails.
 
 Check every text and background pair in the palette, not only the obvious one:
@@ -165,6 +173,8 @@ Check every text and background pair in the palette, not only the obvious one:
 | A lighter gray `#94a3b8` on `surface` | 2.56 | Fail |
 | White on `accent` `#0f766e` | 5.47 | Pass |
 | White on `danger` `#b91c1c` | 6.47 | Pass |
+
+![The palette pairs against the 4.5 line: 17.85, 4.76, 5.47 and 6.47 pass, and #94a3b8 on the surface fails at 2.56.](figures/contrast-pairs.svg)
 
 The third row is the mistake to learn from. `#94a3b8` is a pleasant, quiet gray, and it is the color many designs use for placeholder text and captions. It fails by a wide margin. "Quiet" text still has to be readable.
 
@@ -183,6 +193,8 @@ Apply the three systems to the patient's slot-selection screen, in order.
 3. **Space it by grouping.** 8 pixels between time buttons in a day, 12 between a day heading and its buttons, 32 between days.
 4. **Set the type.** Day headings at 20 pixels semibold. Times at 16 pixels inside buttons at least 44 pixels tall, for reach. The practitioner's name once at the top, not on every row.
 5. **Color it last.** Everything neutral. The selected time takes the accent as a fill. The single "Continue" button takes the accent. Nothing else does.
+
+![The slot-selection screen drawn to scale: a 16-pixel margin, 12 pixels from day heading to buttons, 8 between 44-pixel time buttons, 32 between days, and the accent only on the chosen time and Continue.](figures/slot-screen.svg)
 
 Step 5 comes last on purpose. A layout that works in gray has a sound hierarchy. A layout that needs color to be understood is hiding a structural problem.
 

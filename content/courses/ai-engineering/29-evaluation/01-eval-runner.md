@@ -102,6 +102,8 @@ How wide is an interval over three cases? Take the three values that exist, $\{1
 
 The 2.5th percentile falls in the first row (0.037 > 0.025), so the lower bound is 0; the 97.5th falls in the last row, so the upper bound is 1. The 95% interval is $[0, 1]$: three cases cannot tell a perfect agent from a useless one. With the 20 binary cases of the fixture (14 ones), the sampled interval is $[0.5, 0.9]$, still wide but now informative.
 
+![Exact bootstrap distribution of the mean of three resampled cases from 1, 0, 1: probability 1/27 at 0, 6/27 at 1/3, 12/27 at 2/3 and 8/27 at 1, so the 2.5th percentile is 0 and the 97.5th is 1.](figures/bootstrap-three-cases.svg)
+
 ## Designing the API
 
 Those rules fix the shape of the package. Its interface is:

@@ -46,6 +46,8 @@ $$P = |\text{STFT}_w(x)|^2_{[:,\,:-1]}, \qquad L = \log_{10}\max(M P,\ 10^{-10})
 
 with $w$ the periodic Hann window ($0.5 - 0.5\cos(2\pi k/400)$, divided by 400 rather than 399) and $M$ librosa's Slaney filterbank. Results are float32.
 
+![The frontend for one window: mono 16 kHz audio of 480000 samples, an STFT with 3001 frames cut to 3000, the mel filterbank to n_mels by 3000, then the log, the clip and the scaling.](diagrams/log-mel-frontend.svg)
+
 One detail in that recipe deserves emphasis because it is easy to get wrong. The maximum in the clip is taken over the kept frames of the whole window, so the loudest moment anywhere sets the floor everywhere, and the order "drop the last frame, then clip" matters. If the clip saw the dropped frame, a burst at the very end of the window could set the floor using a frame the encoder never sees.
 
 ## Working it by hand

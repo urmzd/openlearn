@@ -1,0 +1,21 @@
+# Licensing the worked example's three sources: the ledger records an SPDX
+# id, the allowlist grants uses, and the verifier checks the config's claim.
+# Render: uv run --group figures python scripts/figures/d2.py --fonts DIR ledger-check.d2
+
+direction: down
+
+sources: "Sources as a reviewer finds them\npoems: dedicated with CC0\nwiki-mini: footer says CC BY-SA 3.0\nforum: no license, all rights reserved" { class: external }
+
+ledger: "Ledger rows, append-only\nlicense_spdx, url, sha256, retrieved_at\nCC0-1.0, CC-BY-SA-3.0, NOASSERTION" { shape: cylinder }
+
+allow: "Allowlist\nCC0-1.0: train, eval\nCC-BY-SA-3.0: eval only,\nattribution and share-alike\nNOASSERTION: refused" { class: soft }
+
+verify: "Config claims\ntrain, eval for wiki-mini" { shape: diamond; class: plain }
+ok: "Claim granted:\nthe source may be used" { class: accent }
+fail: "Exit 65, not retryable:\nfix the config" { class: highlight }
+
+sources -> ledger: "fetch"
+ledger -> allow: "check each row"
+allow -> verify
+verify -> ok: "if it claims eval only"
+verify -> fail: "train is not granted"

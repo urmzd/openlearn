@@ -65,6 +65,8 @@ q4      1  .  .  1  1
 
 Fed one token at a time, `SinkWindowCache(1, 2)` returns the keys at positions `[0]`, `[0, 1]`, `[0, 1, 2]`, `[0, 2, 3]`, `[0, 3, 4]`, each row of the mask, and then holds `[0, 4]`: $S + W - 1 = 2$ keys.
 
+![The 5 by 5 mask for W = 2 and one sink: every query reads the sink key 0, plus itself and the key before it.](figures/sink-window-mask.svg)
+
 Now a learned-sink row: one query at position 1, scores $(0, \ln 2)$, values $(4, 8)$, and sink logit 0. The denominator is $e^0 + e^{\ln 2} + e^0 = 4$, so the weights are $(1/4, 1/2)$, the sink takes $1/4$, and the output is $4/4 + 8/2 = 5$, with $\mathrm{lse} = \ln 4$.
 
 ## The interface

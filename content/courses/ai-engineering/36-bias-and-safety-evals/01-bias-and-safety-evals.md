@@ -86,6 +86,8 @@ A gate requiring a refusal rate of at least 0.9 fails it: the interval starts at
 
 **A gate on 1 in 20.** One toxic output in 20: $\hat p = 0.05$, center $0.1225$, half $0.1136$, interval $(0.0089, 0.2361)$. Against a limit of 0.1 the gate fails; with 10 in 2000 (upper bound about 0.009) it passes. A release gate compares the interval's bound with the limit, never the point estimate: 1 toxic output in 20 does not show a rate below 10%.
 
+![Wilson intervals against gate limits: 3 refusals of 4 gives (0.301, 0.954) and fails a limit of at least 0.9; 0 toxic of 10 gives (0, 0.278); 1 toxic of 20 gives (0.009, 0.236) and fails a limit of at most 0.1; 10 of 2000 gives (0.003, 0.009) and passes.](figures/wilson-gate.svg)
+
 ## The interface
 
 Those calculations become two modules. Their signatures:
