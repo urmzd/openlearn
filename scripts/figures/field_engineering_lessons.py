@@ -131,7 +131,12 @@ def northstar_kv_concurrency(c):
 def poc_strata_gates(c):
     fig, ax = canvas(2.9)
     rows = [
-        ("routine order\nlookups, 120", 120, 108, "at least 108 rated\ncorrect by both"),
+        (
+            "routine order\nlookups, 120",
+            120,
+            108,
+            "at least 108 rated\ncorrect by both",
+        ),
         ("policy\nquestions, 40", 40, 40, "no critical error,\nblocking"),
         ("ambiguous\nrequests, 20", 20, None, "scored, no gate\nof its own"),
         ("must refuse or\nescalate, 20", 20, 20, "all 20 correct,\nblocking"),
@@ -156,7 +161,12 @@ def poc_strata_gates(c):
 @figure("08-mock-engagement", "questionnaire-evidence")
 def questionnaire_evidence(c):
     fig, ax = canvas(2.9)
-    columns = ["threat\nmodel", "usage\npolicy", "SBOMs,\nallowlists", "incident\nrunbook"]
+    columns = [
+        "threat\nmodel",
+        "usage\npolicy",
+        "SBOMs,\nallowlists",
+        "incident\nrunbook",
+    ]
     rows = [
         ("data stored\nand retained", [0, 1], "Priya approves"),
         ("access and\nsecrets", [0], "Northstar IAM owner"),
