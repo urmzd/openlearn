@@ -30,6 +30,8 @@ You produce eleven artifacts. Each has a check you can apply yourself, without a
 
 You are done when all eleven pass their checks and you can present artifacts 1, 4, 5, 8, and 10 as a 20-minute customer readout without reading from them.
 
+![The eleven artifacts in work order: the shortlist feeds the checkpoint report, which feeds sizing; sizing, the benchmark and the eval plan set the POC success criteria; the POC leads to migration; the missing CISO links discovery to the security brief; artifacts 1, 4, 5, 8 and 10 form the readout.](figures/capstone-artifacts.svg)
+
 ## Model answers, in outline
 
 The full engagement artifacts for Northstar Commerce are in [`course/solutions/docs/engagement/`](../../../../course/solutions/docs/engagement/discovery.md) and are walked through in the sections of this chapter, from [Writing the discovery record](01-discovery.md) to [Handing off operations](07-escalation-and-handoff.md). The outlines below apply the same reasoning to Lexa and show how a strong answer reasons. Numbers that come from running a tool (`capacity.py`, `loadgen.py`, `memory_calc.py`) are not given here; each outline shows what the run must establish and the arithmetic that frames it. Attempt each artifact before opening its outline.

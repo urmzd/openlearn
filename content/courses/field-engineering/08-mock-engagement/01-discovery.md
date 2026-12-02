@@ -73,6 +73,8 @@ This sentence protects the engagement. The platform's own measurements are evide
 
 The record closes with success conditions for the next meeting, the next action, and what is unresolved. There are four numbered conditions: a redacted sample with a data dictionary and length distribution; written approval of transfer and retention; an agreed baseline and peak window; and a named budget owner. They are followed by one action with an owner and a date, and an explicit list of unresolved items: budget owner, measured impact, retention period, production data boundary.
 
+![The discovery record leads to four numbered success conditions, each with an owner and the budget owner not yet identified; when all four are met, qualification leads to the decision on a bounded POC by 2026-10-23.](diagrams/discovery-conditions.svg)
+
 ## Why this shape and not another
 
 It helps to see the alternatives the model answer rejects. A narrative summary ("Northstar has latency problems at peak; we will help") is shorter, but it loses which claims are measured and who owns each gap, so the next stage would have to rediscover them. Proposing a solution in discovery, such as a bigger GPU or a different model, would anchor the customer on an answer before the workload is known, and any later measurement that disagrees becomes a credibility problem. Leaving out unknowns makes the record look complete, and it is the most common way an engagement stalls at qualification: nobody was asked to find the budget owner.

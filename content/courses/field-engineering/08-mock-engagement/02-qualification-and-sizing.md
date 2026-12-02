@@ -32,6 +32,8 @@ $$1500 \times 12 \times 98{,}304 = 1{,}769{,}472{,}000 \text{ bytes},$$
 
 about 1.77 GB, or 1.65 GiB. Twelve concurrent sequences is itself an assumption. By Little's law, concurrency is arrival rate times time in system, so it is 12 only if each request takes about a second end to end.
 
+![At 12 requests per second, KV memory grows by 1.77 GB for every second a request spends in the system: 1 second gives 12 sequences in flight and 1.77 GB, and slower requests raise both.](figures/northstar-kv-concurrency.svg)
+
 Finally, the estimate is a lower bound on one component, not a deployment size. Weights, block-allocator overhead, runtime buffers, and headroom come on top, and bursts raise concurrency above the average.
 
 ## What the record must contain
