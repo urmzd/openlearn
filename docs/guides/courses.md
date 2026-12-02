@@ -154,6 +154,8 @@ Rules for a figure:
 - Use the numbers and names of the text beside it.
 - Use only the reader palette: ink, muted, rule, green, and gold. `brand.py` holds the same values as the `--book-*` tokens in `apps/web/src/styles/custom.css`.
 - Put no title in the figure. The lesson heading is the title.
+- Set labels in ink or muted. Gold is for fills and marks only: gold text is too faint on a light page.
+- Lay a D2 diagram out top to bottom (`direction: down`) unless it reads better sideways. The reader shows a D2 diagram at most at its laid-out width, so a very wide one becomes too small to read on a phone. Keep it under about 3:1.
 - Place the image after the paragraph that introduces the idea.
 - Look at both files before you commit. `rsvg-convert -w 360 -b white name.svg -o /tmp/name.png` shows the figure at phone width.
 
