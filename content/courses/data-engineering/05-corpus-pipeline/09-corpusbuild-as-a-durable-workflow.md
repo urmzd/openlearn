@@ -58,6 +58,8 @@ Its sha256 is `a03711ec959b2a8fb6cf51d9445bee90fcb69a103cfa033483b52f836269c0a6`
 
 A cancel that arrives while `tokenize` waits runs `corpus.cleanup` with key `.../cleanup`, deletes the shards and tokens, keeps `corpus/raw/`, and ends the run canceled.
 
+![CorpusBuild with id corpus/tinystories/v1/a03711ec959b runs the fetch, shard and tokenize activities in order; the cleanup, registered before shard, deletes this build's manifest and tokens but never the shared corpus/raw/ cache.](diagrams/corpusbuild-activities.svg)
+
 ## Designing the interface
 
 ```go

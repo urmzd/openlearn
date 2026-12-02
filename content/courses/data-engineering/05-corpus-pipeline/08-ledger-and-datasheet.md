@@ -75,6 +75,8 @@ Now one corpus with two sources. The shards hold `stories:0`, `stories:1` (CC-BY
 
 Walk the checks for `use = "train"`. For stories, the license is known, it claims $\{t, e\} \subseteq \{t, e\}$, it is not revoked, train is allowed, both rows say CC-BY-4.0, and kept $2 = c$: no problem. For papers, the license is known, but it claims train, which CC-BY-NC-4.0 does not permit: **one problem**. Train is in its claimed `allowed_uses`, so check 3 passes; the lie is caught at check 2. Every shard row traces to a ledger row. `verify` returns one problem naming papers, and `check` raises `LedgerError` with exit code 65.
 
+![The shard rows join the ledger rows of stories and papers, and each ledger row joins its license in the allowlist: stories passes, and papers fails check 2 because CC-BY-NC-4.0 permits only eval.](diagrams/ledger-license-join.svg)
+
 ## Designing the interface
 
 ```python

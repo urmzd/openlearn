@@ -1025,30 +1025,39 @@ z
     </g>
    </g>
    <g id="text_12">
-    <!-- 401 -->
+    <!-- rejected -->
     <g style="fill: #fafafa" transform="translate(340.276491 135.70311) scale(0.11 -0.11)">
      <defs>
-      <path id="InstrumentSans-Regular-143" d="M 2509 0 
-L 2509 1216 
-L 2522 1344 
-L 2522 3974 
-L 2694 3974 
-L 749 1312 
-L 576 1523 
-L 3648 1523 
-L 3648 1062 
-L 218 1062 
-L 218 1459 
-L 2534 4608 
-L 3059 4608 
-L 3059 0 
-L 2509 0 
+      <path id="InstrumentSans-Regular-c6" d="M 102 -1376 
+Q -19 -1376 -96 -1363 
+Q -173 -1350 -224 -1331 
+L -224 -928 
+Q -179 -941 -99 -953 
+Q -19 -966 70 -966 
+Q 320 -966 416 -857 
+Q 512 -749 512 -531 
+L 512 3264 
+L 1024 3264 
+L 1024 -557 
+Q 1024 -954 806 -1165 
+Q 589 -1376 102 -1376 
+z
+M 474 4006 
+L 474 4608 
+L 1063 4608 
+L 1063 4006 
+L 474 4006 
 z
 " transform="scale(0.015625)"/>
      </defs>
-     <use xlink:href="#InstrumentSans-Regular-143"/>
-     <use xlink:href="#InstrumentSans-Regular-13f" transform="translate(60 0)"/>
-     <use xlink:href="#InstrumentSans-Regular-140" transform="translate(125.5 0)"/>
+     <use xlink:href="#InstrumentSans-Regular-e3"/>
+     <use xlink:href="#InstrumentSans-Regular-ac" transform="translate(35.703125 0)"/>
+     <use xlink:href="#InstrumentSans-Regular-c6" transform="translate(91.90625 0)"/>
+     <use xlink:href="#InstrumentSans-Regular-ac" transform="translate(115.703125 0)"/>
+     <use xlink:href="#InstrumentSans-Regular-a3" transform="translate(172.109375 0)"/>
+     <use xlink:href="#InstrumentSans-Regular-ed" transform="translate(225.203125 0)"/>
+     <use xlink:href="#InstrumentSans-Regular-ac" transform="translate(261.8125 0)"/>
+     <use xlink:href="#InstrumentSans-Regular-a8" transform="translate(318.21875 0)"/>
     </g>
    </g>
   </g>

@@ -62,6 +62,8 @@ Take five seeds, a baseline bpb of 1.00 at each, $\delta = 0.02$, and $\alpha = 
 
 A correct `sign_flip_p` and `regressed` must reproduce these four verdicts exactly.
 
+![Per-seed differences of candidates A, B and C against the 0.02 margin: only A has a mean above the margin and a p-value of 1/32.](figures/sign-flip-candidates.svg)
+
 ## The artifacts
 
 The kata, `primers/craft.22/evals.py`, has its spec in its docstring:

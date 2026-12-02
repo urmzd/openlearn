@@ -1,6 +1,6 @@
 # The consumer-driven contract of the gateway to engine seam: one pact file
 # drives a two-sided mock for the gateway's tests and is verified statically
-# against the engine's published OpenAPI contract. Neither side runs the other.
+# against the engine's published OpenAPI contract. The engine never runs.
 # Render: uv run --group figures python scripts/figures/d2.py --fonts DIR pact-two-sided.d2
 
 vars: {
@@ -11,16 +11,14 @@ vars: {
 
 direction: down
 
-client: "Client request\nAuthorization, X-TL-Priority: 99,\nX-TL-KV-Handle: forged" { class: muted }
-gateway: "Gateway client\nNewRequest, ReadStream" { class: accent }
-mock: "Mock provider (pact.Serve)\nchecks the request, replays the response" { class: soft }
-pact: "Pact: gateway-engine.json\n9 interactions" { class: highlight }
-spec: "openai-subset.v1.yaml\nengine tier"
-engine: "Engine (tl-serve)\nnot started by these tests" { class: muted }
+client: "Client request\nAuthorization,\nX-TL-Priority: 99,\nX-TL-KV-Handle: forged" { class: muted }
+gateway: "Gateway client\nNewRequest,\nReadStream" { class: accent }
+mock: "Mock provider\nchecks the request,\nreplays the response" { class: soft }
+pact: "Pact\ngateway-engine.json\n9 interactions" { class: highlight }
+spec: "openai-subset.v1.yaml\nthe engine's\npublished contract"
 
-client -> gateway: "hostile headers"
-gateway -> mock: "X-TL-Priority: 5, no Authorization,\ninclude_usage: true"
-mock -> gateway: "SSE events, then [DONE]"
-pact -> mock: "one interaction per test"
-pact -> spec: "provider verification, static"
-engine -> spec: "publishes" { style.stroke-dash: 4 }
+client -> gateway: "hostile\nheaders"
+gateway -> mock: "Priority 5,\nno Authorization,\ninclude_usage"
+mock -> gateway: "SSE events,\n[DONE]"
+pact -> mock: "one interaction\nper test"
+pact -> spec: "provider\nverification,\nstatic"

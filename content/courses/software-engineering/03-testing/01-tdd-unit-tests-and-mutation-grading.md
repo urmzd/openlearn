@@ -73,6 +73,8 @@ Now green. The least code that passes is to count evaluations per name and fire 
 
 Next, plant a fault. Change `n != rule.nth` to `n < rule.nth` in the "do not fire yet" check, so the rule fires on the Nth evaluation **and every one after**. Against this mutant the four evaluations give `[False, True, True, True]`, the test above fails, and the mutant is killed. A weaker test that checks only the first two evaluations (`None`, then a rule) passes on the mutant, so the mutant survives that test.
 
+![The correct rule fires only on evaluation 2, while the mutant n < nth also fires on 3 and 4, so only a test that checks all four evaluations kills it.](figures/mutant-nth-evaluations.svg)
+
 Finally, the score. The kata has 13 planted faults, listed in [What can go wrong](#what-can-go-wrong). A suite that kills 10 scores $10/13 = 0.77$. If one of the 3 survivors is an `off` rule counted and returned as fired, the suite still misses the most dangerous bug in the spec: a disabled failpoint that crashes the run. That is exactly why semantic mutants are reported on their own and not folded into the average.
 
 ## The interface

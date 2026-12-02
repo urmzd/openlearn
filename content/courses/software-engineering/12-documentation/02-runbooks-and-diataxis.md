@@ -99,6 +99,8 @@ Diagnosis is four questions, each with a command and how to read its result:
 
 The questions run from the most likely cause to the least, and each answer narrows the next step. Mitigation is keyed to those causes. For a lost replica, wait for Kubernetes to replace it and watch `rollout status`. For saturated survivors, scale up now and restore the chart value afterwards with `helm upgrade`. For a bad rollout, run `rollout undo`. The runbook ends with the confirmation: the burn stat under 1, the alert resolved (the short window clears first), and a smoke test of the gateway API passing.
 
+![The TTFTBudgetBurnFast runbook asks four diagnostic questions in order, maps a lost replica, saturation or a bad rollout to its own mitigation, and ends every path in one recovery check.](diagrams/ttft-runbook-flow.svg)
+
 The other runbooks follow the same shape. The full set is in [`docs/runbooks/`](../../../../course/solutions/docs/runbooks/).
 
 ### Why this design

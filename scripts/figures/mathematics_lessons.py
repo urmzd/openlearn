@@ -98,16 +98,40 @@ def event_budget_stress(c):
     dot(ax, 10, 200, c.ink, 5.5)
     dot(ax, 0, 210, c.ink, 5.5)
     note(ax, "budget 200", (30, 200), (0, -5), ha="right", va="top", fontsize=10)
-    note(ax, "$(s, \\ell) = (20, 10)$ costs 200", (10, 200), (-4, 8), ha="right", va="bottom", fontsize=10)
-    note(ax, "room 60: $180 + 2\\ell$", (24, 228), (6, -2), ha="left", va="top", fontsize=10)
-    note(ax, "room 90: $210 + 2\\ell$", (12, 234), (-6, 2), ha="right", va="bottom", fontsize=10)
-    note(ax, "30 standard packs cost 210", (0, 210), (8, 2), ha="left", va="bottom", fontsize=10)
+    note(
+        ax,
+        "$(s, \\ell) = (20, 10)$\ncosts 200",
+        (10, 200),
+        (6, -7),
+        ha="left",
+        va="top",
+        fontsize=10,
+    )
+    note(
+        ax,
+        "room 60: $180 + 2\\ell$",
+        (24, 228),
+        (6, -2),
+        ha="left",
+        va="top",
+        fontsize=10,
+    )
+    note(
+        ax,
+        "room 90: $210 + 2\\ell$",
+        (12, 234),
+        (-6, 2),
+        ha="right",
+        va="bottom",
+        fontsize=10,
+    )
     ax.set(xlim=(0, 30), ylim=(170, 275))
     ax.set_xticks([0, 10, 20, 30])
-    ax.set_yticks([180, 200, 210, 240, 270])
+    ax.set_yticks([180, 210, 240, 270])
     ax.set_xlabel("larger packs, $\\ell$ (standard packs $s = 30 - \\ell$)")
     ax.set_ylabel("total cost")
     return fig
+
 
 # (end of section: 05 community event)
 

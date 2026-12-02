@@ -1,7 +1,7 @@
 # C4 diagrams in D2: the lesson's hand trace of one completion request. Every
 # hop names its protocol or file format; the boxes inside the engine appear
 # only in the component view.
-# Render: uv run --group figures python scripts/figures/d2.py --fonts DIR tinyllm-containers.d2
+# Render: uv run --group figures python scripts/figures/d2.py --fonts DIR tinyllm-request-trace.d2
 
 vars: {
   d2-config: {
@@ -14,17 +14,17 @@ direction: down
 client: "Client (CLI)" { class: person }
 gateway: "Go gateway" { class: accent }
 
-engine: "Rust engine: inside is component view only" {
+engine: "Rust engine" {
   class: boundary
   http: "HTTP layer"
   scheduler: "Scheduler"
   tokenizer: "Tokenizer"
-  steps: "Prefill and decode"
+  passes: "Prefill and decode"
   kv: "KV blocks"
   http -> scheduler: "request"
   scheduler -> tokenizer
-  scheduler -> steps
-  steps -> kv
+  scheduler -> passes
+  scheduler -> kv
 }
 
 storage: "Persistent files" { shape: cylinder }

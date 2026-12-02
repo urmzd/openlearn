@@ -429,7 +429,14 @@ def revocation_window(c):
         (
             2.0,
             "cache entry",
-            [(cached, expires, tint(c.green, 0.3), "cached at t \N{MINUS SIGN} 1, TTL 30 s")],
+            [
+                (
+                    cached,
+                    expires,
+                    tint(c.green, 0.3),
+                    "cached at t \N{MINUS SIGN} 1, TTL 30 s",
+                )
+            ],
         ),
         (
             1.0,
@@ -470,8 +477,13 @@ def api_key_anatomy(c):
         (0, 3, "tl_", c.card, ""),
         (3, 15, "demo2key7abc", tint(c.green, 0.3), "id: 12 of [a-z2-7]"),
         (15, 16, "_", c.card, ""),
-        (16, 48, "S3cretS3cretS3cretS3cretS3cret01", tint(c.gold, 0.45),
-         "secret s: 32 of [A-Za-z0-9]"),
+        (
+            16,
+            48,
+            "S3cretS3cretS3cretS3cretS3cret01",
+            tint(c.gold, 0.45),
+            "secret s: 32 of [A-Za-z0-9]",
+        ),
     ]
     for start, stop, text, fill, label in parts:
         ax.add_patch(
@@ -486,8 +498,11 @@ def api_key_anatomy(c):
     note(ax, "= 48", (48, 2), (0, -3), ha="right", va="top", color=c.muted)
     arrows = [
         (9, "one map lookup by id:\nthe record for acme"),
-        (32, "HMAC-SHA256(pepper-demo, s)\n= 94f4a20c\N{HORIZONTAL ELLIPSIS}6729506\n"
-             "equals the stored hmac"),
+        (
+            32,
+            "HMAC-SHA256(pepper-demo, s)\n= 94f4a20c\N{HORIZONTAL ELLIPSIS}6729506\n"
+            "equals the stored hmac",
+        ),
     ]
     for x, label in arrows:
         ax.annotate(

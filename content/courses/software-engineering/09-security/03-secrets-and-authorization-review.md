@@ -29,6 +29,8 @@ Walk through the first check. An infer-only key calls `GET /admin/v1/...`. The g
 
 Now the third. With `key_cache_ttl_s = 30`, a key revoked at time $t$ may still be accepted by a gateway that cached it at $t - 1$, until $t + 29$. The cache window is that TTL, and the review must both state it and measure it.
 
+![A key cached at t minus 1 with a 30-second TTL is still accepted from the cache after its revocation at t, until t plus 29.](figures/revocation-window.svg)
+
 ## What the review must contain
 
 The artifact is `docs/security-review.md`. The following table lists its required elements and what each one buys a later reader.

@@ -41,6 +41,8 @@ $$\frac{\partial L}{\partial x_i} \approx \frac{L(x + \epsilon e_i) - L(x - \eps
 
 In float64 ($u \approx 1.1 \times 10^{-16}$) the step $\epsilon = 10^{-6}$ balances truncation and rounding near $10^{-10}$, so a tolerance of $10^{-6}$ relative is safe for a correct backward and far below any real bug. A random $g$ (not all ones) matters: with $g = 1$ a backward that sums where it should weigh can still pass. Check every input of the op (`x`, `W`, and `b` for a linear layer), with shapes where a transposed gradient would not fit **and** with square ones where it would.
 
+![In float64 the central-difference error is lowest near a step of 10^-6, at about 10^-10, far below the 10^-6 tolerance.](figures/gradcheck-step-error.svg)
+
 ### Differential tests
 
 The third oracle is a second implementation. Two implementations of the same contract must agree: the causal mask against attention over each query's prefix, chunked against whole, C against Python, Rust against Python. A differential test needs no recorded numbers, so it covers any input that can be generated. When both sides come from the same author, one side must also be checked against another oracle, or two equally wrong implementations pass together.

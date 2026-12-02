@@ -25,7 +25,7 @@ Subtyping raises a question that parametric polymorphism alone never does: when 
 
 **Variance** answers this: given `Dog <: Animal`, how are `F<Dog>` and `F<Animal>` related? There are three possibilities. A **covariant** constructor preserves the direction: a `Producer<Dog>` *is* a `Producer<Animal>`, because it only outputs values. Immutable containers and return types are covariant. A **contravariant** constructor reverses the direction: a `Consumer<Animal>` *is* a `Consumer<Dog>`, because it only takes inputs, and anything that can handle any animal can handle a dog. Function parameters are contravariant. An **invariant** constructor relates in neither direction: a mutable `Array<Dog>` is *not* an `Array<Animal>`, because through the `Animal` view you could store a `Cat`. Mutability forces invariance.
 
-![With Dog <: Animal, Producer keeps the direction of subtyping, Consumer reverses it, and a mutable Array relates in neither direction.](diagrams/variance-dog-animal.svg)
+![With Dog a subtype of Animal, Producer keeps the direction of subtyping, Consumer reverses it, and a mutable Array relates in neither direction.](diagrams/variance-dog-animal.svg)
 
 Putting the pieces together gives the function rule:
 

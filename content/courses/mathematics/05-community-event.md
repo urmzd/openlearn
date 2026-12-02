@@ -39,6 +39,8 @@ With a 90 room price, even 30 standard packs cost 210. Serving everyone exceeds 
 
 </details>
 
+![Total cost of 30 packs against the number of larger packs: with the room at 60 the cost 180 + 2l stays within the budget of 200 up to (20, 10), and with the room at 90 the cost starts at 210, above the budget.](figures/event-budget-stress.svg)
+
 You are ready to continue when you can explain your model, check its units and constraints, and identify where its assumptions could fail. These are self-checks, not automated grading.
 
 ## Where this leads
