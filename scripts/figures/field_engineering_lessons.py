@@ -251,8 +251,5 @@ def capstone_artifacts(c):
     return fig
 
 
-# (end of section: 08 mock engagement)
-
-
 if __name__ == "__main__":
     raise SystemExit(BOOK.main(__doc__.split("\n\n")[0]))

@@ -330,8 +330,5 @@ def llmc_bin_layout(c):
     return fig
 
 
-# (end of section: 05 corpus pipeline)
-
-
 if __name__ == "__main__":
     raise SystemExit(BOOK.main(__doc__.split("\n\n")[0]))

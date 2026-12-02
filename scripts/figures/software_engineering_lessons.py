@@ -86,7 +86,7 @@ def bare(ax):
     ax.set_axis_off()
 
 
-# ---------- 03 testing (agent A) ----------
+# ---------- 03 testing ----------
 
 
 def cell(ax, x, y, text, c, w=0.9, h=0.62, fill=None, edge=None, color=None, **kw):
@@ -381,10 +381,7 @@ def bootstrap_three_diffs(c):
     return fig
 
 
-# (end of section: 03 testing (agent A))
-
-
-# ---------- 07 to 12 (agent B) ----------
+# ---------- 07 to 12 ----------
 
 
 @figure("07-releases-and-deprecation", "deprecation-exit-clock")
@@ -514,9 +511,6 @@ def api_key_anatomy(c):
         note(ax, label, (x, 0.5), va="top", size=10)
     ax.set(xlim=(-0.5, 48.5), ylim=(-0.9, 3.9))
     return fig
-
-
-# (end of section: 07 to 12 (agent B))
 
 
 if __name__ == "__main__":

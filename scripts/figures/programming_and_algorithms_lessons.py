@@ -86,7 +86,7 @@ def bare(ax):
     ax.set_axis_off()
 
 
-# ---------- 01 language primers (agent A) ----------
+# ---------- 01 language primers ----------
 
 PRIMERS = "01-language-primers"
 
@@ -391,10 +391,7 @@ def usage_hour_buckets(c):
     return fig
 
 
-# (end of section: 01 language primers (agent A))
-
-
-# ---------- 02 type systems, 15, 16 (agent B) ----------
+# ---------- 02 type systems, 15, 16 ----------
 
 
 def topk_slot(ax, c, x, y, label, kind, w=1.5, h=0.9):
@@ -483,9 +480,6 @@ def topk_heap_trace(c):
             topk_slot(ax, c, x0 + p * w, y, text, kind, w, h)
         ax.text(x0 + 3 * w + 0.3, y + h / 2, action, color=c.muted, va="center")
     return fig
-
-
-# (end of section: 02 type systems, 15, 16 (agent B))
 
 
 if __name__ == "__main__":

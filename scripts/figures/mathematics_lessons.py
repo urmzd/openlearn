@@ -133,8 +133,5 @@ def event_budget_stress(c):
     return fig
 
 
-# (end of section: 05 community event)
-
-
 if __name__ == "__main__":
     raise SystemExit(BOOK.main(__doc__.split("\n\n")[0]))
