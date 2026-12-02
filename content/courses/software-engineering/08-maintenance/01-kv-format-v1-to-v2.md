@@ -18,6 +18,8 @@ The principles come before the code. Document the wire envelope and the negotiat
 
 Put together, the rollout looks like this. Ship a reader that accepts v1 and v2, then deploy writers that emit v2 only after every reader advertises support. Test mixed pairs, fp8 scales, the content hash, malformed lengths, and the downgrade path. Track the format version by peer, so you know when the last v1 consumer is gone.
 
+![The KV v2 rollout in five steps: readers accept both versions, every reader advertises v2, writers emit v2, v1 stays readable through the rollback window, and the version is tracked by peer.](diagrams/readers-first.svg)
+
 ## Converting one block by hand
 
 Take the contract's worked v1 envelope: `B=2, L=1, Hkv=1, D=2`, one full block with hash `0xA91AB0C1027B9366`, K = `[[1, 2], [3, 4]]` and V = `[[0.5, -1], [0, 0.25]]`. Its v1 payload is `1 × 2 × 1 × 2 × 2 × 2 = 16` bytes of f16. The v2 payload is `1 × 2 × 1 × (2 × 2 + 4) = 16` bytes: eight fp8 values plus two f32 scales. The two sizes happen to match for this tiny shape; the interpretation differs.
@@ -34,6 +36,8 @@ dd 13 89 2e                                         crc32c of everything before 
 ```
 
 The hash and fill are copied untouched. They identify the block's tokens, not its numbers, so prefix-cache routing still works after the migration. The decoded values are `1, 2, 2.857, 4, 0.5, -1, 0, 0.25`, and the difference from the original is the loss fp8 costs.
+
+![The scaled K values 112, 224 and 448 land on e4m3 codes 0x6e, 0x76 and 0x7e; 336 sits halfway between 320 and 352 and rounds to the even code 0x7a, which is 320.](figures/fp8-ties.svg)
 
 ## The interface
 
