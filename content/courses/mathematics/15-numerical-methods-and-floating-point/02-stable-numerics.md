@@ -79,6 +79,8 @@ $$|\hat S - S| \le 2u|S| + O(n u^2) \sum_i |x_i|,$$
 
 which no longer grows with $n$ to first order. It costs four operations per element and a sequential loop, so it is used where the count is huge and the budget is not: running totals of losses, token counts, and perplexity.
 
+![Relative error bounds for summing n float32 values: left to right grows as (n - 1) u and reaches 0.6 at n = 10^7, pairwise grows as the ceiling of log2 n times u, 24u at 10^7, and Kahan stays at 2u.](figures/summation-error-bounds.svg)
+
 > **Note:** The point of compensation is to get extra precision *without* a wider type. Both sums here keep every operation in the dtype of $x$ (float32 stays float32) and return a Python float.
 
 ## Working it by hand

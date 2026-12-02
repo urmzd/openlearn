@@ -92,6 +92,8 @@ $$P = \begin{pmatrix} 0 & 1 & 0 \\ 1 & 0 & 0 \\ 0 & 0 & 1 \end{pmatrix}, \quad L
 
 Check one entry of $LU$: row 2 of $L$ times column 0 of $U$ is $-0.5 \cdot 4 = -2 = (PA)_{20}$.
 
+![Elimination on the worked system: PA with pivot 4, the matrix after column 0 with multipliers 0.5 and -0.5, then U after the multiplier 1, and L holding each multiplier where it was used.](figures/lu-elimination.svg)
+
 **Solve.** $Pb = (-2, 5, 9)$. Forward: $y_0 = -2$, $y_1 = 5 - 0.5 \cdot (-2) = 6$, $y_2 = 9 - (-0.5)(-2) - 1 \cdot 6 = 2$. Back: $x_2 = 2 / 1 = 2$, $x_1 = (6 - 1 \cdot 2) / 4 = 1$, $x_0 = (-2 - (-6) \cdot 1 - 0 \cdot 2) / 4 = 1$. So $x = (1, 1, 2)$, and indeed $2 + 1 + 2 = 5$, $4 - 6 + 0 = -2$, $-2 + 7 + 4 = 9$. Every number here is a small dyadic fraction, so the solution reproduces them exactly.
 
 ## Designing the API

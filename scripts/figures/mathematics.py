@@ -112,6 +112,20 @@ def bare(ax):
     ax.set_axis_off()
 
 
+def signed(value) -> str:
+    """A number as text, with a true minus sign."""
+    text = value if isinstance(value, str) else f"{value:g}"
+    return text.replace("-", "\N{MINUS SIGN}")
+
+
+def strip(ax):
+    """Hide the axes frame but keep the data limits."""
+    for side in ("left", "bottom", "top", "right"):
+        ax.spines[side].set_visible(False)
+    ax.set_xticks([])
+    ax.set_yticks([])
+
+
 def right_angle(ax, corner, along, size, color):
     """A small square at `corner`; `along` is one side's direction."""
     u = np.asarray(along, float)
@@ -312,6 +326,39 @@ def geometric_sum(c):
     return fig
 
 
+@figure("06-precalculus", "small-root-cancellation")
+def small_root_cancellation(c):
+    from decimal import Decimal, getcontext
+
+    getcontext().prec = 60
+    fig, ax = canvas(3.4)
+    bs = np.logspace(1, 9, 81)
+    textbook, stable = [], []
+    for b in bs:
+        exact = 2 / (Decimal(b) + (Decimal(b) ** 2 - 4).sqrt())
+        root = float(b)
+        naive = (root - math.sqrt(root * root - 4)) / 2
+        q = (root + math.sqrt(root * root - 4)) / 2
+        for out, value in ((textbook, naive), (stable, 1 / q)):
+            error = abs((Decimal(value) - exact) / exact)
+            out.append(max(float(error), 1e-17))
+    ax.axhline(2.0**-53, color=c.rule, lw=0.8)
+    ax.plot(bs, textbook, color=c.gold, lw=1.6)
+    ax.plot(bs, stable, color=c.green, lw=1.6)
+    dot(ax, 1e8, textbook[70], c.ink)
+    note(ax, "$b = 10^8$: 25% wrong", (1e8, textbook[70]), (-8, 4), ha="right")
+    note(ax, "textbook $(-b + \\sqrt{D})/2a$", (16, 1e-4), ha="left")
+    note(ax, "stable $c/q$", (1e7, 1e-13), color=c.green)
+    note(ax, "$u$", (1.3e9, 2.0**-53), (4, 0), color=c.muted, ha="left")
+    ax.set(xscale="log", yscale="log", xlim=(10, 1e9), ylim=(3e-18, 3))
+    ax.set_xticks([1e1, 1e3, 1e5, 1e7, 1e9])
+    ax.set_yticks([1e-16, 1e-12, 1e-8, 1e-4, 1])
+    ax.minorticks_off()
+    ax.set_xlabel("$b$ in $x^2 - bx + 1$")
+    ax.set_ylabel("relative error, small root")
+    return fig
+
+
 # ---------- calculus 1 ----------
 
 
@@ -506,17 +553,21 @@ def ema_weights(c):
 # ---------- linear algebra ----------
 
 
-def grid(ax, c, origin, rows, lit=()):
+def grid(ax, c, origin, rows, lit=(), color=None):
     """Draw a matrix as a grid of cells; `lit` lists highlighted (row, col)."""
     x0, y0 = origin
+    color = color or c.green
     for i, row in enumerate(rows):
         for j, value in enumerate(row):
             on = (i, j) in lit
-            face = tint(c.green, 0.28) if on else "none"
-            edge = c.green if on else c.muted
+            face = tint(color, 0.28) if on else "none"
+            edge = color if on else c.muted
             xy = (x0 + j, y0 - i - 1)
             ax.add_patch(Rectangle(xy, 1, 1, fc=face, ec=edge, lw=1.3 if on else 0.8))
-            ax.text(x0 + j + 0.5, y0 - i - 0.5, str(value), ha="center", va="center")
+            text = (
+                str(value) if isinstance(value, int) and value >= 0 else signed(value)
+            )
+            ax.text(x0 + j + 0.5, y0 - i - 0.5, text, ha="center", va="center")
 
 
 @figure("09-linear-algebra", "matmul-row-times-column")
@@ -538,6 +589,48 @@ def matmul_row_times_column(c):
         color=c.green,
     )
     ax.set(xlim=(-0.1, 9.3), ylim=(-1.15, 3.8), aspect="equal")
+    return fig
+
+
+@figure("09-linear-algebra", "lu-elimination")
+def lu_elimination(c):
+    fig, ax = canvas(3.9)
+    bare(ax)
+    pa = [[4, -6, 0], [2, 1, 1], [-2, 7, 2]]
+    after0 = [[4, -6, 0], [0, 4, 1], [0, 4, 2]]
+    u = [[4, -6, 0], [0, 4, 1], [0, 0, 1]]
+    grid(ax, c, (0, 3), pa, {(0, 0)}, c.gold)
+    grid(ax, c, (5.5, 3), after0, {(1, 0), (2, 0)})
+    ax.add_patch(Rectangle((6.5, 1), 1, 1, fc="none", ec=c.gold, lw=1.6))
+    grid(ax, c, (11, 3), u, {(2, 1)})
+    lower = [[1, 0, 0], ["0.5", 1, 0], ["-0.5", 1, 1]]
+    grid(ax, c, (5.5, -1.2), lower, {(1, 0), (2, 0), (2, 1)})
+    for x, text in ((1.5, "$PA$"), (7, "after column 0"), (12.5, "$U$")):
+        ax.text(x, 3.35, text, ha="center", va="bottom", color=c.muted)
+    ax.text(5.1, -2.7, "$L$", ha="right", va="center", color=c.muted)
+    arrow(ax, (3.2, 1.5), (5.3, 1.5), c.ink, 1.2)
+    arrow(ax, (8.7, 1.5), (10.8, 1.5), c.ink, 1.2)
+    note(ax, r"$\ell = 0.5$", (4.25, 1.5), (0, 19), size=10)
+    note(ax, r"$\ell = -0.5$", (4.25, 1.5), (0, 8), size=10)
+    note(ax, r"$\ell = 1$", (9.75, 1.5), (0, 8), size=10)
+    ax.text(
+        9,
+        -2.7,
+        "each multiplier sits\nwhere it was used",
+        ha="left",
+        va="center",
+        color=c.green,
+    )
+    ax.text(
+        1.5,
+        -0.35,
+        "rows 0 and 1\nswapped",
+        ha="center",
+        va="center",
+        color=c.muted,
+        size=10,
+    )
+    ax.set(xlim=(-0.1, 14.1), ylim=(-4.4, 4.0), aspect="equal")
     return fig
 
 
@@ -676,6 +769,237 @@ def gradient_and_level_curves(c):
     return fig
 
 
+@figure("10-calculus-3", "jacobian-linear-map")
+def jacobian_linear_map(c):
+    fig, (left, right) = canvas(3.4, ncols=2, gridspec_kw={"width_ratios": [1, 1.5]})
+
+    def f(x, y):
+        return x**2 * y, 5 * x + np.sin(y)
+
+    h = 0.5
+    side = np.linspace(0, h, 50)
+    zero, full = np.zeros_like(side), np.full_like(side, h)
+    edge_x = 1 + np.concatenate([side, full, side[::-1], zero])
+    edge_y = 2 + np.concatenate([zero, side, full, side[::-1]])
+    left.fill(edge_x, edge_y, fc=tint(c.green, 0.18), ec=c.green, lw=1.2)
+    arrow(left, (1, 2), (1 + h, 2), c.ink, 1.4)
+    arrow(left, (1, 2), (1, 2 + h), c.gold, 1.6)
+    dot(left, 1, 2, c.ink)
+    note(left, "$(1, 2)$", (1, 2), (-6, -9), ha="right")
+    note(left, "$0.5\\,e_1$", (1 + h, 2), (0, -11), ha="right")
+    note(left, "$0.5\\,e_2$", (1, 2 + h), (6, -8), ha="left")
+    left.set(xlim=(0.8, 1.6), ylim=(1.8, 2.6), aspect="equal")
+    left.set_xticks([1, 1.5])
+    left.set_yticks([2, 2.5])
+    left.set_xlabel("$x$")
+    left.set_ylabel("$y$")
+
+    u, v = f(edge_x, edge_y)
+    right.fill(u, v, fc=tint(c.green, 0.18), ec=c.green, lw=1.2)
+    j = np.array([[4.0, 1.0], [5.0, math.cos(2)]])
+    p = np.array(f(1.0, 2.0))
+    corners = np.array(
+        [p, p + h * j[:, 0], p + h * (j[:, 0] + j[:, 1]), p + h * j[:, 1], p]
+    )
+    right.plot(corners[:, 0], corners[:, 1], color=c.ink, lw=1, ls=(0, (4, 3)))
+    arrow(right, tuple(p), tuple(p + h * j[:, 0]), c.ink, 1.4)
+    arrow(right, tuple(p), tuple(p + h * j[:, 1]), c.gold, 1.6)
+    dot(right, *p, c.ink)
+    note(right, "$0.5\\,(4, 5)$", tuple(p + h * j[:, 0]), (-6, 4), ha="right")
+    note(right, "$0.5\\,(1, -0.42)$", tuple(p + h * j[:, 1]), (4, -12), ha="left")
+    note(right, "$f(1, 2)$", tuple(p), (-4, 10), ha="right")
+    right.set(xlim=(1.0, 6.0), ylim=(5.4, 8.9), aspect="equal")
+    right.set_xticks([2, 4, 6])
+    right.set_yticks([6, 7, 8])
+    right.set_xlabel("$x^2 y$")
+    right.set_ylabel("$5x + \\sin y$")
+    return fig
+
+
+# ---------- discrete math ----------
+
+
+def stacked_bar(ax, c, parts, total):
+    """One horizontal bar split into parts. Each part is (name, value, place):
+    place is "in" for a label inside, or an x offset in points for a label
+    below the bar."""
+    left = 0
+    for k, (name, value, place) in enumerate(parts):
+        face = tint(c.green, 0.3 if k % 2 == 0 else 0.1)
+        ax.barh(0, value, left=left, height=0.62, color=face, ec=c.green, lw=1)
+        middle = left + value / 2
+        if place == "in":
+            ax.text(middle, 0.07, name, ha="center", va="bottom", size=10)
+            ax.text(middle, -0.05, f"{value}", ha="center", va="top", size=10)
+        else:
+            ax.text(middle, 0, f"{value}", ha="center", va="center", size=10)
+            ax.plot([middle, middle], [-0.31, -0.45], color=c.muted, lw=0.8)
+            note(ax, name, (middle, -0.45), (place, -7), ha="center", size=10)
+        left += value
+    strip(ax)
+    ax.set(xlim=(0, total), ylim=(-0.85, 0.55))
+
+
+@figure("11-discrete-math-1", "tiny-model-counts")
+def tiny_model_counts(c):
+    fig, (top, bottom) = canvas(3.0, nrows=2)
+    params = [
+        ("embedding", 40, 8),
+        ("attention", 96, "in"),
+        ("MLP", 144, "in"),
+        ("norms", 20, -10),
+        ("head", 40, 8),
+    ]
+    memory = [
+        ("weights", 1360, "in"),
+        ("grads", 1360, "in"),
+        ("AdamW", 2720, "in"),
+        ("activations", 1512, "in"),
+    ]
+    stacked_bar(top, c, params, 340)
+    stacked_bar(bottom, c, memory, 6952)
+    top.text(0, 0.42, "parameters: 340", ha="left", va="bottom", color=c.muted)
+    bottom.text(0, 0.42, "training bytes: 6952", ha="left", va="bottom", color=c.muted)
+    return fig
+
+
+@figure("11-discrete-math-1", "gpt2-byte-map")
+def gpt2_byte_map(c):
+    fig, ax = canvas(2.6)
+    strip(ax)
+    ax.plot([0, 256], [0, 0], color=c.muted, lw=0.8)
+    ax.plot([0, 324], [1, 1], color=c.muted, lw=0.8)
+    for lo, hi in ((0x21, 0x7F), (0xA1, 0xAD), (0xAE, 0x100)):
+        shape = [(lo, 0), (hi, 0), (hi, 1), (lo, 1)]
+        ax.add_patch(Polygon(shape, fc=tint(c.green, 0.25), ec=c.green, lw=0.8))
+    for lo, hi, to in ((0, 0x21, 256), (0x7F, 0xA1, 289), (0xAD, 0xAE, 323)):
+        top = to + hi - lo
+        shape = [(lo, 0), (hi, 0), (top, 1), (to, 1)]
+        ax.add_patch(Polygon(shape, fc=tint(c.gold, 0.45), ec=c.gold, lw=0.8))
+    ax.plot([0x20 + 0.5, 0x120 + 0.5], [0, 1], color=c.ink, lw=1.2)
+    note(ax, "space", (0x20 + 0.5, 0), (0, -10), size=10)
+    note(ax, "Ġ", (0x120 + 0.5, 1), (0, 9), size=10)
+    for x, label in ((0x7F, "0x7F"), (0xAD, "0xAD"), (0x100, "0xFF")):
+        note(ax, label, (x, 0), (0, -10), color=c.muted, size=10)
+    note(ax, "bytes", (262, 0), (0, 0), color=c.muted, ha="left")
+    note(ax, "characters", (330, 1), (0, 0), color=c.muted, ha="left")
+    note(ax, "68 moved to\nU+0100 to\nU+0143", (330, 0.45), (0, 0), ha="left", size=10)
+    note(ax, "188 kept", (80, 0.5), color=c.green)
+    ax.set(xlim=(-2, 395), ylim=(-0.3, 1.3))
+    return fig
+
+
+@figure("12-discrete-math-2", "trie-walk")
+def trie_walk(c):
+    fig, ax = canvas(2.7)
+    bare(ax)
+    rows = {
+        1.7: ("able", {1: 5, 4: 4}),
+        0.0: ("unbeliev", {2: 1, 4: 2, 8: 3}),
+    }
+    box = 0.62
+    ax.text(0, 0.85, "root", ha="center", va="center", color=c.muted, size=10)
+    for y, (word, values) in rows.items():
+        ax.plot([0.42, 1 - box / 2], [0.85, y], color=c.muted, lw=0.9)
+        for depth, char in enumerate(word, start=1):
+            value = values.get(depth)
+            best = y == 0 and depth == 8
+            if best:
+                face, edge = c.gold, c.gold
+            elif value is not None:
+                face, edge = c.green, c.green
+            elif y == 0:
+                face, edge = tint(c.green, 0.15), c.green
+            else:
+                face, edge = "none", c.muted
+            ax.add_patch(
+                Rectangle(
+                    (depth - box / 2, y - box / 2), box, box, fc=face, ec=edge, lw=1
+                )
+            )
+            on_green = value is not None and not best
+            ax.text(
+                depth,
+                y,
+                char,
+                ha="center",
+                va="center",
+                color=c.paper if on_green else c.ink,
+            )
+            if value is not None:
+                ax.text(
+                    depth,
+                    y - 0.45,
+                    f"{word[:depth]} → {value}",
+                    ha="center",
+                    va="top",
+                    size=10,
+                )
+            if depth < len(word):
+                ax.plot(
+                    [depth + box / 2, depth + 1 - box / 2],
+                    [y, y],
+                    color=c.muted,
+                    lw=0.9,
+                )
+    note(ax, "no edge 'a': stop", (8, 0), (0, 16), size=10)
+    ax.set(xlim=(-0.45, 9.0), ylim=(-0.95, 2.15), aspect="equal")
+    return fig
+
+
+@figure("12-discrete-math-2", "modulo-bias")
+def modulo_bias(c):
+    fig, axes = canvas(3.0, ncols=2)
+    for ax, reject in zip(axes, (False, True)):
+        strip(ax)
+        for k in range(4):
+            dropped = reject and k == 0
+            face = "none" if dropped else tint(c.green if k < 3 else c.gold, 0.32)
+            edge = c.muted if dropped else (c.green if k < 3 else c.gold)
+            ax.add_patch(
+                Rectangle(
+                    (k, 1.6),
+                    1,
+                    0.5,
+                    fc=face,
+                    ec=edge,
+                    lw=1,
+                    ls="--" if dropped else "-",
+                )
+            )
+            if not dropped:
+                target = k % 3
+                shape = [
+                    (k + 0.1, 1.6),
+                    (k + 0.9, 1.6),
+                    (target + 0.9, 0.9),
+                    (target + 0.1, 0.9),
+                ]
+                ax.add_patch(Polygon(shape, fc=tint(edge, 0.2), ec="none"))
+        probs = ["1/3"] * 3 if reject else ["1/2", "1/4", "1/4"]
+        for k, prob in enumerate(probs):
+            ax.add_patch(Rectangle((k, 0.4), 1, 0.5, fc="none", ec=c.ink, lw=1))
+            ax.text(k + 0.5, 0.65, prob, ha="center", va="center")
+        ax.text(
+            0,
+            2.25,
+            "$r$, in units of $2^{30}$",
+            ha="left",
+            va="bottom",
+            color=c.muted,
+            size=10,
+        )
+        ax.text(0, 0.3, "$r$ mod $n$", ha="left", va="top", color=c.muted, size=10)
+        if reject:
+            ax.text(
+                0.5, 1.4, "reject", ha="center", va="center", color=c.muted, size=10
+            )
+        ax.set(xlim=(-0.05, 4.05), ylim=(-0.1, 2.6))
+    note(axes[0], "plain remainder", (2, -0.1), (0, 0))
+    note(axes[1], "reject $r < t$ first", (2, -0.1), (0, 0))
+    return fig
+
+
 # ---------- probability and statistics ----------
 
 
@@ -754,6 +1078,208 @@ def roc_staircase(c):
     return fig
 
 
+@figure("13-probability-statistics", "smoothing-estimates")
+def smoothing_estimates(c):
+    fig, ax = canvas(3.2)
+    words = ["a", "b", "c", "d", "e"]
+    estimates = [
+        ("MLE", [1 / 2, 1 / 3, 1 / 6, 0, 0], c.muted),
+        (r"Laplace, $\alpha = 1$", [4 / 11, 3 / 11, 2 / 11, 1 / 11, 1 / 11], c.green),
+        ("absolute, $d = 1/2$", [7 / 15, 3 / 10, 2 / 15, 1 / 20, 1 / 20], c.gold),
+    ]
+    x = np.arange(5)
+    for k, (name, values, color) in enumerate(estimates):
+        ax.bar(x + (k - 1) * 0.26, values, width=0.24, color=color, label=name)
+    for i in (3, 4):
+        note(ax, "0", (i - 0.26, 0), (0, 6), color=c.muted, size=10)
+    ax.legend(frameon=False, loc="upper right", fontsize=10, handlelength=1.2)
+    ax.set_xticks(x, ["a: 3", "b: 2", "c: 1", "d: 0", "e: unseen"])
+    ax.tick_params(axis="x", length=0)
+    ax.set(xlim=(-0.6, 4.6), ylim=(0, 0.55))
+    ax.set_yticks([0, 0.25, 0.5])
+    ax.set_xlabel("word: count")
+    ax.set_ylabel("estimated probability")
+    return fig
+
+
+@figure("13-probability-statistics", "variance-through-depth")
+def variance_through_depth(c):
+    fig, ax = canvas(3.3)
+    layers = np.arange(1, 21)
+    runs = (
+        ("$\\sigma^2 = 4/n$, too large by 2", 2.0, c.muted, (2, 2.0**14)),
+        ("Kaiming, $\\sigma^2 = 2/n$", 1.0, c.green, (9, 2.0**-4)),
+        ("Xavier, $\\sigma^2 = 1/n$", 0.5, c.gold, (2, 2.0**-14)),
+    )
+    for name, factor, color, where in runs:
+        values = factor ** (layers - 1.0)
+        ax.plot(layers, values, "o-", color=color, ms=3.5, lw=1.6)
+        exponent = round(math.log2(values[-1]))
+        end = "1" if exponent == 0 else f"$2^{{{exponent}}}$".replace("-", "-")
+        note(ax, end, (20, values[-1]), (5, 0), ha="left")
+        note(ax, name, where, ha="left", color=color, size=10)
+    ax.set(yscale="log", xlim=(0.5, 23), ylim=(2.0**-22, 2.0**22))
+    ax.set_xticks([1, 5, 10, 15, 20])
+    ax.set_yticks(
+        [2.0**-16, 2.0**-8, 1, 2.0**8, 2.0**16],
+        ["$2^{-16}$", "$2^{-8}$", "1", "$2^{8}$", "$2^{16}$"],
+    )
+    ax.minorticks_off()
+    ax.set_xlabel("ReLU layer")
+    ax.set_ylabel("mean square of the signal")
+    return fig
+
+
+def t_cdf(t: float, nu: int) -> float:
+    """Student's t CDF for integer nu, from the closed forms in the lesson."""
+    theta = math.atan(abs(t) / math.sqrt(nu))
+    cos2 = math.cos(theta) ** 2
+    if nu % 2 == 0:
+        term, total = 1.0, 1.0
+        for k in range(1, (nu - 2) // 2 + 1):
+            term *= (2 * k - 1) / (2 * k) * cos2
+            total += term
+        a = math.sin(theta) * total
+    else:
+        term, total = math.cos(theta), 0.0
+        if nu > 1:
+            total = term
+            for k in range(1, (nu - 3) // 2 + 1):
+                term *= (2 * k) / (2 * k + 1) * cos2
+                total += term
+        a = 2 / math.pi * (theta + math.sin(theta) * total)
+    return 0.5 + 0.5 * math.copysign(a, t)
+
+
+def t_quantile(p: float, nu: int) -> float:
+    low, high = 0.0, 1.0
+    while t_cdf(high, nu) < p:
+        high *= 2
+    for _ in range(200):
+        mid = (low + high) / 2
+        if t_cdf(mid, nu) < p:
+            low = mid
+        else:
+            high = mid
+    return high
+
+
+@figure("13-probability-statistics", "t-interval-width")
+def t_interval_width(c):
+    fig, (top, bottom) = canvas(4.4, nrows=2, gridspec_kw={"height_ratios": [1, 2.2]})
+    data = [2, 4, 4, 5, 7, 8]
+    strip(top)
+    top.plot([0, 10], [0, 0], color=c.muted, lw=0.8)
+    for value, count in ((2, 1), (4, 2), (5, 1), (7, 1), (8, 1)):
+        for k in range(count):
+            dot(top, value, 0.32 * k, c.ink, 5)
+    top.plot(
+        [2.700802, 7.299198], [-0.75, -0.75], color=c.green, lw=3, solid_capstyle="butt"
+    )
+    top.plot(
+        [3.246955, 6.753045], [-1.35, -1.35], color=c.muted, lw=3, solid_capstyle="butt"
+    )
+    top.plot([5, 5], [-1.6, 0.6], color=c.ink, lw=0.8, ls=(0, (3, 3)))
+    for value in (2, 4, 7, 8):
+        note(top, f"{value}", (value, 0), (0, -9), color=c.muted, size=10)
+    note(
+        top,
+        "$t_5$: [2.70, 7.30]",
+        (7.3, -0.75),
+        (6, 0),
+        ha="left",
+        color=c.green,
+        size=10,
+    )
+    note(
+        top,
+        "normal: [3.25, 6.75]",
+        (6.75, -1.35),
+        (6, 0),
+        ha="left",
+        color=c.muted,
+        size=10,
+    )
+    note(top, "mean 5", (5, 0.6), (0, 7), size=10)
+    top.set(xlim=(0, 10.5), ylim=(-1.7, 1.1))
+
+    s = 2.19089
+    n = np.arange(2, 41)
+    z = 1.959964
+    t_half = [t_quantile(0.975, int(k) - 1) * s / math.sqrt(k) for k in n]
+    bottom.plot(n, z * s / np.sqrt(n), color=c.muted, lw=1.6)
+    bottom.plot(n, t_half, color=c.green, lw=1.8)
+    dot(bottom, 6, 2.299198, c.green)
+    dot(bottom, 6, z * s / math.sqrt(6), c.muted)
+    note(bottom, "2.30", (6, 2.299198), (7, 3), ha="left", color=c.green)
+    note(bottom, "1.75", (6, z * s / math.sqrt(6)), (-7, -8), ha="right", color=c.muted)
+    note(
+        bottom, "$t_{n-1}$ quantile", (16, t_half[14]), (4, 9), ha="left", color=c.green
+    )
+    note(bottom, "normal 1.96", (28, z * s / math.sqrt(28)), (0, -12), color=c.muted)
+    bottom.set(xlim=(2, 40), ylim=(0, 4.2))
+    bottom.set_xticks([2, 6, 10, 20, 30, 40])
+    bottom.set_yticks([0, 1, 2, 3, 4])
+    bottom.set_xlabel("sample size $n$, with $s = 2.19$")
+    bottom.set_ylabel("half-width")
+    return fig
+
+
+@figure("13-probability-statistics", "mcnemar-null")
+def mcnemar_null(c):
+    fig, ax = canvas(3.1)
+    k = np.arange(9)
+    probs = np.array([math.comb(8, int(i)) for i in k]) / 256
+    tail = (k <= 1) | (k >= 7)
+    ax.bar(
+        k[~tail], probs[~tail], width=0.7, color=tint(c.green, 0.35), ec=c.green, lw=0.9
+    )
+    ax.bar(k[tail], probs[tail], width=0.7, color=c.gold, ec=c.gold, lw=0.9)
+    for i in k:
+        note(ax, f"{math.comb(8, int(i))}", (i, probs[i]), (0, 7), size=10)
+    note(ax, "observed\n$b_{01} = 1$", (1, probs[1] + 0.035), (0, 16), size=10)
+    note(ax, "$p = 2 \\cdot 9/256 = 0.0703$", (6.2, 0.25), (0, 0), ha="center")
+    ax.set(xlim=(-0.6, 8.6), ylim=(0, 0.33))
+    ax.set_xticks(k)
+    ax.set_yticks([0, 0.1, 0.2, 0.3])
+    ax.tick_params(axis="x", length=0)
+    ax.set_xlabel("$b_{01}$ out of 8 disagreements, under $H_0$")
+    ax.set_ylabel("probability")
+    return fig
+
+
+@figure("13-probability-statistics", "accept-or-residual")
+def accept_or_residual(c):
+    fig, ax = canvas(3.2)
+    p = np.array([1 / 2, 1 / 4, 1 / 4, 0])
+    q = np.array([1 / 4, 1 / 2, 0, 1 / 4])
+    kept = np.minimum(p, q)
+    rest = np.maximum(0, p - q)
+    x = np.arange(4)
+    ax.bar(x - 0.17, kept, width=0.3, color=c.green, label="kept: min($p$, $q$)")
+    ax.bar(
+        x - 0.17, rest, width=0.3, bottom=kept, color=c.gold, label="from the residual"
+    )
+    ax.bar(x + 0.17, q, width=0.3, color="none", ec=c.ink, lw=1.1, label="draft $q$")
+    for i in x:
+        if p[i] > 0:
+            note(
+                ax,
+                f"$p = {['1/2', '1/4', '1/4'][i]}$",
+                (i - 0.17, p[i]),
+                (0, 8),
+                size=10,
+            )
+    note(ax, "$p = 0$", (3 - 0.17, 0), (0, 8), size=10)
+    ax.legend(frameon=False, loc="upper right", fontsize=10, handlelength=1.2)
+    ax.set(xlim=(-0.6, 3.6), ylim=(0, 0.72))
+    ax.set_xticks(x, ["id 0", "id 1", "id 2", "id 3"])
+    ax.set_yticks([0, 0.25, 0.5])
+    ax.tick_params(axis="x", length=0)
+    ax.set_ylabel("probability")
+    return fig
+
+
 def cells(ax, squares, **style):
     """Draw many unit squares as one path, to keep the SVG small."""
     verts, codes = [], []
@@ -790,6 +1316,102 @@ def spam_base_rate(c):
     return fig
 
 
+# ---------- matrix calculus and autodiff ----------
+
+
+@figure("14-matrix-calculus-and-autodiff", "matmul-gradients")
+def matmul_gradients(c):
+    fig, ax = canvas(3.3)
+    bare(ax)
+    grid(ax, c, (0, 5), [[1, 2], [3, 4]], {(0, 0), (0, 1)})
+    grid(ax, c, (5, 5), [[1, 2], [0, 0]], {(0, 0), (0, 1)}, c.gold)
+    grid(ax, c, (0, 1.6), [[1, 0], [2, 1]], {(0, 0), (1, 0)})
+    grid(ax, c, (5, 1.6), [[1, 0], [2, 0]], {(0, 0), (1, 0)}, c.gold)
+    grid(ax, c, (9.6, 5), [[1, 0], [0, 0]], {(0, 0)}, c.muted)
+    for y, name, grad in (
+        (4, "$A$", r"$\bar A = G B^\top$"),
+        (0.6, "$B$", r"$\bar B = A^\top G$"),
+    ):
+        arrow(ax, (2.3, y), (4.7, y), c.ink, 1.1)
+        ax.text(-0.25, y, name, ha="right", va="center", color=c.muted)
+        ax.text(6, y + 1.35, grad, ha="center", va="bottom", color=c.muted)
+    ax.text(10.6, 5.35, "$GB$: wrong", ha="center", va="bottom", color=c.muted)
+    ax.text(
+        10.6,
+        2.3,
+        "right shape,\nwrong values",
+        ha="center",
+        va="center",
+        color=c.muted,
+        size=10,
+    )
+    ax.text(
+        0, 6.4, r"$L = Y_{11} = a_{11} b_{11} + a_{12} b_{21}$", ha="left", va="bottom"
+    )
+    ax.set(xlim=(-1.1, 12), ylim=(-0.6, 7.2), aspect="equal")
+    return fig
+
+
+@figure("14-matrix-calculus-and-autodiff", "checkpoint-schedules")
+def checkpoint_schedules(c):
+    fig, ax = canvas(3.3)
+    bare(ax)
+    schedules = [
+        ([0], 6, 0),
+        ([0, 1, 2, 3, 4, 5], 6, 5),
+        ([0, 2, 4], 4, 4),
+        ([0, 3, 5], 3, 5),
+        ([0, 3], 4, 3),
+    ]
+    for row, (starts, peak, recomputed) in enumerate(schedules):
+        y = -row * 1.3
+        bounds = [*starts, 6]
+        for k in range(len(starts)):
+            lo, hi = bounds[k], bounds[k + 1]
+            last = k == len(starts) - 1
+            for layer in range(lo, hi):
+                kept = last or layer == lo
+                face = (
+                    tint(c.green, 0.35)
+                    if last
+                    else (tint(c.muted, 0.35) if kept else "none")
+                )
+                edge = c.green if last else c.muted
+                ax.add_patch(Rectangle((layer, y), 0.9, 0.9, fc=face, ec=edge, lw=0.9))
+            ax.plot([lo - 0.05, hi - 0.15], [y - 0.15, y - 0.15], color=c.ink, lw=1.2)
+        label = "[" + ", ".join(str(v) for v in starts) + "]"
+        ax.text(-0.3, y + 0.45, label, ha="right", va="center", size=10)
+        best = row in (3, 4)
+        ax.text(
+            6.4,
+            y + 0.45,
+            f"peak {peak}",
+            ha="left",
+            va="center",
+            color=c.green if best else c.ink,
+        )
+        ax.text(
+            8.6,
+            y + 0.45,
+            f"recompute {recomputed}",
+            ha="left",
+            va="center",
+            color=c.muted,
+        )
+    ax.text(-0.3, 1.4, "starts", ha="right", va="center", color=c.muted, size=10)
+    ax.text(0, 1.4, "layers 0 to 5", ha="left", va="center", color=c.muted, size=10)
+    legend = (
+        ("kept", tint(c.green, 0.35), c.green, -3.4),
+        ("saved input", tint(c.muted, 0.35), c.muted, 0.6),
+        ("rerun in backward", "none", c.muted, 5.6),
+    )
+    for name, face, edge, x in legend:
+        ax.add_patch(Rectangle((x, -6.9), 0.6, 0.6, fc=face, ec=edge, lw=0.9))
+        ax.text(x + 0.85, -6.6, name, ha="left", va="center", size=10)
+    ax.set(xlim=(-3.6, 12), ylim=(-7.2, 1.8), aspect="equal")
+    return fig
+
+
 # ---------- numerical methods ----------
 
 
@@ -813,6 +1435,218 @@ def float_spacing(c):
     ax.set_yticks([])
     ax.tick_params(axis="x", length=0)
     ax.set_xticks([1, 2, 3, 4, 5, 6, 7, 8])
+    return fig
+
+
+@figure("15-numerical-methods-and-floating-point", "summation-error-bounds")
+def summation_error_bounds(c):
+    fig, ax = canvas(3.3)
+    u = 2.0**-24
+    n = np.logspace(1, 9, 200)
+    ax.plot(n, (n - 1) * u, color=c.gold, lw=1.8)
+    ax.plot(n, np.ceil(np.log2(n)) * u, color=c.ink, lw=1.6)
+    ax.plot(n, np.full_like(n, 2 * u), color=c.green, lw=1.8)
+    ax.axvline(1e7, color=c.rule, lw=0.8)
+    dot(ax, 1e7, (1e7 - 1) * u, c.ink)
+    dot(ax, 1e7, 24 * u, c.ink)
+    note(ax, "0.6", (1e7, (1e7 - 1) * u), (-7, 3), ha="right")
+    note(ax, "$24u$", (1e7, 24 * u), (-7, 7), ha="right")
+    note(ax, "left to right: $(n - 1)\\,u$", (14, 1e-2), ha="left")
+    note(ax, "pairwise: $\\lceil \\log_2 n \\rceil\\, u$", (30, 4e-6), ha="left")
+    note(ax, "Kahan: $2u$", (30, 2 * u), (0, -12), ha="left", color=c.green)
+    note(ax, "$n = 10^7$", (1e7, 30), (0, 0), color=c.muted, size=10)
+    ax.set(xscale="log", yscale="log", xlim=(10, 1e9), ylim=(1e-8, 60))
+    ax.set_xticks([1e1, 1e3, 1e5, 1e7, 1e9])
+    ax.set_yticks([1e-7, 1e-5, 1e-3, 1e-1, 10])
+    ax.minorticks_off()
+    ax.set_xlabel("number of float32 terms, $n$")
+    ax.set_ylabel("relative error bound")
+    return fig
+
+
+@figure("15-numerical-methods-and-floating-point", "nearly-parallel-lines")
+def nearly_parallel_lines(c):
+    fig, (top, bottom) = canvas(
+        4.4, nrows=2, sharex=True, gridspec_kw={"height_ratios": [1, 1.5]}
+    )
+    x = np.array([-0.6, 1.6])
+    lines = (
+        ("$x + y = 2$", lambda t: 2 - t, c.muted),
+        ("$b = (2, 2.0001)$", lambda t: (2.0001 - t) / 1.0001, c.ink),
+        ("$b = (2, 2.0002)$", lambda t: (2.0002 - t) / 1.0001, c.green),
+    )
+    for _, f, color in lines:
+        top.plot(x, f(x), color=color, lw=1.4)
+    for ax, ys in ((top, (1, 2)), (bottom, (0, 0))):
+        dot(ax, 1, ys[0], c.ink)
+        dot(ax, 0, ys[1], c.green)
+    note(top, "$(1, 1)$", (1, 1), (8, 4), ha="left")
+    note(top, "$(0, 2)$", (0, 2), (8, 4), ha="left", color=c.green)
+    note(
+        top,
+        "all three lines, true scale",
+        (1.6, 2.5),
+        ha="right",
+        color=c.muted,
+        size=10,
+    )
+    top.set(ylim=(0.2, 2.8))
+    top.set_yticks([1, 2])
+    top.set_ylabel("$y$")
+    for name, f, color in lines:
+        gap = (f(x) - (2 - x)) * 1e4
+        bottom.plot(x, gap, color=color, lw=1.6)
+    note(bottom, "$b = (2, 2.0001)$", (1.6, 0.6 / 1.0001), (-4, 9), ha="right")
+    note(
+        bottom,
+        "$b = (2, 2.0002)$",
+        (1.6, 1.6 / 1.0001),
+        (-4, 9),
+        ha="right",
+        color=c.green,
+    )
+    note(bottom, "$x + y = 2$", (-0.6, 0), (4, -9), ha="left", color=c.muted)
+    bottom.set(xlim=(-0.6, 1.6), ylim=(-1.8, 2))
+    bottom.set_xticks([0, 1])
+    bottom.set_yticks([-1, 0, 1])
+    bottom.set_xlabel("$x$")
+    bottom.set_ylabel("$10^4$ × height\nabove $x + y = 2$")
+    return fig
+
+
+@figure("15-numerical-methods-and-floating-point", "fp4-block-rounding")
+def fp4_block_rounding(c):
+    fig, ax = canvas(2.1)
+    strip(ax)
+    grid_values = [0, 0.5, 1, 1.5, 2, 3, 4, 6]
+    ax.plot([-6.4, 6.4], [0, 0], color=c.muted, lw=0.8)
+    for v in grid_values:
+        for value in {v, -v}:
+            ax.plot([value, value], [-0.12, 0.12], color=c.ink, lw=1)
+            low = v in (0.5, 1.5)
+            note(
+                ax,
+                signed(f"{value:g}"),
+                (value, 0),
+                (0, -27 if low else -13),
+                color=c.muted,
+                size=10,
+            )
+    block = [(0.3, 0.5), (-1.7, -1.5), (5.0, 4.0), (0.04, 0.0)]
+    heights = [0.95, 0.95, 0.95, 1.7]
+    for (value, rounded), height in zip(block, heights):
+        dot(ax, value, height, c.gold, 6)
+        note(ax, signed(f"{value:g}"), (value, height), (0, 9), size=10)
+        arrow(ax, (value, height - 0.12), (rounded, 0.16), c.green, 1.2, head_size=8)
+    note(ax, "tie: to 4, the even code", (5.0, 0.95), (0, 23), size=10, color=c.green)
+    ax.set(xlim=(-6.6, 6.6), ylim=(-1.05, 2.4))
+    return fig
+
+
+@figure("15-numerical-methods-and-floating-point", "rsqrt-convergence")
+def rsqrt_convergence(c):
+    fig, (left, right) = canvas(3.2, ncols=2)
+    y = np.linspace(0.4, 0.6, 200)
+    left.plot(y, y, color=c.muted, lw=0.8, ls=(0, (3, 3)))
+    left.plot(y, y * (1.5 - 2 * y**2), color=c.ink, lw=1.6)
+    y0, y1 = 0.48310754, 0.49915358
+    left.plot([y0, y0, y1], [0.4, y1, y1], color=c.green, lw=1.4)
+    dot(left, y0, 0.4, c.gold)
+    dot(left, 0.5, 0.5, c.ink)
+    note(left, "$y_0$", (y0, 0.4), (-4, 8), ha="right")
+    note(left, "$y_1$", (y1, y1), (7, -9), ha="left", color=c.green)
+    note(left, "$g$ is flat\nat $r = 0.5$", (0.525, 0.43), ha="left", size=10)
+    left.set(xlim=(0.4, 0.6), ylim=(0.4, 0.6), aspect="equal")
+    left.set_xticks([0.4, 0.5, 0.6])
+    left.set_yticks([0.4, 0.5, 0.6])
+    left.set_xlabel("$y$")
+    left.set_ylabel("$g(y) = y\\,(1.5 - 2y^2)$")
+    errors = [0.0338, 1.69e-3, 4.35e-6, 2.8e-11]
+    right.axhline(2.0**-24, color=c.rule, lw=0.8)
+    right.plot(range(4), errors, "o-", color=c.green, ms=5)
+    for step, error in enumerate(errors):
+        label = f"{error:.3g}".replace("e-0", "e-").replace("e-", "e\N{MINUS SIGN}")
+        note(right, label, (step, error), (7, 3), ha="left", size=10)
+    note(
+        right,
+        "float32 rounding",
+        (0, 2.0**-24),
+        (0, -9),
+        ha="left",
+        color=c.muted,
+        size=10,
+    )
+    right.set(yscale="log", xlim=(-0.3, 3.9), ylim=(1e-12, 1))
+    right.set_xticks(range(4), ["guess", "1", "2", "3 (f64)"])
+    right.set_yticks([1e-11, 1e-8, 1e-5, 1e-2])
+    right.minorticks_off()
+    right.set_xlabel("Newton step")
+    right.set_ylabel("relative error")
+    return fig
+
+
+@figure("15-numerical-methods-and-floating-point", "expf-taylor-error")
+def expf_taylor_error(c):
+    fig, ax = canvas(3.2)
+    half = math.log(2) / 2
+    r = np.linspace(-half, half, 401)
+    for degree, color in ((6, c.gold), (7, c.green)):
+        tail = np.zeros_like(r)
+        for j in range(degree + 1, degree + 12):
+            tail += r**j / math.factorial(j)
+        error = np.abs(tail) / np.exp(r)
+        ax.plot(r, np.maximum(error, 1e-14), color=color, lw=1.8)
+        note(ax, f"degree {degree}", (half, error[-1]), (6, 0), ha="left", color=color)
+    ax.axhline(2.0**-24, color=c.ink, lw=0.9, ls=(0, (4, 3)))
+    note(ax, "$u = 2^{-24}$", (0, 2.0**-24), (0, 8))
+    ax.set(yscale="log", xlim=(-half, half), ylim=(1e-12, 1e-5))
+    ax.set_xticks([-half, 0, half], ["$-\\ln 2/2$", "0", "$\\ln 2/2$"])
+    ax.set_yticks([1e-12, 1e-10, 1e-8, 1e-6])
+    ax.minorticks_off()
+    ax.set_xlabel("reduced argument $r$")
+    ax.set_ylabel("relative error of $p_n(r)$")
+    fig.get_layout_engine().set(w_pad=0.2)
+    return fig
+
+
+@figure("15-numerical-methods-and-floating-point", "e4m3-rounding")
+def e4m3_rounding(c):
+    fig, ax = canvas(1.9)
+    strip(ax)
+    ax.plot([0.25, 0.5], [0, 0], color=c.muted, lw=0.8)
+    for k in range(8, 17):
+        value = k / 32
+        lit = k == 10
+        ax.plot(
+            [value, value],
+            [-0.15, 0.15],
+            color=c.green if lit else c.ink,
+            lw=1.8 if lit else 1,
+        )
+        note(
+            ax, f"{k}", (value, 0), (0, -13), color=c.green if lit else c.muted, size=10
+        )
+    dot(ax, 0.3, 0.55, c.gold, 6)
+    arrow(ax, (0.3, 0.45), (0.3125, 0.18), c.green, 1.2, head_size=8)
+    note(ax, "0.3 = 9.6 steps", (0.3, 0.55), (8, 0), ha="left")
+    note(
+        ax,
+        "rounds to 10: 0.3125, code 0x2A",
+        (0.3125, 0),
+        (0, -30),
+        color=c.green,
+        size=10,
+    )
+    note(
+        ax,
+        "steps of $2^{-5}$ = 0.03125 in $[0.25, 0.5)$",
+        (0.5, 0.55),
+        (0, 0),
+        ha="right",
+        color=c.muted,
+        size=10,
+    )
+    ax.set(xlim=(0.24, 0.51), ylim=(-1.1, 0.85))
     return fig
 
 
@@ -875,6 +1709,425 @@ def cosine_schedule(c):
     ax.set_yticks([0, 0.1, 0.5, 1])
     ax.set_xlabel("step, $t$")
     ax.set_ylabel(r"rate, $\eta(t)$")
+    return fig
+
+
+@figure("16-optimization", "momentum-trajectories")
+def momentum_trajectories(c):
+    fig, ax = canvas(3.3)
+    steps = 30
+    plain, heavy, nesterov = [1.0], [1.0], [1.0]
+    v = w = 0.0
+    for _ in range(steps):
+        plain.append(plain[-1] - 0.1 * plain[-1])
+        v = 0.9 * v + heavy[-1]
+        heavy.append(heavy[-1] - 0.1 * v)
+        g = nesterov[-1]
+        w = 0.9 * w + g
+        nesterov.append(nesterov[-1] - 0.1 * (g + 0.9 * w))
+    t = np.arange(steps + 1)
+    ax.axhline(0, color=c.rule, lw=0.8)
+    ax.plot(
+        t, plain, "o-", color=c.muted, ms=3, lw=1.4, label="plain: 0.9, 0.81, 0.729"
+    )
+    ax.plot(
+        t, heavy, "o-", color=c.green, ms=3, lw=1.6, label="momentum: 0.9, 0.72, 0.486"
+    )
+    ax.plot(
+        t, nesterov, "o-", color=c.gold, ms=3, lw=1.4, label="Nesterov: 0.81, 0.5751"
+    )
+    ax.legend(frameon=False, loc="upper right", fontsize=10, handlelength=1.6)
+    ax.set(xlim=(-0.5, 30.5), ylim=(-0.75, 1.1))
+    ax.set_xticks([0, 5, 10, 15, 20, 25, 30])
+    ax.set_yticks([-0.5, 0, 0.5, 1])
+    ax.set_xlabel("step, $t$")
+    ax.set_ylabel("$x_t$")
+    return fig
+
+
+@figure("16-optimization", "adam-bias-correction")
+def adam_bias_correction(c):
+    fig, ax = canvas(3.2)
+    t = np.logspace(0, 4, 300)
+    ax.plot(t, 1 - 0.9**t, color=c.green, lw=1.8)
+    ax.plot(t, 1 - 0.999**t, color=c.gold, lw=1.8)
+    for step, value, color in (
+        (1, 0.1, c.green),
+        (2, 0.19, c.green),
+        (1, 0.001, c.gold),
+    ):
+        dot(ax, step, value, color)
+    note(ax, "0.1", (1, 0.1), (6, 2), ha="left", size=10)
+    note(ax, "0.001", (1, 0.001), (6, 4), ha="left", size=10)
+    note(
+        ax,
+        r"$1 - \beta_1^t$, $\beta_1 = 0.9$",
+        (12, 1 - 0.9**12),
+        (6, -10),
+        ha="left",
+        color=c.green,
+    )
+    note(
+        ax,
+        r"$1 - \beta_2^t$, $\beta_2 = 0.999$",
+        (700, 1 - 0.999**700),
+        (6, -4),
+        ha="left",
+    )
+    ax.set(xscale="log", xlim=(1, 1e4), ylim=(0, 1.05))
+    ax.set_xticks([1, 10, 100, 1000, 10000], ["1", "10", "100", "1000", "10000"])
+    ax.set_yticks([0, 0.5, 1])
+    ax.minorticks_off()
+    ax.set_xlabel("step, $t$")
+    ax.set_ylabel("correction divisor")
+    return fig
+
+
+# ---------- information theory ----------
+
+
+@figure("17-information-theory", "cross-entropy-split")
+def cross_entropy_split(c):
+    fig, (left, right) = canvas(3.2, ncols=2, gridspec_kw={"width_ratios": [1.2, 1]})
+    p = [0.5, 0.25, 0.25]
+    q = [0.25, 0.25, 0.5]
+    x = np.arange(3)
+    left.bar(x - 0.18, p, width=0.34, color=c.green, label="$p$")
+    left.bar(x + 0.18, q, width=0.34, color="none", ec=c.ink, lw=1.1, label="$q$")
+    left.legend(
+        frameon=False, loc="upper center", fontsize=10, handlelength=1.2, ncols=2
+    )
+    left.set(xlim=(-0.6, 2.6), ylim=(0, 0.7))
+    left.set_xticks(x, ["1", "2", "3"])
+    left.set_yticks([0, 0.25, 0.5])
+    left.tick_params(axis="x", length=0)
+    left.set_xlabel("outcome")
+    left.set_ylabel("probability")
+
+    own = [0.5, 0.5, 0.5]
+    cross = [1.0, 0.5, 0.25]
+    for xpos, parts in ((0, own), (1, cross)):
+        bottom = 0.0
+        for k, part in enumerate(parts):
+            face = tint(c.green, 0.35 if k % 2 == 0 else 0.15)
+            right.bar(
+                xpos, part, bottom=bottom, width=0.6, color=face, ec=c.green, lw=0.9
+            )
+            right.text(
+                xpos, bottom + part / 2, f"{part:g}", ha="center", va="center", size=10
+            )
+            bottom += part
+    right.plot([0.3, 0.75], [1.5, 1.5], color=c.ink, lw=0.8, ls=(0, (3, 3)))
+    right.add_patch(Rectangle((0.7, 1.5), 0.6, 0.25, fc=c.gold, ec=c.gold))
+    note(right, "KL 0.25", (1.0, 1.75), (0, 8), size=10)
+    note(right, "1.5", (0, 1.5), (0, 8))
+    right.set(xlim=(-0.5, 1.5), ylim=(0, 2.05))
+    right.set_xticks([0, 1], ["$H(p)$", "$H(p, q)$"])
+    right.set_yticks([0, 0.5, 1, 1.5])
+    right.tick_params(axis="x", length=0)
+    right.set_ylabel("bits")
+    return fig
+
+
+@figure("17-information-theory", "bits-per-byte")
+def bits_per_byte(c):
+    fig, ax = canvas(3.0)
+    tokens = [("the", 3, 2), (" cat", 4, 1), (" sat", 4, 3), (".", 1, 1)]
+    left = 0
+    for k, (name, size, bits) in enumerate(tokens):
+        height = bits / size
+        face = tint(c.green, 0.35 if k % 2 == 0 else 0.15)
+        ax.add_patch(Rectangle((left, 0), size, height, fc=face, ec=c.green, lw=1))
+        label = f"{bits} bit" + ("s" if bits > 1 else "")
+        ax.text(left + size / 2, height / 2, label, ha="center", va="center", size=10)
+        left += size
+    ax.axhline(
+        7 / 12,
+        color=c.ink,
+        lw=1.2,
+        ls=(0, (5, 3)),
+        label="BPE model: 7 bits / 12 bytes = 0.583",
+    )
+    ax.axhline(0.7, color=c.gold, lw=1.6, label="byte model: 0.7")
+    ax.legend(frameon=False, loc="upper left", fontsize=10, handlelength=2)
+    ax.set(xlim=(0, 12), ylim=(0, 1.45))
+    ax.set_xticks([1.5, 5, 9, 11.5], ['"the"', '" cat"', '" sat"', '"."'])
+    ax.tick_params(axis="x", length=0)
+    ax.set_yticks([0, 0.25, 0.5, 0.75, 1])
+    ax.set_xlabel("the 12 bytes of the text, one token per block")
+    ax.set_ylabel("bits per byte")
+    return fig
+
+
+@figure("17-information-theory", "pmi-observed-vs-chance")
+def pmi_observed_vs_chance(c):
+    fig, ax = canvas(3.2)
+    pairs = [
+        ("cat\npet", 0.2, 0.16, "0.22"),
+        ("cat\nbark", 0.0, 0.16, "$-\\infty$"),
+        ("cat\nmeow", 0.2, 0.08, "0.92"),
+        ("dog\npet", 0.2, 0.24, "$-0.18$"),
+        ("dog\nbark", 0.4, 0.24, "0.51"),
+        ("dog\nmeow", 0.0, 0.12, "$-\\infty$"),
+    ]
+    x = np.arange(len(pairs))
+    observed = [pair[1] for pair in pairs]
+    chance = [pair[2] for pair in pairs]
+    ax.bar(x - 0.17, observed, width=0.32, color=c.green, label="$P(w, c)$")
+    ax.bar(
+        x + 0.17, chance, width=0.32, color="none", ec=c.ink, lw=1.1, label="$P(w)P(c)$"
+    )
+    for i, (_, obs, ch, pmi) in enumerate(pairs):
+        color = c.green if obs > ch else c.muted
+        note(ax, pmi, (i, max(obs, ch)), (0, 9), color=color, size=10)
+    note(ax, "number: PMI", (5.6, 0.585), ha="right", color=c.muted, size=10)
+    ax.legend(frameon=False, loc="upper left", fontsize=10, handlelength=1.2, ncols=2)
+    ax.set(xlim=(-0.6, 5.6), ylim=(0, 0.62))
+    ax.set_xticks(x, [pair[0] for pair in pairs])
+    ax.tick_params(axis="x", length=0)
+    ax.set_yticks([0, 0.2, 0.4])
+    ax.set_ylabel("probability")
+    return fig
+
+
+# ---------- signals and images ----------
+
+
+@figure("18-signals-and-images", "conv-window")
+def conv_window(c):
+    fig, ax = canvas(2.9)
+    bare(ax)
+    x = [[1, 2, 0, 1], [0, 1, 3, 1], [2, 1, 0, 0], [1, 0, 1, 2]]
+    y = [[0, -1, -1], [-1, 1, 3], [2, 0, -2]]
+    grid(ax, c, (0, 4), x, {(0, 1), (0, 2), (1, 1), (1, 2)})
+    grid(ax, c, (5.6, 3), [[1, 0], [0, -1]], {(0, 0), (0, 1), (1, 0), (1, 1)}, c.gold)
+    grid(ax, c, (9.2, 3.5), y, {(0, 1)})
+    ax.text(4.8, 2, "$\\star$", ha="center", va="center", size=14)
+    ax.text(8.4, 2, "=", ha="center", va="center", size=14)
+    for xpos, name in ((2, "$x$"), (6.6, "$w$"), (10.7, "$y$")):
+        ax.text(xpos, 4.35, name, ha="center", va="bottom", color=c.muted)
+    ax.text(
+        6.1,
+        -0.6,
+        "$2 \\cdot 1 + 0 \\cdot 0 + 1 \\cdot 0 + 3 \\cdot (-1) = -1$",
+        ha="center",
+        va="center",
+        color=c.green,
+    )
+    ax.set(xlim=(-0.1, 12.3), ylim=(-1.1, 4.9), aspect="equal")
+    return fig
+
+
+@figure("18-signals-and-images", "layouts-in-memory")
+def layouts_in_memory(c):
+    fig, ax = canvas(3.4)
+    bare(ax)
+    for block, (name, order, strides) in enumerate(
+        (
+            (
+                "CHW",
+                [(ch, pix) for ch in range(2) for pix in range(12)],
+                "$st_C = 48$, $st_H = 16$, $st_W = 4$ bytes",
+            ),
+            (
+                "HWC",
+                [(ch, pix) for pix in range(12) for ch in range(2)],
+                "$st_C = 4$, $st_H = 32$, $st_W = 8$ bytes",
+            ),
+        )
+    ):
+        top = -block * 4.6
+        ax.text(0, top + 0.35, name, ha="left", va="bottom")
+        ax.text(
+            12, top + 0.35, strides, ha="right", va="bottom", color=c.muted, size=10
+        )
+        for k, (ch, pix) in enumerate(order):
+            row, col = divmod(k, 12)
+            color = c.green if ch == 0 else c.gold
+            face = tint(color, 0.35)
+            ax.add_patch(
+                Rectangle((col, top - row - 1), 0.92, 0.92, fc=face, ec=color, lw=0.9)
+            )
+            ax.text(
+                col + 0.46,
+                top - row - 0.54,
+                f"{pix}",
+                ha="center",
+                va="center",
+                size=10,
+            )
+    for x, name, color in ((0, "channel 0", c.green), (4.5, "channel 1", c.gold)):
+        ax.add_patch(
+            Rectangle((x, -9.6), 0.6, 0.6, fc=tint(color, 0.35), ec=color, lw=0.9)
+        )
+        ax.text(x + 0.85, -9.3, name, ha="left", va="center", size=10)
+    ax.text(12, -9.3, "number: pixel", ha="right", va="center", color=c.muted, size=10)
+    ax.set(xlim=(-0.1, 12.1), ylim=(-9.9, 1.2), aspect="equal")
+    return fig
+
+
+@figure("18-signals-and-images", "antialias-weights")
+def antialias_weights(c):
+    fig, ax = canvas(3.2)
+    t = np.linspace(-1.0, 3.0, 400)
+    wide = np.maximum(0, 1 - np.abs(t - 1.0) / 2)
+    narrow = np.maximum(0, 1 - np.abs(t - 1.0))
+    inside = t >= 0
+    ax.plot(t[~inside], wide[~inside], color=c.muted, lw=1.2, ls=(0, (3, 3)))
+    ax.plot(
+        t[inside], wide[inside], color=c.green, lw=1.8, label="antialiased, support 2"
+    )
+    ax.plot(
+        t, narrow, color=c.ink, lw=1.1, ls=(0, (5, 3)), label="no antialias, support 1"
+    )
+    ax.legend(frameon=False, loc="upper right", fontsize=10, handlelength=2)
+    ax.axvline(0, color=c.ink, lw=0.8)
+    ax.axvline(1.0, color=c.rule, lw=0.8)
+    for j, (raw, final) in enumerate(((0.75, "3/7"), (0.75, "3/7"), (0.25, "1/7"))):
+        center = j + 0.5
+        ax.plot([center, center], [0, raw], color=c.green, lw=2.2)
+        dot(ax, center, raw, c.green, 5)
+        side = (5, "left") if j < 2 else (-5, "right")
+        note(ax, final, (center, 0.1), (side[0], 0), ha=side[1], size=10, color=c.green)
+    for j, value in enumerate((10, 20, 30, 40)):
+        ax.add_patch(
+            Rectangle((j + 0.04, -0.34), 0.92, 0.22, fc="none", ec=c.muted, lw=0.9)
+        )
+        ax.text(j + 0.5, -0.23, f"{value}", ha="center", va="center", size=10)
+    note(ax, "cut at the\nborder", (-0.5, 0.7), (0, 0), color=c.muted, size=10)
+    note(ax, "$c_0 = 1$", (1.0, 1.0), (0, 8), size=10)
+    ax.set(xlim=(-1.05, 4.05), ylim=(-0.4, 1.3))
+    ax.set_xticks([0, 1, 2, 3, 4])
+    ax.set_yticks([0, 0.5, 1])
+    ax.set_xlabel("input position (pixel $j$ is centered at $j + 0.5$)")
+    ax.set_ylabel("kernel weight")
+    return fig
+
+
+@figure("18-signals-and-images", "dft-of-four-samples")
+def dft_of_four_samples(c):
+    fig, (left, right) = canvas(3.1, ncols=2, gridspec_kw={"width_ratios": [1.5, 1]})
+    t = np.linspace(0, 4, 300)
+    wave = 0.5 + 0.5 * (np.cos(np.pi * t / 2) + 3 * np.sin(np.pi * t / 2))
+    left.axhline(0, color=c.rule, lw=0.8)
+    left.axhline(0.5, color=c.muted, lw=0.9, ls=(0, (3, 3)))
+    left.plot(t, wave, color=c.green, lw=1.6)
+    samples = [1, 2, 0, -1]
+    left.vlines(range(4), 0, samples, color=c.ink, lw=1.4)
+    left.plot(range(4), samples, "o", color=c.ink, ms=6, zorder=6)
+    note(
+        left,
+        "dashed: mean $X[0]/4 = 0.5$",
+        (4.1, 2.3),
+        (0, 0),
+        ha="right",
+        color=c.muted,
+        size=10,
+    )
+    left.set(xlim=(-0.3, 4.1), ylim=(-1.5, 2.4))
+    left.set_xticks([0, 1, 2, 3])
+    left.set_yticks([-1, 0, 1, 2])
+    left.set_xlabel("$j$")
+    left.set_ylabel("$x[j]$")
+    magnitude = [2, math.sqrt(10), 0, math.sqrt(10)]
+    right.bar(
+        range(4),
+        magnitude,
+        width=0.55,
+        color=[c.muted, c.green, c.muted, tint(c.green, 0.35)],
+    )
+    for k, label in enumerate(["2", "$1 - 3i$", "0", "$1 + 3i$"]):
+        note(right, label, (k, magnitude[k]), (0, 8), size=10)
+    right.set(xlim=(-0.6, 3.6), ylim=(0, 4.2))
+    right.set_xticks(range(4))
+    right.set_yticks([0, 1, 2, 3])
+    right.tick_params(axis="x", length=0)
+    right.set_xlabel("bin $k$")
+    right.set_ylabel("$|X[k]|$")
+    return fig
+
+
+@figure("18-signals-and-images", "aliasing-5k-at-8k")
+def aliasing_5k_at_8k(c):
+    fig, ax = canvas(2.9)
+    t = np.linspace(0, 1, 800)
+    ax.axhline(0, color=c.rule, lw=0.8)
+    ax.plot(t, np.cos(2 * np.pi * 5 * t), color=c.muted, lw=1.2)
+    ax.plot(t, np.cos(2 * np.pi * 3 * t), color=c.green, lw=1.8)
+    j = np.arange(9) / 8
+    ax.plot(
+        j,
+        np.cos(2 * np.pi * 3 * j),
+        "o",
+        color=c.gold,
+        mec=c.ink,
+        mew=0.8,
+        ms=7,
+        zorder=6,
+    )
+    note(
+        ax,
+        "5 kHz",
+        (0.6, math.cos(2 * math.pi * 5 * 0.6)),
+        (0, 10),
+        color=c.muted,
+        size=10,
+    )
+    note(
+        ax,
+        "3 kHz",
+        (0.33, math.cos(2 * math.pi * 3 * 0.33)),
+        (0, 10),
+        color=c.green,
+        size=10,
+    )
+    ax.set(xlim=(-0.02, 1.02), ylim=(-1.25, 1.35))
+    ax.set_xticks(j, ["0", "", "", "", "0.5", "", "", "", "1"])
+    ax.set_yticks([-1, 0, 1])
+    ax.set_xlabel("time in ms, one sample every 1/8 ms")
+    return fig
+
+
+@figure("18-signals-and-images", "mel-scale-and-filters")
+def mel_scale_and_filters(c):
+    fig, (top, bottom) = canvas(4.4, nrows=2, sharex=True)
+
+    def mel(f):
+        f = np.asarray(f, float)
+        return np.where(
+            f < 1000,
+            f / (200 / 3),
+            15 + np.log(np.maximum(f, 1e-9) / 1000) / (math.log(6.4) / 27),
+        )
+
+    def hz(m):
+        m = np.asarray(m, float)
+        return np.where(
+            m < 15, m * 200 / 3, 1000 * np.exp((m - 15) * math.log(6.4) / 27)
+        )
+
+    f = np.linspace(0, 8000, 400)
+    top.plot(f, mel(f), color=c.green, lw=1.8)
+    top.axvline(1000, color=c.rule, lw=0.8)
+    for freq, value, label in ((500, 7.5, "7.5"), (1000, 15, "15"), (6400, 42, "42")):
+        dot(top, freq, value, c.ink)
+        note(top, f"{freq} Hz: {label}", (freq, value), (7, -6), ha="left", size=10)
+    note(
+        top, "linear below 1 kHz", (1000, 30), (5, 0), ha="left", color=c.muted, size=10
+    )
+    top.set(ylim=(0, 50))
+    top.set_yticks([0, 15, 30, 45])
+    top.set_ylabel("mel")
+    edges = hz(np.linspace(0, float(mel(8000)), 10))
+    for i in range(8):
+        lo, mid, hi = edges[i], edges[i + 1], edges[i + 2]
+        color = c.green if i % 2 == 0 else c.ink
+        bottom.plot([lo, mid, hi], [0, 1, 0], color=color, lw=1.4)
+    bottom.set(xlim=(0, 8000), ylim=(0, 1.15))
+    bottom.set_xticks([0, 1000, 2000, 4000, 6000, 8000])
+    bottom.set_yticks([0, 1])
+    bottom.set_xlabel("frequency, Hz")
+    bottom.set_ylabel("filter weight")
     return fig
 
 

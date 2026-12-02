@@ -80,6 +80,8 @@ The other common request is an integer in $[0, n)$. Drawing it from $r$ uniform 
 
 The fix is **rejection**. Let $t = 2^{32} \bmod n$, computed as `(2**32 - n) % n` so it fits in 32 bits; draw until $r \ge t$ and return $r \bmod n$. The accepted range has $2^{32} - t$ values, a multiple of $n$, so every residue is equally likely, and fewer than half of the draws are ever rejected.
 
+![With n = 3 times 2^30, the four quarters of the 32-bit range fold onto three residue ranges, so values below 2^30 get probability 1/2; rejecting r below t = 2^30 first leaves three quarters, one per range, each 1/3.](figures/modulo-bias.svg)
+
 With unbiased bounded integers you can shuffle. **Fisher-Yates** shuffles a list uniformly: for $i = n-1$ down to $1$, pick $j$ uniformly in $[0, i]$ and swap positions $i$ and $j$. Each of the $n!$ sequences of choices gives a different permutation, so all are equally likely. Picking $j$ in $[0, i)$ instead (Sattolo's algorithm) never leaves an element in place and produces only the $(n-1)!$ cyclic permutations.
 
 ## Sub-streams with SplitMix64

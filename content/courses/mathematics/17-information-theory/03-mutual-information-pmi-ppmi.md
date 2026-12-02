@@ -89,6 +89,8 @@ Plain PMI ($\alpha = 1$) for every cell:
 
 Dog and pet co-occur, but less than chance (dogs are mostly about barking here), so PPMI drops the pair.
 
+![For each word and context pair, the observed probability beside the product of the marginals, with the PMI above: cat and meow at 0.2 against 0.08 gives 0.92, dog and pet at 0.2 against 0.24 gives -0.18, and unseen pairs give minus infinity.](figures/pmi-observed-vs-chance.svg)
+
 Mutual information is the average PMI under the joint:
 $0.2 \cdot 0.2231 + 0.2 \cdot 0.9163 + 0.2 \cdot (-0.1823) + 0.4 \cdot 0.5108 = 0.3958$ nats (to 16 digits, $0.3957527947852783$).
 

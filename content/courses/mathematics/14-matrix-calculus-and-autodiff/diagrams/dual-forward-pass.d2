@@ -1,0 +1,15 @@
+# Forward mode on f(x) = x e^x + 3 at x = 1, seeded with tangent 1.
+# Question this diagram answers: how does each node carry a value and a
+# tangent forward, so that one evaluation gives f(1) and f'(1)?
+
+direction: down
+
+x: "x\nvalue 1, tangent 1 (seed)" { class: accent }
+ex: "exp(x)\nvalue 2.718282\ntangent e · 1 = 2.718282"
+prod: "x · exp(x)\nvalue 2.718282\ntangent 1 · e + 1 · e = 5.436564"
+f: "f = x · exp(x) + 3\nvalue 5.718282 = f(1)\ntangent 5.436564 = f'(1)" { class: highlight }
+
+x -> ex: "exp rule"
+x -> prod: "product rule"
+ex -> prod
+prod -> f: "+ 3: tangent unchanged"

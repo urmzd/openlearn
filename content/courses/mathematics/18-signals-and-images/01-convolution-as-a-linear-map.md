@@ -77,6 +77,8 @@ The output is $4 - 2 + 1 = 3$ on each axis (`conv_out_size(4, 2) = 3`). The corr
 
 The flipped kernel is $\begin{pmatrix} -1 & 0 \\ 0 & 1 \end{pmatrix}$, so the true convolution is $-x[i, j] + x[i+1, j+1]$: exactly the negative of the table. In im2col form, column $(0, 1)$ of `im2col(x, 2, 2)` is the window $(2, 0, 1, 3)$ in $(r, s)$ order, and $W_{\text{flat}} = (1, 0, 0, -1)$ gives $2 - 3 = -1$, the same entry.
 
+![The 2 by 2 kernel (1, 0, 0, -1) over the window at row 0, column 1 of the 4 by 4 image: 2 times 1 plus 3 times -1 gives -1, entry (0, 1) of the 3 by 3 output.](figures/conv-window.svg)
+
 ## Designing the interface
 
 The module exposes five core functions (plus `conv1d_direct`, the 1-D twin of `conv2d_direct`, and `correlate_vs_convolve`):

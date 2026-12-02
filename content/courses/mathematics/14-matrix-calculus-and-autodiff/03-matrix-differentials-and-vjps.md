@@ -111,6 +111,8 @@ Every rule above deserves a check on numbers small enough to follow. These value
 
 Start with matmul. Take $A = \begin{bmatrix}1&2\\3&4\end{bmatrix}$, $B = \begin{bmatrix}1&0\\2&1\end{bmatrix}$, and $G = \begin{bmatrix}1&0\\0&0\end{bmatrix}$, so $L = Y_{11} = a_{11}b_{11} + a_{12}b_{21}$. Directly: $\partial L/\partial a_{11} = b_{11} = 1$, $\partial L/\partial a_{12} = b_{21} = 2$, $\partial L/\partial b_{11} = a_{11} = 1$, $\partial L/\partial b_{21} = a_{12} = 2$, everything else 0. The formulas agree: $G B^\top = \begin{bmatrix}1&2\\0&0\end{bmatrix}$ and $A^\top G = \begin{bmatrix}1&0\\2&0\end{bmatrix}$. Using $GB$ instead gives $\begin{bmatrix}1&0\\0&0\end{bmatrix}$: the right shape, the wrong gradient.
 
+![For L = Y11, only row 1 of A and column 1 of B matter: the gradient G B transpose has 1 and 2 in row 1, A transpose G has 1 and 2 in column 1, and the wrong G B has the right shape but different values.](figures/matmul-gradients.svg)
+
 For softmax, take $x = [0, \ln 3]$: $e^x = [1, 3]$, $y = [1/4, 3/4]$. With $g = [1, 0]$, $\langle g, y\rangle = 1/4$, so $\bar x = [\tfrac14(1 - \tfrac14), \tfrac34(0 - \tfrac14)] = [3/16, -3/16]$. The entries sum to 0, as they must: adding a constant to $x$ does not change $y$.
 
 For cross-entropy, use the same logits with target 1 and $n = 1$: $\bar z = y - e_1 = [1/4, -1/4]$. The loss is $-\ln(3/4) = 0.2877$.

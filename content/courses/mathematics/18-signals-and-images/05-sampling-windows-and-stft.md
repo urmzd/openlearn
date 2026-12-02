@@ -29,6 +29,8 @@ The reference implementation is [`python/tinyllm/sig/stft.py`](../../../../cours
 
 Sampling $\cos(2\pi f t)$ at $t = j/\text{sr}$ gives $\cos(2\pi f j/\text{sr})$, and since $\cos$ has period $2\pi$ in its argument, the frequencies $f$ and $f + k\,\text{sr}$ give identical samples, as do $f$ and $\text{sr} - f$. So only $[0, \text{sr}/2]$ is distinguishable: the Nyquist limit. A tone above it folds to $|f - k\,\text{sr}|$. A 5 kHz tone sampled at 8 kHz produces exactly the samples of a 3 kHz tone, and no later processing can tell them apart. Anything above $f_N$ must be removed before sampling or resampling, which is why the resampler low-passes (antialiasing) and why Whisper's 16 kHz input cannot represent anything above 8 kHz.
 
+![A 5 kHz and a 3 kHz cosine over 1 ms, sampled 8 times per ms: every sample falls on both curves, so the samples cannot tell them apart.](figures/aliasing-5k-at-8k.svg)
+
 ## Windows and leakage
 
 Sampling fixes which frequencies exist. The next problem is measuring them from a short frame. The DFT of a frame treats the frame as one period of a periodic signal. A sinusoid that does not complete a whole number of periods in the frame has a jump where the period wraps, and the jump spreads energy into every bin: leakage. A window that falls to 0 at the ends removes the jump. The Hann window is

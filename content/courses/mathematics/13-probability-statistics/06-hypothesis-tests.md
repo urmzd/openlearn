@@ -80,6 +80,8 @@ The exact p-value is $2/8 = 1/4$: with three prompts, even a unanimous win is no
 
 **McNemar.** On 40 prompts, A alone is right on $b_{01} = 1$, B alone on $b_{10} = 7$. Then $n = 8$, $k = 1$, the tail is $\binom{8}{0} + \binom{8}{1} = 9$ out of $2^8 = 256$, and $p = 2 \cdot 9/256 = 9/128 = 0.0703$. Not significant at 0.05, despite 7 to 1. The approximation gives $\chi^2 = (6 - 1)^2/8 = 3.125$ and $p = \operatorname{erfc}(1.25) = 0.0771$.
 
+![The Binomial(8, 1/2) null distribution of b01 with counts 1, 8, 28, 56, 70, 56, 28, 8, 1 out of 256: the two tails at 1 or less and 7 or more hold 18/256, the p-value 0.0703.](figures/mcnemar-null.svg)
+
 **Holm.** Four comparisons with p-values $(0.01, 0.04, 0.02, 0.005)$ at $\alpha = 0.05$ step down as follows.
 
 | sorted $k$ | $p_{(k)}$ | bar $\alpha/(m-k)$ | reject? | $(m-k)\,p_{(k)}$ | adjusted |

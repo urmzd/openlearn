@@ -78,6 +78,8 @@ With the rules in place, trace a few evaluations by hand. First, $f(x) = x e^x +
 
 So $f(1) = e + 3 = 5.718282$ and $f'(1) = 2e = 5.436564$. By hand, $f'(x) = e^x + x e^x$, which is $2e$ at 1: the same number, from one evaluation. This example becomes the first test of the implementation.
 
+![The forward pass of f(x) = x exp(x) + 3 at x = 1: each node carries a value and a tangent, and the output holds f(1) = 5.718282 and f'(1) = 5.436564.](diagrams/dual-forward-pass.svg)
+
 Next, a quotient: $(x + 1)/(x - 1)$ at $x = 3$. The numerator is $4 + \varepsilon$ and the denominator $2 + \varepsilon$; by the quotient rule the tangent is $(1 \cdot 2 - 4 \cdot 1)/2^2 = -0.5$. The function is 2 there, and its derivative $-2/(x-1)^2 = -0.5$.
 
 Finally, a JVP. Take $f(x_1, x_2) = (x_1 x_2,\; x_1 + x_2^2)$ at $(2, 3)$ along $v = (1, 0)$, so $x_1 = 2 + \varepsilon$ and $x_2 = 3 + 0\varepsilon$. Then $x_1 x_2 = 6 + 3\varepsilon$ and $x_1 + x_2^2 = 11 + \varepsilon$, so $J v = (3, 1)$: the first column of $J = \begin{bmatrix} x_2 & x_1 \\ 1 & 2x_2 \end{bmatrix} = \begin{bmatrix} 3 & 2 \\ 1 & 6 \end{bmatrix}$.

@@ -39,6 +39,8 @@ sampled at the bin centers $f_k$.
 
 Neighbouring triangles overlap by half, and high triangles are much wider in Hz than low ones. With Slaney normalization each row is multiplied by $2/(e_{i+2} - e_i)$; a triangle of height 1 and base $e_{i+2} - e_i$ has area $(e_{i+2} - e_i)/2$, so every normalized filter has unit area and measures power density rather than total power. The filterbank is the matrix $M \in \mathbb{R}^{n_\text{mels} \times (n_\text{fft}/2+1)}$, and the mel spectrogram is $M P$.
 
+![The Slaney mel scale, linear below 1000 Hz and logarithmic above, with 500 Hz at 7.5, 1000 Hz at 15 and 6400 Hz at 42 mel; below, eight triangular filters from 0 to 8000 Hz, equally spaced in mel and wider in Hz as frequency rises.](figures/mel-scale-and-filters.svg)
+
 ## Decibels
 
 Loudness is perceived on a log scale too. A power ratio in decibels is $10 \log_{10}(p / \text{ref})$: a factor of 10 in power is 10 dB. (Amplitudes use $20 \log_{10}$, because power is amplitude squared; using 20 on a power doubles every number.) `power_to_db` floors both $p$ and ref at `amin` so $\log 0$ never happens, and with `top_db` raises everything to at least the maximum minus `top_db`, so silence does not stretch the range to $-\infty$. The base-10 logarithm is `log_base(x, 10)`: a change of base, $\ln x / \ln 10$.

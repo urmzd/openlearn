@@ -51,6 +51,8 @@ With $r$ confined to a small interval, a polynomial can do the rest. Taylor's th
 
 Evaluate it with **Horner's rule**: $p = 1 + r(1 + r(\tfrac12 + r(\tfrac16 + \dots + r \tfrac{1}{5040})))$, seven multiply-adds from the innermost coefficient out. Each step rounds once, and the sum of those roundings plus the reduction is what an accuracy check measures: 1.21 ulp at worst for the solution.
 
+![Relative error of the degree 6 and degree 7 Taylor polynomials of e^r on the reduced range: degree 6 rises above u = 2^-24 at the ends, and degree 7 stays below it everywhere.](figures/expf-taylor-error.svg)
+
 > **Note:** A **minimax** polynomial, fitted to minimize the worst error on the interval instead of matching derivatives at 0, gets the same accuracy at degree 5. That is what production libraries ship; see the end of the section.
 
 ## Scaling by $2^k$ at the edges

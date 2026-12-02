@@ -1,0 +1,19 @@
+# Reverse mode on L = (ab + c) a at a = 2, b = -3, c = 10.
+# Question this diagram answers: what does each node push into its inputs
+# during backward, and why does a collect two terms?
+
+direction: down
+
+L: "L = e · a\nvalue 8, grad 1 (seed)" { class: accent }
+e: "e = d + c\nvalue 4, grad 2"
+d: "d = a · b\nvalue −6, grad 2"
+c: "c\nvalue 10, grad 2"
+b: "b\nvalue −3, grad 4"
+a: "a\nvalue 2, grad 4 − 6 = −2" { class: highlight }
+
+L -> e: "a · 1 = 2"
+L -> a: "e · 1 = 4"
+e -> d: "2"
+e -> c: "2"
+d -> a: "b · 2 = −6"
+d -> b: "a · 2 = 4"

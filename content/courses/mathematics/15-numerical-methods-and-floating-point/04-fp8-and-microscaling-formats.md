@@ -37,6 +37,8 @@ An MX block needs one more step. First find the largest absolute element. Choose
 
 Take the FP4 block $[0.3, -1.7, 5.0, 0.04]$. The largest magnitude is 5, $\lfloor\log_2 5\rfloor = 2$, and FP4's largest normal is $6 = 1.5 \cdot 2^2$, so $e_{\max} = 2$ and the scale is $X = 2^{2 - 2} = 1$ (E8M0 code $0 + 127 = 127$). Each element then rounds to the FP4 grid $\{0, 0.5, 1, 1.5, 2, 3, 4, 6\}$: $0.3 \to 0.5$, $-1.7 \to -1.5$, $5.0$ is a tie between 4 (code 6, even) and 6 (code 7, odd) and goes to 4, and $0.04 \to 0$. The codes are `[1, 11, 6, 0]` (11 is code 3 with the sign bit `0x8`), the scale is `[127]`, and the decoded block is $[0.5, -1.5, 4, 0]$. Notice that the block maximum itself lost precision; that cost comes up again when we discuss the scale rule.
 
+![The FP4 values from -6 to 6 and the block's elements rounding onto them: 0.3 to 0.5, -1.7 to -1.5, 0.04 to 0, and 5.0, a tie, to 4, the even code.](figures/fp4-block-rounding.svg)
+
 ## Building it step by step
 
 The solution rests on seven observations, each of which becomes a few lines of code.

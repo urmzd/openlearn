@@ -89,6 +89,8 @@ Plain gradient descent would give $0.9, 0.81, 0.729$: the buffer has already dou
 | 1 | 1 | 1 | 1.9 | 0.81 |
 | 2 | 0.81 | $0.9 + 0.81 = 1.71$ | $0.81 + 1.539 = 2.349$ | $0.81 - 0.2349 = 0.5751$ |
 
+![x over 30 steps on f(x) = x squared over 2 from x0 = 1 with learning rate 0.1: plain descent shrinks by 0.9 each step, momentum with beta 0.9 falls faster at first, overshoots zero and oscillates, and Nesterov damps the oscillation.](figures/momentum-trajectories.svg)
+
 With weight decay $\lambda = 0.1$ and no momentum, the gradient becomes $x + 0.1x = 1.1$, so $x_1 = 1 - 0.11 = 0.89$, which is $(1 - \eta\lambda)\cdot 1 - \eta \cdot 1 = 0.99 - 0.1$.
 
 Finally, change the learning rate mid-run with momentum $\beta = 0.9$. Take the first momentum step above with $\eta = 0.1$ ($v_1 = 1$, $x_1 = 0.9$), then set $\eta = 0.01$. The buffer is $v_2 = 0.9 + 0.9 = 1.8$ as before, and the step is $0.01 \cdot 1.8 = 0.018$, so $x_2 = 0.882$. A buffer that had absorbed $\eta$ would hold $u_1 = 0.1$, then $u_2 = 0.09 + 0.009 = 0.099$, and land on $x_2 = 0.801$: ten times the step the schedule asked for.

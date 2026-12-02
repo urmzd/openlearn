@@ -61,6 +61,8 @@ Latin-1 gives every byte $b$ the character $\mathrm{chr}(b)$, and 188 of those a
 
 The map is injective because the kept bytes land in $\{0x21, \dots, 0xFF\}$ (each on itself, so distinct) and the remapped bytes land in $\{256, \dots, 323\}$ (each on a new $n$, so distinct), and the two ranges do not overlap. By the counting argument it is a bijection onto its 256-character image, so `unicode_to_bytes` exists. The image is not "all characters", though: a real space `" "` or `"ń"` (U+0144) is not the image of any byte, and `decode_chars` must reject them.
 
+![The GPT-2 byte map: 188 visible bytes keep their own code point, and the 68 other bytes, the space among them, move in order to U+0100 to U+0143, so the space becomes Ġ.](figures/gpt2-byte-map.svg)
+
 Encoding and decoding then follow. `encode_bytes(data)` replaces each byte by its character, so the output has exactly `len(data)` characters. `decode_chars(text)` applies the inverse character by character. Composing them in either order is the identity, for any bytes, including invalid UTF-8.
 
 ## Working it by hand

@@ -117,6 +117,8 @@ Now run backward in that order with $x = 2$, $y = 3$, $c = 1$ (so $m = 6$, $s = 
 
 The result, $\partial L / \partial x = y + 1 = 4$, is correct. Contrast a **pre-order**, which emits each node on entry: it gives `[L, m, x, y, s, c]`. There `x` is visited right after `m`, holding only 3, and passes 3 on before `s` has contributed its 1. That is the bug a correct solution must not have.
 
+![The graph of L = (x times y) + (x + c), each node with its visit number in the order L, s, c, m, y, x and its gradient; x is visited last, after m and s have passed it 3 and 1.](diagrams/backward-order.svg)
+
 ## Designing the interface
 
 The whole algorithm sits behind one function:

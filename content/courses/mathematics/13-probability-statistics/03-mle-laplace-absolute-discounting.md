@@ -92,6 +92,8 @@ The five sum to $11/11$. Dividing by $6 + 1 \cdot 4$ (only the keys) would give 
 
 Sum: $28/60 + 18/60 + 8/60 + 3/60 + 3/60 = 1$. Without the clamp, `d` would get $-1/12 + 1/20 < 0$.
 
+![The three estimates for counts a 3, b 2, c 1, d 0 and unseen e: the MLE gives d and e zero, Laplace gives each 1/11, and absolute discounting gives each 1/20 while keeping a and b closer to the MLE.](figures/smoothing-estimates.svg)
+
 **Ney's discount.** One word seen once (`c`), one seen twice (`b`): $D = 1/(1 + 2 \cdot 1) = 1/3$.
 
 These numbers are the first five test cases a correct implementation must reproduce.

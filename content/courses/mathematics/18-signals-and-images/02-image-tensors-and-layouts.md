@@ -65,6 +65,8 @@ Take a float32 image with $C, H, W = 2, 3, 4$ ($e = 4$ bytes). Its strides in th
 
 In HWC, stepping one channel moves 4 bytes (the next value of the same pixel), and stepping one row moves past $W \cdot C = 8$ values.
 
+![The 24 values of a 2 by 3 by 4 image in memory order: CHW stores all 12 pixels of channel 0 before channel 1, while HWC interleaves the two channels pixel by pixel.](figures/layouts-in-memory.svg)
+
 Now grayscale pure blue at 250. The exact luma is $0.114 \cdot 250 = 28.5$. The thousandths rule gives $(28500 + 500) \operatorname{div} 1000 = 29$; Pillow gives $(7471 \cdot 250 + 32768) \gg 16 = 1900518 \gg 16 = 28$, because $7471/65536$ is slightly less than $0.114$. Pure red, green, and blue at 255 give 76, 150, and 29 under both rules.
 
 Finally, patch the $2 \times 4 \times 4$ image `arange(32)` with $p = 2$. Patch 1 is grid position $(0, 1)$: the top-right $2 \times 2$ block of channel 0, $(2, 3, 6, 7)$, followed by the same block of channel 1, $(18, 19, 22, 23)$.

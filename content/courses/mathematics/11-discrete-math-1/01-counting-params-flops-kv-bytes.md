@@ -93,6 +93,8 @@ Take a tiny model: $V = 10$, $d = 4$, $L = 2$, $H = 2$, $H_{kv} = 1$, $d_h = 2$,
 
 These eight steps are the first three test cases below.
 
+![The tiny model's 340 parameters split into embedding 40, attention 96, MLP 144, norms 20 and head 40, and its 6952 training bytes into weights 1360, gradients 1360, AdamW states 2720 and activations 1512.](figures/tiny-model-counts.svg)
+
 ## Designing the interface
 
 One config dataclass and four functions:

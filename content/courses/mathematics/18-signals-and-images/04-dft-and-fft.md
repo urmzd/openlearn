@@ -69,6 +69,8 @@ Take $x = (1, 2, 0, -1)$, $n = 4$, $\omega_4 = -i$. The four bins are:
 
 $X[3] = \overline{X[1]}$, so `rfft` returns $(2, 1 - 3i, 0)$. Parseval checks out: $\sum |x|^2 = 1 + 4 + 0 + 1 = 6$ and $\frac14 (4 + 10 + 0 + 10) = 6$.
 
+![The samples 1, 2, 0, -1 lie on their mean 0.5 plus one cosine of bin 1; the magnitudes are 2, the square root of 10, 0 and the square root of 10, with bin 3 the conjugate of bin 1.](figures/dft-of-four-samples.svg)
+
 Now through the real-FFT packing: $z = (1 + 2i, 0 - i)$, $Z = (1 + i, 1 + 3i)$; then $E[0] = \frac12((1+i) + (1-i)) = 1$, $O[0] = -\frac i2 (2i) = 1$, so $X[0] = 1 + 1 = 2$ and $X[2] = 1 - 1 = 0$.
 
 ## Designing the interface

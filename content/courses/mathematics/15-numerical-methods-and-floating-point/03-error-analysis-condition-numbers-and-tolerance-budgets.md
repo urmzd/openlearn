@@ -104,6 +104,8 @@ For the bound, $u = 2^{-24} \approx 5.96 \times 10^{-8}$, $\gamma_3 = 3u/(1 - 3u
 
 Second, an ill-conditioned system. $A = \begin{pmatrix} 1 & 1 \\ 1 & 1.0001 \end{pmatrix}$ is symmetric, so its singular values are its eigenvalues, $\lambda = \tfrac12\big(2.0001 \pm \sqrt{4 + 10^{-8}}\big)$: about $2.00005$ and $4.99988 \times 10^{-5}$. So $\kappa_2(A) \approx 40002$. With $b = [2, 2.0001]$ the solution is $x = [1, 1]$. Move $b$ to $[2, 2.0002]$, a relative change of $10^{-4} / \lVert b\rVert = 10^{-4}/2.8285 = 3.54 \times 10^{-5}$, and the solution becomes $[0, 2]$, a relative change of $\lVert[-1, 1]\rVert / \lVert[1, 1]\rVert = 1$. The amplification is $1 / 3.54 \times 10^{-5} \approx 28284$, below 40002 as the theory says. No algorithm can do better than this problem allows. Both examples become the first test cases below.
 
+![The lines of the ill-conditioned system look like one line at true scale; magnified 10^4 times above x + y = 2, moving b from (2, 2.0001) to (2, 2.0002) moves the crossing from (1, 1) to (0, 2).](figures/nearly-parallel-lines.svg)
+
 ## Designing the API
 
 The helpers are for tests that compare two floating-point computations: they turn a tolerance into a derived number instead of a guess.
