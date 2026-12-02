@@ -80,6 +80,8 @@ Take $n = 10$ and $g = 4$. Then $R = \lfloor 9 / 4 \rfloor + 1 = 3$, and the ran
 
 With `p = NULL` the three calls run in this order on the caller with `worker = 0`. With a 4-thread pool, one possible run is: the caller takes $k = 0$, worker 2 takes $k = 1$, worker 1 takes $k = 2$, and worker 3 finds the counter at 3 $\ge R$ and takes nothing. Another run gives other workers other ranges, but the set of three ranges, sorted by `lo`, is always the table above.
 
+![With n = 10 and g = 4 the three ranges [0, 4), [4, 8) and [8, 10) stay the same whether the caller runs all of them or a 4-thread pool hands them to the caller, worker 2 and worker 1.](figures/parallel-for-ranges.svg)
+
 Now the bitwise claim. Consider a $37 \times 211$ by $211 \times 29$ product where range $[i_0, i_1)$ computes rows $i_0 \dots i_1 - 1$, each element summed over $k$ from 0 to 210 in order. Whether row 5 is computed by worker 0 or worker 3, the same 211 products are added in the same order, so the results compare equal under `memcmp`.
 
 ## The interface

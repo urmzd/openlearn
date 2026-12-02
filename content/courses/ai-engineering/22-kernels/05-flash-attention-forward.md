@@ -84,6 +84,8 @@ $$\ell = 1.3678794 + 1 = 2.3678794, \qquad a = [2.1036383 + 5, 3.4715177 + 6] = 
 
 Normalizing gives $o = a / \ell = [3, 4]$ exactly, because $(6 + 3e^{-1})/(2 + e^{-1}) = 3$ and $(8 + 4e^{-1})/(2 + e^{-1}) = 4$, and $\mathrm{lse} = m + \log \ell = 1 + \log 2.3678794 = 1.8619948$.
 
+![The tile walk for q = [1, 0] with B_c = 2: key tile 0 adds keys 0 and 1 with weights 1 and 0.3678794, giving ℓ = 1.3678794, then tile 1 adds key 2 with weight 1 and no rescale, giving ℓ = 2.3678794 and o = [3, 4].](figures/flash-tile-walk.svg)
+
 A correct kernel must reproduce these numbers to float32 precision. With a causal mask and $q_{\text{offset}} = 1$ the row would see only keys 0 and 1 (tile 0), giving $o = [2.1036383, 3.4715177]/1.3678794 = [1.5378828, 2.5378828]$.
 
 ## The interface

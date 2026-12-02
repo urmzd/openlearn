@@ -1,0 +1,32 @@
+# The tracer: the thinnest system that exercises every contract, from the
+# byte tokenizer and count bigram in Python to the Rust engine behind HTTP.
+# Render: uv run --group figures python scripts/figures/d2.py --fonts DIR tracer-contracts.d2
+
+grid-columns: 1
+grid-gap: 64
+
+python: "Python" {
+  class: boundary
+  grid-columns: 2
+  grid-gap: 48
+  tok: "byte tokenizer\n256 ids"
+  bigram: "count bigram\nadd-α smoothing"
+  tok -> bigram
+}
+
+ckpt: "model.safetensors: the checkpoint contract" {class: highlight}
+
+rust: "Rust" {
+  class: boundary
+  grid-columns: 2
+  grid-gap: 48
+  engine: "engine on Candle" {class: accent}
+  api: "HTTP API" {class: highlight}
+  engine -> api
+}
+
+front: "everything in front of the engine" {class: muted}
+
+python.bigram -> ckpt: "writes"
+ckpt -> rust.engine: "reads"
+rust.api -> front
