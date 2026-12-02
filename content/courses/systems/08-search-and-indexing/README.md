@@ -77,6 +77,8 @@ $$
 
 Each parameter has a clear intuition. $k_1$ controls **term-frequency saturation** and is typically 1.2 to 2.0. The TF factor is a saturating curve: as $f(q,D) \to \infty$ it approaches the ceiling $k_1 + 1$, so the second occurrence of a term adds a lot and the twentieth adds almost nothing. Set $k_1 = 0$ and TF collapses to binary, present or absent. Saturation is BM25's single biggest improvement over raw TF-IDF.
 
+![The BM25 term-frequency factor rises steeply and levels off at k1 + 1, 2.2 for k1 = 1.2, while raw TF grows without bound and k1 = 0 gives a step.](figures/bm25-saturation.svg)
+
 $b$ controls **length normalization** and is typically 0.75. The factor $\left(1 - b + b\,|D|/\text{avgdl}\right)$ divides the score by how much longer than average the document is. With $b = 1$ the score is fully normalized, so a long document must *concentrate* the term to score well; with $b = 0$ normalization is off and long documents win on volume. In the Streamflow corpus the product-catalog document is long, and $b$ is what stops it from dominating just by listing many words.
 
 The IDF's `+0.5` smoothing and its leading `1 +` keep IDF at or above zero even for terms that appear in almost every document, so a common term can never *subtract* from a score.

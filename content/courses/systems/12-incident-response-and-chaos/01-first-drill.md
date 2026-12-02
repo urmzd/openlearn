@@ -83,6 +83,8 @@ Start with the restart schedule. Applying $d_k = \min(10 \cdot 2^{k-1}, 300)$ an
 
 At 10:03:00 ($t = 180$ s) `kubectl get pods` shows `RESTARTS 4`: attempts 1 to 4 started before 180 s, and attempt 5 starts at 320 s.
 
+![The RESTARTS count against seconds after the fault: restarts at 12, 34, 76, 158, 320 and 622 s, so at 180 s the count is 4.](figures/crashloop-backoff.svg)
+
 Now the timeline you would write for it, with the evidence for each line:
 
 | Time | Event | Evidence |

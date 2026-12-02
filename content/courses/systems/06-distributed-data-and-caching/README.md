@@ -49,6 +49,8 @@ You rarely build this yourself. Citus shards Postgres, Vitess shards MySQL, and 
 
 Replication keeps copies of each partition for availability and read scaling. Postgres uses a leader-follower design; Cassandra and Dynamo are leaderless and use quorums. With $N$ replicas, writes acknowledged by $W$ of them, and reads consulting $R$, choosing $R + W > N$ guarantees that every read overlaps the latest write, giving strong-ish consistency; relax it for speed. CAP and PACELC frame the tradeoff: under a network partition you choose consistency *or* availability, and even without a partition you trade latency against consistency. The depth is in [System Design](../01-system-design/) and in Kleppmann's *Designing Data-Intensive Applications*.
 
+![With five replicas, writes acknowledged by three and reads from three always share a replica; two and two can miss each other.](figures/quorum-overlap.svg)
+
 ## In-memory stores and Redis
 
 The third axis, data too slow to re-read, is where caching begins, and the tool is memory. RAM is roughly 100 to 1000 times faster than disk or SSD, and far faster than recomputing a result. An in-memory store such as **Redis**, Valkey, or Memcached keeps hot data in RAM so reads skip the slow path entirely, trading durability and memory for sub-millisecond latency.

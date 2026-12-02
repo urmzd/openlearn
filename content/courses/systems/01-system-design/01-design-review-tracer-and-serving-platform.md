@@ -187,6 +187,8 @@ The decision is to bring up on A and run C in production. C keeps TPOT flat unde
 
 **Capacity and latency (line 6).** The q1 to q6 numbers appear with their factors: 23,040 B per token; a 720 MiB pool, 64 sequences of 512 tokens, which is `max_seqs = 64`; 9.44 in flight, each holding 288 tokens = 18 blocks, so about 170 of 2,048 blocks (8%) in steady state; a memory total of about 4.8 GiB of 12 GiB. The TTFT budget is itemised (gateway 2 ms, prefill queueing as an M/D/1 queue at 51% utilization with a p95 allowance of 200 ms, prefill 128 ms, KV push 6 ms, first decode step 30 ms: about 366 ms of 500), and the error budget is 216 minutes, 1/50 per fast-burn hour, gone in 50 hours.
 
+![The TTFT budget as a bar: gateway 2 ms, prefill queueing 200 ms, prefill 128 ms, KV push 6 ms and the first decode step 30 ms use 366 of the 500 ms objective.](figures/ttft-budget.svg)
+
 **Rollout and rollback (line 7).** Images are deployed by digest. Engines roll with `maxUnavailable: 0, maxSurge: 1` and a PDB. The gateway uses `Recreate` because two gateways would contend for one SQLite ledger, and that outage is counted against the budget. The A to C change moves traffic 10% then 100% through the admin routes API, and rolls back with the same call. KV v2 arrives readers first, then writers. Ledger migrations are forward-only, with a backup taken before upgrade.
 
 **Open questions (line 8).** Four rows with owners and dates: the single prefill pod, a synthetic probe so a dead gateway is visible, a dead man's switch for Prometheus, and shared state if the gateway ever scales out.

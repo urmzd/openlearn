@@ -84,6 +84,8 @@ Each short window alone would page; each long window vetoes. Nobody is woken for
 
 **Recovery.** After the outage of the first example is fixed at 11:00, $e(1h)$ stays above 0.072 until about 11:56, but $e(5m)$ is 0 from 11:05, so the page clears at 11:05, not at noon. A long-window-only alert keeps paging for the hour, which is what a reset scenario catches.
 
+![For an outage from 10:00 to 11:00, the page fires at 10:04:20, when the 1-hour ratio also passes 0.072, and clears at 11:05, when the 5-minute ratio falls, not at 11:56.](figures/burn-rate-outage.svg)
+
 **TTFT at $o = 0.99$.** Here $\beta = 0.01$ and the fast threshold is $e > 0.144$. A fast scenario burns at twice that, $e = 0.288$ ($B = 28.8$), for 75 minutes. A correct rule set pages 70 minutes in, fires nothing from TPOT or availability, and no longer pages 8 minutes after the burn stops. A slow scenario burns at $1.5 \cdot 6 = 9$ times the budget: a ticket, and no page, because $9 < 14.4$.
 
 ## The SLO file and the rule shape

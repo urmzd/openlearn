@@ -78,6 +78,8 @@ gRPC supports four call types, and the streaming ones are first-class shapes, no
 - **Client streaming**: a stream of requests, one response; uploads and telemetry.
 - **Bidirectional streaming**: both sides stream independently; chat and live sync.
 
+![The four gRPC call types as messages over time between client and server: unary, server streaming, client streaming and bidirectional.](figures/grpc-call-types.svg)
+
 Around the calls, gRPC provides deadlines and timeouts, cancellation propagation, interceptors (for auth, tracing, and retries), per-call metadata, deflate and gzip compression, mTLS, and pluggable load balancing. The one place it does not reach is the browser: browsers cannot speak raw gRPC. **gRPC-Web** bridges this through a proxy, and **gRPC-Gateway** generates a REST/JSON facade from the same `.proto`.
 
 ## Choosing the protocol at each boundary

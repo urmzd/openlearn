@@ -99,6 +99,8 @@ So $\hat J = 2/3$. The third function's minimum over $A$ landed on shingle 5, wh
 
 **The S-curve.** With $b = 16$, $r = 8$, the threshold is $(1/16)^{1/8} = 2^{-4/8} = 2^{-1/2} = 0.7071$. At $s = 0.8$: $0.8^8 = 0.16777$, $1 - 0.16777 = 0.83223$, $0.83223^{16} = 0.05295$, so $p = 0.9470$. At $s = 0.5$: $0.5^8 = 0.0039063$, $0.9960938^{16} = 0.93930$, so $p = 0.0607$. A pair at 0.8 is a candidate 95 times in 100; a pair at 0.5 about 6 times in 100, and then its estimate (near 0.5) fails the 0.8 check.
 
+![The LSH S-curve for 16 bands of 8 rows: steepest near 0.7071, 0.947 at similarity 0.8 and 0.061 at 0.5.](figures/lsh-s-curve.svg)
+
 **Union-find on a chain.** The confirmed pairs arrive as $(y, z)$ then $(x, y)$. `union(y, z)` finds roots $y$ and $z$; the smaller is $y$, so `parent[z] = y`. `union(x, y)` finds roots $x$ and $y$; the smaller is $x$, so `parent[y] = x`. Now `find(z)` follows $z \to y \to x$: one cluster $\{x, y, z\}$ with root $x$, and `near_dedup` keeps only $x$.
 
 **Decontamination.** A protected story contains "Tom found a shiny red shell by the river and carried it home to show his sister." A training document says "... and then TOM FOUND A SHINY, RED shell by the river and carried it home to show ..." Its words lower-cased are the same run, so the 13-gram "tom found a shiny red shell by the river and carried it home" is shared and the document is dropped. Had it copied only 12 of those words, it would stay.

@@ -37,6 +37,8 @@ The **CAP theorem** frames the central tradeoff: during a network partition, you
 
 Beyond a single database, a handful of primitives recur. **Consensus** protocols guarantee agreement among nodes: Raft is the understandable one, Paxos the original, and they underlie etcd and ZooKeeper. **Distributed transactions** come in two styles: two-phase commit, which blocks and makes its coordinator a single point of failure, and sagas, which use compensating transactions and accept eventual consistency. **Vector clocks** and **Lamport timestamps** establish causal ordering without synchronized clocks. **Consistent hashing** distributes keys across nodes so that adding or removing a node remaps only about $K/N$ of the $K$ keys; DynamoDB and Cassandra use it. **Gossip protocols** propagate state epidemic-style until every node has it, as in Cassandra and SWIM.
 
+![Four nodes on a hash ring own three keys each; adding node E moves only the two keys between A and E, and every other key stays.](figures/consistent-hashing.svg)
+
 ## Messaging and events
 
 Message queues decouple producers from consumers. Kafka is log-based and ordered, RabbitMQ is a traditional broker with rich routing, and SQS is managed. Two patterns build on them. **Event sourcing** stores events rather than state and rebuilds state by replaying them, which gives you an audit log and time travel for free. **CQRS** separates the read and write models: writes go to an event store and are projected into read-optimized views. Exactly-once delivery is impossible in general; you achieve effectively-once processing with idempotent consumers plus deduplication, which is exactly the pattern the control-plane review checks.

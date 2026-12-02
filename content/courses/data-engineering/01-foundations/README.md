@@ -51,6 +51,8 @@ Online transaction processing (OLTP) systems serve the application: fetch this u
 
 That access pattern is exactly why columnar storage wins for analytics. An analytical query reads a few columns across many rows. If you store each column contiguously, the engine reads only the columns the query names and skips the rest entirely. Storing columns together also compresses far better, because similar values (all the dates, all the country codes) sit next to each other. This is the single most important idea in analytical storage, and it dictates storage layout, file format, and system choice for everything that follows.
 
+![Revenue by month needs the amount and date columns: a row store reads all 30 values of six orders, a column store reads only the 12 it needs.](figures/row-vs-column.svg)
+
 ## ETL versus ELT
 
 Once you know the destination is a columnar analytical system, you have to decide *where* transformation happens. There are two answers.

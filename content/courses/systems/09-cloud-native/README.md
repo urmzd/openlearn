@@ -41,6 +41,8 @@ The same model extends to harder workloads. **StatefulSets** give Pods stable ne
 
 A pipeline, whether in GitHub Actions, GitLab CI, or Jenkins, runs the same sequence: build, test, scan, push the image, deploy. How the new version reaches users is a separate choice. A **canary** deployment routes a small percentage of traffic to the new version first. A **blue-green** deployment switches all traffic at once between two complete environments. **Feature flags** decouple deploying code from releasing behavior, so a deploy can ship dark and be turned on later.
 
+![Traffic on the new version over time: a canary goes to 10%, then 50%, then 100% while the metrics hold; blue-green jumps from 0 to 100% at once.](figures/release-strategies.svg)
+
 ## Service mesh and networking
 
 A service mesh such as Istio or Linkerd puts a sidecar proxy next to each service. The proxies handle mTLS, traffic management, and observability with no code changes: service-to-service encryption, circuit breaking, traffic splitting, and distributed tracing. The cost is operational. On small clusters, or wherever the overhead exceeds the benefit, do not use one.

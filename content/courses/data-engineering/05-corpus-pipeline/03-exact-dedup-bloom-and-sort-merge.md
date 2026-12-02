@@ -38,6 +38,8 @@ $$p = e^{-8B(\ln 2)^2}, \qquad m = \left\lceil \frac{-N \ln p}{(\ln 2)^2} \right
 
 `bloom_rate(B)` computes that $p$. $B = 10$ gives $p \approx 2.0 \times 10^{-17}$; $B = 1$ gives $p \approx 0.021$; $B = 0.25$ gives $p \approx 0.38$.
 
+![The false-positive rate falls exponentially with filter bytes per paragraph: about 0.38 at B = 0.25, 0.021 at B = 1 and 2.0 times 10 to the minus 17 at B = 10.](figures/bloom-rate.svg)
+
 The screen pass hashes every paragraph in input order and asks the filter. If it answers "present", the digest becomes a **candidate**; otherwise it is inserted. By the first fact, every digest that occurs twice or more becomes a candidate at its second occurrence. By the second, some digests that occur once become candidates too: the false positives. So the candidates are a **superset** of the repeated digests, and a small one: the repeated digests plus about $pN$ false positives. A Bloom filter answers "definitely new" or "maybe seen" in about 10 bytes per item, a tenth of what a set of hashes costs, but its "maybe" is only a candidate.
 
 ## Confirming by sort-merge

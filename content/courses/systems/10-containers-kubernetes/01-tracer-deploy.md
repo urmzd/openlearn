@@ -149,6 +149,8 @@ Work it through for `helm install forge-gateway`. `.Release.Name` is `forge-gate
 
 With one replica each and the default strategy, `maxSurge` $= \lceil 0.25 \times 1 \rceil = 1$ and `maxUnavailable` $= \lfloor 0.25 \times 1 \rfloor = 0$, where $\lceil x \rceil$ rounds up and $\lfloor x \rfloor$ rounds down to an integer. An upgrade therefore starts the new engine Pod, waits for its readiness probe, and only then stops the old one: no gap, provided the new Pod becomes ready at all. When it does not, as in the first drill, the old Pod keeps serving and the rollout stalls, which is the safe failure.
 
+![With maxSurge 1 and maxUnavailable 0, the new Pod starts beside the old one and the old Pod stops only when the new one is ready; if it never becomes ready, the old Pod keeps serving.](figures/rolling-update.svg)
+
 ## The layout every file must satisfy
 
 The hand trace depends on specific names and fields, so the layout is fixed. In the table, `<system>` is the system's name, `forge` in the solution:

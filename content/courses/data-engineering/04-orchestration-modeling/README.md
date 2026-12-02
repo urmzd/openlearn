@@ -61,6 +61,8 @@ default_args = {
 
 Three retries with exponential backoff wait roughly 2, 4, and 8 minutes, capped at 15, which gives a flaky dependency time to recover instead of hammering it three times in six minutes.
 
+![Retry attempts over time: a fixed 2-minute delay retries at 2, 4 and 6 minutes, exponential backoff at 2, 6 and 14 minutes, under the 15-minute cap.](figures/retry-backoff.svg)
+
 Idempotency comes from the run's logical date. The Spark task is invoked with `--run-date {{ ds }}`, so each run reads that day's landing partition and overwrites only that day's silver partition. Because every task is sliced by `{{ ds }}`, the DAG can safely set `catchup=True`, which tells Airflow to backfill every missing day since `start_date` (2026-06-01) as an independent run. It also sets `max_active_runs=1`, so two runs never write the same date partition concurrently. The schedule is `@daily`.
 
 ## Orchestrators compared
