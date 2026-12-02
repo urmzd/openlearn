@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.34.0 (2026-12-02)
+
+### Features
+
+- **mathematics**: teaching figures with a dark variant (#72) ([ce494d0](https://github.com/urmzd/openlearn/commit/ce494d02f4b175ff42b99a1686dfa93cdcfdd1e3))
+
+[Full Changelog](https://github.com/urmzd/openlearn/compare/v0.33.0...v0.34.0)
+
+
 ## 0.33.0 (2026-12-02)
 
 ### Features
