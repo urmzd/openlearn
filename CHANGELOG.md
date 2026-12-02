@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.36.0 (2026-12-02)
+
+### Features
+
+- **programming**: teaching figures for Programming and Algorithms (#79) ([9c0c96a](https://github.com/urmzd/openlearn/commit/9c0c96a827a9362609fc7d1fe1a381cc63bb4c81))
+- **ai-engineering**: figures for chapters 20 to 38 (#78) ([5a81d13](https://github.com/urmzd/openlearn/commit/5a81d1385e2e09aecfb03a6ad9a61789f978773e))
+- teaching figures for Software Engineering, Field Engineering, Interface Design and Interview Preparation (#77) ([42350f5](https://github.com/urmzd/openlearn/commit/42350f59a60f4ba67764d68a47404114a0a76358))
+- **systems**: teaching figures for Systems Engineering and Data Engineering (#76) ([ece3eb2](https://github.com/urmzd/openlearn/commit/ece3eb2b9678f7672b3c8eabbffb3ad8845342cf))
+- **ai-engineering**: teaching figures for chapters 1 to 19 (#75) ([8545d19](https://github.com/urmzd/openlearn/commit/8545d19280960fce5131266c5b54028cb65809ce))
+
+[Full Changelog](https://github.com/urmzd/openlearn/compare/v0.35.0...v0.36.0)
+
+
 ## 0.34.0 (2026-12-02)
 
 ### Features
