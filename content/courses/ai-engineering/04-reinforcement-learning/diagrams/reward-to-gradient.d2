@@ -1,0 +1,19 @@
+# One policy-gradient update for a language model. The reward is a constant
+# weight on the loss; no gradient flows through the reward function.
+# Render: uv run --group figures python scripts/figures/d2.py --fonts DIR reward-to-gradient.d2
+
+direction: down
+
+prompt: "prompt"
+sampler: "1. sampler\nrollout: tokens, tool calls, answer\nrecords log probability of each token" {class: accent}
+reward: "2. reward function\nchecker, test suite or judge\nnot differentiated" {class: muted}
+trainer: "3. trainer\nteacher-forced forward pass\nlog πθ(a_t | s_t) under current weights" {class: soft}
+loss: "4. loss\nL = −(R − b) Σ_t log πθ(a_t | s_t)" {class: highlight}
+backprop: "5. backpropagation\nthrough the trainer's forward pass,\nas in supervised fine-tuning"
+
+prompt -> sampler
+sampler -> reward: "rollout"
+sampler -> trainer: "same tokens"
+reward -> loss: "R, constant weight"
+trainer -> loss: "log probabilities"
+loss -> backprop

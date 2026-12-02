@@ -74,6 +74,8 @@ The four windows reduce as follows.
 
 So max pooling gives $\begin{pmatrix} 4 & 2 \\ 3 & 5 \end{pmatrix}$ and average pooling $\begin{pmatrix} 2.5 & 1.25 \\ 1.5 & 2.75 \end{pmatrix}$. Now backpropagate $L = \sum y$, so every $g = 1$. Max pooling puts ones at $(0,1)$, $(0,2)$, $(2,1)$, $(2,2)$ and zeros elsewhere; pixel $(0, 3)$ gets nothing although it also holds a 2. Average pooling puts $1/4$ at every pixel. These are the exact numbers a correct solution must produce, and they are the first test case listed later.
 
+![The 4 by 4 image cut into four 2 by 2 windows, the maximum of each outlined in gold, and the max and mean pooling outputs.](figures/pooling-windows.svg)
+
 ## Designing the API
 
 The public surface is four layers and two functions:

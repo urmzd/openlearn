@@ -1,0 +1,25 @@
+# LoRA on the lesson's worked example: the frozen path and the rank-1 adapter
+# run side by side and add. Merging folds s B A into W with the same output.
+# Render: uv run --group figures python scripts/figures/d2.py --fonts DIR lora-forward.d2
+
+direction: down
+
+x: "x = (2, 1)" {class: soft}
+frozen: "frozen\nW = [[1, 2], [3, 4]]\nb = (0.5, −0.5)" {class: muted}
+adapter: "trainable adapter, r = 1, s = α / r = 2" {
+  class: boundary
+  style.font-size: 15
+  grid-columns: 1
+  grid-gap: 10
+  a: "A = (1, −1): A x = 1" {class: accent}
+  b: "B = (0.5, 1)ᵀ: B(A x) = (0.5, 1)" {class: accent}
+  s: "× s: (1, 2)" {class: soft}
+}
+add: "+" {shape: circle; class: highlight}
+y: "y = (5.5, 11.5)\nmerged W′ = W + s B A = [[2, 1], [5, 2]]\ngives W′x + b = (5.5, 11.5) too"
+
+x -> frozen
+x -> adapter
+frozen -> add: "W x + b = (4.5, 9.5)"
+adapter -> add: "(1, 2)"
+add -> y

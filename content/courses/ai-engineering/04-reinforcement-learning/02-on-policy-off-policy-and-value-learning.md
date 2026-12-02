@@ -42,6 +42,8 @@ A method is **on-policy** when the two are the same and **off-policy** when they
 
 A worked target shows the difference. Suppose $R = 0$, $\gamma = 1$, and the next state has values $Q(s', \cdot) = [1, 3]$. The agent explores and takes the first action. SARSA's target is $0 + 1 = 1$, the value of the action it took. Q-learning's target is $0 + 3 = 3$, the value of an action it did not take.
 
+![The next state's two action values, 1 and 3: SARSA's target uses the first action the agent took, and Q-learning's target uses the larger one.](figures/sarsa-and-q-learning-targets.svg)
+
 | Method | Behaves with | Learns about | Type |
 |---|---|---|---|
 | SARSA | Epsilon-greedy | Epsilon-greedy | On-policy |

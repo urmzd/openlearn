@@ -70,6 +70,8 @@ Every stage gives this on every rank: rank 0 computes entries 0 to 2, rank 3 ent
 
 Rank 0's stage 3 total is 96 bytes against 320 for one process: about $1/p$, up to the unequal chunks.
 
+![Bytes held by rank 0 after the step, split into parameters, gradients and optimizer state: 320 for one process, 256 at stage 1, 176 at stage 2 and 96 at stage 3.](figures/zero-memory.svg)
+
 ## Designing the API
 
 ```python

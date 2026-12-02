@@ -75,6 +75,8 @@ $$\text{sliding\_window\_mask}(4, 4, 2) = \begin{pmatrix} 1&0&0&0\\1&1&0&0\\0&1&
 
 Padding with lengths $(3, 1)$ and $T = 3$ gives rows $(1, 1, 1)$ and $(1, 0, 0)$. Combined with the causal mask (padding broadcast over queries), sequence 0 keeps the triangle and sequence 1 opens only key 0 in every row.
 
+![Three masks as grids, green where a query may read a key: the causal triangle for T = 5 with decode rows 3 and 4 outlined, the sliding-window band for W = 2, and sequence 1 of the padded batch, which opens only key 0.](figures/attention-masks.svg)
+
 Now the additive form on one row: scores $(2, 1, 5)$ with the third key blocked. $A = (0, 0, -\infty)$, the sum is $(2, 1, -\infty)$, and the softmax is $(e^2, e^1, 0)/(e^2 + e^1) = (e/(e + 1), 1/(e + 1), 0) = (0.731059, 0.268941, 0)$. The blocked key had the largest score and still gets exactly 0. A correct solution reproduces every matrix and this softmax row exactly.
 
 ## Designing the API

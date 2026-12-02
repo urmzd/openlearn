@@ -101,6 +101,8 @@ Now the payoff. The table below comes from [`memory_calc.py`](code/memory_calc.p
 | 70B | LoRA | 207M (0.3%) | 144.4 GB | 153 GB | 3 (shard the frozen base) |
 | 70B | QLoRA | 207M | 39.7 GB | 48.3 GB | 1 |
 
+![Training memory on a log scale for the 8B and 70B models: full fine-tuning needs 132 GB and 1,138 GB, while LoRA and QLoRA bring the 8B model and the 70B QLoRA run under one 80 GB H100.](figures/lora-memory.svg)
+
 The mechanism is simple. Frozen parameters need no gradient, no master copy, and no Adam moments, so 14 of their 16 bytes vanish, and QLoRA removes most of the remaining 2. Compute drops too: with no weight gradients for frozen matrices, the backward pass costs about $2N$ instead of $4N$, so LoRA training costs about **$4ND$** instead of $6ND$. Training compute for a typical customer job is single-digit GPU-hours at most. The real cost is data and evaluation.
 
 ### Serving many adapters

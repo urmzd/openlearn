@@ -72,6 +72,8 @@ Take $D = H = B = 1$, $W_{xh} = 0.5$, $W_{hh} = 0.8$, $b_h = 0$, $h_0 = 0$, inpu
 
 Without the carry, $\bar a_0$ would be 0 and $\bar W_{xh}$ would be 0: the first input would look useless although it decides $h_1$.
 
+![The two-step RNN unrolled: x = 1 and x = 0 enter steps 0 and 1 with the same weights, h₀ = 0.462117 flows forward, and the carry 0.699904 flows back from the loss L = h₁.](diagrams/rnn-unrolled-bptt.svg)
+
 **Truncation windows.** With $T = 10$, $k_1 = 4$, $k_2 = 6$, the cuts fall at 4, 8, and 10 (the last, partial chunk), reaching back to $\max(0, 4 - 6) = 0$, $8 - 6 = 2$, and $10 - 6 = 4$: `[(0, 4), (2, 8), (4, 10)]`. The window $(2, 8)$ backpropagates only the losses of steps 4 to 7.
 
 These two hand cases become unit tests. The model tests in [`test_rnn.py`](../../../../course/solutions/learner-tests/L3.1/python/tests/l3-1-rnn/test_rnn.py) pin them exactly: with $W_{xh} = 0.5$, $W_{hh} = 0.8$, $x = [1, 0]$, $h_0 = 0$, and $L = h_1$, they expect $\bar W_{xh} = 0.550438$, $\bar W_{hh} = 0.404297$, and $\partial L / \partial h_{-1} = 0.440350$. They add central differences with a `dh_next`, the windows with a partial chunk, $k_2 \ge T$ against `rnn_backward`, one-step windows, and `gradient_flow` on a non-normal $W_{hh}$.

@@ -78,6 +78,8 @@ $$y = F(x) + x,$$
 
 so the layers learn the residual $F(x) = H(x) - x$ rather than the full mapping $H(x)$. Learning a residual is easier, since doing nothing is just $F = 0$, and skip connections let gradients flow directly, enabling networks of 100+ layers.
 
+![A residual block: x passes through the layers F(x) and also skips around them, and the two meet at an addition that outputs y = F(x) + x.](diagrams/residual-block.svg)
+
 ## Sequence models
 
 *Reading: Goodfellow Chapter 10.*

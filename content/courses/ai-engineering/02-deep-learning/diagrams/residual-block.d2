@@ -1,0 +1,14 @@
+# A residual block: the layers learn F(x) and a skip path adds x back.
+# Render: uv run --group figures python scripts/figures/d2.py --fonts DIR residual-block.d2
+
+direction: down
+
+x: "x" {class: soft}
+f: "layers F(x)\n(weights, nonlinearity)"
+add: "+" {shape: circle; class: highlight}
+y: "y = F(x) + x" {class: accent}
+
+x -> f
+f -> add: "F(x)"
+x -> add: "skip: x unchanged\n(F = 0 gives y = x)" {style.stroke-dash: 4}
+add -> y

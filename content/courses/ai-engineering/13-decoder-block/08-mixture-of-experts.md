@@ -76,6 +76,8 @@ Take four experts, top 2, and two tokens with logits $z_0 = (\ln 2, \ln 4, 0, 0)
 - If the experts output $(10, 20, 30, 40)$ in sorted order, `inv_perm` puts back $(30, 10, 20, 40)$ in assignment order. Token 0 gets $\frac{2}{3} 30 + \frac{1}{3} 10 = 70/3$ and token 1 gets $\frac{1}{2} 20 + \frac{1}{2} 40 = 30$.
 - For the loss, $f = (2, 1, 1, 0)/2$ and $P = (7/24, 11/36, 11/48, 25/144)$, so $L_{aux} = 4\,(1 \cdot \frac{7}{24} + \frac{1}{2} \cdot \frac{11}{36} + \frac{1}{2} \cdot \frac{11}{48}) = 161/72 \approx 2.236$, above $k = 2$.
 
+![Top-2 routing of the two tokens: token 0 goes to experts 1 and 0 with weights 2/3 and 1/3, token 1 to experts 0 and 2 with 1/2 each, expert 3 gets nothing, and the outputs combine to 70/3 and 30.](diagrams/moe-routing.svg)
+
 ## The interface
 
 ```python
