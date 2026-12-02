@@ -65,6 +65,8 @@ Shrink the row $(10, 20, 30, 40)$ to 2 pixels with bilinear antialiasing. $\text
 
 For output 0, $c_0 = 0.5 \cdot 2 = 1.0$. The taps run from $\operatorname{int}(1 - 2 + 0.5) \to 0$ to $\operatorname{int}(1 + 2 + 0.5) = 3$, so pixels 0, 1, 2 at kernel arguments $(j - 1 + 0.5)/2 = -0.25, 0.25, 0.75$. The triangle gives $0.75, 0.75, 0.25$, sum $1.75$, so the weights are $3/7, 3/7, 1/7$: the window was cut at the left border and renormalized. Output 1 mirrors it: pixels 1, 2, 3 with $1/7, 3/7, 3/7$.
 
+![The stretched triangle for output 0, centered at 1 with support 2, over the pixels 10, 20, 30 and 40: it is cut at the left border and gives 0.75, 0.75 and 0.25, which renormalize to 3/7, 3/7 and 1/7; without antialiasing the triangle has support 1.](figures/antialias-weights.svg)
+
 In float, output 0 is $(3 \cdot 10 + 3 \cdot 20 + 30)/7 = 17.14$ and output 1 is $(20 + 90 + 120)/7 = 32.86$. Pillow's fixed point rounds the weights first: $3/7 \cdot 2^{22} = 1797558.86 \to 1797559$ and $1/7 \cdot 2^{22} = 599186.29 \to 599186$. Output 0 accumulates $2^{21} + 10 \cdot 1797559 + 20 \cdot 1797559 + 30 \cdot 599186 = 73999502$, and $73999502 \gg 22 = 17$. Output 1 gives 33. So the row becomes $(17, 33)$.
 
 Without antialiasing the support stays 1: output 0 has taps at $\pm 0.5$, weights $0.5, 0.5$, and simply averages pixels 0 and 1.

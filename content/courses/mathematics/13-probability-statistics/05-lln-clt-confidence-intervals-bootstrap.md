@@ -81,6 +81,8 @@ Two rules make it reproducible across languages (the Go evaluation harness of [P
 
 With the normal 1.959964 instead, the interval would be $[3.246955, 6.753045]$, a quarter narrower: at $n = 6$ that is a large overstatement of certainty.
 
+![The six values with mean 5, the t interval [2.70, 7.30] and the narrower normal interval [3.25, 6.75]; below, the half-width against sample size with s fixed at 2.19, where the t quantile gives 2.30 at n = 6 against 1.75 and the two meet as n grows.](figures/t-interval-width.svg)
+
 **One value of the series.** $F_3(1)$: $\theta = \arctan(1/\sqrt{3}) = \pi/6$, $\sin\theta = 1/2$, $\cos\theta = \sqrt{3}/2$. The odd series with $\nu = 3$ stops after $\cos\theta$: $A = \frac{2}{\pi}(\frac{\pi}{6} + \frac{1}{2}\cdot\frac{\sqrt{3}}{2}) = \frac{1}{3} + \frac{\sqrt{3}}{2\pi} = 0.608998$, so $F_3(1) = \frac{1}{2} + \frac{1}{2}A = 0.804499$.
 
 **A Wilson interval.** $k = 0$, $n = 10$, $z = 1.959964$, $z^2 = 3.841459$: $1 + z^2/n = 1.384146$, center $= (0 + 0.192073)/1.384146 = 0.138766$, half-width $= 1.959964 \times \sqrt{0 + 3.841459/400}/1.384146 = 0.138766$. The interval is $[0, 0.277533]$; the Wald interval is $[0, 0]$.

@@ -72,6 +72,8 @@ The backward pass visits them in reverse topological order $L, e, d$, then the l
 
 The result is $\bar a = 4 - 6 = -2$, $\bar b = 4$, $\bar c = 2$. Check it by hand: $L = a^2 b + ac$, so $\partial L/\partial a = 2ab + c = -12 + 10 = -2$, $\partial L/\partial b = a^2 = 4$, and $\partial L/\partial c = a = 2$. The two paths into $a$ (through $L$ directly and through $d$) add up; with `=` instead of `+=`, $\bar a$ would end as $-6$ or $4$ depending on the order. These numbers become the first test of the implementation.
 
+![The graph of L = (ab + c) a with forward values and gradients: each arrow shows what a node pushes into an input during backward, and a collects 4 from L and -6 from d, a gradient of -2.](diagrams/reverse-pass.svg)
+
 ## Designing the interface
 
 The whole engine is one class:

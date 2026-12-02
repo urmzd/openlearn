@@ -73,6 +73,8 @@ $$J = \begin{pmatrix} \partial_x(x^2 y) & \partial_y(x^2 y) \\ \partial_x(5x + \
 
 With $v = (1, 0)$, $Jv = (4, 5)$, the first column: moving $x$ moves the outputs at rates 4 and 5. With $u = (1, 0)$, $u^\top J = (4, 1)$, the first row: the gradient of the first output. $J$ is not symmetric, so the two differ, and a transposed Jacobian would swap them.
 
+![A square of side 0.5 at (1, 2) and its image under f(x, y) = (x squared y, 5x + sin y): the curved image is close to the dashed parallelogram spanned by the Jacobian columns (4, 5) and (1, -0.42), each scaled by 0.5.](figures/jacobian-linear-map.svg)
+
 Now check the identity with $u = (1, 1)$ and $v = (0, 1)$. On one side, $Jv = (1, -0.4161468)$ and $u \cdot Jv = 0.5838532$. On the other, $u^\top J = (9, 0.5838532)$ and $(u^\top J) \cdot v = 0.5838532$. They agree.
 
 ## Designing the interface

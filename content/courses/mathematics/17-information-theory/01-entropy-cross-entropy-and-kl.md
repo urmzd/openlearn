@@ -105,6 +105,8 @@ The **cross-entropy** is $H(p, q) = \tfrac12 \ln 4 + \tfrac14 \ln 4 + \tfrac14 \
 
 The **KL divergence**, computed directly, is $\tfrac12 \ln \frac{1/2}{1/4} + \tfrac14 \ln 1 + \tfrac14 \ln \frac{1/4}{1/2} = \tfrac12 \ln 2 - \tfrac14 \ln 2 = 0.25 \ln 2 = 0.173287$. As a check, $H(p, q) - H(p) = 1.75 \ln 2 - 1.5 \ln 2$, the same number.
 
+![Left, p = [1/2, 1/4, 1/4] and q = [1/4, 1/4, 1/2]; right, the entropy as three terms of 0.5 bits, 1.5 in all, and the cross-entropy as terms 1, 0.5 and 0.25, 1.75 in all, the extra 0.25 bits being the KL divergence.](figures/cross-entropy-split.svg)
+
 For **Jensen-Shannon**, the mixture is $m = [3/8, 1/4, 3/8]$, and the terms of $\mathrm{KL}(p \,\Vert\, m)$ are:
 
 | | $\log(p_i / m_i)$ | $p_i \log(p_i/m_i)$ |

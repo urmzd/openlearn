@@ -57,6 +57,8 @@ $$\hat m_t = \frac{m_t}{1 - \beta_1^t}, \qquad \hat v_t = \frac{v_t}{1 - \beta_2
 
 For random gradients with constant mean the same argument holds in expectation. The factor matters most for $v$: with $\beta_2 = 0.999$, $1 - \beta_2^{1} = 0.001$, so the uncorrected $v_1$ is 1000 times too small and the first step would be $\sqrt{1000} \approx 32$ times too large in the ratio $m / \sqrt{v}$. That is partly offset by the uncorrected $m$, which is 10 times too small, for a net of $3.16$ times too large. After a few thousand steps both factors are 1 and the correction disappears.
 
+![The bias-correction divisors against the step on a log scale: 1 - 0.9^t is 0.1 at step 1 and 0.19 at step 2 and reaches 1 within about 50 steps, while 1 - 0.999^t starts at 0.001 and needs thousands of steps.](figures/adam-bias-correction.svg)
+
 At $t = 1$ the corrections give $\hat m_1 = g_1$ and $\hat v_1 = g_1^2$, so the first update is $\eta\, g_1 / (|g_1| + \epsilon)$: exactly $\eta$ times the sign of $g_1$ when $\epsilon = 0$. torch folds the corrections into the step for speed, and the solution uses the same arrangement, because it decides where $\epsilon$ goes:
 
 $$w_t = w_{t-1} - \frac{\eta}{1 - \beta_1^t}\cdot \frac{m_t}{\sqrt{v_t} / \sqrt{1 - \beta_2^t} + \epsilon} .$$

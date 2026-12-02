@@ -86,6 +86,8 @@ Take $x = 4$, so $r = 0.5$. The table follows each stage of the algorithm:
 
 You can watch the error square at each step, exactly as the recurrence predicts. The same steps with $x = 2$ give the float32 nearest $1/\sqrt2$, `0.70710677`, and with $x = 0.15625$ give `2.529822`. These become the hand-worked test cases.
 
+![Left, the Newton map g(y) for x = 4, flat at its fixed point 0.5, taking y0 = 0.4831 to y1 = 0.4992; right, the relative error 0.0338, 0.00169, 4.35e-6 and 2.8e-11, squaring at each step and passing below float32 rounding at the float64 step.](figures/rsqrt-convergence.svg)
+
 ## Designing the API
 
 The public interface is a scalar function and an array form:

@@ -75,6 +75,8 @@ The theorem is short enough that it is worth checking on numbers. Take four ids,
 
 The acceptance probability is $\alpha = \tfrac14 + \tfrac14 = \tfrac12$; the residual mass is $Z = \tfrac12$, and the residual is $[\tfrac12, 0, \tfrac12, 0]$. Now add up the output distribution token by token. Id 0 is kept with mass $\tfrac14$, plus the rejected mass $\tfrac12$ times its residual probability $\tfrac12$, for a total of $\tfrac12$. Id 1 is kept with mass $\tfrac14$ and has residual 0, so it gets $\tfrac14$. Id 2 is never proposed but comes back through the residual: $\tfrac12 \cdot \tfrac12 = \tfrac14$. Id 3 is proposed a quarter of the time and always rejected, so it gets 0. That is exactly $p$.
 
+![For each id, the target p as a stacked bar of the kept mass min(p, q) and the residual mass, beside the draft q: id 0 is half kept and half residual, id 1 is all kept, id 2 comes only from the residual, and id 3 gets nothing.](figures/accept-or-residual.svg)
+
 Follow one concrete draw too. The draft proposes $x = 1$; $u = 0.75 \ge r_1 = 0.5$ rejects it, and $u' = 0.75$ walks the residual's CDF $[0.5, 0.5, 1.0, 1.0]$ to id 2. With $u = 0.25$ instead, id 1 is kept and $u'$ is never looked at. These are the first cases the tests check.
 
 ## Designing the interface

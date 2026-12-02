@@ -93,6 +93,8 @@ Next, a friendly quadratic, $x^2 - 5x + 6$. $D = 25 - 24 = 1$, and $b = -5 < 0$ 
 
 Now the cancellation case, $x^2 - 10^8 x + 1$. Exactly, $D = 10^{16} - 4$ and the roots are $5 \cdot 10^7 \pm \sqrt{25 \cdot 10^{14} - 1}$, about $10^8$ and $10^{-8}$. Follow it in float64. First, $\sqrt{10^{16} - 4} = 10^8 \sqrt{1 - 4 \cdot 10^{-16}} \approx 10^8 - 2 \cdot 10^{-8}$; near $10^8$, consecutive float64 values are $1.49 \times 10^{-8}$ apart, so it rounds to $10^8 - 1.49 \times 10^{-8}$. The textbook small root is then $(10^8 - (10^8 - 1.49 \times 10^{-8}))/2 = 7.45 \times 10^{-9}$, while the true value is $1.00 \times 10^{-8}$: **25% wrong**, with every digit lost to the subtraction. The stable formula instead computes $q = -\tfrac12(-10^8 - (10^8 - 1.49 \times 10^{-8})) = 10^8$ to 16 digits, so $x = q/a = 10^8$ and $x = c/q = 1/10^8 = 10^{-8}$, correct to the last digit.
 
+![Relative error of the small root of x squared minus b x plus 1 against b: the textbook formula's error grows with b and reaches 25 percent at b = 10^8, while the stable formula c/q stays near the unit roundoff.](figures/small-root-cancellation.svg)
+
 ## Designing the interface
 
 Two functions suffice:

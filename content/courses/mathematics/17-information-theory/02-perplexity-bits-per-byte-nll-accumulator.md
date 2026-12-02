@@ -77,6 +77,8 @@ The mean is $\bar\ell = 7 \ln 2 / 4 = 1.75 \ln 2 = 1.2130$ nats per token, which
 
 Now compare a byte model on the same text. Suppose a byte-level model spends 0.7 bits on each of the 12 bytes, 8.4 bits in all. Its perplexity per (byte) token is $2^{0.7} = 1.62$, which looks better than 3.36. Its bits per byte, 0.7, is worse than 0.5833. The BPE model predicts this text better, and only bpb says so.
 
+![Each token of the cat sat. spans its bytes, with area equal to its bits: 2, 1, 3 and 1. The average height is 7 bits over 12 bytes, 0.583 bits per byte, below the byte model's 0.7.](figures/bits-per-byte.svg)
+
 Next, batching. Score the same four tokens as two batches, `[the]` and `[ cat,  sat, ., PAD]` with mask `[1, 1, 1, 0]` and NaN in the pad slot. The batch means are $2 \ln 2$ and $(1 + 3 + 1)/3 \cdot \ln 2 = 1.667 \ln 2$. Their average is $1.833 \ln 2$, which is wrong. The totals give $S = 2\ln 2 + 5 \ln 2 = 7 \ln 2$ over $n = 1 + 3 = 4$ tokens, or $1.75 \ln 2$, the same as one batch.
 
 Finally, compensation. Start at $s = 1$, $c = 0$ and add $10^{-16}$ ten times. With plain addition, $1 + 10^{-16}$ rounds to 1 every time, so the total stays 1. With Neumaier, each step has $t = 1$ and $c \mathrel{+}= (1 - 1) + 10^{-16}$, so after ten steps $c = 10^{-15}$ and $s + c = 1.000000000000001$, the right answer.

@@ -84,6 +84,8 @@ Now find the longest prefix of `unbelievable` from position 0. Walk one characte
 
 `prefixes` yields the terminal rows in order: `(2, 1), (4, 2), (8, 3)`.
 
+![The trie of un, unbe, unbeliev, able and a, with key nodes filled: the walk for unbelievable passes un and unbe and stops after unbeliev, the longest match, because no edge a follows.](figures/trie-walk.svg)
+
 From position 8 the rest of the text is `able`: `a` is terminal, giving (1, 5), then `b`, `l`, `e` reach `able`, giving (4, 4). The longest is (4, 4), so the greedy segmentation of `unbelievable` is `unbeliev` + `able`.
 
 The deepest node is not always the answer. For `unbelie`, the walk ends on the node `unbelie`, seven edges deep, which is not terminal. The answer is the last terminal passed: (4, 2), the key `unbe`.

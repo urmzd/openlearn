@@ -51,6 +51,8 @@ $$\sigma^2 = \frac{2}{n_{\text{in}}} \quad (\text{forward, "fan\_in"}), \qquad \
 
 Getting the factor wrong compounds: a variance too small by 2 per layer is $2^{-19}$ after 20 layers, and too large by 2 is $2^{19}$. With Kaiming the signal survives 20 ReLU layers; with Xavier it shrinks by about $2^{19}$.
 
+![Mean square of the signal through 20 ReLU layers on a log scale: Kaiming's 2/n keeps it at 1, a weight variance twice too large grows it to 2^19, and Xavier's 1/n on square layers shrinks it to 2^-19.](figures/variance-through-depth.svg)
+
 ## Fans and gains
 
 The two formulas above differ only in a constant that depends on the activation and in which fan they use. Libraries factor both out. A **gain** $g$ writes the activation's correction as a factor on the standard deviation: Kaiming is $\sigma = g / \sqrt{n}$ with $g = \sqrt{2}$ for ReLU, and Xavier takes an optional gain, $\sigma = g\sqrt{2/(n_{\text{in}} + n_{\text{out}})}$.
