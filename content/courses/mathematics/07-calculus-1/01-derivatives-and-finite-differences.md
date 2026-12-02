@@ -21,6 +21,8 @@ $$f'(x) = \lim_{h \to 0} \frac{f(x+h) - f(x)}{h} .$$
 
 "Settles on" has a precise meaning, the limit: for every tolerance you name, there is a step size below which every quotient is within that tolerance of $f'(x)$. For $f(x) = x^2$ you get $\frac{(x+h)^2 - x^2}{h} = \frac{2xh + h^2}{h} = 2x + h$, which tends to $2x$. The usual rules follow from the definition the same way: $(x^n)' = n x^{n-1}$, $(e^x)' = e^x$ (the property that defines $e$), $(\sin x)' = \cos x$, and the chain rule $(f(g(x)))' = f'(g(x))\, g'(x)$, which [Jacobians and the chain rule](../10-calculus-3/02-jacobians-and-the-chain-rule.md) generalizes and every backward pass applies.
 
+![The parabola f(x) = x squared with two secant lines through (1, 1), of slope 3 for h = 1 and slope 2.5 for h = 0.5, closing in on the tangent line of slope 2.](figures/secant-to-tangent.svg)
+
 ## A computer cannot take a limit
 
 A program picks one $h$ and computes one quotient. Two questions follow: how wrong is the quotient for a given $h$, and which $h$ makes it least wrong? Both answers come from comparing $f$ near $x$ with a polynomial. If $f$ is smooth (has enough continuous derivatives), then for small $h$
@@ -66,6 +68,8 @@ Down to $10^{-4}$ the error falls by a factor of 100 per decade (slope 2); below
 ## Choosing the step
 
 Since one error falls and the other rises, there is a best step in between. Minimize $E_0(h) = a h^2 + b / h$ with $a = |f'''|/6$ and $b = \varepsilon |f|$: the derivative $2ah - b/h^2$ is zero at $h^\star = (b / 2a)^{1/3}$. When $f$ and its derivatives are of size 1, that is $h^\star \approx \sqrt[3]{\varepsilon} \approx 6.1 \times 10^{-6}$, and the error there is about $\varepsilon^{2/3} \approx 3.7 \times 10^{-11}$: two thirds of the 16 digits survive. The same argument for the forward difference, $E_+(h) \approx \frac{1}{2}|f''| h + \varepsilon |f| / h$, gives $h^\star \approx \sqrt{\varepsilon} \approx 1.5 \times 10^{-8}$ and an error of about $\sqrt{\varepsilon}$, half the digits.
+
+![Log-log plot of the error of the central difference on e to the x at x = 1 against the step h: the error falls with slope 2 as h shrinks, is smallest near h = 6.1e-6, then rises as rounding takes over.](figures/central-difference-error.svg)
 
 The step must also follow the **scale of $x$**. Floats near $x$ are about $\varepsilon |x|$ apart, so at $x = 10^8$ a step of $6 \times 10^{-6}$ moves $x$ by only $6 \times 10^{-14}$ relative, and the quotient is mostly rounding. A step proportional to $|x|$ keeps the relative perturbation fixed, and using $\max(1, |x|)$ instead of $|x|$ keeps it from vanishing at $x = 0$. The contract's defaults are therefore
 

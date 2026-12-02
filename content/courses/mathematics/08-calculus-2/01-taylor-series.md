@@ -49,6 +49,8 @@ The inequality on the right follows from two cases. If $r > 0$ then $\xi \le r$ 
 
 Read the bound carefully and you see both its power and its limit. It shrinks factorially in $n$ but grows like $|r|^{n+1}$: at $r = 0.35$, degree 6 gives $1.2 \times 10^{-7}$; at $r = 10$, degree 6 gives 2000. A Taylor polynomial is only good near its center. The whole trick of computing $e^x$, then, is to make sure the polynomial never sees a large argument.
 
+![The exponential e to the x with its Taylor polynomials of degree 1, 2 and 3 at a = 0: all agree near 0 and drift away from the curve further out, the higher degrees more slowly.](figures/taylor-exp.svg)
+
 ## Range reduction: keep the argument small
 
 Every real $x$ can be written $x = k \ln 2 + r$ with $k$ an integer and $|r| \le \frac{\ln 2}{2} \approx 0.3466$: take $k = \operatorname{round}(x / \ln 2)$. Then

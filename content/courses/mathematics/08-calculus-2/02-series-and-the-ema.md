@@ -54,6 +54,8 @@ The newest input has weight $1 - \beta$, and each step back in time multiplies t
 
 Two numbers summarize how far back the average looks. The **effective window** is $\frac{1}{1 - \beta}$ (the sum of the infinite weight sequence divided by its largest weight): 10 steps for $\beta = 0.9$, 1000 for $\beta = 0.999$. The **half-life**, after which an input's weight has halved, is $\frac{\ln \frac12}{\ln \beta}$: 6.6 steps for $\beta = 0.9$.
 
+![The EMA weights for beta = 0.9, newest input first: the newest weight is 0.1, each step back multiplies the weight by 0.9, the weight halves after 6.6 steps, and the effective window is 10 steps.](figures/ema-weights.svg)
+
 ## Bias correction
 
 Now the lie becomes visible. The weights add up to a geometric partial sum:

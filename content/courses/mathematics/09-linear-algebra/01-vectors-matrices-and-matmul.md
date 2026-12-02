@@ -39,6 +39,8 @@ Let `A = [[1, 2, 3], [4, 5, 6]]` and `B = [[7, 8], [9, 10], [11, 12]]`. Each of 
 
 The result is `[[58, 64], [139, 154]]`. You get the same values when `B.T` is supplied with the transpose option set. The shared JSON parity vectors hold more rectangular cases, including non-contiguous views, so the Python and optional C implementations can be compared without linking their runtimes.
 
+![The product of A, 2 by 3, and B, 3 by 2: row 0 of A times column 0 of B gives the top left entry of C, 1 x 7 + 2 x 9 + 3 x 11 = 58.](figures/matmul-row-times-column.svg)
+
 ## Building it step by step
 
 Start from the definition and let each requirement fall out of it.

@@ -31,6 +31,8 @@ $$x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)} .$$
 
 For $f(x) = x^2 - 2$ the step is $x_{n+1} = x_n - \frac{x_n^2 - 2}{2x_n} = \frac{1}{2}\left(x_n + \frac{2}{x_n}\right)$: average your guess with 2 divided by it, the method the Babylonians used for square roots. If $f'(x_n) = 0$ the tangent is flat and never crosses zero, so there is no next iterate.
 
+![Newton's method on f(x) = x squared minus 2: the tangent at x0 = 1 crosses zero at x1 = 1.5, and the tangent there crosses zero at x2 = 17/12, close to the root.](figures/newton-step.svg)
+
 ## Quadratic convergence
 
 How fast does the error shrink? Expand $f$ around $x_n$ and evaluate at the root, using Taylor's formula with the exact remainder from [Taylor series](../08-calculus-2/01-taylor-series.md): for some $\xi$ between $x_n$ and $x^\star$,

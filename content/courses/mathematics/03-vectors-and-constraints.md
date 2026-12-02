@@ -38,6 +38,8 @@ $$
 
 which simplifies to $140+2l \le 160$, so $l \le 10$. Counts must also be whole numbers at least zero. Up to ten larger packs fit this budget.
 
+![Plans with s standard and l larger packs: the line s + l = 20 meets the budget boundary at (10, 10), and the plans from (10, 10) to (20, 0) lie within the budget of 160.](figures/pack-plans.svg)
+
 ## Try it
 
 For the same 20 packs, increase the budget to 170. What is the maximum number of larger packs? Is $(4,16)$ feasible?

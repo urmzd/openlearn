@@ -19,6 +19,8 @@ Cut $[a, b]$ into $n$ slices of width $h$, stand a rectangle on each slice with 
 
 The **fundamental theorem of calculus** links this area to derivatives: if $F$ is an antiderivative of $f$, meaning $F' = f$, then $\int_a^b f(x)\,dx = F(b) - F(a)$. For $f(x) = x^3$, $F(x) = x^4/4$, so $\int_0^2 x^3\,dx = 16/4 - 0 = 4$. Most integrals met in practice have no $F$ in closed form ($e^{-x^2/2}$, the shape of the normal density, is the famous one), or $f$ is known only at sample points. Then the area is computed numerically, which is called **quadrature**.
 
+![The area under f(x) = x cubed from 0 to 2 covered by eight rectangles of width h, each as tall as the curve at the middle of its slice.](figures/riemann-sum.svg)
+
 ## The trapezoid
 
 In what follows, $n$ is the number of equal steps, $h = (b - a)/n$ is the step, $x_i = a + ih$ for $i = 0, \ldots, n$ are the nodes (`numpy.linspace(a, b, n + 1)`), and $f_i = f(x_i)$. Replace $f$ on one step $[x_i, x_{i+1}]$ by the straight line through its two end values. The region under that line is a trapezoid with parallel sides $f_i$ and $f_{i+1}$ and width $h$, so its area is $h\,(f_i + f_{i+1})/2$: the width times the average height. A straight line is integrated exactly, because the "approximation" is the function itself.
@@ -76,6 +78,8 @@ Take $\int_0^2 x^3\,dx = 4$ and apply each rule:
 | Richardson | $T(0.5)$, $T(1)$ | $(4 \cdot 4.25 - 5)/3 = 12/3$ | 4 | 0 |
 
 Halving $h$ divided the trapezoid error by exactly 4 (here $f'' = 6x$ and the error formula is exact up to the mean value). Simpson is exact because $x^3$ is a cubic, and Richardson's combination of the two trapezoid values gives the same 4.
+
+![The trapezoid rule on f(x) = x cubed from 0 to 2: two trapezoids give T = 5 and four give T = 4.25, closer to the exact area 4.](figures/trapezoid-rule.svg)
 
 Now take three samples, the corners of an ROC curve: $(0, 0)$, $(0.5, 0.75)$, $(1, 1)$. The two trapezoids have areas $0.5 \cdot (0 + 0.75)/2 = 0.1875$ and $0.5 \cdot (0.75 + 1)/2 = 0.4375$, for a total of **0.625**. Counting each step at its left height only (a left Riemann sum) gives $0.5 \cdot 0 + 0.5 \cdot 0.75 = 0.375$.
 

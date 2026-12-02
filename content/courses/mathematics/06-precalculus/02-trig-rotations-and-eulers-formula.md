@@ -42,6 +42,8 @@ The point reached at angle $\theta$ has coordinates $(\cos\theta, \sin\theta)$; 
 
 $$\cos^2\theta + \sin^2\theta = 1 .$$
 
+![The unit circle with the point at angle theta = pi/3: cos theta = 1/2 is its horizontal coordinate, sin theta = square root of 3 over 2 is its vertical coordinate, and the radius has length 1.](figures/unit-circle.svg)
+
 Reflecting across the horizontal axis gives $\cos(-\theta) = \cos\theta$ and $\sin(-\theta) = -\sin\theta$. A few values come from familiar triangles and are worth knowing by heart:
 
 | $\theta$ | 0 | $\pi/6$ | $\pi/4$ | $\pi/3$ | $\pi/2$ | $\pi$ |
@@ -101,6 +103,8 @@ Take two pairs and two angles. $x = [3, 4, 1, 0]$ has pairs $(3, 4)$ and $(1, 0)
 | 1 | $(1, 0)$ | $0, 1$ | $0 - 0 = 0$ | $1 + 0 = 1$ |
 
 So `rotate_pairs([3, 4, 1, 0], [t0, pi/2])` is $[-1.4, 4.8, 0, 1]$. numpy gives $6 \times 10^{-17}$ instead of the exact 0, because $\cos(\pi/2)$ in floating point is not exactly 0. As a length check, $\sqrt{1.96 + 23.04} = 5 = \sqrt{9 + 16}$.
+
+![The pair (3, 4) rotated by the angle t0, about 53.13 degrees, lands on (-1.4, 4.8); both points lie on the circle of radius 5.](figures/rotate-pair.svg)
 
 The same computation with complex numbers: `as_complex([3, 4, 1, 0])` is $[3 + 4i,\ 1 + 0i]$, and
 

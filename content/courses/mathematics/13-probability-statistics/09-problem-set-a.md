@@ -68,6 +68,8 @@ These are siblings of Problems 3 and 15, not problems of the set.
 
 **Bayes.** A spam filter catches 80% of spam and wrongly flags 2% of good mail, and 10% of mail is spam. What fraction of flagged mail is spam? Take 1000 messages: 100 spam, 900 good. Flagged spam: $0.8 \cdot 100 = 80$. Flagged good: $0.02 \cdot 900 = 18$. Flagged in total: $98$. So $P(\text{spam} \mid \text{flag}) = 80/98 = 40/49 \approx 0.816$. The same through the formula: $P(\text{flag}) = 0.8 \cdot 0.1 + 0.02 \cdot 0.9 = 0.098$, and $P(\text{spam} \mid \text{flag}) = 0.08 / 0.098 = 40/49$.
 
+![A grid of 1000 messages, 100 spam and 900 good: 80 spam and 18 good messages are flagged, so 80 of the 98 flagged messages are spam.](figures/spam-base-rate.svg)
+
 **Box-Muller.** Take $1 - u_1 = e^{-1/2}$ and $u_2 = 1/4$. Then $r = \sqrt{-2 \cdot (-1/2)} = 1$ and $\theta = 2\pi/4 = \pi/2$, so $z_0 = \cos(\pi/2) = 0$ and the spare is $z_1 = \sin(\pi/2) = 1$. This is the bookkeeping the random-variables section relies on: two uniforms in, two normals out, $z_0$ first.
 
 ## The problems

@@ -30,6 +30,8 @@ $$
 
 The units help check the model: 4 currency units per person times 20 people gives 80 currency units. Adding the room cost gives 140.
 
+![The cost rule C(n) = 60 + 4n drawn as a straight line that starts at the room cost 60 and reaches 140 at 20 attendees.](figures/cost-line.svg)
+
 A model leaves things out. This one assumes the room price is fixed and refreshments cost the same for every attendee. It excludes transport and equipment.
 
 ## Try it

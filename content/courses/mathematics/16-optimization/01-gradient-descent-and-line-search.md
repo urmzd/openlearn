@@ -87,6 +87,8 @@ Run gradient descent on $f(x) = \tfrac12(x_1^2 + 10 x_2^2)$. Here $H = \mathrm{d
 
 The stiff coordinate is multiplied by $1 - 0.1 \cdot 10 = 0$ and is done in one step. The flat one is multiplied by $1 - 0.1 \cdot 1 = 0.9$, so its share of $f$ shrinks by $0.81$ per step, inside the bound $1 - 1/\kappa = 0.9$. With $\eta = 0.21$, just over $2/L = 0.2$, the stiff coordinate is multiplied by $1 - 2.1 = -1.1$ per step: it alternates sign and grows without bound.
 
+![Gradient descent from (10, 1) on the valley f = (x1 squared + 10 x2 squared)/2: with step 0.1 it reaches the x1 axis in one step and then moves steadily toward 0; with step 0.21 it bounces across the valley, further each time.](figures/gradient-descent-valley.svg)
+
 Now run one Armijo search on $f(x) = x^2$ at $x = 1$ along $d = -f'(1) = -2$, with $\alpha_0 = 1$, $c = 10^{-4}$, $\rho = 0.5$. The slope is $f'(1)\,d = -4$, and the trials go like this:
 
 | $\alpha$ | $x + \alpha d$ | $f$ | bound $1 + c\,\alpha\,(-4)$ | accept? |

@@ -79,6 +79,8 @@ Take a cosine schedule with $W = 2$, $T = 6$, $\eta_{\max} = 1$, $\eta_{\min} = 
 | phase | warmup | warmup | $p = 0$ | $p = 1/4$ | $p = 1/2$ | $p = 3/4$ | $p = 1$ | after |
 | $\eta(t)$ | 0 | 0.5 | 1 | $0.1 + 0.9 \cdot \frac{1 + \cos(\pi/4)}{2} \approx 0.86820$ | 0.55 | $0.1 + 0.9 \cdot \frac{1 - \cos(\pi/4)}{2} \approx 0.23180$ | 0.1 | 0.1 |
 
+![The cosine schedule with W = 2, T = 6, maximum 1 and minimum 0.1: the rate rises in a straight line to 1 at step 2, follows half a cosine down through 0.868, 0.55 and 0.232, and stays at 0.1 from step 6.](figures/cosine-schedule.svg)
+
 For WSD with $W = 2$, $S = 2$, $D = 4$, $\eta_{\max} = 1$, $\eta_{\min} = 0.2$: steps 0 and 1 ramp (0, 0.5); steps 2 and 3 are stable (1, 1); the decay runs from step 4 ($p = 0$: 1) through steps 5, 6, 7 ($p = 1/4, 1/2, 3/4$: 0.8, 0.6, 0.4); step 8 and after are at the floor, 0.2.
 
 For Noam with $d_{\text{model}} = 4$, $W = 4$, you have $d^{-1/2} = 1/2$ and $W^{-3/2} = 1/8$. Then $\eta(0) = 0$; $\eta(1) = \frac12 \min(1, \frac18) = \frac1{16}$; $\eta(2) = \frac12 \min(0.707, \frac14) = \frac18$; $\eta(4) = \frac12 \min(\frac12, \frac12) = \frac14$, the peak $(4 \cdot 4)^{-1/2}$; and $\eta(16) = \frac12 \cdot \frac14 = \frac18$, half the peak at four times the step.

@@ -80,6 +80,8 @@ You now have a way to compute $\rho$; it remains to see why it is the number tha
 
 The wrong component stays $\tfrac12(1, -1)$ while the right one triples, so the angle error shrinks by $1/3$ per step, and the Rayleigh quotient's error by $1/9$: $3 - 2.8 = 0.2$, $3 - 2.9756 = 0.0244$, $3 - 2.99726 = 0.0027$. After 60 steps both are exact to rounding: $\lambda = 3$ to $10^{-12}$ and $\lvert v \rvert = (2^{-1/2}, 2^{-1/2})$.
 
+![The directions of the power iteration vectors (1, 0), (2, 1), (5, 4) and (14, 13) on the unit circle: each step turns closer to the eigenvector (1, 1).](figures/power-iteration.svg)
+
 **The spectral radius of a scaled rotation**, $W = 1.5 \begin{pmatrix} \cos 0.7 & -\sin 0.7 \\ \sin 0.7 & \cos 0.7 \end{pmatrix}$. Its QR factorization is $Q =$ the rotation itself, $R = 1.5 I$, so $A_1 = RQ = W$: the QR algorithm leaves it unchanged, and the $2 \times 2$ block never becomes triangular. That is the expected outcome for a complex pair. The block's trace is $3\cos 0.7$ and its determinant $2.25$, so
 
 $$\lambda = 1.5\cos 0.7 \pm \sqrt{2.25\cos^2 0.7 - 2.25} = 1.5(\cos 0.7 \pm i \sin 0.7), \qquad \lvert\lambda\rvert = 1.5 .$$
