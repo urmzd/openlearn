@@ -57,6 +57,8 @@ $$
 =0.8(0.5)(1)+0.2(3)(3)=2.2.
 $$
 
+![Behavior μ = [0.8, 0.2] and target π = [0.4, 0.6] give weights 0.5 and 3; the raw reward mean under μ is 1.4, while the weighted mean under μ and the expectation under π are both 2.2.](figures/importance-weights.svg)
+
 If $\mu(b)=0$ but $\pi(b)>0$, no recorded sample can tell us the reward of $b$. This is **support mismatch**; no finite weight can repair absent evidence. Small nonzero behavior probabilities also cause high-variance weights. Weight clipping reduces variance but introduces bias, so report clipping and the distribution of weights.
 
 For weights $w_1,\ldots,w_n$, the diagnostic effective sample size is

@@ -34,6 +34,8 @@ It also changes the gradient. The gradient of forward KL with respect to the stu
 
 For $p = [0.8, 0.2]$ and $q = [0.5, 0.5]$, forward KL is $0.8 \log 1.6 + 0.2 \log 0.4 \approx 0.193$. Reverse KL is $0.5 \log 0.625 + 0.5 \log 2.5 \approx 0.223$. The two directions disagree on the same pair, and both become zero for equal distributions.
 
+![For p = [0.8, 0.2] and q = [0.5, 0.5], forward KL adds terms 0.376 and −0.183 to get 0.193, while reverse KL adds −0.235 and 0.458 to get 0.223.](figures/kl-direction-terms.svg)
+
 ## Designing the API
 
 `forward_kl(student_logits, teacher_logits, temperature=1.0)` and `reverse_kl(...)` take logits of the same shape, `[..., V]` with the vocabulary last, and return the mean divergence over all leading positions, multiplied by $T^2$, as a `float`. In on-policy distillation the caller samples prefixes from the student, runs the teacher on those same prefixes, and passes both models' logits at each position.

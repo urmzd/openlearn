@@ -966,5 +966,507 @@ def recovery_experiment(c):
     return fig
 
 
+# ---------- 18 post-training ----------
+
+
+@figure("18-post-training", "sft-packed-row")
+def sft_packed_row(c):
+    fig, ax = board(2.7, xlim=(0, 10), ylim=(0, 5.6))
+    rows = (
+        ("ids", ("11", "12", "21", "0")),
+        ("loss mask", ("F", "T", "T", "F")),
+        ("document id", ("0", "0", "1", "\N{MINUS SIGN}1")),
+    )
+    docs = (0, 0, 1, -1)
+    w, h, x0 = 0.75, 0.75, 2.1
+    for i in range(4):
+        note(ax, str(i), (x0 + (i + 0.5) * w, 4.5), color=c.muted, size=9)
+    note(ax, "position", (x0 - 0.15, 4.5), ha="right", color=c.muted, size=9)
+    for r, (label, values) in enumerate(rows):
+        y = 3.4 - r * (h + 0.2)
+        note(ax, label, (x0 - 0.15, y + h / 2), ha="right", size=9.5)
+        for i, value in enumerate(values):
+            if docs[i] < 0:
+                kind = "idle"
+            elif label == "loss mask":
+                kind = "green" if value == "T" else "plain"
+            else:
+                kind = "soft" if docs[i] == 0 else "gold"
+            cell(ax, x0 + i * w, y, w, h, c, kind, value, size=9.5)
+    note(ax, "padding", (x0 + 3.5 * w, 1.1), color=c.muted, size=9)
+    # The block-diagonal causal attention mask: query j attends to key i.
+    gx, gy, g = 6.6, 0.8, 0.75
+    note(
+        ax, "attention: row j sees column i", (gx + 2 * g, 4.5), size=9.5, color=c.muted
+    )
+    for j in range(4):
+        note(ax, str(j), (gx - 0.25, gy + (3.5 - j) * g), color=c.muted, size=9)
+        note(ax, str(j), (gx + (j + 0.5) * g, gy + 4 * g + 0.25), color=c.muted, size=9)
+        for i in range(4):
+            allowed = i <= j and docs[i] == docs[j] and docs[i] >= 0
+            kind = ("soft" if docs[j] == 0 else "gold") if allowed else "plain"
+            cell(ax, gx + i * g, gy + (3 - j) * g, g, g, c, kind)
+    return fig
+
+
+@figure("18-post-training", "kl-direction-terms")
+def kl_direction_terms(c):
+    fig, (left, right) = canvas(2.9, ncols=2, width_ratios=(1, 1.35))
+    x = np.arange(2)
+    left.bar(x - 0.19, [0.8, 0.2], 0.36, color=c.green, label="teacher p")
+    left.bar(
+        x + 0.19,
+        [0.5, 0.5],
+        0.36,
+        color=c.green_low,
+        edgecolor=c.green,
+        lw=0.9,
+        label="student q",
+    )
+    for xi, value in zip(x - 0.19, (0.8, 0.2)):
+        note(left, f"{value:g}", (xi, value), (0, 3), va="bottom", size=9)
+    for xi in x + 0.19:
+        note(left, "0.5", (xi, 0.5), (0, 3), va="bottom", size=9)
+    left.set_xticks(x, ["token 1", "token 2"])
+    left.tick_params(axis="x", length=0)
+    left.set_ylim(0, 1.0)
+    left.set_yticks([0, 0.5, 1])
+    left.legend(frameon=False, fontsize=9, loc="upper right", handlelength=1.0)
+    terms = (
+        ("forward", (0.8 * math.log(1.6), 0.2 * math.log(0.4)), 0.193),
+        ("reverse", (0.5 * math.log(0.625), 0.5 * math.log(2.5)), 0.223),
+    )
+    for k, (name, (t1, t2), total) in enumerate(terms):
+        base = k * 2.6
+        for i, term in enumerate((t1, t2)):
+            right.bar(
+                base + i,
+                term,
+                0.7,
+                color=c.green if term > 0 else c.green_low,
+                edgecolor=c.green,
+                lw=0.9,
+            )
+            text = f"{term:.3f}".replace("-", "\N{MINUS SIGN}")
+            note(
+                right,
+                text,
+                (base + i, term),
+                (0, 3 if term > 0 else -3),
+                va="bottom" if term > 0 else "top",
+                size=9,
+            )
+        guide(right, [base - 0.45, base + 1.45], [total, total], c, color=c.ink)
+        note(right, f"sum {total}", (base + 0.5, 0.62), size=9.5)
+    right.axhline(0, color=c.muted, lw=0.8)
+    right.set_xticks([0, 1, 2.6, 3.6], ["1", "2", "1", "2"])
+    right.tick_params(axis="x", length=0)
+    right.set_ylim(-0.4, 0.72)
+    right.set_yticks([-0.2, 0, 0.2, 0.4])
+    for center, name in ((0.5, "forward"), (3.1, "reverse")):
+        right.annotate(
+            name,
+            (center, 0),
+            xycoords=("data", "axes fraction"),
+            xytext=(0, -24),
+            textcoords="offset points",
+            ha="center",
+            va="top",
+            fontsize=10,
+            annotation_clip=False,
+        )
+    right.spines["bottom"].set_visible(False)
+    return fig
+
+
+@figure("18-post-training", "importance-weights")
+def importance_weights(c):
+    fig, (left, right) = canvas(3.0, ncols=2, width_ratios=(1, 1.3))
+    x = np.arange(2)
+    left.bar(x - 0.19, [0.8, 0.2], 0.36, color=c.muted, label=r"behavior $\mu$")
+    left.bar(x + 0.19, [0.4, 0.6], 0.36, color=c.green, label=r"target $\pi$")
+    for xi, mu, pi, weight in zip(x, (0.8, 0.2), (0.4, 0.6), ("0.5", "3")):
+        note(left, f"{mu:g}", (xi - 0.19, mu), (0, 3), va="bottom", size=9)
+        note(left, f"{pi:g}", (xi + 0.19, pi), (0, 3), va="bottom", size=9)
+        note(left, r"$\pi/\mu$ = " + weight, (xi, 1.02), size=9.5)
+    left.set_xticks(x, ["a, reward 1", "b, reward 3"])
+    left.tick_params(axis="x", length=0)
+    left.set_ylim(0, 1.12)
+    left.set_yticks([0, 0.5, 1])
+    left.legend(
+        frameon=False,
+        fontsize=9,
+        loc="center right",
+        bbox_to_anchor=(1.0, 0.68),
+        handlelength=1.0,
+    )
+    stacks = (
+        ("raw mean\nunder " + r"$\mu$", (0.8, 0.6), 1.4),
+        ("weighted\nunder " + r"$\mu$", (0.4, 1.8), 2.2),
+        ("target\nunder " + r"$\pi$", (0.4, 1.8), 2.2),
+    )
+    for k, (label, (a, b), total) in enumerate(stacks):
+        right.bar(k, a, 0.6, color=c.green_low, edgecolor=c.green, lw=0.9)
+        right.bar(
+            k,
+            b,
+            0.6,
+            bottom=a,
+            color=c.green if k else c.muted,
+            edgecolor=c.green if k else c.muted,
+            lw=0.9,
+        )
+        note(right, f"{total:g}", (k, total), (0, 3), va="bottom", size=10)
+    right.set_xticks(range(3), [label for label, _, _ in stacks])
+    right.tick_params(axis="x", length=0, labelsize=9.5)
+    right.set_ylim(0, 2.6)
+    right.set_yticks([0, 1, 2])
+    right.set_ylabel("expected reward")
+    note(right, "a", (0, 0.4), color=c.ink, size=9)
+    note(right, "b", (0, 1.1), color=c.paper, size=9)
+    return fig
+
+
+@figure("18-post-training", "gae-backward")
+def gae_backward(c):
+    fig, ax = board(2.8, xlim=(0, 10), ylim=(0, 5.6))
+    rows = (
+        (r"reward $r_t$", ("0", "1"), "plain"),
+        (r"old value $V(s_t)$", ("0.2", "0.4"), "plain"),
+        (
+            r"residual $\delta_t$",
+            ("0 + 0.4 \N{MINUS SIGN} 0.2 = 0.2", "1 + 0 \N{MINUS SIGN} 0.4 = 0.6"),
+            "soft",
+        ),
+        (r"advantage $\hat{A}_t$", ("0.2 + 0.5 · 0.6 = 0.5", "0.6"), "green"),
+        (r"target $\hat{A}_t + V$", ("0.7", "1.0"), "gold"),
+    )
+    x0, w, h = 3.0, 3.45, 0.72
+    for t in range(2):
+        note(
+            ax,
+            f"t = {t}" + ("  (terminal)" if t else ""),
+            (x0 + (t + 0.5) * w, 5.3),
+            color=c.muted,
+            size=9.5,
+        )
+    for r, (label, values, kind) in enumerate(rows):
+        y = 4.3 - r * (h + 0.15)
+        note(ax, label, (x0 - 0.15, y + h / 2), ha="right", size=9.5)
+        for t, value in enumerate(values):
+            cell(ax, x0 + t * w + 0.3, y, w - 0.6, h, c, kind, value, size=9.5)
+    # The recursion runs backward: A_1 feeds A_0 through gamma * lambda.
+    ya = 4.3 - 3 * (h + 0.15) + h / 2
+    arrow(ax, (x0 + w + 0.28, ya), (x0 + w - 0.28, ya), c.ink, 1.3)
+    note(
+        ax,
+        r"the recursion runs backward: $\hat{A}_0 = \delta_0 + \gamma\lambda\,\hat{A}_1$, with $\gamma\lambda$ = 0.5",
+        (x0 + w, 0.05),
+        color=c.muted,
+        size=9,
+    )
+    return fig
+
+
+@figure("18-post-training", "reward-components-grid")
+def reward_components_grid(c):
+    fig, ax = board(2.8, xlim=(0, 10), ylim=(-0.9, 5.0))
+    x0, y0, w, h = 3.4, 0.5, 2.9, 1.6
+    values = {(0, 0): "R = 0", (0, 1): "R = 0.1", (1, 0): "R = 1", (1, 1): "R = 1.1"}
+    for answer in range(2):
+        for fmt in range(2):
+            kind = "green" if answer else ("soft" if fmt else "plain")
+            cell(
+                ax,
+                x0 + fmt * w + 0.08,
+                y0 + answer * h + 0.08,
+                w - 0.16,
+                h - 0.16,
+                c,
+                kind,
+                values[(answer, fmt)],
+                size=10.5,
+            )
+    for fmt, label in enumerate(("format wrong", "format right")):
+        note(
+            ax,
+            label,
+            (x0 + (fmt + 0.5) * w, y0 + 2 * h + 0.25),
+            color=c.muted,
+            size=9.5,
+        )
+    for answer, label in enumerate(("answer wrong", "answer right")):
+        note(
+            ax,
+            label,
+            (x0 - 0.2, y0 + (answer + 0.5) * h),
+            ha="right",
+            color=c.muted,
+            size=9.5,
+        )
+    arrow(
+        ax,
+        (x0 + w - 0.35, y0 + 0.5 * h - 0.45),
+        (x0 + w + 0.35, y0 + 0.5 * h - 0.45),
+        c.gold,
+        2.0,
+    )
+    note(
+        ax,
+        "+0.1 from format alone: R rises,\nno extra task is solved",
+        (x0 + w, y0 - 0.1),
+        ha="center",
+        va="top",
+        color=c.ink,
+        size=9,
+    )
+    return fig
+
+
+@figure("18-post-training", "mixed-group-probability")
+def mixed_group_probability(c):
+    fig, ax = canvas(3.0)
+    p = np.linspace(0.001, 0.999, 600)
+    for g, color, style in ((16, c.muted, (0, (4, 3))), (4, c.green, "-")):
+        ax.plot(
+            p, 1 - p**g - (1 - p) ** g, color=color, ls=style, lw=1.8 if g == 4 else 1.2
+        )
+    note(
+        ax,
+        "G = 16",
+        (0.12, 1 - 0.88**16 - 0.12**16),
+        (-6, 6),
+        ha="right",
+        color=c.muted,
+        size=9.5,
+    )
+    note(
+        ax,
+        "G = 4",
+        (0.2, 1 - 0.8**4 - 0.2**4),
+        (8, -4),
+        ha="left",
+        va="top",
+        color=c.green,
+        size=9.5,
+    )
+    for x, y, text, off, ha in (
+        (0.5, 0.875, "p = 0.5: 0.875", (9, 0), "left"),
+        (0.01, 1 - 0.99**4 - 0.01**4, "p = 0.01: 0.0394", (8, 0), "left"),
+    ):
+        dot(ax, x, y, c.ink)
+        note(
+            ax,
+            text,
+            (x, y),
+            off,
+            ha=ha,
+            va="center",
+            size=9.5,
+        )
+    ax.set_xscale("logit")
+    ax.set_xticks([0.01, 0.1, 0.5, 0.9, 0.99], ["0.01", "0.1", "0.5", "0.9", "0.99"])
+    ax.xaxis.set_minor_locator(matplotlib.ticker.NullLocator())
+    ax.set_xlim(0.004, 0.996)
+    ax.set_ylim(0, 1.05)
+    ax.set_yticks([0, 0.5, 1])
+    ax.set_xlabel("success probability p")
+    ax.set_ylabel("P(group has both)")
+    return fig
+
+
+@figure("18-post-training", "distill-logit-cache")
+def distill_logit_cache(c):
+    fig, ax = canvas(2.6)
+    steps = (
+        ("one logit", 2, "2 B"),
+        ("× 32,000 vocabulary", 64_000, "64 kB"),
+        ("× 512 positions", 32_768_000, "32.8 MB"),
+        ("× 100,000 sequences", 3.2768e12, "3.28 TB"),
+    )
+    for k, (label, size, text) in enumerate(steps):
+        y = len(steps) - 1 - k
+        ax.barh(
+            y,
+            size,
+            0.6,
+            left=1,
+            color=c.gold if k == 3 else c.green_low,
+            edgecolor=c.gold if k == 3 else c.green,
+            lw=0.9,
+        )
+        note(ax, text, (size, y), (4, 0), ha="left", size=9.5)
+    ax.set_xscale("log")
+    ax.set_xlim(1, 3e14)
+    ax.set_xticks([1, 1e3, 1e6, 1e9, 1e12], ["1 B", "1 kB", "1 MB", "1 GB", "1 TB"])
+    ax.xaxis.set_minor_locator(matplotlib.ticker.NullLocator())
+    ax.set_yticks(range(len(steps)), [label for label, _, _ in reversed(steps)])
+    ax.tick_params(axis="y", length=0)
+    ax.spines["left"].set_visible(False)
+    ax.set_xlabel("bytes of cached two-byte teacher logits")
+    return fig
+
+
+@figure("18-post-training", "sft-mask-recipes")
+def sft_mask_recipes(c):
+    fig, ax = board(2.4, xlim=(0, 10.2), ylim=(0, 4.6))
+    spans = ("system", "user 1", "assistant 1", "user 2", "assistant 2")
+    recipes = (
+        ("assistant-only", (False, False, True, False, True)),
+        ("final-turn-only", (False, False, False, False, True)),
+        ("all-token", (True, True, True, True, True)),
+    )
+    x0, w, h = 3.1, 1.42, 0.8
+    for i, span in enumerate(spans):
+        note(ax, span, (x0 + (i + 0.5) * w, 4.25), color=c.muted, size=9)
+    for r, (name, scored) in enumerate(recipes):
+        y = 3.0 - r * (h + 0.25)
+        note(ax, name, (x0 - 0.15, y + h / 2), ha="right", size=9.5)
+        for i, on in enumerate(scored):
+            cell(
+                ax,
+                x0 + i * w + 0.04,
+                y,
+                w - 0.08,
+                h,
+                c,
+                "green" if on else "plain",
+                "target" if on else "context",
+                size=9,
+            )
+    return fig
+
+
+@figure("18-post-training", "reference-drift-pair")
+def reference_drift_pair(c):
+    fig, ax = canvas(2.9)
+    x = np.arange(3)
+    ref, pol = (0.1, 0.1, 0.8), (0.49, 0.49, 0.02)
+    ax.bar(x - 0.19, ref, 0.36, color=c.muted, label=r"reference $\pi_{ref}$")
+    ax.bar(x + 0.19, pol, 0.36, color=c.green, label=r"policy $\pi$")
+    for xi, a, b in zip(x, ref, pol):
+        note(ax, f"{a:g}", (xi - 0.19, a), (0, 3), va="bottom", size=9)
+        note(ax, f"{b:g}", (xi + 0.19, b), (0, 3), va="bottom", size=9)
+    ax.plot([-0.4, -0.4, 1.4, 1.4], [0.6, 0.64, 0.64, 0.6], color=c.ink, lw=1.0)
+    note(
+        ax,
+        "the pair: 1 : 1 under both, margin 0, loss log 2",
+        (0.5, 0.64),
+        (0, 4),
+        va="bottom",
+        size=9.5,
+    )
+    note(
+        ax,
+        r"KL($\pi$ $\|$ $\pi_{ref}$) $\approx$ 1.484",
+        (2, 0.8),
+        (0, 16),
+        va="bottom",
+        size=9.5,
+    )
+    ax.set_xticks(x, ["output 1", "output 2", "output 3"])
+    ax.tick_params(axis="x", length=0)
+    ax.set_ylim(0, 1.4)
+    ax.set_yticks([0, 0.5, 1])
+    ax.set_ylabel("probability")
+    ax.legend(
+        frameon=False,
+        fontsize=9,
+        loc="upper left",
+        handlelength=1.0,
+    )
+    return fig
+
+
+# ---------- capstones ----------
+
+
+@figure("capstones", "tinystories-zoo-bpb")
+def tinystories_zoo_bpb(c):
+    fig, ax = canvas(2.7)
+    rows = (
+        ("KN-4", 0.646, 0.599, 0.725),
+        ("NPLM", 0.602, 0.544, 0.707),
+        ("LSTM", 0.496, 0.453, 0.578),
+        ("GPT", 0.943, 0.877, 1.065),
+        ("c1-llama", 0.500, 0.449, 0.597),
+    )
+    for k, (name, value, lo, hi) in enumerate(rows):
+        y = len(rows) - 1 - k
+        color = c.green if name == "c1-llama" else c.ink
+        ax.plot(
+            [lo, hi],
+            [y, y],
+            color=color if name == "c1-llama" else c.muted,
+            lw=2.2,
+            solid_capstyle="butt",
+        )
+        dot(ax, value, y, color, 6)
+        note(ax, f"{value:.3f}", (hi, y), (6, 0), ha="left", size=9.5, color=color)
+    ax.set_yticks(range(len(rows)), [name for name, *_ in reversed(rows)])
+    ax.tick_params(axis="y", length=0)
+    ax.spines["left"].set_visible(False)
+    ax.set_xlim(0.4, 1.17)
+    ax.set_ylim(-0.6, len(rows) - 0.4)
+    ax.set_xlabel("held-out bits per byte on ts-val, with 95% CI")
+    return fig
+
+
+@figure("capstones", "sign-flip-patterns")
+def sign_flip_patterns(c):
+    fig, ax = canvas(2.9)
+    patterns = (
+        ("+++", 0.6),
+        ("\N{MINUS SIGN}\N{MINUS SIGN}\N{MINUS SIGN}", -0.6),
+        ("\N{MINUS SIGN}++", 0.2),
+        ("+\N{MINUS SIGN}+", 0.4),
+        ("++\N{MINUS SIGN}", 0.0),
+        ("\N{MINUS SIGN}\N{MINUS SIGN}+", 0.0),
+        ("\N{MINUS SIGN}+\N{MINUS SIGN}", -0.4),
+        ("+\N{MINUS SIGN}\N{MINUS SIGN}", -0.2),
+    )
+    for k, (signs, total) in enumerate(patterns):
+        extreme = abs(total) >= 0.6 - 1e-9
+        ax.bar(
+            k,
+            total,
+            0.62,
+            color=c.gold if extreme else c.green_low,
+            edgecolor=c.gold if extreme else c.green,
+            lw=0.9,
+        )
+        if total == 0:
+            dot(ax, k, 0, c.green, 4)
+    for level in (0.6, -0.6):
+        guide(ax, [-0.5, 7.5], [level, level], c)
+    note(
+        ax,
+        "|observed sum| = 0.6",
+        (7.5, 0.6),
+        (0, 4),
+        ha="right",
+        va="bottom",
+        color=c.muted,
+        size=9.5,
+    )
+    note(
+        ax,
+        "2 of 8 patterns reach it: p = 2/8 = 0.25",
+        (7.5, -0.6),
+        (0, -4),
+        ha="right",
+        va="top",
+        size=9.5,
+    )
+    ax.axhline(0, color=c.muted, lw=0.8)
+    ax.set_xticks(range(8), [s for s, _ in patterns])
+    ax.tick_params(axis="x", length=0, labelsize=12)
+    ax.set_ylim(-0.85, 0.85)
+    ax.set_yticks([-0.6, -0.3, 0, 0.3, 0.6])
+    ax.set_ylabel(r"$\sum s_i d_i$")
+    ax.set_xlabel(r"signs on $d$ = [0.2, 0.1, 0.3]")
+    return fig
+
+
 if __name__ == "__main__":
     raise SystemExit(BOOK.main(__doc__.split("\n\n")[0]))

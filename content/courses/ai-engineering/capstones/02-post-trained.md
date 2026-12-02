@@ -35,6 +35,8 @@ The paired permutation test shows exactly why three examples cannot do it. Under
 
 The exact two-sided p-value is $2/8 = 0.25$. No three differences can ever do better: the two all-same-sign patterns always reach the observed value, so $p \ge 2/8$ for any data. A sample this small cannot pass the bar, whatever the model does.
 
+![The sums of all 8 sign patterns on d = [0.2, 0.1, 0.3]: only +++ and −−− reach the observed 0.6 in absolute value, so p = 2/8 = 0.25.](figures/sign-flip-patterns.svg)
+
 ## What the run produces
 
 The recipe is fixed: train from the first capstone's checkpoint using SFT, then DPO or GRPO, with distillation as a documented alternate. Evaluate both the reward and any language-model regression, compare with a paired bootstrap or permutation test, and publish an artifact manifest. The model card records intended uses, limitations, data provenance, the evaluation setup, and the licenses of any third-party teacher or model. At the smoke tier the check is only that the paths and the manifest's fields are present and consistent; the full run must show a statistical gain.

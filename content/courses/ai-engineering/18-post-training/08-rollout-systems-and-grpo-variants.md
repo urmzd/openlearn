@@ -44,6 +44,8 @@ $$1-p^G-(1-p)^G.$$
 
 At $p=0.5,G=4$ this is $0.875$. At $p=0.01,G=4$ it is about $0.0394$. Larger groups can reveal comparisons but cost more generation and do not fix an impossible task. Correlated samples can reduce diversity further; independence is an assumption of this calculation.
 
+![The probability that a group holds both a success and a failure, 1 − p^G − (1 − p)^G, against p: for G = 4 it is 0.875 at p = 0.5 and 0.0394 at p = 0.01, and a group of 16 stays higher.](figures/mixed-group-probability.svg)
+
 Subtracting an action-independent baseline preserves the expected policy gradient. The inclusive mean of a sampled group includes the current action's reward and is not action-independent. Without standard-deviation normalization, its expected gradient has a finite-group factor $(G-1)/G$ under independent samples. A leave-one-out baseline removes this particular self-inclusion factor for $G>1$. Dividing by sampled reward standard deviation adds further weighting and estimator effects. Avoid calling every group-normalized estimator unbiased.
 
 An equal-reward group has zero centered policy advantages. Reference regularization or another objective can still update its tokens. Track zero-spread fraction by prompt difficulty and task, along with the denominator of discarded groups.

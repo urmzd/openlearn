@@ -50,6 +50,8 @@ $$
 
 The observed pair loss alone cannot detect how probability moved between that pair and the third output. IPO's finite target constrains the fitted pair score, not every unobserved output or the full-policy KL. Monitor reference drift and held-out behavior rather than treating the presence of a reference or `beta` as a hard global bound.
 
+![The reference [0.1, 0.1, 0.8] and the policy [0.49, 0.49, 0.02] agree 1 : 1 on the pair of outputs 1 and 2, so the DPO loss is log 2, yet the KL from the reference is about 1.484.](figures/reference-drift-pair.svg)
+
 ## Other variants fit a few recurring mechanisms
 
 The versioned [TRL DPO trainer](https://huggingface.co/docs/trl/v0.23.1/dpo_trainer) exposes additional research objectives. Treat this as implementation vocabulary to inspect, not a single portable list of defaults.
