@@ -80,6 +80,8 @@ Paragraph 2 alone is $68 > 60$, so it becomes its two sentences, of 22 and 45 by
 
 The result is three chunks: `docs/kv.md#0` (60 tokens, paragraph 1 and the first sentence), `#1` (45), and `#2` (28), each with the SHA-256 of its text as fingerprint. Notice that the second candidate is exactly $60 = B$ only because the join `\n\n` is counted: $36 + 2 + 22$.
 
+![The three chunks of docs/kv.md under a budget of 60 bytes: chunk 0 is paragraph 1 (36), the join (2) and sentence 1 (22), exactly 60; chunk 1 is sentence 2 (45); chunk 2 is paragraph 3 (28).](figures/chunk-packing.svg)
+
 Now re-ingest. The unchanged file gives the same three fingerprints, so nothing is embedded and `Save` writes nothing. Change the last paragraph to "Eviction frees whole blocks at once." and only chunk 2's fingerprint changes: one text is embedded.
 
 ## Designing the packages

@@ -1,0 +1,30 @@
+# The grounded SQL agent: schema tools ground the model, and three layers,
+# weakest first, stand between generated SQL and the data.
+# Render: uv run --group figures python scripts/figures/d2.py --fonts DIR sql-agent.d2
+
+direction: down
+
+user: "Question" { class: person }
+model: "Model" { class: accent }
+tools: "Schema tools\nlist_schemas()\nfetch_schemas(tables)" { class: soft }
+
+safety: "Safety layers, weakest first" {
+  class: boundary
+  classifier: "Deterministic classifier\nallowlist, row cap"
+  readonly: "Read-only connection"
+  role: "SELECT-only role" { class: soft }
+  classifier -> readonly -> role
+}
+
+db: "Database" { shape: cylinder }
+record: "Executed SQL and rows:\nthe source of truth" { class: highlight }
+error: "Tool error:\nblocked or failed" { class: muted }
+
+user -> model
+model <-> tools: "ground"
+model -> safety.classifier: "generated SQL"
+safety.role -> db
+db -> record: "rows"
+safety.classifier -> error: "blocked"
+db -> error: "error"
+error -> model: "retry, up to\nmax_retries"

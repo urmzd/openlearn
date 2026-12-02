@@ -107,6 +107,8 @@ On deterministic blobs, seed 0, same machine, the three tiers give:
 | d=20, k=8, n=2400 | 718562, 1.957s | 710131, 0.300s | 710131, **0.152s** |
 | d=50, k=12, n=2400 | 2668359, 6.743s | 269036, 0.508s | 269036, **0.423s** |
 
+![The measured table on log scales: k-means++ cuts inertia to about 0.09 of the slow tier at d=2 and 0.10 at d=50, with the average and best tiers identical; the best tier ties the average tier on time at d=2 and is faster at d=20 and d=50.](figures/kmeans-ladder.svg)
+
 Read this carefully, because two different things are happening. The inertia column is k-means++: an 11x better clustering at d=2 and a 10x better one at d=50, from initialization alone. The average and best tiers produce *identical* inertia, because they are the same algorithm. That is the algorithmic win, and it is much larger than the engineering win, by an order of magnitude more than every constant-factor optimization combined.
 
 The timing column at d=2 is a tie. The distance bound has almost nothing to abandon in two coordinates, so the best tier buys nothing there. It pays 2x at d=20 and 1.2x at d=50.

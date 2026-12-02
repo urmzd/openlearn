@@ -74,6 +74,8 @@ The rules are easier to trust once you have pushed numbers through them. Take a 
 
 After the rewind `high_water` is still 172, `n_blocks` is 1, and `bytes_reserved` is 256. A fifth allocation of 100 bytes would need offset 172 + 100 = 272 > 256, so it would go to a second block.
 
+![The 256-byte block after the sequence: 10 bytes at offset 0, 54 bytes of padding, 4 bytes at 64, the mark at 68, 4 bytes of padding, 100 bytes at 72 up to high_water 172, and 84 bytes free; resetting to the mark and allocating 100 bytes again returns offset 72.](figures/arena-layout.svg)
+
 Notice that the example checks offsets relative to the first pointer and differences in $U$ (58, then 104), which makes it independent of where the hook actually put the block. The boundary of the fit test is worth one more check: two 64-byte requests fill a 128-byte block exactly, with no second block.
 
 ## The interface

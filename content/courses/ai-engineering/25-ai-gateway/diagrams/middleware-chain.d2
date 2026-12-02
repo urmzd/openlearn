@@ -1,0 +1,42 @@
+# The gateway's middleware chain, outermost first, with the answer each
+# stage can give instead of calling the next one.
+# Render: uv run --group figures python scripts/figures/d2.py --fonts DIR middleware-chain.d2
+
+direction: down
+
+client: "Client" { class: person }
+
+chain: "Gateway chain" {
+  class: boundary
+  requestid: "requestid"
+  otel: "otel: server span"
+  recover: "recover"
+  authn: "authn"
+  policy: "policy"
+  ratelimit: "ratelimit"
+  cache: "cache"
+  route: "route: pick a worker"
+  meter: "meter wraps proxy" {
+    class: boundary
+    proxy: "proxy: forward and stream" { class: accent }
+  }
+  requestid -> otel -> recover -> authn -> policy -> ratelimit -> cache -> route -> meter.proxy
+}
+
+engine: "Engine worker" { class: external }
+
+e500: "500 on a panic" { class: muted }
+e401: "401 unknown key" { class: muted }
+e451: "451 usage_policy" { class: muted }
+e429: "429 over limit" { class: muted }
+hit: "cache hit: answer" { class: highlight }
+ledger: "usage ledger row" { class: store; shape: cylinder }
+
+client -> chain.requestid: "request"
+chain.recover -> e500
+chain.authn -> e401
+chain.policy -> e451
+chain.ratelimit -> e429
+chain.cache -> hit
+chain.meter.proxy -> engine: "SSE"
+chain.meter -> ledger: "after the proxy returns"

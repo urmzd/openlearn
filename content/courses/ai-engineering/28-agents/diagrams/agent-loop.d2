@@ -1,0 +1,30 @@
+# The agent loop: every limit is checked before the work it limits, and the
+# gate sees every call of a turn before any runs.
+# Render: uv run --group figures python scripts/figures/d2.py --fonts DIR agent-loop.d2
+
+direction: down
+
+input: "Messages M(t-1)\nsystem prompt first" { class: person }
+
+cap: "Iteration cap\n(default 8 model calls)" { class: soft }
+llm: "Model call: step llm/t" { class: accent }
+budget: "Token budget" { class: soft }
+calls: "Tool calls\nin the reply?" { shape: diamond; class: plain }
+answer: "Answer: the run ends" { class: highlight }
+toolbudget: "Tool-call budget\nfor the whole turn" { class: soft }
+gate: "Gate,\nper call" { shape: diamond; class: plain }
+run: "Run calls, 4 at once\nstep tool/t/i/name" { class: accent }
+append: "Append the assistant turn,\nthen results in call order"
+deny: "Denied: error\nas the result" { class: muted }
+approval: "Needs approval:\nrun none, stop" { class: muted }
+
+input -> cap -> llm -> budget -> calls
+calls -> answer: "none"
+calls -> toolbudget: "some"
+toolbudget -> gate
+gate -> run: "allow"
+gate -> deny: "deny"
+gate -> approval: "approval"
+run -> append
+deny -> append
+append -> cap: "next iteration"

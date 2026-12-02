@@ -31,6 +31,8 @@ Classification is cheap when you reuse what you built. The linear head scores no
 
 Two requests show the two kinds of decision. Suppose a request has `max_tokens = 2048`, tenant `free`, and matches a rule capped at 1024 tokens. That rule denies before any classifier call. For a separate request, logits `[0, 2]` give unsafe probability $e^2/(1+e^2) \approx 0.881$; with threshold 0.9, that classifier rule allows it. The red-team fixtures exercise both cases, including the embeddings service failing.
 
+![First-match evaluation: model and tenant rules, then the token cap, which denies a max_tokens of 2048 against a cap of 1024 with 451; otherwise the prompt is embedded, the head turns logits 0 and 2 into p(unsafe) 0.881, which is below the threshold 0.9, so the request is allowed; an embeddings failure is 503.](diagrams/policy-rules.svg)
+
 ## The artifact
 
 `USAGE_POLICY.md` states scope, responsible owner, appeal path, review cadence, model and data limitations, and the actions users can expect. The ordered rules follow the schema and include model restrictions, a token cap, and the fitted classifier head at `models/smol-135m/heads/usage.json`. The document explains why each red-team fixture is denied without copying sensitive user content into audit logs.

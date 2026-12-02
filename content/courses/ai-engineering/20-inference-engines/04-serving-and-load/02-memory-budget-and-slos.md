@@ -41,6 +41,8 @@ Here is the budget computed by `capacity.py` for an H100 with 80 GiB, `util = 0.
 
 To check one row: 80 GiB at 0.90 is 72 GiB; subtract 14.96 GiB of 8B BF16 weights and the 2 GiB reserve to get 55.04 GiB of KV pool, which at 128 KiB per token holds about 451,000 tokens (450,912 in the table, which uses the unrounded weight size), or 55 sequences of 8,192 tokens.
 
+![Memory per 80 GiB H100 at util 0.90: weights, a 2 GiB reserve and the KV pool fill 72 GiB; 8B BF16 leaves 55.04 GiB of KV for 55 sequences of 8k, 70B BF16 on two GPUs leaves 4.25 GiB for 3.4, and 70B FP8 on two GPUs matches 70B BF16 on four at 59.](figures/kv-memory-budget.svg)
+
 Read the table the way a customer will. **70B BF16 on 2 GPUs technically fits and is useless**, since it holds about 3 concurrent 8k sequences. FP8 on TP=2 gives the same concurrency as BF16 on TP=4 with half the GPUs, which is why FP8 (with an accuracy check; see [Quantization: Math to Code](../01-quantization/README.md)) is the default recommendation for 70B-class dense models on Hopper. To reproduce the last row:
 
 ```bash
@@ -58,6 +60,8 @@ The number that sets the price is **goodput** ([DistServe](https://arxiv.org/abs
 These definitions come together in the **latency-throughput curve**. Plot TPOT p50 and p99 and TTFT p99 against achieved throughput as offered load rises. TPOT rises slowly as batches grow; then TTFT goes vertical when the arrival rate exceeds the service rate and the queue grows without bound. The usable operating point is the knee, before the vertical.
 
 Two pieces of queueing theory let you predict that knee. **Little's law**, $L = \lambda W$, says the mean number of in-flight requests equals the arrival rate times the mean time in the system. At 10 req/s and a 6 s mean E2E, 60 requests are in flight, so you need `--max-num-seqs` of at least 60 **and** a KV pool for $60 \times$ the mean context in tokens, or the excess queues and TTFT grows. And for an M/M/1-like server, mean wait grows as $\rho / (1 - \rho)$ in the utilization $\rho$: at 90% utilization the queue is 9 times the service time, and at 95% it is 19 times. On bursty traffic, size for 60 to 75% of measured saturation.
+
+![Mean wait rho over one minus rho against utilization: the curve stays low until about 0.75, reaches 9 times the service time at 0.9 and 19 times at 0.95; the band from 0.6 to 0.75 is the sizing target for bursty traffic.](figures/queue-wait.svg)
 
 It helps to see where each metric is measured in the life of one streaming request. TTFT spans arrival to the first server-sent-event chunk; every later gap is one ITL sample; TPOT is their mean.
 

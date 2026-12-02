@@ -48,6 +48,8 @@ Combining them into three configurations gives very different per-request costs:
 | Prompt-routed, two frontier subagents | $0.107 | $0.0019 + 2 × $0.0525 |
 | Tuned router, cascade, 20% escalate | $0.024 | $0.0002 + 2 × (0.8 × $0.0020 + 0.2 × $0.0525) |
 
+![Cost per request for the three configurations: 0.315 USD for all six on the frontier model, 0.107 USD for two prompt-routed frontier calls, and 0.024 USD for the tuned router with a cascade; the router itself is 0.0019 USD or 0.0002 USD, too small to see.](figures/routing-cost.svg)
+
 Three independent levers produced that range. **Routing** decides which calls run at all. **Tier** decides which model runs them. **Context** decides how many tokens each call carries; instructions and examples re-sent on every call are exactly what tuning moves into weights. The router is about 1% of the final figure and determines the other 99%. That makes precision the adoption metric and the labelled set the durable asset.
 
 Precision pays twice. A wrong route costs the call and also produces a wrong output that someone has to read. At 20 outputs a week, 90% precision is two wrong ones every week, and 99% is one every five weeks. That is the difference between a tool people read and a tool people mute. Coverage and precision have to land together, though: fixing coverage alone means more calls, a larger bill, and more wrong outputs at once.

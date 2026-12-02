@@ -54,6 +54,8 @@ Take $B = 2$, one layer, one head, $D = 2$. Append five tokens one at a time, wi
 
 `gather(0, 0)` gives K positions `0.5 1.5 2.5 3.5 4.5` in the first dimension. A fork now shares `b0`, `b1`, `b2` (each at refcount 2, still 3 used). The child's sixth token goes into `b2` slot 1, so `b2` is copied first (4 used), and the parent's view is unchanged.
 
+![Pool of four blocks of two slots: after five tokens the table is b0, b1, b2 with b2 half full and b3 free; after a fork the child writes t5, so b2 is copied to b3 and the child's table becomes b0, b1, b3 while the parent keeps b0, b1, b2.](figures/paged-block-table.svg)
+
 ## Designing the API
 
 ```python

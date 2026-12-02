@@ -80,6 +80,8 @@ In code it reads `R ⊆ delta ⊆ A`. One half catches missing work, and the oth
 | Did nothing | no | yes | Missing work only |
 | Did the task, then added an unrequested comment | yes | no | Unauthorized work only |
 
+![The four attempts as sets: a pass has delta covering the required set R and inside the allowed set A; the wrong warehouse misses R and leaves A; doing nothing leaves delta empty and misses R; an extra comment covers R but leaves A.](figures/state-criterion.svg)
+
 Three rules kept the checker honest. First, derive target sets from the starting state. A task that names two example tickets may require all seven that match; hardcoded ids would pass on a small seed and miss 145 targets on a large one. Second, state is not enough. Final rows cannot show a read that never happened, a refused call, or a write that was reverted, so trace criteria sit beside state criteria. Third, a read is what was returned. A read-before-write criterion credits only rows the tool actually handed back; a page that was never fetched does not count.
 
 The checker is pure and contains no model. Evaluating the same verified record twice gives the same grade.
@@ -87,6 +89,8 @@ The checker is pure and contains no model. Evaluating the same verified record t
 ## Replay before grading
 
 A record stores the world's hash, every call with its arguments and result, the before and after image of every write, and the final touched rows. Before any criterion is evaluated, the calls are re-executed against a fresh session and compared. Evidence that does not replay is not graded, and uncertainty is never a pass.
+
+![The harness: a shared world loaded once, a private session per attempt, the sampled agent, a record of calls and writes, then a replay against a fresh session; a record that does not replay stays ungraded, and one that does goes to the checker and gets a grade.](diagrams/eval-harness.svg)
 
 This step exists because of a real defect. An early verifier did not compare recorded read results, and substituting one of them changed a failing attempt into a passing one. The fix was to compare the whole observation and the whole effect: results, typed errors, sequence numbers, write images, and final rows.
 
