@@ -116,3 +116,28 @@ test('sections preview borrowed concepts and each book has a glossary', async ()
   const glossaries = await Promise.all(library.courses.map((course) => pageOf(`${course.href}glossary/`).catch(() => '')));
   assert.ok(glossaries.some((html) => html.includes('id="glossary-filter"') && html.includes('Taught in')), 'a book has a glossary page');
 });
+
+// A lesson references figures/x.svg; the reader also publishes figures/x-dark.svg
+// and shows one of the two per theme.
+test('a figure with a dark variant is published once per theme', async (t) => {
+  const library = await json('app/catalog.json');
+  const book = library.courses.find((course) => course.id === 'mathematics');
+  if (!book) { t.skip('Mathematics is outside this publication'); return; }
+  let figures = 0;
+  for (const lesson of book.lessons) {
+    const page = (await read(lesson.url.slice(1) + 'index.html')).toString();
+    const pairs = [...page.matchAll(/<img class="figure-light" src="([^"]+)" alt="([^"]*)"[^>]*><img class="figure-dark" src="([^"]+)" alt="([^"]*)"[^>]*>/g)];
+    assert.equal((page.match(/class="figure-(?:light|dark)"/g) ?? []).length, 2 * pairs.length, lesson.url + ' has an unpaired figure');
+    for (const [, light, alt, dark, darkAlt] of pairs) {
+      assert.equal(dark, light.replace(/\.svg$/, '-dark.svg'), lesson.url);
+      assert.ok(alt.length > 20, `${light} needs alt text that says what the figure shows`);
+      assert.equal(darkAlt, alt, light);
+      for (const file of [light, dark]) assert.match((await read(decodeURI(file).slice(1))).toString(), /<svg\b/, file);
+      figures++;
+    }
+  }
+  assert.ok(figures > 0, 'Mathematics has figures');
+  const styles = (await Promise.all((await fs.readdir(new URL('_astro/', dist))).filter((name) => name.endsWith('.css')).map((name) => read(`_astro/${name}`)))).join('\n');
+  assert.match(styles, /img\.figure-light\{display:none\}/, 'the light image is hidden on dark surfaces');
+  assert.match(styles, /\[data-theme=["']?light["']?\] img\.figure-dark\{display:none\}/, 'the dark image is hidden on light surfaces');
+});
