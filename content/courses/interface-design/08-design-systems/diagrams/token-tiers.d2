@@ -1,0 +1,40 @@
+# Three tiers of tokens: a component token points at a semantic token, which
+# points at a primitive; the dark theme repoints the semantic tier.
+# Render: uv run --group figures python scripts/figures/d2.py --fonts DIR token-tiers.d2
+
+vars: {
+  d2-config: {
+    layout-engine: elk
+  }
+}
+
+direction: down
+
+component: "Component: where it is used" {
+  class: boundary
+  label.near: top-left
+  style.font-size: 18
+  button: "button.primary.background" { class: accent }
+}
+
+semantic: "Semantic: what it is for" {
+  class: boundary
+  label.near: top-left
+  style.font-size: 18
+  accent: "color.accent" { class: soft }
+  text: "color.text.primary" { class: soft }
+}
+
+primitive: "Primitive: what exists" {
+  class: boundary
+  label.near: top-left
+  style.font-size: 18
+  teal7: "color.teal.700"
+  teal3: "color.teal.300"
+  slate9: "color.slate.900"
+}
+
+component.button -> semantic.accent
+semantic.accent -> primitive.teal7: "light theme"
+semantic.accent -> primitive.teal3: "dark theme" { style.stroke-dash: 4 }
+semantic.text -> primitive.slate9

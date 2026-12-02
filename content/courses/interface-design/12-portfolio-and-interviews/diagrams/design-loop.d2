@@ -1,0 +1,18 @@
+# The five kinds of stage in a product design loop, with their lengths.
+# Render: uv run --group figures python scripts/figures/d2.py --fonts DIR design-loop.d2
+
+vars: {
+  d2-config: {
+    layout-engine: elk
+  }
+}
+
+direction: down
+
+screens: "Recruiter and hiring\nmanager screens, 30-45 min" { class: muted }
+portfolio: "Portfolio presentation\n45-60 min" { class: accent }
+critique: "App critique\n45 min"
+exercise: "Design exercise\n45-60 min"
+behavioral: "Cross-functional and\nbehavioral, 45 min each"
+
+screens -> portfolio -> critique -> exercise -> behavioral

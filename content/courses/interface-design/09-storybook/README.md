@@ -26,6 +26,8 @@ That definition makes a story three things at once:
 - **Documentation.** The list of stories is the list of what the component can do, and it cannot go out of date without a story breaking.
 - **A test case.** Each story is a known input with a rendered output that can be checked.
 
+![One state matrix cell becomes the story Slot list, no times this week, which is a development environment, documentation and a test case for smoke, interaction, accessibility and visual checks.](diagrams/story-uses.svg)
+
 The discipline this imposes is **isolation**: a component must render from its inputs alone. If the booking button only works when a global store, a router, and a signed-in session exist, you will find out when you try to write its first story. That discovery is a benefit. A component that cannot be rendered alone cannot be reused or tested alone either.
 
 ## Writing stories

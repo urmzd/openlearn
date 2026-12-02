@@ -1,0 +1,33 @@
+# Fernhill's rescheduling flow from the reminder text: the main path and
+# every branch where something goes wrong.
+# Render: uv run --group figures python scripts/figures/d2.py --fonts DIR reschedule-flow.d2
+
+vars: {
+  d2-config: {
+    layout-engine: elk
+  }
+}
+
+direction: down
+
+text: "Reminder text" { class: muted }
+details: "Appointment details"
+choose: "Choose new time"
+confirm: "Confirm change"
+done: "Done" { class: accent }
+
+expired: "This appointment has passed,\nwith Book a new one" { class: highlight }
+cancelled: "Cancelled. Undo" { class: soft }
+nextweek: "Next week with times" { class: soft }
+
+text -> details: "link"
+details -> choose
+choose -> confirm
+confirm -> done
+
+text -> expired: "link expired"
+details -> cancelled: "cancel"
+cancelled -> done
+choose -> details: "back: nothing changed" { style.stroke-dash: 4 }
+choose -> nextweek: "no times\nthis week"
+confirm -> choose: "slot taken:\nchoices kept" { style.stroke-dash: 4 }

@@ -1,0 +1,21 @@
+# The ladder of enforcement, from the most reliable rung to the least.
+# Render: uv run --group figures python scripts/figures/d2.py --fonts DIR enforcement-ladder.d2
+
+vars: {
+  d2-config: {
+    layout-engine: elk
+  }
+}
+
+direction: down
+
+r1: "1. Cannot be expressed\nthe button has no color prop" { class: accent }
+r2: "2. Fails automatically\nlint rule, visual test in CI" { class: soft }
+r3: "3. Right by default\ntemplates, snippets, generators"
+r4: "4. Written down\nstandard, do and do not examples"
+r5: "5. Someone catches it\ndesign review, code review, audits" { class: muted }
+
+r1 -> r2: "less reliable\nfrom here down"
+r2 -> r3
+r3 -> r4
+r4 -> r5
