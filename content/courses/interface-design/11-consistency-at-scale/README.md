@@ -278,7 +278,7 @@ Add to the design file:
 ## Review questions
 
 1. A rule says that destructive actions must use the danger variant. Place three ways of enforcing it on the ladder, from most to least reliable.
-   <details><summary>Answer</summary>Most reliable: make it a constraint in the materials, for example a `ConfirmDelete` component that always renders the danger button, so the wrong variant cannot be chosen. Next: an automated check, such as a test that finds buttons named "Delete" and asserts their variant. Least: a line in the written standard and attention in review. Use the highest rung that the rule allows.</details>
+   <details><summary>Answer</summary>Most reliable: make it a constraint in the materials, for example a <code>ConfirmDelete</code> component that always renders the danger button, so the wrong variant cannot be chosen. Next: an automated check, such as a test that finds buttons named "Delete" and asserts their variant. Least: a line in the written standard and attention in review. Use the highest rung that the rule allows.</details>
 2. A team enables a no-raw-colors lint rule as a warning. Six months later there are 1,400 warnings. What went wrong, and how should the rule have been introduced?
    <details><summary>Answer</summary>Warnings do not block anything, so they accumulate until nobody reads them. Use a ratchet: record the current count, fail the build only when the count rises so that new code complies, burn the old violations down with batches or a codemod, and switch the rule to an error when the count reaches zero.</details>
 3. Why is a mishap list more useful to an AI agent than a list of design principles?

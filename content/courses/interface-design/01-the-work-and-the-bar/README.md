@@ -58,7 +58,7 @@ This book uses $300,000 a year as a marker because it is roughly what the senior
 
 | Company and level | Rough equivalent | Average total compensation | Of which base salary |
 |---|---|---|---|
-| [Meta product designer](https://www.levels.fyi/companies/meta/salaries/product-designer), IC4 | Mid | About $259,000 | Not read |
+| [Meta product designer](https://www.levels.fyi/companies/meta/salaries/product-designer), IC4 | Mid | About $259,000 | Not checked |
 | [Google product designer](https://www.levels.fyi/companies/google/salaries/product-designer), L5 | Senior | About $315,000 | About $205,000 |
 | Meta product designer, IC5 | Senior | About $320,000 | About $214,000 |
 | Google product designer, L6 | Staff | About $454,000 | About $243,000 |

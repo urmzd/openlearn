@@ -232,9 +232,9 @@ Add to the design file:
 ## Review questions
 
 1. Why should components refer to `color.accent` and not to `color.teal.700`?
-   <details><summary>Answer</summary>`color.teal.700` is a primitive: a raw value with no purpose. If components use it, a dark theme or a rebrand means editing every component. `color.accent` is a semantic token that states a purpose. A theme changes what it points at, and every component follows without being touched.</details>
+   <details><summary>Answer</summary><code>color.teal.700</code> is a primitive: a raw value with no purpose. If components use it, a dark theme or a rebrand means editing every component. <code>color.accent</code> is a semantic token that states a purpose. A theme changes what it points at, and every component follows without being touched.</details>
 2. A button component has the props `primary`, `outline`, and `small`, all booleans. Name the problem and redesign the interface.
-   <details><summary>Answer</summary>Booleans combine. `primary` and `outline` can both be true, which has no defined appearance, and each new boolean doubles the number of combinations to design and test. Replace them with enumerated props: `variant: 'primary' | 'secondary'` and `size: 'medium' | 'small'`. Only valid combinations can then be expressed.</details>
+   <details><summary>Answer</summary>Booleans combine. <code>primary</code> and <code>outline</code> can both be true, which has no defined appearance, and each new boolean doubles the number of combinations to design and test. Replace them with enumerated props: <code>variant: 'primary' | 'secondary'</code> and <code>size: 'medium' | 'small'</code>. Only valid combinations can then be expressed.</details>
 3. A teammate asks for a `className` prop on the button "for flexibility." What do you say?
    <details><summary>Answer</summary>A style escape hatch lets any screen change the button's color, padding, or focus ring, so the component stops guaranteeing consistency or accessibility. Ask what they need to achieve. If it is a real, repeated need, add a named variant that every screen can use. If it is one screen's exception, that screen may need a different component, or the design may need to change.</details>
 4. A card pattern appears on two screens with slightly different content. Should it become a component now?
