@@ -69,6 +69,11 @@
       "dir": "content/courses/interface-design/12-portfolio-and-interviews",
       "title": "Portfolio and Interviews",
       "part": "Career"
+    },
+    {
+      "dir": "content/courses/interface-design/13-website-design-catalog",
+      "title": "Website Design Catalog",
+      "part": "Reference and Practice"
     }
   ],
   "reference": [
