@@ -14,7 +14,7 @@ The library has six primary books:
 - **AI Engineering:** learning foundations, model and LLM construction, training, inference, applications, evaluation, and responsible deployment.
 - **Systems Engineering:** architecture, protocols, streaming, messaging, distributed execution, deployment, observability, and recovery.
 
-Field Engineering, Interface Design, and Interview Preparation are practical field guides. Technology Foundations and Research Preparation recommend reading paths across the books. Worked projects live in their subject book. Use `content/courses/README.md` and the registered manifests for current chapter order.
+Field Engineering, Interface Design, Interview Preparation, and Sales Development are practical field guides. Technology Foundations and Research Preparation recommend reading paths across the books. Worked projects live in their subject book. Use `content/courses/README.md` and the registered manifests for current chapter order.
 
 Teach from first principles and show worked solutions. Ask readers to predict, explain, test, and validate before revealing the reasoning. Code generation does not replace understanding or evidence.
 

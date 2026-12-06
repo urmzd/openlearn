@@ -34,7 +34,7 @@ const PHRASES = new Set([
 ]);
 
 // Field guides apply the books; a book's page should not send its reader to one.
-const LEAF_BOOKS = new Set(['interview-preparation', 'field-engineering', 'interface-design']);
+const LEAF_BOOKS = new Set(['interview-preparation', 'field-engineering', 'interface-design', 'sales-development']);
 // When a term is taught in several books, prefer the more foundational one.
 const FOUNDATIONS = ['mathematics', 'programming-and-algorithms', 'software-engineering', 'data-engineering', 'systems', 'ai-engineering'];
 

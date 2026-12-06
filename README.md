@@ -24,7 +24,7 @@
 ## Features
 
 - **First principles, made concrete:** chapters derive an idea from its assumptions, work a small example by hand, then connect the reasoning to a complete solution.
-- **Book library:** six primary books, three field guides, and two reading paths. AI model building, applications, evaluation, and responsible deployment share one AI Engineering book.
+- **Book library:** six primary books, four field guides, and two reading paths. AI model building, applications, evaluation, and responsible deployment share one AI Engineering book.
 - **Build Your Own LLM System:** follow a complete LLM platform (tokenizers, attention, KV caches, kernels, inference, serving, and operations) through annotated reference solutions in [`course/solutions/`](course/solutions/).
 - **Check your understanding:** predict a result before revealing it, explain why it follows, and use review questions to find gaps in your reasoning.
 - **Test and validate:** check reference code against its assumptions, invariants, boundary cases, and failure scenarios to decide whether it meets the requirement.
