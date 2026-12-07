@@ -14,7 +14,7 @@ Learn what a sales development representative (SDR) does and test whether the wo
 
 Plan four weeks at three to four hours per week. Each route ends with something you can show or review.
 
-- **Decide whether the job fits.** Read [The Role and Career Options](01-role-and-career/README.md) and [Getting Hired](06-getting-hired/README.md). Compare two openings and rehearse a call.
+- **Decide whether the job fits.** Read [The Role and Career Options](01-role-and-career/README.md) and [Getting Hired](06-getting-hired/README.md). Use the [GTM vocabulary lesson](01-role-and-career/02-speak-go-to-market.md) to translate the terms in two openings. Then rehearse a call.
 - **Practice the job end to end.** Read [Targeting and Research](02-targeting-and-research/README.md) through [CRM and Measurement](05-crm-and-measurement/README.md). Finish the [Practice Lab](07-practice-lab/README.md).
 - **Start a new role.** Work through the [sales tools lab](05-crm-and-measurement/01-sales-tools.md). In your first month, learn the customer, shadow calls, and check how your manager defines a qualified handoff. During the next two months, run a small assigned segment and review the results with your manager.
 

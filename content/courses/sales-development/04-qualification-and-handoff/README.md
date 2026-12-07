@@ -4,6 +4,8 @@ Use discovery to decide whether the buyer and your team should spend more time t
 
 The fictional Northmill Cold Storage case continues here. Regional operations manager `@rowan-ops` said two recent shift handoffs took a call to identify the issue owner. Fernbridge Ops supports site readiness checks and incident handoffs. A later workflow review would let an account executive (AE) assess the fit with Rowan and a shift lead. [Worked outreach call](../03-outreach-and-conversations/README.md#practice-the-call-and-listen)
 
+Study [SPIN, BANT, and MEDDPICC](../01-role-and-career/02-speak-go-to-market.md#choose-a-framework-for-the-task) for a comparison of the questions each framework helps you ask.
+
 ## Run a short discovery conversation
 
 Start by agreeing on the purpose and time. Say, “Can we spend 15 minutes on one recent handoff and decide whether a workflow review would help?” Ask one question at a time. Use the answers to choose what to ask next. An exploratory conversation can cover challenges, goals, effects, timing, budget, and decision authority as appropriate. [HubSpot Academy, Understanding the Buyer’s Context](https://academy.hubspot.com/lessons/understanding-the-buyers-context)
