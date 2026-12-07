@@ -1,5 +1,19 @@
 # Changelog
 
+<!-- sr:release 0.39.0 -->
+## 0.39.0 (2026-12-07)
+
+### Features
+
+- **courses**: add sales development field guide (#91) ([2975e04](https://github.com/urmzd/openlearn/commit/2975e04010f42e797656df2d85183b9e0cdd175a))
+
+### Misc
+
+- **interface-design**: add website design catalog (#90) ([cd75719](https://github.com/urmzd/openlearn/commit/cd757190df5d34b524de1a3a4f91e91fbeb198cd))
+
+[Full Changelog](https://github.com/urmzd/openlearn/compare/v0.38.1...v0.39.0)
+
+
 ## 0.38.1 (2026-12-02)
 
 ### Bug Fixes
