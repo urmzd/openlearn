@@ -19,6 +19,8 @@ Reading every chapter and doing each exercise takes roughly eight weeks at six t
 - **Building or repairing a design system** (about three weeks): [Chapter 8: Design Systems](08-design-systems/README.md), [Chapter 9: Storybook](09-storybook/README.md), [Chapter 10: Testing Designs](10-testing-designs/README.md), and [Chapter 11: Consistency at Scale](11-consistency-at-scale/README.md), reading Chapter 4 first if tokens are new to you.
 - **Preparing for a senior design loop** (about two weeks): [Chapter 1: The Work and the Bar](01-the-work-and-the-bar/README.md), [Chapter 3: Research and Problem Framing](03-research-and-problem-framing/README.md), [Chapter 7: The Design Process](07-the-design-process/README.md), and [Chapter 12: Portfolio and Interviews](12-portfolio-and-interviews/README.md).
 
+Studying a website for a real project? Start with the [Website Design Catalog](13-website-design-catalog/README.md). It pairs public examples with exercises for portfolios, marketing pages, and product interfaces.
+
 ## Before you start
 
 You need no design training. Chapters 8 through 11 assume you can read HTML, CSS, and a React component; [*Programming and Algorithms*](../programming-and-algorithms/README.md) covers the language basics. The testing chapters build on [Testing](../software-engineering/03-testing/README.md) in *Software Engineering*, and the experiment arithmetic in Chapter 10 uses [Hypothesis tests](../mathematics/13-probability-statistics/06-hypothesis-tests.md) in *Mathematics*. Any drawing tool works for the exercises, including paper; the book does not depend on Figma or any other product. Tool versions and pay figures were checked on December 1, 2026 and change often, so recheck them before you rely on one.
