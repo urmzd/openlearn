@@ -1,0 +1,56 @@
+{
+  "id": "sales-development",
+  "title": "Sales Development",
+  "tagline": "Explore the SDR role and practice prospecting, outreach, qualification, and account handoff.",
+  "repo": "https://github.com/urmzd/openlearn",
+  "start": [
+    {
+      "file": "content/courses/sales-development/README.md",
+      "title": "Start here"
+    }
+  ],
+  "tracks": [
+    {
+      "dir": "content/courses/sales-development/01-role-and-career",
+      "title": "Sales Development and Career Fit",
+      "part": "Explore"
+    },
+    {
+      "dir": "content/courses/sales-development/02-targeting-and-research",
+      "title": "Targeting and Research",
+      "part": "Do the Work"
+    },
+    {
+      "dir": "content/courses/sales-development/03-outreach-and-conversations",
+      "title": "Outreach and Conversations",
+      "part": "Do the Work"
+    },
+    {
+      "dir": "content/courses/sales-development/04-qualification-and-handoff",
+      "title": "Qualification and Handoff",
+      "part": "Do the Work"
+    },
+    {
+      "dir": "content/courses/sales-development/05-crm-and-measurement",
+      "title": "CRM and Measurement",
+      "part": "Do the Work"
+    },
+    {
+      "dir": "content/courses/sales-development/06-getting-hired",
+      "title": "Get Hired in Sales Development",
+      "part": "Practice and Transition"
+    },
+    {
+      "dir": "content/courses/sales-development/07-practice-lab",
+      "title": "Practice Lab",
+      "part": "Practice and Transition"
+    }
+  ],
+  "reference": [
+    {
+      "dir": "content/references",
+      "title": "Sources"
+    }
+  ],
+  "kind": "field-guide"
+}

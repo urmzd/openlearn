@@ -181,6 +181,7 @@ def test_six_books_and_separate_guides_have_canonical_aliases():
         "field-engineering",
         "interface-design",
         "interview-preparation",
+        "sales-development",
     }
     assert {m["id"] for m in courses if m["kind"] == "reading-path"} == {
         "computer-science",

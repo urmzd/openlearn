@@ -86,6 +86,8 @@ packages:
       - outputs/openlearn-interface-design.zip
       - outputs/openlearn-interview-preparation.pdf
       - outputs/openlearn-interview-preparation.zip
+      - outputs/openlearn-sales-development.pdf
+      - outputs/openlearn-sales-development.zip
       - outputs/openlearn-computer-science.pdf
       - outputs/openlearn-computer-science.zip
       - outputs/openlearn-research.pdf
