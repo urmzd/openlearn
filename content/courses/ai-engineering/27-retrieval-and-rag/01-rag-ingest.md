@@ -413,9 +413,9 @@ Each piece of this solution has a production counterpart worth studying:
 
 | Solution piece | Production equivalent | What it adds | Where to look |
 |---|---|---|---|
-| `TokenChunker` | saige semantic chunker | boundaries where the embedding of consecutive sentences changes, not only at punctuation | saige `rag/chunker/semantic` |
-| `Ingest` | saige ingest pipeline | parallel stages, retries per document, deletion of documents gone from the source | saige `rag/internal/pipeline/pipeline.go` |
-| `Index` | saige `pgstore`, pgvector | an index in Postgres with transactions and filters | saige `rag/pgstore`; [pgvector](https://github.com/pgvector/pgvector) (free) |
+| `TokenChunker` | Humagen SDK semantic chunker | boundaries where the embedding of consecutive sentences changes, not only at punctuation | Humagen SDK `rag/chunker/semantic.go` |
+| `Ingest` | Humagen SDK ingest pipeline | parallel stages, retries per document, deletion of documents gone from the source | Humagen SDK `rag/internal/pipeline/pipeline.go` |
+| `Index` | Humagen SDK `pgstore`, pgvector | an index in Postgres with transactions and filters | Humagen SDK `rag/pgstore`; [pgvector](https://github.com/pgvector/pgvector) (free) |
 | SSRF guard | Smokescreen | an egress proxy that applies the same address rules to every service | [stripe/smokescreen](https://github.com/stripe/smokescreen) (free) |
 | `Crawler` | Colly, Scrapy | concurrency per domain, caching, sitemaps | [gocolly/colly](https://github.com/gocolly/colly) (free) |
 

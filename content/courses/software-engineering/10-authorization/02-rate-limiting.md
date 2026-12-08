@@ -342,7 +342,7 @@ Each piece has a production counterpart:
 | Solution piece | Production equivalent | What it adds | Where to look |
 |---|---|---|---|
 | per-process buckets | Envoy global rate limit service, Redis GCRA | one budget shared by every gateway replica | [Envoy global rate limiting](https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/other_features/global_rate_limiting) (free), [GCRA](https://brandur.org/rate-limiting) (free) |
-| reserve and settle | saige's shared `Budget` | request, token, and cost capacity reserved under one lock and settled once | saige `budget` package |
+| reserve and settle | Humagen SDK's shared `Budget` | request, token, and cost capacity reserved under one lock and settled once | Humagen SDK `budget` package |
 | two buckets per key | OpenAI and Anthropic API rate limits | per-model and per-organization tiers, daily caps | [OpenAI rate limits](https://platform.openai.com/docs/guides/rate-limits) (free) |
 | 429 and `Retry-After` | client-side backoff with jitter | clients that spread their retries instead of synchronizing | [AWS: Exponential backoff and jitter](https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/) (free) |
 

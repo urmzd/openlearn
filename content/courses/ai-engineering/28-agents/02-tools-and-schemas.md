@@ -333,7 +333,7 @@ The mistakes that break those checks are common enough to list:
 
 The registry sits between the model and every tool for the rest of the book. [The agent loop](03-agent-loop.md) sends `Definitions()` with every model call and runs each call through `Call`. [The tool gate](04-tool-gate-and-injection.md)'s `query_usage` is a `tool.Tool` whose schema the registry enforces, and in [durable agent runs](05-durable-agent-runs.md) a reconciled write is recorded as a `Result` the loop replays. Beyond this chapter, `search_docs` in [Context assembly, citations, and the search_docs tool](../27-retrieval-and-rag/03-context-assembly.md) is a `tool.Tool` in the same registry, the [eval runner](../29-evaluation/01-eval-runner.md)'s suites build the agents they score with a registry, and the schema scorers in [Agent evaluation scorers](../29-evaluation/02-scorers.md) validate JSON outputs against the same subset.
 
-Production systems extend each piece. Saige's `RichTool` (`agent/tool`) returns multimodal results (images, files) instead of a string. Saige's MCP bridge (`agent/mcp`) serves tools from other processes over the Model Context Protocol. Saige's `toolcache` (`agent/toolcache`) caches tool results under revision-scoped keys. Full JSON Schema validators add `$ref`, `oneOf`, `format`, and dynamic references.
+Production systems extend each piece. Humagen SDK's `RichTool` (`agent/tool`) returns multimodal results (images, files) instead of a string. Humagen SDK's MCP bridge (`agent/mcp`) serves tools from other processes over the Model Context Protocol. Humagen SDK's `toolcache` (`agent/toolcache`) caches tool results under revision-scoped keys. Full JSON Schema validators add `$ref`, `oneOf`, `format`, and dynamic references.
 
 ### Further reading
 

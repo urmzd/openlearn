@@ -506,7 +506,7 @@ Each piece has a production counterpart:
 |---|---|---|---|
 | `BM25`, `bm25.idx` | Lucene, tantivy | skip lists over postings, block-max WAND to skip chunks that cannot reach the top k, field boosts, analyzers with stemming | [tantivy](https://github.com/quickwit-oss/tantivy) (free), the tantivy example in [Search & Indexing](../../systems/08-search-and-indexing/) |
 | `IVF` | FAISS `IndexIVFPQ`, pgvector `ivfflat`, HNSW | product quantization to shrink vectors, graph indexes with better recall per scan | [FAISS wiki](https://github.com/facebookresearch/faiss/wiki) (free) |
-| `RRF` + `MMR` | saige `rag/internal/pipeline/pipeline.go`, cross-encoder rerankers | multi-retriever fusion, a reranker that reads query and chunk together, HyDE query expansion | [saige](https://github.com/urmzd/saige) (free) |
+| `RRF` + `MMR` | Humagen SDK `rag/internal/pipeline/pipeline.go`, cross-encoder rerankers | multi-retriever fusion, a reranker that reads query and chunk together, HyDE query expansion | [Humagen SDK](https://github.com/urmzd/humagen-sdk) (free) |
 
 ### Further reading
 

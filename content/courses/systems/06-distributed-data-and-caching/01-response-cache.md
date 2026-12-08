@@ -399,7 +399,7 @@ An exact-match response cache is only one kind of reuse. The engine's [radix pre
 - [vLLM automatic prefix caching](https://docs.vllm.ai/en/latest/features/automatic_prefix_caching.html) (free): reuse of the prompt's KV cache instead of the answer.
 - The `golang.org/x/sync/singleflight` source (free), and [groupcache](https://github.com/golang/groupcache) (free) for request coalescing as a library and peer-to-peer cache filling.
 - Megiddo and Modha, *ARC: A Self-Tuning, Low Overhead Replacement Cache* (FAST 2003), an eviction policy that adapts between recency and frequency.
-- saige's `cache` package, which separates the response cache, prompt cache, step record, and journal, keeps identity private by default, and gives each cache its own contract.
+- Humagen SDK's `cache` package, which separates the response cache, prompt cache, step record, and journal, keeps identity private by default, and gives each cache its own contract.
 
 ## Key terms
 

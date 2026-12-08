@@ -359,7 +359,7 @@ Going forward, [Routing, cascades, and failover](04-routing.md) sends each routi
 
 ### Further reading
 
-- `Forward` and the commitment boundary in production: saige's retry provider (`provider/retry`), which buffers until the first content delta and then never retries (`drainUntilContentOrError`).
+- `Forward` and the commitment boundary in production: Humagen SDK's retry provider (`provider/retry`), which buffers until the first content delta and then never retries (`drainUntilContentOrError`).
 - `StreamProxy` in the standard library: [`httputil.ReverseProxy`](https://pkg.go.dev/net/http/httputil#ReverseProxy) with `FlushInterval: -1` (free), with hooks for rewriting.
 - The observer in production: [Envoy AI Gateway](https://aigateway.envoyproxy.io/) token usage extraction (free), which reads usage from provider streams for metering and limits.
 - Disconnect handling on the engine side: [vLLM](https://github.com/vllm-project/vllm)'s abort on client disconnect (free).
