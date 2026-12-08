@@ -221,11 +221,11 @@ Finally, bookkeeping fields such as `updated_at` change on every write and are n
 
 [Paired A/B experiments](04-ab-experiments.md) compute paired deltas for every scorer defined here, and [Agent evals as tests](../../software-engineering/03-testing/09-agent-evals-as-tests.md) in *Software Engineering* uses agent evaluations as test evidence. The helpdesk-world fixture exercises both text and state-change outcomes, and the eval run over the finished agent reports these scorer results with confidence intervals.
 
-In production, these pieces have larger cousins. Deterministic scorers grow into packages like saige's eval package, with composable and versioned measurements. Retrieval scores grow into tools like Ragas, which adds faithfulness and context precision and recall. The state grader becomes an application-specific oracle with explicit before-and-after invariants.
+In production, these pieces have larger cousins. Deterministic scorers grow into packages like Humagen SDK's eval package, with composable and versioned measurements. Retrieval scores grow into tools like Ragas, which adds faithfulness and context precision and recall. The state grader becomes an application-specific oracle with explicit before-and-after invariants.
 
 ### Further reading
 
-- The saige eval package, for composable, versioned scorers.
+- The Humagen SDK eval package, for composable, versioned scorers.
 - Ragas, for faithfulness and context precision/recall metrics.
 
 ## Key terms

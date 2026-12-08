@@ -476,7 +476,7 @@ Looking ahead, [The usage ledger and admin API](05-usage-ledger-and-admin-api.md
 ### Further reading
 
 - Affinity in production: llm-d and KServe KV-cache-aware schedulers and the SGLang router score workers by the KV blocks they actually hold, not by a hash. See [llm-d](https://github.com/llm-d/llm-d) (free) and the [SGLang router](https://github.com/sgl-project/sglang) (free).
-- Backends and failover in production: saige `provider/router`, with immutable model configurations, sticky selection for prompt-cache affinity, and failover only before commitment.
+- Backends and failover in production: Humagen SDK `provider/router`, with immutable model configurations, sticky selection for prompt-cache affinity, and failover only before commitment.
 - Cascades: Chen et al., *FrugalGPT* (2023), and [RouteLLM](https://github.com/lm-sys/RouteLLM) (free), learned routers that predict which model a prompt needs.
 - Disaggregated orchestration: Zhong et al., *DistServe* (OSDI 2024), and Patel et al., *Splitwise* (ISCA 2024); in production, vLLM disaggregated prefill, [NVIDIA Dynamo](https://github.com/ai-dynamo/dynamo) (free), and [Mooncake](https://github.com/kvcache-ai/Mooncake) (free), with KV transfer over RDMA, a global KV pool, and prefill scheduling across nodes.
 - Mitzenmacher, *The Power of Two Choices in Randomized Load Balancing* (2001).

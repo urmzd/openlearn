@@ -379,7 +379,7 @@ The implementation mistakes that let those attacks through:
 
 The loop consults this gate before every dispatch, through the `types.Gate` seam, so the loop does not import this package; the injection suite drives the loop with the gate, so the dependency points from here to the loop. Next, [Durable agent runs](05-durable-agent-runs.md) uses `IsWrite` to decide that an unrecorded write must never be replayed blindly. The agent track's end-to-end run gates every call with this policy.
 
-Production systems take each piece further. Saige's tool policy (`agent/tool_policy.go`) separates policies for disclosure, execution, context, results, and routing, with human-in-the-loop markers. CaMeL replaces per-conversation taint with data-flow tracking per value, so a send is allowed when its arguments do not depend on untrusted data. A real SQL parser (sqlglot, pg_query) can replace the lexer and add per-table and per-column allowlists. An egress proxy (Envoy, Smokescreen) enforces the allowlist at the network edge, so even a compromised tool cannot leave.
+Production systems take each piece further. Humagen SDK's tool policy (`agent/tool_policy.go`) separates policies for disclosure, execution, context, results, and routing, with human-in-the-loop markers. CaMeL replaces per-conversation taint with data-flow tracking per value, so a send is allowed when its arguments do not depend on untrusted data. A real SQL parser (sqlglot, pg_query) can replace the lexer and add per-table and per-column allowlists. An egress proxy (Envoy, Smokescreen) enforces the allowlist at the network edge, so even a compromised tool cannot leave.
 
 ### Further reading
 

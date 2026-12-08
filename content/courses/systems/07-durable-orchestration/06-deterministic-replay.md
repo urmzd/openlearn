@@ -494,7 +494,7 @@ Production SDKs go further:
 - **Full command state machines.** Instead of one coroutine per workflow, `workflow.Go`, selectors, child workflows, and cancellation scopes each get their own state machine. See `temporalio/sdk-go`: `internal/internal_decision_state_machine.go`.
 - **Worker deployment versioning.** Instead of `GetVersion` by hand, old runs stay pinned to the build that started them. See Temporal "Worker Versioning".
 - **Replay testing on upgrade.** Beyond replay on fixtures, replay production histories against new code in CI before deploying. See Temporal "Replay Testing".
-- **Reconciling indeterminate effects.** Where a crash mid-activity here simply retries it, saige's `agent/durable/local` (`ErrIndeterminate` and `Reconcile`) reconciles an effect whose outcome is unknown instead of blindly retrying it.
+- **Reconciling indeterminate effects.** Where a crash mid-activity here simply retries it, Humagen SDK's `agent/durable/local` (`ErrIndeterminate` and `Reconcile`) reconciles an effect whose outcome is unknown instead of blindly retrying it.
 
 ### Further reading
 

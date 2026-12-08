@@ -338,9 +338,9 @@ Production systems extend each piece:
 
 | Solution piece | Production equivalent | What it adds | Where to look |
 |---|---|---|---|
-| `Packer` | saige `rag/contextassembler/compressing` | compresses or summarizes chunks to fit more evidence, reorders to fight "lost in the middle" | [saige](https://github.com/urmzd/saige) (free) |
+| `Packer` | Humagen SDK `rag/contextassembler/compressing.go` | compresses or summarizes chunks to fit more evidence, reorders to fight "lost in the middle" | [Humagen SDK](https://github.com/urmzd/humagen-sdk) (free) |
 | `Ledger` + `[n]` markers | Anthropic citations, OpenAI file search annotations | citations as structured spans of the answer instead of markers in text | provider API docs (free) |
-| `Unresolved` | RAG faithfulness checkers (RAGAS, saige `rag/eval`) | check that each cited claim is entailed by the cited text, not only that the chunk exists | [RAGAS](https://docs.ragas.io/) (free) |
+| `Unresolved` | RAG faithfulness checkers (RAGAS, Humagen SDK `rag/eval`) | check that each cited claim is entailed by the cited text, not only that the chunk exists | [RAGAS](https://docs.ragas.io/) (free) |
 
 ### Further reading
 

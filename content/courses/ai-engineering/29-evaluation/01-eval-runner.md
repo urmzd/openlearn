@@ -434,13 +434,13 @@ The last family is the subjects. Taking TTFT at the last token makes latency sco
 
 The runner is the base layer for the rest of the chapter. In [Agent evaluation scorers](02-scorers.md), scorers implement `Scorer` and read `Timing`, `GroundTruth`, and the `tool_calls` annotation. In [LLM judge with position control](03-llm-judge.md), the judge is a `Scorer` whose unparsable replies become `Score.Error`, excluded and counted. In [Paired A/B experiments](04-ab-experiments.md), `RunExperiment` runs two subjects through this runner and fills `Summary.AB`. Beyond this book, [Agent evals as tests](../../software-engineering/03-testing/09-agent-evals-as-tests.md) in *Software Engineering* turns eval results into regression-test evidence, and the `ctl eval` verb drives the whole thing from the command line.
 
-Production systems extend each piece. Eval harnesses such as saige's `eval/harness`, OpenAI Evals, and Inspect AI add task registries, sandboxes, mixes of model-graded and human-graded scoring, and eval log viewers. `scipy.stats.bootstrap` offers BCa intervals that correct bias and skew. Temporal-backed eval pipelines generalize `DurableSubject` with per-case retries, rate limits, and runs that resume across machines, which is the territory of [Durable orchestration and workers](../../systems/07-durable-orchestration/README.md).
+Production systems extend each piece. Eval harnesses such as Humagen SDK's `eval/harness`, OpenAI Evals, and Inspect AI add task registries, sandboxes, mixes of model-graded and human-graded scoring, and eval log viewers. `scipy.stats.bootstrap` offers BCa intervals that correct bias and skew. Temporal-backed eval pipelines generalize `DurableSubject` with per-case retries, rate limits, and runs that resume across machines, which is the territory of [Durable orchestration and workers](../../systems/07-durable-orchestration/README.md).
 
 ### Further reading
 
 - Efron and Tibshirani, *An Introduction to the Bootstrap*, chapters 6 and 13.
 - Miller, [*Adding Error Bars to Evals*](https://arxiv.org/abs/2411.00640) (free).
-- [saige](https://github.com/urmzd/saige) (free) and [Inspect](https://inspect.aisi.org.uk/) (free), for production eval harnesses.
+- [Humagen SDK](https://github.com/urmzd/humagen-sdk) (free) and [Inspect](https://inspect.aisi.org.uk/) (free), for production eval harnesses.
 - [SciPy `scipy.stats.bootstrap`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.bootstrap.html) (free), for BCa intervals.
 - The Temporal documentation (free), for durable, resumable eval pipelines.
 

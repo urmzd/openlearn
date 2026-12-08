@@ -319,7 +319,7 @@ The mistakes behind failures of those checks:
 
 This loop is the agent the rest of the book runs. [The tool gate](04-tool-gate-and-injection.md)'s prompt-injection suite drives it with the policy gate. [Durable agent runs](05-durable-agent-runs.md) passes its journal as the `StepRunner` and resumes from the recorded input. The [eval runner](../29-evaluation/01-eval-runner.md)'s `AgentSubject` runs the loop on every case of a suite and reads its events. The agent track's end-to-end run is this loop over the gateway.
 
-Production frameworks build further. Saige's `agent` (`agent/agent.go`, `agent/tree/compact.go`) keeps a conversation tree with branching and compaction, sub-agents as call and return, and handoff. Saige's tool policy (`agent/tool_policy.go`) separates policies for disclosure, execution, context, results, and routing. Saige's shared `Budget` (`agent/budget`) reserves request, token, and cost capacity under one lock and settles it once. The loop itself is an instance of patterns like ReAct and plan-and-execute, which interleave reasoning traces with actions or plan before acting.
+Production frameworks build further. Humagen SDK's `agent` (`agent/agent.go`, `agent/tree/compact.go`) keeps a conversation tree with branching and compaction, sub-agents as call and return, and handoff. Humagen SDK's tool policy (`agent/tool_policy.go`) separates policies for disclosure, execution, context, results, and routing. Humagen SDK's shared `Budget` (`agent/budget`) reserves request, token, and cost capacity under one lock and settles it once. The loop itself is an instance of patterns like ReAct and plan-and-execute, which interleave reasoning traces with actions or plan before acting.
 
 ### Further reading
 
