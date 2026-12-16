@@ -222,12 +222,12 @@ This harness was built with AI coding tools across many sessions, which creates 
 
 Keep a decision log with stable ids and a status. Each entry states the choice, the reason, an example, the limit, and the evidence. The status is one of built, partial, planned, deferred, or superseded, and when a choice changes, the id stays and the entry names its replacement.
 
-Treat transcripts as searchable evidence. [agentspec](https://github.com/urmzd/agentspec) reads the session stores of several coding tools through one interface:
+Treat transcripts as searchable evidence. [anycontext](https://github.com/urmzd/anycontext) reads the session stores of several coding tools through one interface:
 
 ```sh
-agentspec session search "judge" --project <name> --role user
-agentspec session list --since 7d --format json
-agentspec session export <source> <session-id>
+anycontext session search "judge" --project <name> --role user
+anycontext session list --since 7d --format json
+anycontext session export <source> <session-id>
 ```
 
 `--role user` finds what was asked, as opposed to an assistant restating it.
