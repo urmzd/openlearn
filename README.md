@@ -116,7 +116,7 @@ just course-lint             # validate manifests and relative links
 just run-practice-solutions  # run every C and C++ reference solution
 ```
 
-Rebuild the website, then run `teasr run --config teasr.toml` to refresh the screenshots in [`showcase/`](showcase/).
+Rebuild the website, then run `anyshot run --config anyshot.toml` to refresh the screenshots in [`showcase/`](showcase/).
 
 ## Documentation
 
