@@ -143,3 +143,21 @@ test('a figure with a dark variant is published once per theme', async (t) => {
   assert.match(styles, /img\.figure-light\{display:none\}/, 'the light image is hidden on dark surfaces');
   assert.match(styles, /\[data-theme=["']?light["']?\] img\.figure-dark\{display:none\}/, 'the dark image is hidden on light surfaces');
 });
+
+test('the full shelf includes all language paths, practice tables and scripts', async (t) => {
+  const library = await json('app/catalog.json');
+  if (library.courses.length === 1) return t.skip('independent course build');
+  const guides = library.courses.filter((course) => course.kind === 'language');
+  assert.equal(guides.length, 7);
+  for (const guide of guides) {
+    assert.equal(guide.lessons.length, 12);
+    const lesson = guide.lessons.find(({ url }) => url.endsWith('/work-and-business/'));
+    const html = (await read(lesson.url.slice(1) + 'index.html')).toString();
+    assert.match(html, /class="practice"/);
+    assert.match(html, /figure-dark/);
+    if (guide.id === 'language-tajik') {
+      assert.match(html, /lang="tg"/);
+      assert.match(html, /lang="fa" dir="rtl"/);
+    }
+  }
+});

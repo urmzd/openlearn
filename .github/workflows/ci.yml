@@ -189,6 +189,8 @@ jobs:
             texlive-xetex \
             texlive-fonts-recommended \
             texlive-latex-extra \
+            texlive-lang-chinese \
+            texlive-lang-japanese \
             texlive-lang-cjk \
             texlive-lang-greek \
             texlive-lang-spanish \
