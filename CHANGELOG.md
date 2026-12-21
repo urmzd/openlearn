@@ -1,5 +1,20 @@
 # Changelog
 
+<!-- sr:release 0.40.0 -->
+## 0.40.0 (2026-12-21)
+
+### Features
+
+- **languages**: publish seven language guides in Openlearn (#94) ([e6d640a](https://github.com/urmzd/openlearn/commit/e6d640a42ec8a8cde7773fb88e3c4ddad3424ed5))
+
+### Misc
+
+- use anyshot and anycontext, the new tool names (#93) ([fa87a30](https://github.com/urmzd/openlearn/commit/fa87a30c7d6bbfb6ffde0ee60a692fc6752d3881))
+- update course references to the Humagen SDK (#92) ([c5bc810](https://github.com/urmzd/openlearn/commit/c5bc8102b1e7a96e45a2ac59d6b20bcfb848025a))
+
+[Full Changelog](https://github.com/urmzd/openlearn/compare/v0.39.0...v0.40.0)
+
+
 <!-- sr:release 0.39.0 -->
 ## 0.39.0 (2026-12-07)
 
