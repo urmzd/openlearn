@@ -1,0 +1,9 @@
+{
+  "title": "Mandarin",
+  "script": "Simplified characters with pinyin",
+  "varieties": "Mainland Putonghua, with Taiwan notes",
+  "scripts": {
+    "cjk": "zh-Hans"
+  },
+  "romanization": "noto"
+}

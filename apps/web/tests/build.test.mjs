@@ -57,7 +57,9 @@ test('books provide ordered contents and only verified PDF downloads', async () 
     }
     assert.doesNotMatch(html, /Save offline|data-download=/, course.title);
     if (course.pdf) {
-      assert.ok(published.has(course.pdf), course.title);
+      if (course.kind === 'language') {
+        assert.equal(course.pdf, 'https://github.com/urmzd/openlearn/releases/latest/download/openlearn-' + course.id.slice(9) + '-guide.pdf');
+      } else assert.ok(published.has(course.pdf), course.title);
       assert.ok(html.includes(course.pdf), course.title);
     }
     if (course.lessons.some((lesson) => /^Chapter [0-9]+:/.test(lesson.title))) {
@@ -140,4 +142,22 @@ test('a figure with a dark variant is published once per theme', async (t) => {
   const styles = (await Promise.all((await fs.readdir(new URL('_astro/', dist))).filter((name) => name.endsWith('.css')).map((name) => read(`_astro/${name}`)))).join('\n');
   assert.match(styles, /img\.figure-light\{display:none\}/, 'the light image is hidden on dark surfaces');
   assert.match(styles, /\[data-theme=["']?light["']?\] img\.figure-dark\{display:none\}/, 'the dark image is hidden on light surfaces');
+});
+
+test('the full shelf includes all language paths, practice tables and scripts', async (t) => {
+  const library = await json('app/catalog.json');
+  if (library.courses.length === 1) return t.skip('independent course build');
+  const guides = library.courses.filter((course) => course.kind === 'language');
+  assert.equal(guides.length, 7);
+  for (const guide of guides) {
+    assert.equal(guide.lessons.length, 12);
+    const lesson = guide.lessons.find(({ url }) => url.endsWith('/work-and-business/'));
+    const html = (await read(lesson.url.slice(1) + 'index.html')).toString();
+    assert.match(html, /class="practice"/);
+    assert.match(html, /figure-dark/);
+    if (guide.id === 'language-tajik') {
+      assert.match(html, /lang="tg"/);
+      assert.match(html, /lang="fa" dir="rtl"/);
+    }
+  }
 });

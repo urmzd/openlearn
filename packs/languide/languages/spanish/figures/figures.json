@@ -1,0 +1,362 @@
+[
+  {
+    "name": "signs",
+    "type": "signs",
+    "items": [
+      {
+        "text": "ENTRADA",
+        "meaning": "Entrance",
+        "kind": "way"
+      },
+      {
+        "text": "SALIDA",
+        "meaning": "Exit",
+        "kind": "way"
+      },
+      {
+        "text": "CAJA",
+        "meaning": "Checkout / Cash register",
+        "kind": "info"
+      },
+      {
+        "text": "OBRAS",
+        "meaning": "Construction",
+        "kind": "info"
+      },
+      {
+        "text": "NO FUMAR",
+        "meaning": "No Smoking",
+        "kind": "warn"
+      },
+      {
+        "text": "PELIGRO",
+        "meaning": "Danger",
+        "kind": "warn"
+      }
+    ]
+  },
+  {
+    "name": "word-order",
+    "type": "word-order",
+    "sentences": [
+      {
+        "parts": [
+          {
+            "text": "(Yo)",
+            "role": "Subject"
+          },
+          {
+            "text": "quiero",
+            "role": "Verb"
+          },
+          {
+            "text": "agua",
+            "role": "Object"
+          }
+        ],
+        "meaning": "I want water"
+      },
+      {
+        "parts": [
+          {
+            "text": "El restaurante",
+            "role": "Subject"
+          },
+          {
+            "text": "cierra",
+            "role": "Verb"
+          },
+          {
+            "text": "a las diez",
+            "role": "Time"
+          }
+        ],
+        "meaning": "The restaurant closes at ten"
+      }
+    ],
+    "legend": "Subject, verb, object. A pronoun subject is optional."
+  },
+  {
+    "name": "stress",
+    "type": "segments",
+    "sentence": [
+      {
+        "text": "ha-"
+      },
+      {
+        "text": "bla-",
+        "style": "accent"
+      },
+      {
+        "text": "mos"
+      }
+    ],
+    "reading": "Words ending in vowel, n, or s",
+    "meaning": "Stress second-to-last syllable",
+    "legend": [
+      {
+        "sample": "bla",
+        "style": "accent",
+        "name": "Stress",
+        "use": "on the second-to-last syllable"
+      }
+    ]
+  },
+  {
+    "name": "route",
+    "type": "route",
+    "steps": [
+      {
+        "move": "straight",
+        "text": "Siga todo recto",
+        "reading": "SEE-gah TOH-doh RREHK-toh",
+        "meaning": "Go straight"
+      },
+      {
+        "move": "right",
+        "text": "Gire a la derecha",
+        "reading": "HEE-reh ah lah deh-REH-chah",
+        "meaning": "Turn right"
+      },
+      {
+        "move": "left",
+        "blocks": 1,
+        "text": "Gire a la izquierda",
+        "reading": "HEE-reh ah lah ees-KYEHR-dah",
+        "meaning": "Turn left"
+      }
+    ],
+    "goal": {
+      "text": "Al final de la calle",
+      "reading": "ahl fee-NAHL deh lah KAH-yeh",
+      "meaning": "At the end of the street"
+    }
+  },
+  {
+    "name": "dialogue-restaurant",
+    "type": "dialogue",
+    "speakers": {
+      "A": "Waiter",
+      "B": "You"
+    },
+    "turns": [
+      {
+        "who": "B",
+        "text": "Agua, por favor",
+        "reading": "AH-gwah por fah-BOR",
+        "meaning": "Water, please"
+      },
+      {
+        "who": "A",
+        "text": "¿Con gas o sin gas?",
+        "reading": "kon gahs oh seen gahs",
+        "meaning": "Sparkling or still?"
+      },
+      {
+        "who": "B",
+        "text": "Agua sin gas",
+        "reading": "AH-gwah seen gahs",
+        "meaning": "Still water"
+      }
+    ]
+  },
+  {
+    "name": "dialogue-work",
+    "type": "dialogue",
+    "speakers": {
+      "A": "Assistant",
+      "B": "You"
+    },
+    "turns": [
+      {
+        "who": "A",
+        "text": "¿Dígame?",
+        "reading": "DEE-gah-meh",
+        "meaning": "Hello? (answering)"
+      },
+      {
+        "who": "B",
+        "text": "¿Puedo dejar un mensaje?",
+        "reading": "PWEH-doh deh-HAHR oon mehn-SAH-heh",
+        "meaning": "Can I leave a message?"
+      },
+      {
+        "who": "A",
+        "text": "Un momento, por favor",
+        "reading": "oon moh-MEHN-toh por fah-BOR",
+        "meaning": "One moment, please"
+      }
+    ]
+  },
+  {
+    "name": "airport-signs",
+    "type": "signs",
+    "items": [
+      {
+        "text": "llegadas",
+        "reading": "yeh-GAH-dahs",
+        "meaning": "arrivals",
+        "kind": "way"
+      },
+      {
+        "text": "salidas",
+        "reading": "sah-LEE-dahs",
+        "meaning": "departures",
+        "kind": "way"
+      },
+      {
+        "text": "embarque",
+        "reading": "ehm-BAHR-keh",
+        "meaning": "boarding",
+        "kind": "info"
+      },
+      {
+        "text": "aduana",
+        "reading": "ah-DWAH-nah",
+        "meaning": "customs",
+        "kind": "warn"
+      },
+      {
+        "text": "terminal",
+        "reading": "tehr-mee-NAHL",
+        "meaning": "terminal",
+        "kind": "info"
+      },
+      {
+        "text": "vuelo",
+        "reading": "BWEH-loh",
+        "meaning": "flight",
+        "kind": "info"
+      }
+    ]
+  },
+  {
+    "name": "tiers-help",
+    "type": "tiers",
+    "meaning": "Can you help me?",
+    "items": [
+      {
+        "level": "Casual",
+        "text": "¿Me puedes ayudar?",
+        "reading": "meh PWEH-dehs ah-yoo-DAHR"
+      },
+      {
+        "level": "Polite",
+        "text": "¿Puede ayudarme?",
+        "reading": "PWEH-deh ah-yoo-DAHR-meh"
+      }
+    ]
+  },
+  {
+    "name": "dialogue-payment",
+    "type": "dialogue",
+    "speakers": {
+      "A": "Cashier",
+      "B": "You"
+    },
+    "turns": [
+      {
+        "who": "B",
+        "text": "Pago con tarjeta",
+        "reading": "PAH-goh kon tahr-HEH-tah",
+        "meaning": "I'll pay by card"
+      },
+      {
+        "who": "A",
+        "text": "Introduzca su PIN",
+        "reading": "een-troh-DOOS-kah soo peen",
+        "meaning": "Enter your PIN"
+      },
+      {
+        "who": "A",
+        "text": "Firme aquí",
+        "reading": "FEER-meh ah-KEE",
+        "meaning": "Sign here"
+      }
+    ]
+  },
+  {
+    "name": "room-signs",
+    "type": "signs",
+    "items": [
+      {
+        "text": "llave",
+        "reading": "YAH-beh",
+        "meaning": "key",
+        "kind": "info"
+      },
+      {
+        "text": "baño",
+        "reading": "BAH-nyoh",
+        "meaning": "bathroom",
+        "kind": "info"
+      },
+      {
+        "text": "ducha",
+        "reading": "DOO-chah",
+        "meaning": "shower",
+        "kind": "info"
+      },
+      {
+        "text": "balcón",
+        "reading": "bahl-KOHN",
+        "meaning": "balcony",
+        "kind": "info"
+      },
+      {
+        "text": "ventana",
+        "reading": "behn-TAH-nah",
+        "meaning": "window",
+        "kind": "info"
+      },
+      {
+        "text": "cama",
+        "reading": "KAH-mah",
+        "meaning": "bed",
+        "kind": "info"
+      }
+    ]
+  },
+  {
+    "name": "emergency-numbers",
+    "type": "signs",
+    "items": [
+      {
+        "text": "112",
+        "meaning": "Spain",
+        "reading": "all emergencies",
+        "kind": "warn"
+      },
+      {
+        "text": "911",
+        "meaning": "Mexico",
+        "kind": "warn",
+        "reading": "general emergency"
+      },
+      {
+        "text": "911",
+        "meaning": "Argentina",
+        "kind": "warn",
+        "reading": "in Buenos Aires"
+      },
+      {
+        "text": "123",
+        "meaning": "Colombia",
+        "kind": "warn",
+        "reading": "general emergency"
+      },
+      {
+        "text": "131/133",
+        "meaning": "Chile",
+        "kind": "warn",
+        "reading": "general emergency"
+      },
+      {
+        "text": "105",
+        "meaning": "Peru",
+        "kind": "warn",
+        "reading": "general emergency"
+      }
+    ]
+  }
+]

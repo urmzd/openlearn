@@ -1,0 +1,365 @@
+[
+  {
+    "name": "signs",
+    "type": "signs",
+    "items": [
+      {
+        "text": "Entrée",
+        "reading": "ahn-tray",
+        "meaning": "Entrance",
+        "kind": "way"
+      },
+      {
+        "text": "Sortie",
+        "reading": "sor-tee",
+        "meaning": "Exit",
+        "kind": "way"
+      },
+      {
+        "text": "Toilettes",
+        "reading": "twah-let",
+        "meaning": "Toilets",
+        "kind": "info"
+      },
+      {
+        "text": "Accueil",
+        "reading": "ah-kuhy",
+        "meaning": "Reception",
+        "kind": "info"
+      },
+      {
+        "text": "Défense de fumer",
+        "reading": "day-fahnss duh few-may",
+        "meaning": "No smoking",
+        "kind": "warn"
+      },
+      {
+        "text": "Danger",
+        "reading": "dahn-zhay",
+        "meaning": "Danger",
+        "kind": "warn"
+      }
+    ]
+  },
+  {
+    "name": "tiers",
+    "type": "tiers",
+    "meaning": "Can you help me?",
+    "items": [
+      {
+        "level": "Casual",
+        "text": "Tu peux m'aider?",
+        "reading": "tew puh may-day"
+      },
+      {
+        "level": "Polite",
+        "text": "Vous pouvez m'aider?",
+        "reading": "voo poo-vay may-day"
+      },
+      {
+        "level": "Very polite",
+        "text": "Pourriez-vous m'aider, s'il vous plaît?",
+        "reading": "poo-ryay voo may-day seel voo pleh"
+      }
+    ]
+  },
+  {
+    "name": "word-order",
+    "type": "word-order",
+    "sentences": [
+      {
+        "parts": [
+          {
+            "text": "Je",
+            "role": "Subject"
+          },
+          {
+            "text": "parle",
+            "role": "Verb"
+          },
+          {
+            "text": "français",
+            "role": "Object"
+          }
+        ],
+        "reading": "zhuh parl frahn-seh",
+        "meaning": "I speak French"
+      },
+      {
+        "parts": [
+          {
+            "text": "Je",
+            "role": "Subject"
+          },
+          {
+            "text": "le",
+            "role": "Object"
+          },
+          {
+            "text": "vois",
+            "role": "Verb"
+          }
+        ],
+        "reading": "zhuh luh vwah",
+        "meaning": "I see him"
+      }
+    ],
+    "legend": "Object pronouns go before the verb."
+  },
+  {
+    "name": "nasal-vowels",
+    "type": "segments",
+    "sentence": [
+      {
+        "text": "un",
+        "style": "accent"
+      },
+      {
+        "text": " "
+      },
+      {
+        "text": "bon",
+        "style": "highlight"
+      },
+      {
+        "text": " "
+      },
+      {
+        "text": "vin",
+        "style": "accent"
+      },
+      {
+        "text": " "
+      },
+      {
+        "text": "blanc"
+      }
+    ],
+    "reading": "ehn bohn vehn blahn",
+    "meaning": "a good white wine",
+    "legend": [
+      {
+        "sample": "un",
+        "style": "accent",
+        "name": "ehn",
+        "use": "un, um, in, im, ain, aim, ein"
+      },
+      {
+        "sample": "bon",
+        "style": "highlight",
+        "name": "ohn",
+        "use": "on, om"
+      },
+      {
+        "sample": "an",
+        "name": "ahn",
+        "use": "an, am, en, em (as in blanc)"
+      }
+    ]
+  },
+  {
+    "name": "route",
+    "type": "route",
+    "steps": [
+      {
+        "move": "straight",
+        "text": "Continuez tout droit",
+        "reading": "kohn-tee-new-ay too drwah",
+        "meaning": "Go straight on"
+      },
+      {
+        "move": "right",
+        "text": "Tournez à droite",
+        "reading": "toor-nay ah drwaht",
+        "meaning": "Turn right"
+      },
+      {
+        "move": "left",
+        "blocks": 1,
+        "text": "Tournez à gauche",
+        "reading": "toor-nay ah gohsh",
+        "meaning": "Turn left"
+      }
+    ],
+    "goal": {
+      "text": "Au bout de la rue",
+      "reading": "oh boo duh lah rew",
+      "meaning": "At the end of the street"
+    }
+  },
+  {
+    "name": "dialogue-shop",
+    "type": "dialogue",
+    "speakers": {
+      "A": "Clerk",
+      "B": "You"
+    },
+    "turns": [
+      {
+        "who": "B",
+        "text": "Bonjour",
+        "reading": "bohn-zhoor",
+        "meaning": "Hello"
+      },
+      {
+        "who": "A",
+        "text": "Je peux vous aider?",
+        "reading": "zhuh puh voo-zay-day",
+        "meaning": "Can I help you?"
+      },
+      {
+        "who": "B",
+        "text": "Oui, je cherche un cadeau",
+        "reading": "wee zhuh shehrsh ehn kah-doh",
+        "meaning": "Yes, I am looking for a gift"
+      }
+    ]
+  },
+  {
+    "name": "dialogue-hotel",
+    "type": "dialogue",
+    "speakers": {
+      "A": "Clerk",
+      "B": "You"
+    },
+    "turns": [
+      {
+        "who": "B",
+        "text": "Bonjour, j'ai une réservation",
+        "reading": "bohn-zhoor zhay ewn ray-zehr-vah-syohn",
+        "meaning": "Hello, I have a booking"
+      },
+      {
+        "who": "A",
+        "text": "À quel nom?",
+        "reading": "ah kel nohn",
+        "meaning": "In what name?"
+      },
+      {
+        "who": "B",
+        "text": "Au nom de Morgan",
+        "reading": "oh nohn duh mor-gan",
+        "meaning": "In the name of Morgan"
+      },
+      {
+        "who": "A",
+        "text": "Une pièce d'identité, s'il vous plaît?",
+        "reading": "ewn pyess dee-dahn-tee-tay seel voo pleh",
+        "meaning": "May I have an ID, please?"
+      },
+      {
+        "who": "B",
+        "text": "Voici ma pièce d'identité",
+        "reading": "vwah-see mah pyess dee-dahn-tee-tay",
+        "meaning": "Here is my ID"
+      }
+    ]
+  },
+  {
+    "name": "dialogue-work",
+    "type": "dialogue",
+    "speakers": {
+      "A": "Assistant",
+      "B": "You"
+    },
+    "turns": [
+      {
+        "who": "B",
+        "text": "Je voudrais parler à Madame Roy, s'il vous plaît",
+        "reading": "zhuh voo-dreh par-lay ah mah-dam rwah seel voo pleh",
+        "meaning": "I would like to speak to Ms Roy, please"
+      },
+      {
+        "who": "A",
+        "text": "Elle n'est pas disponible pour le moment",
+        "reading": "el neh pah dees-poh-neebl poor luh moh-mahn",
+        "meaning": "She is not available at the moment"
+      },
+      {
+        "who": "B",
+        "text": "Pouvez-vous lui demander de me rappeler?",
+        "reading": "poo-vay voo lwee duh-mahn-day duh muh rah-play",
+        "meaning": "Can you ask her to call me back?"
+      }
+    ]
+  },
+  {
+    "name": "dialogue-restaurant",
+    "type": "dialogue",
+    "speakers": {
+      "A": "You",
+      "B": "Waiter"
+    },
+    "turns": [
+      {
+        "who": "A",
+        "text": "Bonjour, une table pour deux, s'il vous plaît",
+        "reading": "bohn-zhoor ewn tahbl poor duh seel voo pleh",
+        "meaning": "Hello, a table for two, please"
+      },
+      {
+        "who": "A",
+        "text": "Qu'est-ce que vous recommandez?",
+        "reading": "kess kuh voo ruh-koh-mahn-day",
+        "meaning": "What do you recommend?"
+      },
+      {
+        "who": "A",
+        "text": "Comme plat, le poulet",
+        "reading": "kom plah luh poo-leh",
+        "meaning": "As a main course, the chicken"
+      },
+      {
+        "who": "B",
+        "text": "Quelle cuisson?",
+        "reading": "kel kwee-sohn",
+        "meaning": "How would you like it cooked?"
+      }
+    ]
+  },
+  {
+    "name": "dialogue-bus",
+    "type": "dialogue",
+    "speakers": {
+      "A": "Driver",
+      "B": "You"
+    },
+    "turns": [
+      {
+        "who": "B",
+        "text": "Le bus passe à quelle fréquence?",
+        "reading": "luh bewss pass ah kel fray-kahnss",
+        "meaning": "How often does the bus come?"
+      },
+      {
+        "who": "A",
+        "text": "Il y a un bus toutes les dix minutes",
+        "reading": "eel yah ehn bewss toot lay dee mee-newt",
+        "meaning": "There is a bus every ten minutes"
+      },
+      {
+        "who": "B",
+        "text": "Je peux payer à bord?",
+        "reading": "zhuh puh pay-yay ah bor",
+        "meaning": "Can I pay on board?"
+      }
+    ]
+  },
+  {
+    "name": "tiers-compliment",
+    "type": "tiers",
+    "meaning": "Compliments on your French",
+    "items": [
+      {
+        "level": "Tu (Quebec)",
+        "text": "\"Tu parles bien français\"",
+        "reading": ""
+      },
+      {
+        "level": "Vous (France)",
+        "text": "\"Vous parlez bien français\"",
+        "reading": ""
+      }
+    ]
+  }
+]

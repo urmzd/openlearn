@@ -1,0 +1,428 @@
+[
+  {
+    "name": "two-scripts",
+    "type": "two-scripts",
+    "left": {
+      "name": "Tajik, Cyrillic",
+      "direction": "ltr"
+    },
+    "right": {
+      "name": "Persian script",
+      "direction": "rtl"
+    },
+    "rows": [
+      {
+        "left": "модар",
+        "right": "مادر",
+        "reading": "modar",
+        "meaning": "mother"
+      },
+      {
+        "left": "падар",
+        "right": "پدر",
+        "reading": "padar",
+        "meaning": "father"
+      },
+      {
+        "left": "бародар",
+        "right": "برادر",
+        "reading": "barodar",
+        "meaning": "brother"
+      }
+    ]
+  },
+  {
+    "name": "signs",
+    "type": "signs",
+    "items": [
+      {
+        "text": "Даромадгоҳ",
+        "second": "درآمدگاه",
+        "reading": "Daromadgoh",
+        "meaning": "Entrance",
+        "kind": "way"
+      },
+      {
+        "text": "Баромадгоҳ",
+        "second": "برآمدگاه",
+        "reading": "Baromadgoh",
+        "meaning": "Exit",
+        "kind": "way"
+      },
+      {
+        "text": "Ҳоҷатхона",
+        "second": "حاجتخانه",
+        "reading": "Hojatkhona",
+        "meaning": "Toilet",
+        "kind": "info"
+      },
+      {
+        "text": "Дорухона",
+        "second": "داروخانه",
+        "reading": "Dorukhona",
+        "meaning": "Pharmacy",
+        "kind": "info"
+      },
+      {
+        "text": "Хуш омадед",
+        "second": "خوش آمدید",
+        "reading": "Khush omaded",
+        "meaning": "Welcome",
+        "kind": "info"
+      },
+      {
+        "text": "Эҳтиёт",
+        "second": "احتیاط",
+        "reading": "Ehtiyot",
+        "meaning": "Caution",
+        "kind": "warn"
+      }
+    ]
+  },
+  {
+    "name": "tiers",
+    "type": "tiers",
+    "meaning": "How are you?",
+    "items": [
+      {
+        "level": "Casual",
+        "text": "Ту чӣ хел?",
+        "second": "تو چه خیل؟",
+        "reading": "Tu chī khel?"
+      },
+      {
+        "level": "Polite",
+        "text": "Шумо чӣ хел?",
+        "second": "شما چه خیل؟",
+        "reading": "Shumo chī khel?"
+      },
+      {
+        "level": "Very polite",
+        "text": "Аҳволи шумо чӣ тавр аст?",
+        "second": "احوال شما چه طور است؟",
+        "reading": "Ahvoli shumo chī tavr ast?"
+      }
+    ]
+  },
+  {
+    "name": "word-order",
+    "type": "word-order",
+    "sentences": [
+      {
+        "parts": [
+          {
+            "text": "Мо",
+            "role": "Subject"
+          },
+          {
+            "text": "фардо",
+            "role": "Time"
+          },
+          {
+            "text": "ба бозор",
+            "role": "Place"
+          },
+          {
+            "text": "меравем",
+            "role": "Verb"
+          }
+        ],
+        "reading": "Mo fardo ba bozor meravem",
+        "meaning": "We go to the bazaar tomorrow"
+      },
+      {
+        "parts": [
+          {
+            "text": "Ман",
+            "role": "Subject"
+          },
+          {
+            "text": "китоб",
+            "role": "Object"
+          },
+          {
+            "text": "мехонам",
+            "role": "Verb"
+          }
+        ],
+        "reading": "Man kitob mekhonam",
+        "meaning": "I read a book"
+      }
+    ],
+    "legend": "The verb goes last."
+  },
+  {
+    "name": "stress",
+    "type": "segments",
+    "sentence": [
+      {
+        "text": "ки"
+      },
+      {
+        "text": "тоб",
+        "style": "accent"
+      }
+    ],
+    "reading": "kitob",
+    "meaning": "book",
+    "legend": [
+      {
+        "sample": "тоб",
+        "style": "accent",
+        "name": "Stress",
+        "use": "last syllable of most words"
+      }
+    ]
+  },
+  {
+    "name": "route",
+    "type": "route",
+    "steps": [
+      {
+        "move": "straight",
+        "text": "Рост равед",
+        "reading": "Rost raved",
+        "meaning": "Go straight"
+      },
+      {
+        "move": "right",
+        "text": "Ба тарафи рост гардед",
+        "reading": "Ba tarafi rost garded",
+        "meaning": "Turn right"
+      },
+      {
+        "move": "left",
+        "blocks": 1,
+        "text": "Ба тарафи чап гардед",
+        "reading": "Ba tarafi chap garded",
+        "meaning": "Turn left"
+      }
+    ],
+    "goal": {
+      "text": "Ҳамин ҷо истед",
+      "reading": "Hamin jo isted",
+      "meaning": "Stop here"
+    }
+  },
+  {
+    "name": "dialogue-taxi",
+    "type": "dialogue",
+    "speakers": {
+      "A": "Passenger",
+      "B": "Driver"
+    },
+    "turns": [
+      {
+        "who": "A",
+        "text": "Салом. То фурудгоҳ чанд пул мешавад?",
+        "second": "سلام. تا فرودگاه چند پول می شود؟",
+        "reading": "Salom. To furudgoh chand pul meshavad?",
+        "meaning": "Hello. How much is it to the airport?"
+      },
+      {
+        "who": "B",
+        "text": "Панҷоҳ сомонӣ.",
+        "second": "پنجاه سامانی.",
+        "reading": "Panjoh somonī.",
+        "meaning": "Fifty somoni."
+      },
+      {
+        "who": "A",
+        "text": "Қимат аст. Чил сомонӣ мешавад?",
+        "second": "قیمت است. چهل سامانی می شود؟",
+        "reading": "Qimat ast. Chil somonī meshavad?",
+        "meaning": "That is expensive. Is forty possible?"
+      },
+      {
+        "who": "B",
+        "text": "Майлаш, нишинед.",
+        "second": "میلش، نشینید.",
+        "reading": "Maylash, nishined.",
+        "meaning": "All right, sit down."
+      }
+    ]
+  },
+  {
+    "name": "dialogue-restaurant",
+    "type": "dialogue",
+    "speakers": {
+      "A": "Guest",
+      "B": "Waiter"
+    },
+    "turns": [
+      {
+        "who": "A",
+        "text": "Салом. Мизи холӣ доред?",
+        "second": "سلام. میز خالی دارید؟",
+        "reading": "Salom. Mizi kholī dored?",
+        "meaning": "Hello. Do you have a free table?"
+      },
+      {
+        "who": "B",
+        "text": "Ҳа, марҳамат. Чанд нафар ҳастед?",
+        "second": "ها، مرحمت. چند نفر هستید؟",
+        "reading": "Ha, marhamat. Chand nafar hasted?",
+        "meaning": "Yes, please. How many are you?"
+      },
+      {
+        "who": "A",
+        "text": "Ду нафар. Таомнома доред?",
+        "second": "دو نفر. طعامنامه دارید؟",
+        "reading": "Du nafar. Taomnoma dored?",
+        "meaning": "Two people. Do you have a menu?"
+      },
+      {
+        "who": "B",
+        "text": "Марҳамат. Имрӯз ош ва шӯрбо дорем.",
+        "second": "مرحمت. امروز آش و شوربا داریم.",
+        "reading": "Marhamat. Imrūz osh va shūrbo dorem.",
+        "meaning": "Here you are. Today we have plov and soup."
+      }
+    ]
+  },
+  {
+    "name": "dialogue-shop",
+    "type": "dialogue",
+    "speakers": {
+      "A": "Buyer",
+      "B": "Seller"
+    },
+    "turns": [
+      {
+        "who": "A",
+        "text": "Салом. Харбуза чанд пул аст?",
+        "second": "سلام. خربزه چند پول است؟",
+        "reading": "Salom. Kharbuza chand pul ast?",
+        "meaning": "Hello. How much is the melon?"
+      },
+      {
+        "who": "B",
+        "text": "Як кило панҷ сомонӣ. Бисёр ширин аст.",
+        "second": "یک کیلو پنج سامانی. بسیار شیرین است.",
+        "reading": "Yak kilo panj somonī. Bisyor shirin ast.",
+        "meaning": "Five somoni a kilo. It is very sweet."
+      },
+      {
+        "who": "A",
+        "text": "Нағз. Арзонтар намешавад?",
+        "second": "نغز. ارزانتر نمی شود؟",
+        "reading": "Naghz. Arzontar nameshavad?",
+        "meaning": "Good. Is a lower price possible?"
+      },
+      {
+        "who": "B",
+        "text": "Барои шумо чор сомонӣ.",
+        "second": "برای شما چهار سامانی.",
+        "reading": "Baroi shumo chor somonī.",
+        "meaning": "For you, four somoni."
+      }
+    ]
+  },
+  {
+    "name": "dialogue-hotel",
+    "type": "dialogue",
+    "speakers": {
+      "A": "Guest",
+      "B": "Reception"
+    },
+    "turns": [
+      {
+        "who": "A",
+        "text": "Салом. Ман ба номи Саидов ҳуҷра банд кардаам.",
+        "second": "سلام. من به نام سعیدوف حجره بند کرده ام.",
+        "reading": "Salom. Man ba nomi Saidov hujra band kardaam.",
+        "meaning": "Hello. I reserved a room in the name of Saidov."
+      },
+      {
+        "who": "B",
+        "text": "Хуш омадед. Шиносномаатонро диҳед, лутфан.",
+        "second": "خوش آمدید. شناسنامه تان را دهید، لطفاً.",
+        "reading": "Khush omaded. Shinosnomaatonro dihed, lutfan.",
+        "meaning": "Welcome. Your passport, please."
+      },
+      {
+        "who": "A",
+        "text": "Марҳамат. Наҳорӣ дохил аст?",
+        "second": "مرحمت. نهاری داخل است؟",
+        "reading": "Marhamat. Nahorī dokhil ast?",
+        "meaning": "Here you are. Is breakfast included?"
+      },
+      {
+        "who": "B",
+        "text": "Ҳа, аз соати ҳафт то даҳ.",
+        "second": "ها، از ساعت هفت تا ده.",
+        "reading": "Ha, az soati haft to dah.",
+        "meaning": "Yes, from seven to ten."
+      }
+    ]
+  },
+  {
+    "name": "dialogue-work",
+    "type": "dialogue",
+    "speakers": {
+      "A": "Assistant",
+      "B": "You"
+    },
+    "turns": [
+      {
+        "who": "A",
+        "text": "Ӯ ҳозир дар ин ҷо нест",
+        "second": "او حاضر در اینجا نیست",
+        "reading": "Ū hozir dar in jo nest",
+        "meaning": "He is not here now"
+      },
+      {
+        "who": "B",
+        "text": "Лутфан, гӯед, ки ман занг задам",
+        "second": "لطفاً، گویید، که من زنگ زدم",
+        "reading": "Lutfan, gūyed, ki man zang zadam",
+        "meaning": "Please say that I called"
+      },
+      {
+        "who": "A",
+        "text": "Метавонед баъдтар занг занед?",
+        "second": "می توانید بعدتر زنگ زنید؟",
+        "reading": "Metavoned ba'dtar zang zaned?",
+        "meaning": "Can you call later?"
+      }
+    ]
+  },
+  {
+    "name": "forms-of-address",
+    "type": "two-scripts",
+    "left": {
+      "name": "Tajik, Cyrillic",
+      "direction": "ltr"
+    },
+    "right": {
+      "name": "Persian script",
+      "direction": "rtl"
+    },
+    "rows": [
+      {
+        "left": "муаллим",
+        "right": "معلم",
+        "reading": "muallim",
+        "meaning": "teacher"
+      },
+      {
+        "left": "ҷаноб",
+        "right": "جناب",
+        "reading": "janob",
+        "meaning": "Mr, sir"
+      },
+      {
+        "left": "хонум",
+        "right": "خانم",
+        "reading": "khonum",
+        "meaning": "Ms, madam"
+      },
+      {
+        "left": "муҳтарам",
+        "right": "محترم",
+        "reading": "muhtaram",
+        "meaning": "respected"
+      }
+    ]
+  }
+]
