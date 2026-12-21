@@ -92,3 +92,10 @@ packages:
       - outputs/openlearn-computer-science.zip
       - outputs/openlearn-research.pdf
       - outputs/openlearn-research.zip
+      - outputs/openlearn-arabic-guide.pdf
+      - outputs/openlearn-french-guide.pdf
+      - outputs/openlearn-japanese-guide.pdf
+      - outputs/openlearn-mandarin-guide.pdf
+      - outputs/openlearn-russian-guide.pdf
+      - outputs/openlearn-spanish-guide.pdf
+      - outputs/openlearn-tajik-guide.pdf

@@ -173,3 +173,48 @@ jobs:
             outputs/openlearn-*.zip
             outputs/build-manifest*.json
           if-no-files-found: error
+
+  languages:
+    name: Language PDFs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            pandoc \
+            librsvg2-bin \
+            texlive-xetex \
+            texlive-fonts-recommended \
+            texlive-latex-extra \
+            texlive-lang-cjk \
+            texlive-lang-greek \
+            texlive-lang-spanish \
+            texlive-lang-french \
+            texlive-lang-cyrillic \
+            texlive-lang-arabic \
+            fonts-noto-cjk \
+            fonts-noto-core \
+            fonts-dejavu \
+            fonts-ipafont-gothic \
+            fonts-ipafont-mincho
+
+      - name: Build all guides
+        working-directory: packs/languide
+        run: |
+          shellcheck scripts/*.sh
+          ./scripts/build-guide.sh --skip-font-check
+          mkdir -p ../../outputs
+          for guide in languages/*/guide.json; do
+            slug=$(basename "$(dirname "$guide")")
+            test -s "outputs/$slug-guide.pdf"
+            cp "outputs/$slug-guide.pdf" "../../outputs/openlearn-$slug-guide.pdf"
+          done
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: openlearn-languages
+          path: outputs/openlearn-*-guide.pdf
+          if-no-files-found: error

@@ -1,0 +1,376 @@
+[
+  {
+    "name": "tones",
+    "type": "tones",
+    "low": "low",
+    "high": "high",
+    "items": [
+      {
+        "name": "First",
+        "example": "妈 mā",
+        "pitch": [
+          5,
+          5
+        ]
+      },
+      {
+        "name": "Second",
+        "example": "麻 má",
+        "pitch": [
+          3,
+          5
+        ]
+      },
+      {
+        "name": "Third",
+        "example": "马 mǎ",
+        "pitch": [
+          2,
+          1,
+          4
+        ],
+        "dashedFrom": 1
+      },
+      {
+        "name": "Fourth",
+        "example": "骂 mà",
+        "pitch": [
+          5,
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "name": "signs",
+    "type": "signs",
+    "items": [
+      {
+        "text": "入口",
+        "reading": "rùkǒu",
+        "meaning": "Entrance",
+        "kind": "way"
+      },
+      {
+        "text": "出口",
+        "reading": "chūkǒu",
+        "meaning": "Exit",
+        "kind": "way"
+      },
+      {
+        "text": "洗手间",
+        "reading": "xǐshǒujiān",
+        "meaning": "Restroom",
+        "kind": "info"
+      },
+      {
+        "text": "售票处",
+        "reading": "shòupiàochù",
+        "meaning": "Ticket office",
+        "kind": "info"
+      },
+      {
+        "text": "禁止吸烟",
+        "reading": "jìnzhǐ xīyān",
+        "meaning": "No smoking",
+        "kind": "warn"
+      },
+      {
+        "text": "小心地滑",
+        "reading": "xiǎoxīn dì huá",
+        "meaning": "Caution: wet floor",
+        "kind": "warn"
+      }
+    ]
+  },
+  {
+    "name": "word-order",
+    "type": "word-order",
+    "sentences": [
+      {
+        "parts": [
+          {
+            "text": "我",
+            "role": "Subject"
+          },
+          {
+            "text": "明天",
+            "role": "Time"
+          },
+          {
+            "text": "去",
+            "role": "Verb"
+          },
+          {
+            "text": "北京",
+            "role": "Object"
+          }
+        ],
+        "reading": "Wǒ míngtiān qù Běijīng",
+        "meaning": "I am going to Beijing tomorrow"
+      },
+      {
+        "parts": [
+          {
+            "text": "我",
+            "role": "Subject"
+          },
+          {
+            "text": "明天",
+            "role": "Time"
+          },
+          {
+            "text": "在家",
+            "role": "Place"
+          },
+          {
+            "text": "工作",
+            "role": "Verb"
+          }
+        ],
+        "reading": "Wǒ míngtiān zài jiā gōngzuò",
+        "meaning": "I work at home tomorrow"
+      }
+    ],
+    "legend": "Time and place come before the verb."
+  },
+  {
+    "name": "tiers",
+    "type": "tiers",
+    "meaning": "Help me",
+    "items": [
+      {
+        "level": "Casual",
+        "text": "帮我一下",
+        "reading": "Bāng wǒ yíxià"
+      },
+      {
+        "level": "Polite",
+        "text": "请帮我一下",
+        "reading": "Qǐng bāng wǒ yíxià"
+      },
+      {
+        "level": "Very polite",
+        "text": "麻烦您帮我一下，好吗？",
+        "reading": "Máfan nín bāng wǒ yíxià, hǎo ma?"
+      }
+    ]
+  },
+  {
+    "name": "dialogue-table",
+    "type": "dialogue",
+    "speakers": {
+      "A": "Host",
+      "B": "You"
+    },
+    "turns": [
+      {
+        "who": "A",
+        "text": "你好，几位？",
+        "reading": "Nǐ hǎo, jǐ wèi?",
+        "meaning": "Hello, how many people?"
+      },
+      {
+        "who": "B",
+        "text": "两位",
+        "reading": "Liǎng wèi",
+        "meaning": "Two people"
+      },
+      {
+        "who": "A",
+        "text": "请先取号",
+        "reading": "Qǐng xiān qǔ hào",
+        "meaning": "Please take a number first"
+      },
+      {
+        "who": "B",
+        "text": "要等多久？",
+        "reading": "Yào děng duōjiǔ?",
+        "meaning": "How long is the wait?"
+      }
+    ]
+  },
+  {
+    "name": "route",
+    "type": "route",
+    "steps": [
+      {
+        "move": "straight",
+        "text": "一直走",
+        "reading": "Yìzhí zǒu",
+        "meaning": "Go straight"
+      },
+      {
+        "move": "right",
+        "text": "到路口右转",
+        "reading": "Dào lùkǒu yòu zhuǎn",
+        "meaning": "Turn right at the intersection"
+      },
+      {
+        "move": "left",
+        "blocks": 1,
+        "text": "第二个路口左转",
+        "reading": "Dì èr ge lùkǒu zuǒ zhuǎn",
+        "meaning": "Turn left at the second intersection"
+      }
+    ],
+    "goal": {
+      "text": "地铁站",
+      "reading": "dìtiě zhàn",
+      "meaning": "subway station"
+    }
+  },
+  {
+    "name": "dialogue-taxi",
+    "type": "dialogue",
+    "speakers": {
+      "A": "Driver",
+      "B": "You"
+    },
+    "turns": [
+      {
+        "who": "B",
+        "text": "师傅，去机场",
+        "reading": "Shīfu, qù jīchǎng",
+        "meaning": "To the airport, please"
+      },
+      {
+        "who": "A",
+        "text": "走高速吗？",
+        "reading": "Zǒu gāosù ma?",
+        "meaning": "Shall we take the expressway?"
+      },
+      {
+        "who": "B",
+        "text": "走高速吧",
+        "reading": "Zǒu gāosù ba",
+        "meaning": "Yes, take the expressway"
+      }
+    ]
+  },
+  {
+    "name": "dialogue-shop",
+    "type": "dialogue",
+    "speakers": {
+      "A": "Clerk",
+      "B": "You"
+    },
+    "turns": [
+      {
+        "who": "A",
+        "text": "随便看看",
+        "reading": "Suíbiàn kànkan",
+        "meaning": "Have a look"
+      },
+      {
+        "who": "B",
+        "text": "有新的吗？",
+        "reading": "Yǒu xīn de ma?",
+        "meaning": "Do you have a new one?"
+      },
+      {
+        "who": "A",
+        "text": "这是最后一个了",
+        "reading": "Zhè shì zuìhòu yí ge le",
+        "meaning": "This is the last one"
+      },
+      {
+        "who": "B",
+        "text": "我要这个",
+        "reading": "Wǒ yào zhège",
+        "meaning": "I will take this one"
+      }
+    ]
+  },
+  {
+    "name": "dialogue-hotel",
+    "type": "dialogue",
+    "speakers": {
+      "A": "Clerk",
+      "B": "You"
+    },
+    "turns": [
+      {
+        "who": "A",
+        "text": "您有预订吗？",
+        "reading": "Nín yǒu yùdìng ma?",
+        "meaning": "Do you have a booking?"
+      },
+      {
+        "who": "B",
+        "text": "我订了房间",
+        "reading": "Wǒ dìng le fángjiān",
+        "meaning": "I booked a room"
+      },
+      {
+        "who": "A",
+        "text": "请出示您的证件",
+        "reading": "Qǐng chūshì nín de zhèngjiàn",
+        "meaning": "Please show your ID"
+      },
+      {
+        "who": "B",
+        "text": "这是我的护照",
+        "reading": "Zhè shì wǒ de hùzhào",
+        "meaning": "Here is my passport"
+      },
+      {
+        "who": "A",
+        "text": "这是您的房卡",
+        "reading": "Zhè shì nín de fángkǎ",
+        "meaning": "Here is your room card"
+      }
+    ]
+  },
+  {
+    "name": "dialogue-work",
+    "type": "dialogue",
+    "speakers": {
+      "A": "Assistant",
+      "B": "You"
+    },
+    "turns": [
+      {
+        "who": "A",
+        "text": "喂，你好",
+        "reading": "Wéi, nǐ hǎo",
+        "meaning": "Hello (on the phone)"
+      },
+      {
+        "who": "B",
+        "text": "请问李经理在吗？",
+        "reading": "Qǐngwèn Lǐ jīnglǐ zài ma?",
+        "meaning": "Is Manager Li there?"
+      },
+      {
+        "who": "A",
+        "text": "他现在不在",
+        "reading": "Tā xiànzài bú zài",
+        "meaning": "He is not here at the moment"
+      },
+      {
+        "who": "B",
+        "text": "我晚点儿再打",
+        "reading": "Wǒ wǎn diǎnr zài dǎ",
+        "meaning": "I will call again later"
+      }
+    ]
+  },
+  {
+    "name": "tiers-how-old",
+    "type": "tiers",
+    "meaning": "How old are you?",
+    "items": [
+      {
+        "level": "Casual",
+        "text": "你多大了？",
+        "reading": "Nǐ duō dà le?"
+      },
+      {
+        "level": "Very polite",
+        "text": "您多大年纪了？",
+        "reading": "Nín duō dà niánjì le?"
+      }
+    ]
+  }
+]

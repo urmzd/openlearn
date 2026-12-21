@@ -3,11 +3,12 @@ import library from '../generated/library.json';
 const groups = [
   { kind: 'book', title: 'Books' },
   { kind: 'field-guide', title: 'Field guides' },
+  { kind: 'language', title: 'Languages' },
   { kind: 'reading-path', title: 'Reading paths' },
 ].map((group) => ({ ...group, courses: library.courses.filter((course) => course.kind === group.kind) }));
 ---
 <div class="shelf">
-  <p class="library-intro">Books on computing, mathematics, and engineering. Follow the first principles, test your reasoning, and explore the code.</p>
+  <p class="library-intro">Books on computing, mathematics, and engineering. {library.courses.some((course) => course.kind === 'language') && <a href="#languages">Browse language guides</a>}</p>
   <label class="book-filter" for="book-filter">Find a book or guide
     <input id="book-filter" type="search" placeholder="Title or subject…" autocomplete="off" aria-controls="book-list" />
   </label>
@@ -19,7 +20,7 @@ const groups = [
   </a>
   <div id="book-list">
     {groups.filter((group) => group.courses.length).map((group) => (
-      <section class="shelf-group" data-shelf-group aria-label={group.title}>
+      <section id={group.kind === 'language' ? 'languages' : undefined} class="shelf-group" data-shelf-group aria-label={group.title}>
         <h2>{group.title}</h2>
         <ol class="book-list">
           {group.courses.map((course) => (

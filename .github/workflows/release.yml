@@ -70,7 +70,7 @@ jobs:
       - name: Download course PDFs and packs
         uses: actions/download-artifact@v8
         with:
-          pattern: openlearn-courses
+          pattern: openlearn-*
           path: outputs
           merge-multiple: true
 

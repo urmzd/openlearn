@@ -8,6 +8,8 @@
     <a href="https://github.com/urmzd/openlearn/issues">Report Bug</a>
     &middot;
     <a href="https://openlearn.urmzd.com">Browse Books</a>
+    &middot;
+    <a href="https://openlearn.urmzd.com/#languages">Language guides</a>
   </p>
 </p>
 

@@ -1,0 +1,9 @@
+{
+  "title": "Arabic",
+  "script": "Arabic",
+  "varieties": "Modern Standard Arabic, with Levantine for everyday speech",
+  "scripts": {
+    "arabic": "ar"
+  },
+  "romanization": "noto"
+}

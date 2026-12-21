@@ -15,6 +15,7 @@
 //
 // Usage: node scripts/sync-content.mjs   (run from apps/web/, wired into dev/build)
 
+import { syncLanguages } from './languages.mjs';
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -561,6 +562,8 @@ const library = {
 	})),
 };
 fs.mkdirSync(GENERATED, { recursive: true });
+if (!selected) syncLanguages(library, courseGroups);
+else fs.writeFileSync(path.join(GENERATED, 'languages.json'), JSON.stringify({ guides: [], figures: {} }));
 fs.writeFileSync(path.join(GENERATED, 'library.json'), JSON.stringify(library));
 fs.mkdirSync(path.join(SITE, 'public/app'), { recursive: true });
 fs.writeFileSync(path.join(SITE, 'public/app/catalog.json'), JSON.stringify(library));

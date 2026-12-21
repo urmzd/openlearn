@@ -57,7 +57,9 @@ test('books provide ordered contents and only verified PDF downloads', async () 
     }
     assert.doesNotMatch(html, /Save offline|data-download=/, course.title);
     if (course.pdf) {
-      assert.ok(published.has(course.pdf), course.title);
+      if (course.kind === 'language') {
+        assert.equal(course.pdf, 'https://github.com/urmzd/openlearn/releases/latest/download/openlearn-' + course.id.slice(9) + '-guide.pdf');
+      } else assert.ok(published.has(course.pdf), course.title);
       assert.ok(html.includes(course.pdf), course.title);
     }
     if (course.lessons.some((lesson) => /^Chapter [0-9]+:/.test(lesson.title))) {

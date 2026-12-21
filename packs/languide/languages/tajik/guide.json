@@ -1,0 +1,6 @@
+{
+  "title": "Tajik and Persian",
+  "script": "Cyrillic and Perso-Arabic, side by side",
+  "varieties": "Tajik, with Iranian Persian and Dari notes",
+  "scripts": { "cyrillic": "tg", "arabic": "fa" }
+}

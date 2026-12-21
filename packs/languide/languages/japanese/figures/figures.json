@@ -1,0 +1,401 @@
+[
+  {
+    "name": "three-scripts",
+    "type": "segments",
+    "sentence": [
+      {
+        "text": "私",
+        "style": "accent"
+      },
+      {
+        "text": "は"
+      },
+      {
+        "text": "コーヒー",
+        "style": "highlight"
+      },
+      {
+        "text": "を"
+      },
+      {
+        "text": "飲",
+        "style": "accent"
+      },
+      {
+        "text": "みます。"
+      }
+    ],
+    "reading": "Watashi wa koohii o nomimasu.",
+    "meaning": "I drink coffee.",
+    "legend": [
+      {
+        "sample": "私",
+        "style": "accent",
+        "name": "Kanji",
+        "use": "content words, meaning"
+      },
+      {
+        "sample": "は",
+        "name": "Hiragana",
+        "use": "grammar, native words"
+      },
+      {
+        "sample": "コ",
+        "style": "highlight",
+        "name": "Katakana",
+        "use": "foreign words, emphasis"
+      }
+    ]
+  },
+  {
+    "name": "signs",
+    "type": "signs",
+    "items": [
+      {
+        "text": "入口",
+        "reading": "iriguchi",
+        "meaning": "Entrance",
+        "kind": "way"
+      },
+      {
+        "text": "出口",
+        "reading": "deguchi",
+        "meaning": "Exit",
+        "kind": "way"
+      },
+      {
+        "text": "非常口",
+        "reading": "hijouguchi",
+        "meaning": "Emergency exit",
+        "kind": "way"
+      },
+      {
+        "text": "営業中",
+        "reading": "eigyouchuu",
+        "meaning": "Open",
+        "kind": "info"
+      },
+      {
+        "text": "準備中",
+        "reading": "junbichuu",
+        "meaning": "Preparing",
+        "kind": "info"
+      },
+      {
+        "text": "定休日",
+        "reading": "teikyuubi",
+        "meaning": "Regular holiday",
+        "kind": "info"
+      }
+    ]
+  },
+  {
+    "name": "tiers",
+    "type": "tiers",
+    "meaning": "Thank you",
+    "items": [
+      {
+        "level": "Casual",
+        "text": "ありがとう",
+        "reading": "arigatō"
+      },
+      {
+        "level": "Polite",
+        "text": "ありがとうございます",
+        "reading": "arigatō gozaimasu"
+      },
+      {
+        "level": "Very polite",
+        "text": "どうもありがとうございます",
+        "reading": "dōmo arigatō gozaimasu"
+      }
+    ]
+  },
+  {
+    "name": "word-order",
+    "type": "word-order",
+    "sentences": [
+      {
+        "parts": [
+          {
+            "text": "7時",
+            "role": "Time"
+          },
+          {
+            "text": "に",
+            "role": "Particle"
+          },
+          {
+            "text": "出ます",
+            "role": "Verb"
+          }
+        ],
+        "reading": "shichi-ji ni demasu",
+        "meaning": "I leave at 7"
+      },
+      {
+        "parts": [
+          {
+            "text": "写真",
+            "role": "Object"
+          },
+          {
+            "text": "を",
+            "role": "Particle"
+          },
+          {
+            "text": "撮りたいです",
+            "role": "Verb"
+          }
+        ],
+        "reading": "shashin o toritai desu",
+        "meaning": "I want to take photos"
+      }
+    ],
+    "legend": "Particles are the glue of sentences. The verb comes last."
+  },
+  {
+    "name": "pitch",
+    "type": "tones",
+    "low": "low",
+    "high": "high",
+    "items": [
+      {
+        "name": "chopsticks",
+        "example": "hashi",
+        "pitch": [
+          5,
+          1
+        ]
+      },
+      {
+        "name": "bridge",
+        "example": "hashi",
+        "pitch": [
+          1,
+          5
+        ]
+      },
+      {
+        "name": "edge",
+        "example": "hashi",
+        "pitch": [
+          5,
+          5
+        ]
+      }
+    ]
+  },
+  {
+    "name": "route",
+    "type": "route",
+    "steps": [
+      {
+        "move": "straight",
+        "text": "まっすぐ",
+        "reading": "massugu",
+        "meaning": "straight"
+      },
+      {
+        "move": "right",
+        "text": "右",
+        "reading": "migi",
+        "meaning": "right"
+      },
+      {
+        "move": "left",
+        "blocks": 1,
+        "text": "左",
+        "reading": "hidari",
+        "meaning": "left"
+      }
+    ],
+    "goal": {
+      "text": "交差点",
+      "reading": "kōsaten",
+      "meaning": "intersection"
+    }
+  },
+  {
+    "name": "dialogue-restaurant",
+    "type": "dialogue",
+    "speakers": {
+      "A": "Staff",
+      "B": "You"
+    },
+    "turns": [
+      {
+        "who": "A",
+        "text": "少々お待ちください",
+        "reading": "shōshō omachi kudasai",
+        "meaning": "Please wait a moment"
+      },
+      {
+        "who": "B",
+        "text": "どのくらい待ちますか",
+        "reading": "dono kurai machimasu ka",
+        "meaning": "How long is the wait?"
+      },
+      {
+        "who": "A",
+        "text": "こちらへどうぞ",
+        "reading": "kochira e dōzo",
+        "meaning": "This way please"
+      },
+      {
+        "who": "B",
+        "text": "メニューをください",
+        "reading": "menyū o kudasai",
+        "meaning": "Menu please"
+      }
+    ]
+  },
+  {
+    "name": "dialogue-shop",
+    "type": "dialogue",
+    "speakers": {
+      "A": "Clerk",
+      "B": "You"
+    },
+    "turns": [
+      {
+        "who": "B",
+        "text": "これを買います",
+        "reading": "kore o kaimasu",
+        "meaning": "I'll buy this"
+      },
+      {
+        "who": "A",
+        "text": "お会計よろしいですか",
+        "reading": "o-kaikei yoroshii desu ka",
+        "meaning": "Ready to check out?"
+      },
+      {
+        "who": "B",
+        "text": "クレジットカードは使えますか",
+        "reading": "kurejitto kādo wa tsukae masu ka",
+        "meaning": "Do you accept credit cards?"
+      },
+      {
+        "who": "A",
+        "text": "ありがとうございました",
+        "reading": "arigatō gozaimashita",
+        "meaning": "Thank you!"
+      }
+    ]
+  },
+  {
+    "name": "dialogue-work",
+    "type": "dialogue",
+    "speakers": {
+      "A": "Assistant",
+      "B": "You"
+    },
+    "turns": [
+      {
+        "who": "A",
+        "text": "ただいま席を外しております",
+        "reading": "tadaima seki o hazushite orimasu",
+        "meaning": "He or she is away from the desk right now"
+      },
+      {
+        "who": "B",
+        "text": "後ほどかけ直します",
+        "reading": "nochihodo kakenaoshimasu",
+        "meaning": "I will call again later"
+      },
+      {
+        "who": "A",
+        "text": "失礼いたします",
+        "reading": "shitsurei itashimasu",
+        "meaning": "Goodbye"
+      }
+    ]
+  },
+  {
+    "name": "train-types",
+    "type": "signs",
+    "items": [
+      {
+        "text": "各駅停車",
+        "reading": "Kakueki teisha",
+        "meaning": "Slowest",
+        "kind": "info"
+      },
+      {
+        "text": "普通",
+        "reading": "Futsū",
+        "meaning": "Slow",
+        "kind": "info"
+      },
+      {
+        "text": "快速",
+        "reading": "Kaisoku",
+        "meaning": "Medium",
+        "kind": "info"
+      },
+      {
+        "text": "急行",
+        "reading": "Kyūkō",
+        "meaning": "Fast",
+        "kind": "info"
+      },
+      {
+        "text": "特急",
+        "reading": "Tokkyū",
+        "meaning": "Very fast",
+        "kind": "info"
+      },
+      {
+        "text": "新幹線",
+        "reading": "Shinkansen",
+        "meaning": "Bullet train",
+        "kind": "way"
+      }
+    ]
+  },
+  {
+    "name": "tiers-reservation",
+    "type": "tiers",
+    "meaning": "I'd like to make a reservation",
+    "items": [
+      {
+        "level": "Casual",
+        "text": "予約したい",
+        "reading": "Yoyaku shitai"
+      },
+      {
+        "level": "Polite",
+        "text": "予約したいのですが",
+        "reading": "Yoyaku shitai no desu ga"
+      },
+      {
+        "level": "Very polite",
+        "text": "予約をお願いしたいのですが",
+        "reading": "Yoyaku o onegai shitai no desu ga"
+      }
+    ]
+  },
+  {
+    "name": "bows",
+    "type": "tiers",
+    "meaning": "Bowing (お辞儀, Ojigi)",
+    "items": [
+      {
+        "level": "Light, 15°",
+        "text": "会釈",
+        "reading": "Eshaku: casual greetings, about 1 second"
+      },
+      {
+        "level": "Medium, 30°",
+        "text": "敬礼",
+        "reading": "Keirei: the standard greeting, 2-3 seconds"
+      },
+      {
+        "level": "Deep, 45°",
+        "text": "最敬礼",
+        "reading": "Saikeirei: deep apology, 3+ seconds"
+      }
+    ]
+  }
+]

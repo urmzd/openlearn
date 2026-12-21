@@ -1,0 +1,423 @@
+[
+  {
+    "name": "false-friends",
+    "type": "lookalikes",
+    "letters": [
+      {
+        "letter": "В",
+        "sound": "v"
+      },
+      {
+        "letter": "Н",
+        "sound": "n"
+      },
+      {
+        "letter": "Р",
+        "sound": "r"
+      },
+      {
+        "letter": "С",
+        "sound": "s"
+      },
+      {
+        "letter": "У",
+        "sound": "u"
+      },
+      {
+        "letter": "Х",
+        "sound": "kh"
+      }
+    ],
+    "word": {
+      "segments": [
+        {
+          "text": "Р",
+          "style": "accent"
+        },
+        {
+          "text": "Е"
+        },
+        {
+          "text": "С",
+          "style": "accent"
+        },
+        {
+          "text": "ТО"
+        },
+        {
+          "text": "Р",
+          "style": "accent"
+        },
+        {
+          "text": "А"
+        },
+        {
+          "text": "Н",
+          "style": "accent"
+        }
+      ],
+      "reading": "restorán",
+      "note": "restaurant, not \"PECTOPAH\""
+    }
+  },
+  {
+    "name": "signs",
+    "type": "signs",
+    "items": [
+      {
+        "text": "ВХОД",
+        "reading": "vkhod",
+        "meaning": "Entrance",
+        "kind": "way"
+      },
+      {
+        "text": "ВЫХОД",
+        "reading": "výkhod",
+        "meaning": "Exit",
+        "kind": "way"
+      },
+      {
+        "text": "ТУАЛЕТ",
+        "reading": "tualét",
+        "meaning": "Toilet",
+        "kind": "info"
+      },
+      {
+        "text": "КАССА",
+        "reading": "kássa",
+        "meaning": "Cash desk, ticket office",
+        "kind": "info"
+      },
+      {
+        "text": "НЕ КУРИТЬ",
+        "reading": "ne kurít'",
+        "meaning": "No smoking",
+        "kind": "warn"
+      },
+      {
+        "text": "ОСТОРОЖНО",
+        "reading": "ostorózhno",
+        "meaning": "Caution",
+        "kind": "warn"
+      }
+    ]
+  },
+  {
+    "name": "tiers",
+    "type": "tiers",
+    "meaning": "Help me",
+    "items": [
+      {
+        "level": "Casual",
+        "text": "Помоги, пожалуйста",
+        "reading": "pomogí, pozháluysta"
+      },
+      {
+        "level": "Polite",
+        "text": "Помогите, пожалуйста",
+        "reading": "pomogíte, pozháluysta"
+      },
+      {
+        "level": "Very polite",
+        "text": "Не могли бы вы мне помочь?",
+        "reading": "ne moglí by vy mne pomóch'"
+      }
+    ]
+  },
+  {
+    "name": "word-order",
+    "type": "word-order",
+    "sentences": [
+      {
+        "parts": [
+          {
+            "text": "Анна",
+            "role": "Subject"
+          },
+          {
+            "text": "читает",
+            "role": "Verb"
+          },
+          {
+            "text": "отчёт",
+            "role": "Object"
+          }
+        ],
+        "reading": "Ánna chitáyet otchyót",
+        "meaning": "Anna is reading the report"
+      },
+      {
+        "parts": [
+          {
+            "text": "Отчёт",
+            "role": "Object"
+          },
+          {
+            "text": "читает",
+            "role": "Verb"
+          },
+          {
+            "text": "Анна",
+            "role": "Subject"
+          }
+        ],
+        "reading": "otchyót chitáyet Ánna",
+        "meaning": "It is Anna who is reading the report"
+      }
+    ],
+    "legend": "The endings show who does what."
+  },
+  {
+    "name": "vowel-reduction",
+    "type": "segments",
+    "sentence": [
+      {
+        "text": "спа"
+      },
+      {
+        "text": "си",
+        "style": "accent"
+      },
+      {
+        "text": "б"
+      },
+      {
+        "text": "о",
+        "style": "highlight"
+      }
+    ],
+    "reading": "spasíbo",
+    "meaning": "thank you",
+    "legend": [
+      {
+        "sample": "си",
+        "style": "accent",
+        "name": "Stressed",
+        "use": "longer and clearer"
+      },
+      {
+        "sample": "о",
+        "style": "highlight",
+        "name": "Unstressed о",
+        "use": "sounds like \"a\": spasíba"
+      }
+    ]
+  },
+  {
+    "name": "route",
+    "type": "route",
+    "steps": [
+      {
+        "move": "straight",
+        "text": "Идите прямо",
+        "reading": "idíte pryámo",
+        "meaning": "Go straight"
+      },
+      {
+        "move": "right",
+        "text": "Поверните направо",
+        "reading": "poverníte naprávo",
+        "meaning": "Turn right"
+      },
+      {
+        "move": "left",
+        "blocks": 1,
+        "text": "Поверните налево",
+        "reading": "poverníte nalévo",
+        "meaning": "Turn left"
+      }
+    ],
+    "goal": {
+      "text": "На углу",
+      "reading": "na uglú",
+      "meaning": "On the corner"
+    }
+  },
+  {
+    "name": "dialogue-taxi",
+    "type": "dialogue",
+    "speakers": {
+      "A": "Driver",
+      "B": "You"
+    },
+    "turns": [
+      {
+        "who": "A",
+        "text": "Куда едем?",
+        "reading": "kudá yédem",
+        "meaning": "Where are we going?"
+      },
+      {
+        "who": "B",
+        "text": "В аэропорт, пожалуйста",
+        "reading": "v aeropórt, pozháluysta",
+        "meaning": "To the airport, please"
+      },
+      {
+        "who": "A",
+        "text": "Наличными или картой?",
+        "reading": "nalíchnymi íli kártoy",
+        "meaning": "Cash or card?"
+      },
+      {
+        "who": "B",
+        "text": "Оплата в приложении",
+        "reading": "opláta v prilozhénii",
+        "meaning": "Payment in the app"
+      }
+    ]
+  },
+  {
+    "name": "dialogue-restaurant",
+    "type": "dialogue",
+    "speakers": {
+      "A": "Waiter",
+      "B": "You"
+    },
+    "turns": [
+      {
+        "who": "A",
+        "text": "Что будете заказывать?",
+        "reading": "chto búdete zakázyvat'",
+        "meaning": "What will you order?"
+      },
+      {
+        "who": "B",
+        "text": "Я буду борщ",
+        "reading": "ya búdu borshch",
+        "meaning": "I will have borscht"
+      },
+      {
+        "who": "A",
+        "text": "Что-нибудь ещё?",
+        "reading": "chtó-nibud' yeshchyó",
+        "meaning": "Anything else?"
+      },
+      {
+        "who": "B",
+        "text": "Это всё, спасибо",
+        "reading": "éto vsyo, spasíbo",
+        "meaning": "That is all, thank you"
+      }
+    ]
+  },
+  {
+    "name": "dialogue-shop",
+    "type": "dialogue",
+    "speakers": {
+      "A": "Clerk",
+      "B": "You"
+    },
+    "turns": [
+      {
+        "who": "A",
+        "text": "Вам помочь?",
+        "reading": "vam pomóch'",
+        "meaning": "Can I help you?"
+      },
+      {
+        "who": "B",
+        "text": "Я просто смотрю, спасибо",
+        "reading": "ya prósto smotryú, spasíbo",
+        "meaning": "I am just looking, thank you"
+      },
+      {
+        "who": "A",
+        "text": "Вам что-нибудь подсказать?",
+        "reading": "vam chtó-nibud' podskazát'",
+        "meaning": "Can I suggest something?"
+      },
+      {
+        "who": "B",
+        "text": "Да, помогите, пожалуйста",
+        "reading": "da, pomogíte, pozháluysta",
+        "meaning": "Yes, help me, please"
+      }
+    ]
+  },
+  {
+    "name": "dialogue-hotel",
+    "type": "dialogue",
+    "speakers": {
+      "A": "Clerk",
+      "B": "You"
+    },
+    "turns": [
+      {
+        "who": "B",
+        "text": "Здравствуйте, у меня бронь",
+        "reading": "zdrávstvuyte, u menyá bron'",
+        "meaning": "Hello, I have a booking"
+      },
+      {
+        "who": "A",
+        "text": "Ваш паспорт, пожалуйста",
+        "reading": "vash pásport, pozháluysta",
+        "meaning": "Your passport, please"
+      },
+      {
+        "who": "B",
+        "text": "Вот мой паспорт",
+        "reading": "vot moy pásport",
+        "meaning": "Here is my passport"
+      },
+      {
+        "who": "A",
+        "text": "Вот ваш ключ",
+        "reading": "vot vash klyuch",
+        "meaning": "Here is your key"
+      }
+    ]
+  },
+  {
+    "name": "dialogue-work",
+    "type": "dialogue",
+    "speakers": {
+      "A": "Assistant",
+      "B": "You"
+    },
+    "turns": [
+      {
+        "who": "A",
+        "text": "Да, слушаю вас",
+        "reading": "da, slúshayu vas",
+        "meaning": "Yes, I am listening"
+      },
+      {
+        "who": "B",
+        "text": "Можно поговорить с Иваном Петровичем?",
+        "reading": "mózhno pogovorít' s Ivánom Petróvichem",
+        "meaning": "May I speak to Ivan Petrovich?"
+      },
+      {
+        "who": "A",
+        "text": "Его сейчас нет",
+        "reading": "yegó seychás net",
+        "meaning": "He is not here now"
+      },
+      {
+        "who": "B",
+        "text": "Я перезвоню",
+        "reading": "ya perezvonyú",
+        "meaning": "I will call back"
+      }
+    ]
+  },
+  {
+    "name": "tiers-how-are-you",
+    "type": "tiers",
+    "meaning": "How are you?",
+    "items": [
+      {
+        "level": "Casual",
+        "text": "Как у тебя дела?",
+        "reading": "kak u tebyá delá"
+      },
+      {
+        "level": "Polite",
+        "text": "Как у вас дела?",
+        "reading": "kak u vas delá"
+      }
+    ]
+  }
+]

@@ -1,0 +1,355 @@
+[
+  {
+    "name": "joining",
+    "type": "joining",
+    "word": "مدير",
+    "direction": "read from right to left",
+    "groups": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        3
+      ]
+    ]
+  },
+  {
+    "name": "signs",
+    "type": "signs",
+    "items": [
+      {
+        "text": "مدخل",
+        "reading": "madkhal",
+        "meaning": "entrance",
+        "kind": "way"
+      },
+      {
+        "text": "مخرج",
+        "reading": "makhraj",
+        "meaning": "exit",
+        "kind": "way"
+      },
+      {
+        "text": "دورات المياه",
+        "reading": "dawrāt al-miyāh",
+        "meaning": "toilets",
+        "kind": "info"
+      },
+      {
+        "text": "استقبال",
+        "reading": "istiqbāl",
+        "meaning": "reception",
+        "kind": "info"
+      },
+      {
+        "text": "ممنوع التدخين",
+        "reading": "mamnūʿ at-tadkhīn",
+        "meaning": "no smoking",
+        "kind": "warn"
+      },
+      {
+        "text": "خطر",
+        "reading": "khaṭar",
+        "meaning": "danger",
+        "kind": "warn"
+      }
+    ]
+  },
+  {
+    "name": "tiers",
+    "type": "tiers",
+    "meaning": "Asking for the menu",
+    "items": [
+      {
+        "level": "Casual",
+        "text": "أعطني القائمة",
+        "reading": "aʿṭinī al-qāʾima"
+      },
+      {
+        "level": "Polite",
+        "text": "القائمة من فضلك",
+        "reading": "al-qāʾima min faḍlika"
+      },
+      {
+        "level": "Very polite",
+        "text": "لو تكرمت، أريد القائمة",
+        "reading": "law takarramta, urīd al-qāʾima"
+      }
+    ]
+  },
+  {
+    "name": "word-order",
+    "type": "word-order",
+    "rtl": true,
+    "sentences": [
+      {
+        "parts": [
+          {
+            "text": "وصل",
+            "role": "Verb"
+          },
+          {
+            "text": "المدير",
+            "role": "Subject"
+          }
+        ],
+        "reading": "waṣala al-mudīr",
+        "meaning": "The manager arrived"
+      },
+      {
+        "parts": [
+          {
+            "text": "المدير",
+            "role": "Subject"
+          },
+          {
+            "text": "وصل",
+            "role": "Verb"
+          }
+        ],
+        "reading": "al-mudīr waṣala",
+        "meaning": "The manager arrived"
+      }
+    ],
+    "legend": "A sentence can start with the verb or with the subject."
+  },
+  {
+    "name": "route",
+    "type": "route",
+    "steps": [
+      {
+        "move": "straight",
+        "text": "اذهب مباشرة",
+        "reading": "idhhab mubāsharatan",
+        "meaning": "Go straight ahead"
+      },
+      {
+        "move": "right",
+        "text": "انعطف يمينا",
+        "reading": "inʿaṭif yamīnan",
+        "meaning": "Turn right"
+      },
+      {
+        "move": "left",
+        "blocks": 1,
+        "text": "انعطف يسارا",
+        "reading": "inʿaṭif yasāran",
+        "meaning": "Turn left"
+      }
+    ],
+    "goal": {
+      "text": "استمر حتى إشارة المرور",
+      "reading": "istamirr ḥattā ishārat al-murūr",
+      "meaning": "Continue to the traffic light"
+    }
+  },
+  {
+    "name": "dialogue-restaurant",
+    "type": "dialogue",
+    "speakers": {
+      "A": "Waiter",
+      "B": "You"
+    },
+    "turns": [
+      {
+        "who": "B",
+        "text": "قائمة الطعام من فضلك",
+        "reading": "qāʾimat aṭ-ṭaʿām min faḍlika",
+        "meaning": "The menu, please"
+      },
+      {
+        "who": "A",
+        "text": "ماذا تريد أن تشرب؟",
+        "reading": "mādhā turīd an tashrab?",
+        "meaning": "What do you want to drink?"
+      },
+      {
+        "who": "B",
+        "text": "ماء من فضلك",
+        "reading": "māʾ min faḍlika",
+        "meaning": "Water, please"
+      }
+    ]
+  },
+  {
+    "name": "dialogue-shop",
+    "type": "dialogue",
+    "speakers": {
+      "A": "Seller",
+      "B": "You"
+    },
+    "turns": [
+      {
+        "who": "B",
+        "text": "بكم هذا؟",
+        "reading": "bi-kam hādhā?",
+        "meaning": "How much is this?"
+      },
+      {
+        "who": "A",
+        "text": "السعر ثابت",
+        "reading": "as-siʿr thābit",
+        "meaning": "It is a fixed price"
+      },
+      {
+        "who": "B",
+        "text": "حسنا، اتفقنا",
+        "reading": "ḥasanan, ittafaqnā",
+        "meaning": "OK, agreed"
+      }
+    ]
+  },
+  {
+    "name": "dialogue-hotel",
+    "type": "dialogue",
+    "speakers": {
+      "A": "Clerk",
+      "B": "You"
+    },
+    "turns": [
+      {
+        "who": "B",
+        "text": "عندي حجز",
+        "reading": "ʿindī ḥajz",
+        "meaning": "I have a booking"
+      },
+      {
+        "who": "A",
+        "text": "جواز السفر من فضلك",
+        "reading": "jawāz as-safar min faḍlika",
+        "meaning": "Your passport, please"
+      },
+      {
+        "who": "B",
+        "text": "تفضل",
+        "reading": "tafaḍḍal",
+        "meaning": "Here you are"
+      },
+      {
+        "who": "A",
+        "text": "وقع هنا من فضلك",
+        "reading": "waqqiʿ hunā min faḍlika",
+        "meaning": "Sign here, please"
+      }
+    ]
+  },
+  {
+    "name": "dialogue-work",
+    "type": "dialogue",
+    "speakers": {
+      "A": "Assistant",
+      "B": "You"
+    },
+    "turns": [
+      {
+        "who": "A",
+        "text": "هو غير موجود الآن",
+        "reading": "huwa ghayr mawjūd al-ān",
+        "meaning": "He is not available now"
+      },
+      {
+        "who": "B",
+        "text": "أرجو أن يتصل بي",
+        "reading": "arjū an yattaṣil bī",
+        "meaning": "Please ask him to call me"
+      },
+      {
+        "who": "A",
+        "text": "شكرا على اتصالك",
+        "reading": "shukran ʿalā ittiṣālika",
+        "meaning": "Thank you for your call"
+      }
+    ]
+  },
+  {
+    "name": "address-tiers",
+    "type": "tiers",
+    "meaning": "Forms of address",
+    "items": [
+      {
+        "level": "Casual",
+        "text": "كيف حالك يا سمير؟",
+        "reading": "kayfa ḥāluka yā samīr?"
+      },
+      {
+        "level": "Polite",
+        "text": "كيف حالك يا أستاذ سمير؟",
+        "reading": "kayfa ḥāluka yā ustādh samīr?"
+      },
+      {
+        "level": "Very polite",
+        "text": "كيف حال حضرتك يا دكتور؟",
+        "reading": "kayfa ḥāl ḥaḍratika yā duktūr?"
+      }
+    ]
+  },
+  {
+    "name": "dialogue-airport",
+    "type": "dialogue",
+    "speakers": {
+      "A": "Officer",
+      "B": "You"
+    },
+    "turns": [
+      {
+        "who": "A",
+        "text": "ما سبب الزيارة؟",
+        "reading": "mā sabab az-ziyāra?",
+        "meaning": "What is the reason for the visit?"
+      },
+      {
+        "who": "B",
+        "text": "أنا هنا للعمل",
+        "reading": "anā hunā lil-ʿamal",
+        "meaning": "I am here for work"
+      },
+      {
+        "who": "A",
+        "text": "كم مدة الإقامة؟",
+        "reading": "kam muddat al-iqāma?",
+        "meaning": "How long is the stay?"
+      },
+      {
+        "who": "B",
+        "text": "أسبوعان",
+        "reading": "usbūʿān",
+        "meaning": "two weeks"
+      }
+    ]
+  },
+  {
+    "name": "sun-moon",
+    "type": "segments",
+    "sentence": [
+      {
+        "text": "الشَّمْس",
+        "style": "highlight"
+      },
+      {
+        "text": " "
+      },
+      {
+        "text": "الْقَمَر",
+        "style": "accent"
+      }
+    ],
+    "reading": "al-qamar, ash-shams",
+    "meaning": "the moon, the sun",
+    "legend": [
+      {
+        "sample": "الْقَمَر",
+        "style": "accent",
+        "name": "Moon letter",
+        "use": "say the l"
+      },
+      {
+        "sample": "الشَّمْس",
+        "style": "highlight",
+        "name": "Sun letter",
+        "use": "no l: double the next consonant"
+      }
+    ]
+  }
+]

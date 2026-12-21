@@ -1,0 +1,6 @@
+{
+  "title": "Japanese",
+  "script": "Kana and kanji",
+  "varieties": "Standard Japanese, with Kansai notes",
+  "scripts": { "cjk": "ja" }
+}
