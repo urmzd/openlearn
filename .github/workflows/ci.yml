@@ -160,8 +160,10 @@ jobs:
           python3 scripts/course_catalog.py export --output outputs/packs --zip
           cp outputs/packs/*.zip outputs/
           while IFS= read -r artifact; do
+            # Language PDFs are built and checked on the languages runner.
+            [[ "$artifact" == outputs/openlearn-*-guide.pdf ]] && continue
             [[ "$artifact" == outputs/openlearn-*.pdf || "$artifact" == outputs/openlearn-*.zip ]] || continue
-            test -s "$artifact"
+            test -s "$artifact" || { echo "Missing course artifact $artifact"; exit 1; }
           done < <(sed -n '/^    artifacts:/,/^[^ ]/s/^      - //p' sr.yaml)
 
       - name: Upload course publications
@@ -212,7 +214,9 @@ jobs:
           for guide in languages/*/guide.json; do
             slug=$(basename "$(dirname "$guide")")
             test -s "outputs/$slug-guide.pdf"
-            cp "outputs/$slug-guide.pdf" "../../outputs/openlearn-$slug-guide.pdf"
+            asset="outputs/openlearn-$slug-guide.pdf"
+            grep -Fxq "      - $asset" ../../sr.yaml
+            cp "outputs/$slug-guide.pdf" "../../$asset"
           done
 
       - uses: actions/upload-artifact@v7
