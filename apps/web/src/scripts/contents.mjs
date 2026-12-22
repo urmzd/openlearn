@@ -110,7 +110,7 @@ export function startContents(course, chapter, sections) {
 	options[0].onclick = () => showChapters(false);
 	options[1].onclick = () => showChapters(true);
 	const handle = sheet.querySelector('.sheet-handle');
-	handle.querySelector('button').onclick = () => sheet.close();
+	handle.querySelector(':scope > button').onclick = () => sheet.close();
 	let startY;
 	handle.onpointerdown = (event) => {
 		if (event.target.closest('button')) return;

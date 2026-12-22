@@ -57,13 +57,35 @@
   }
   #chapter-sheet::backdrop { background: #171a1860; }
   html:has(#chapter-sheet[open]) { overflow: hidden; }
-  .sheet-handle { padding: .75rem .3rem; touch-action: none; font-size: 1.25rem; }
-  .sheet-handle::before { content: ''; display: block; width: 2.5rem; height: 4px; border-radius: 4px; margin: 0 auto 1rem; background: var(--book-rule); }
-  .sheet-handle button { float: right; font-size: 1.5rem; margin-inline-start: .5rem; }
+  .sheet-handle {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    padding-top: .75rem;
+    touch-action: none;
+  }
+  .sheet-handle::before {
+    content: '';
+    grid-column: 1 / -1;
+    width: 2.5rem;
+    height: 4px;
+    border-radius: 4px;
+    margin: 0 auto .5rem;
+    background: var(--book-rule);
+  }
+  #chapter-name { font-size: 1.0625rem; line-height: 1.3; overflow-wrap: anywhere; }
+  .sheet-handle .control {
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 0;
+    box-shadow: none;
+    background: transparent;
+  }
+  .sheet-handle .control:hover { background: var(--book-hover); }
+  .sheet-handle .control svg { width: 1.25rem; height: 1.25rem; }
   .contents-options { display: flex; align-items: center; gap: .875rem; border-bottom: 1px solid var(--book-rule); margin-bottom: .5rem; }
   .contents-options button[aria-pressed='false'] { color: var(--book-muted); }
   .contents-options button[aria-pressed='true'] { border-bottom: 2px solid; }
-  .contents-options theme-toggle { margin-inline-start: auto; }
   #chapter-sheet nav { overflow-y: auto; overscroll-behavior: contain; padding: 4px; }
   #chapter-sheet nav a { display: flex; gap: .5rem; align-items: center; min-height: 3rem; }
   #chapter-sheet a[aria-current]::after { content: 'Reading'; margin-inline-start: auto; font-size: .8125rem; }
