@@ -32,6 +32,7 @@
 - **Test and validate:** check reference code against its assumptions, invariants, boundary cases, and failure scenarios to decide whether it meets the requirement.
 - **Worked problem sets:** mathematics problem sets show every answer with its derivation and the common wrong answers.
 - **Read anywhere:** use the mobile book reader with full-text search, inline code and equations, or download a published PDF for offline reading.
+- **Navigate while reading:** open Contents to jump to a section or browse all chapters on a phone. On larger screens, the sidebar follows the current section and can be hidden with Contents.
 - **Publish from one source:** use a course manifest to select the same Markdown lessons for its website, PDF, and downloadable pack.
 
 ## Installation

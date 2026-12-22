@@ -1,0 +1,16 @@
+---
+import ThemeSelect from './ThemeSelect.astro';
+---
+<nav id="chapter-rail" aria-label="Book contents" hidden></nav>
+<dialog id="chapter-sheet" aria-labelledby="chapter-name">
+  <div class="sheet-handle">
+    <button class="control" type="button" aria-label="Close contents" autofocus>×</button>
+    <strong id="chapter-name"></strong>
+  </div>
+  <div class="contents-options">
+    <button type="button" aria-pressed="true">In this chapter</button>
+    <button type="button" aria-pressed="false">All chapters</button>
+    <ThemeSelect />
+  </div>
+  <nav aria-label="Book contents"></nav>
+</dialog>

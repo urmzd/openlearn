@@ -1,4 +1,6 @@
 ---
+import ReaderContents from './ReaderContents.astro';
 import DefaultFooter from '@astrojs/starlight/components/Footer.astro';
 ---
 <DefaultFooter />
+{Astro.locals.starlightRoute.hasSidebar && <ReaderContents />}

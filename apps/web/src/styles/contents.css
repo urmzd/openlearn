@@ -1,0 +1,92 @@
+/* Keep Starlight navigation available until the book catalogue loads. */
+#chapter-rail, #chapter-sheet { display: none; }
+@media screen {
+  .has-contents :is(.sidebar, .site-title) { display: none; }
+  .has-contents header.header { padding-inline-end: var(--sl-nav-pad-x); }
+  .has-contents .title-wrapper { align-items: center; gap: 1rem; flex: 1; }
+  .contents-toggle, .contents-options > button {
+    background: none;
+    border: 0;
+    font: inherit;
+    font-size: .9375rem;
+    font-weight: 600;
+    color: var(--book-green);
+    cursor: pointer;
+    padding: 0;
+    min-height: 44px;
+  }
+  .contents-toggle { display: flex; align-items: center; gap: .4rem; }
+  .reading-location { min-width: 0; line-height: 1.3; color: var(--book-ink); text-decoration: none; }
+  .reading-location :is(small, strong) { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .reading-location small { color: var(--book-muted); font-size: .8125rem; }
+
+  #chapter-rail, #chapter-sheet {
+    font: 500 1rem/1.4 var(--sl-font);
+    color: var(--book-ink);
+    background: var(--book-paper);
+  }
+  :is(#chapter-rail, #chapter-sheet) a {
+    display: block;
+    color: inherit;
+    padding: .65rem .75rem;
+    border-radius: .5rem;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  :is(#chapter-rail, #chapter-sheet) a:hover { background: var(--book-hover); }
+  #chapter-rail .current-chapter,
+  :is(#chapter-rail, #chapter-sheet) a[aria-current] { color: var(--book-green); font-weight: 650; }
+  :is(#chapter-rail, #chapter-sheet) a[aria-current] { background: var(--sl-color-accent-low); }
+  #chapter-rail .book-home { margin-bottom: .75rem; font-weight: 700; font-size: 1.0625rem; }
+  #chapter-rail > div { margin: 0 0 .5rem 1.2rem; padding-inline-start: .45rem; border-inline-start: 1px solid var(--book-rule); }
+  #chapter-rail > div a { padding-block: .5rem; }
+  #chapter-rail > div a:not([aria-current]) { color: var(--book-muted); }
+
+  #chapter-sheet[open] {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    inset: auto 0 0;
+    margin: auto auto 0;
+    width: 100%;
+    max-width: 38rem;
+    max-height: 84dvh;
+    padding: 0 1rem max(1rem, env(safe-area-inset-bottom));
+    border: 0;
+    border-radius: 1.4rem 1.4rem 0 0;
+  }
+  #chapter-sheet::backdrop { background: #171a1860; }
+  html:has(#chapter-sheet[open]) { overflow: hidden; }
+  .sheet-handle { padding: .75rem .3rem; touch-action: none; font-size: 1.25rem; }
+  .sheet-handle::before { content: ''; display: block; width: 2.5rem; height: 4px; border-radius: 4px; margin: 0 auto 1rem; background: var(--book-rule); }
+  .sheet-handle button { float: right; font-size: 1.5rem; margin-inline-start: .5rem; }
+  .contents-options { display: flex; align-items: center; gap: .875rem; border-bottom: 1px solid var(--book-rule); margin-bottom: .5rem; }
+  .contents-options button[aria-pressed='false'] { color: var(--book-muted); }
+  .contents-options button[aria-pressed='true'] { border-bottom: 2px solid; }
+  .contents-options theme-toggle { margin-inline-start: auto; }
+  #chapter-sheet nav { overflow-y: auto; overscroll-behavior: contain; padding: 4px; }
+  #chapter-sheet nav a { display: flex; gap: .5rem; align-items: center; min-height: 3rem; }
+  #chapter-sheet a[aria-current]::after { content: 'Reading'; margin-inline-start: auto; font-size: .8125rem; }
+}
+@media screen and (min-width: 50rem) {
+  .has-contents { --sl-sidebar-width: 18rem; }
+  .has-contents.hide-rail { --sl-content-inline-start: 0px; }
+  .has-contents div.header { grid-template-columns: minmax(0, 1fr) minmax(10rem, 26rem) auto; }
+  .has-contents:not(.hide-rail) #chapter-rail {
+    display: block;
+    position: fixed;
+    inset: var(--sl-nav-height) auto 0 0;
+    width: var(--sl-sidebar-width);
+    border-inline-end: 1px solid var(--book-rule);
+    padding: 1rem .875rem;
+    font-size: .9375rem;
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+}
+@media screen and (width < 50rem) {
+  .has-contents .title-wrapper { flex-direction: row-reverse; justify-content: space-between; }
+  .contents-toggle svg { display: none; }
+  .compact-header .reading-location small { display: none; }
+  .has-contents.compact-header header.header { height: 46px; }
+}
