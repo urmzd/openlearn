@@ -26,11 +26,9 @@ The main path is [the course](course/README.md): one LLM system, built end to en
 
 Every path has a manifest, `path.tsv`, beside its opening page. Each row of the manifest is one stage: a stage number, a title, the files to read in order, and a "done when" statement that names what you should be able to explain or reproduce once you have read those sections and their solution walkthroughs. A line of the form `@<path>` includes every stage of another path at that point, which is how [the course](course/README.md) strings its thirteen passes together. Each pass's opening page turns its manifest into a reading list, so in practice you read the opening page and follow its links.
 
-Each path also builds into its own PDF, `supersource-<path>.pdf`. CI attaches every one to the build artifact and to each GitHub Release, and `./scripts/build-book.sh --path <path>` builds one locally. A path that includes others gets one PDF part per included path.
+Run `./scripts/build-book.sh --path <path>` to build an optional PDF at `outputs/supersource-<path>.pdf`. Releases include the full course PDF and source pack, `openlearn-ai-engineering.pdf` and `openlearn-ai-engineering.zip`. A path that includes others gets one PDF part per included path.
 
 ## Adding a path
-
-Adding a path takes five steps, and the build checks them for you:
 
 1. Create `content/courses/ai-engineering/paths/<name>/README.md`. Its first `# ` heading is the path's title.
 2. Create `content/courses/ai-engineering/paths/<name>/path.tsv`, one row per stage, tab-separated:
@@ -42,7 +40,6 @@ Adding a path takes five steps, and the build checks them for you:
 
    Files are repository-relative Markdown, read in the order listed. A line `@other-path` includes every stage of that path at that point. Lines starting with `#` are comments. "Done when" is a comprehension outcome (you can explain, derive, or reproduce something), not "read the chapter".
 3. Put content in a chapter, even when only one path uses it today. A path directory holds only its manifest, its opening page, and material that is about the path itself, such as a pass's opening or its "what the system does" page.
-4. Run `./scripts/build-book.sh --path <name>`. A missing file, an unknown include, or an include cycle fails the build, and CI runs the same assembly.
-5. Add `outputs/supersource-<name>.pdf` to `sr.yaml` under `packages[].artifacts` so releases attach it.
+4. Run `./scripts/build-book.sh --path <name>`. A missing file, an unknown include, or an include cycle fails the build.
 
 The third rule is the one that keeps the library coherent. If a path ever needs a section that no chapter has, write the section in the chapter where it belongs and link to it from the path.
