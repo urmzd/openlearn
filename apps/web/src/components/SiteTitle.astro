@@ -6,3 +6,10 @@ const { siteTitle, siteTitleHref } = Astro.locals.starlightRoute;
   <Mark class="site-mark" width="28" height="28" aria-hidden="true" />
   <span translate="no">{siteTitle}</span>
 </a>
+<button class="contents-toggle" type="button" hidden>
+  <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+    <path d="M2 4h2m3 0h11M2 10h2m3 0h11M2 16h2m3 0h11"/>
+  </svg>
+  Contents
+</button>
+<a class="reading-location" hidden><small></small><strong></strong></a>

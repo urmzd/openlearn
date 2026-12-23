@@ -9,6 +9,7 @@
 // Everything here enhances server-rendered pages: without JavaScript each
 // section is still its own page with previous and next links.
 
+import { startContents } from './contents.mjs';
 import { startExercises } from './exercises.mjs';
 
 const clamp = (n) => Math.min(1, Math.max(0, n));
@@ -127,6 +128,7 @@ export function startReader({ course, lesson, markRead, onSection, onAppend }) {
 	document.body.append(bar);
 
 	const sections = [{ lesson, node: first }];
+	const trackContents = startContents(course, chapter, sections);
 	const flow = el('div', 'reader-flow');
 	first.after(flow);
 
@@ -228,6 +230,7 @@ export function startReader({ course, lesson, markRead, onSection, onAppend }) {
 			}
 			onSection?.(shown);
 		}
+		trackContents?.(active);
 		const rect = active.node.getBoundingClientRect();
 		const within = clamp(-rect.top / Math.max(1, rect.height - innerHeight));
 		const position = Math.max(0, chapter.indexOf(active.lesson));

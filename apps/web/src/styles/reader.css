@@ -1,0 +1,65 @@
+@import "@fontsource-variable/source-serif-4/wght.css";
+@import "@fontsource-variable/source-serif-4/wght-italic.css";
+@import "@fontsource-variable/inter/wght.css";
+@import "@fontsource-variable/jetbrains-mono/wght.css";
+
+/* Scope the reading palette to book pages. The library uses the brand theme. */
+@media screen {
+  :root[data-has-sidebar] {
+    --book-paper: #191a1c;
+    --book-ink: #e3e1dc;
+    --book-heading: #f5f3ee;
+    --book-muted: #aaa9a3;
+    --book-link: #8bbce0;
+    --book-rule: #393b40;
+    --book-panel: #232528;
+    --book-card: #202225;
+    --book-hover: #292c30;
+    --book-chip: #303237;
+    --sl-font-mono: 'JetBrains Mono Variable', monospace;
+  }
+  :root[data-has-sidebar][data-theme='light'] {
+    --book-paper: #faf9f6;
+    --book-ink: #292824;
+    --book-heading: #171715;
+    --book-muted: #686761;
+    --book-link: #275d82;
+    --book-rule: #dedbd3;
+    --book-panel: #f0efea;
+    --book-card: #f6f5f1;
+    --book-hover: #eeede7;
+    --book-chip: #eae8e1;
+  }
+
+  [data-has-sidebar] .sl-markdown-content {
+    max-width: 68ch;
+    margin-inline: auto;
+    font-family: 'Source Serif 4 Variable', Georgia, serif;
+    font-size: 1.125rem;
+  }
+  [data-has-sidebar] :is(.book-heading h1, .sl-markdown-content :is(h2,h3,h4), .reader-title) {
+    color: var(--book-heading);
+    font-family: 'Inter Variable', var(--sl-font);
+    font-weight: 600;
+    letter-spacing: -.025em;
+  }
+  [data-has-sidebar] .sl-markdown-content > .sl-heading-wrapper.level-h2:not(:first-child) {
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--book-rule);
+  }
+  [data-has-sidebar] .sl-markdown-content > .sl-heading-wrapper.level-h2 > h2 { margin-top: 0; }
+  [data-has-sidebar] .site-title span { overflow: hidden; text-overflow: ellipsis; }
+  [data-has-sidebar] .sl-markdown-content h2 { font-size: 1.55rem; }
+  [data-has-sidebar] .sl-markdown-content :is(summary, .check-prompt, .button) { font-family: var(--sl-font); }
+  [data-has-sidebar] .sl-markdown-content :is(p, li) a:where(:not(.term, .button, .primary)) { color: var(--book-link); }
+  [data-has-sidebar] .sl-markdown-content .expressive-code {
+    font-size: .9375rem;
+    margin-block: 1.6rem;
+  }
+  [data-has-sidebar] .sl-markdown-content .expressive-code pre {
+    background-color: var(--book-panel);
+    border-color: var(--book-rule);
+  }
+  [data-has-sidebar] .sl-markdown-content .expressive-code pre code { line-height: 1.65; }
+}

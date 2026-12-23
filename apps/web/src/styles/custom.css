@@ -1,5 +1,7 @@
 @import "./fonts.css";
 @import "./languages.css";
+@import "./reader.css";
+@import "./contents.css";
 
 /* Openlearn follows the urmzd.com appearance: Instrument Sans, IBM Plex Mono,
    achromatic surfaces and the green accent. The values come from

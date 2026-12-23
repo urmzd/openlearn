@@ -65,6 +65,10 @@ async function init() {
     const card = document.querySelector('#continue-card');
     if (resume && card) {
       card.href = resume.url;
+      try {
+        const section = localStorage.getItem('openlearn-reading-section');
+        if (section?.startsWith(resume.url + '#')) card.href = section;
+      } catch { /* The lesson URL still works without storage. */ }
       document.querySelector('#continue-title').textContent = resume.title;
       document.querySelector('#continue-book').textContent = library.courses.find((item) => item.lessons.some((item) => item.key === resume.key))?.title ?? '';
       card.hidden = false;
@@ -77,7 +81,8 @@ async function init() {
         if (reading.read) begin.textContent = 'Continue reading';
       }
     }
-    startReader({ course, lesson: location.pathname === course?.href ? undefined : lesson,
+    const current = course?.lessons.find((item) => item.url === location.pathname);
+    startReader({ course, lesson: location.pathname === course?.href ? undefined : current,
       markRead: (key) => {
         if (state.entries[key]?.read) return;
         state.entries[key] = { bookmarked: false, note: '', ...state.entries[key], read: true, updatedAt: Date.now() };
