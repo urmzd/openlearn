@@ -41,7 +41,7 @@ Optimized for technical interviews:
 - Week 3: System design + company-specific patterns
 - Week 4+: Mock interviews, weak-area drilling, secondary language practice
 - Daily: 1 algorithm problem + 1 language-specific exercise from practice/
-- Include company-specific guidance from content/courses/interview-preparation/{company}/
+- Include company-specific guidance from content/courses/interview-preparation/{category}/{company}/
 
 ### language-mastery [languages...]
 Deep fluency in target languages:
@@ -116,8 +116,8 @@ Generate plans as a structured weekly schedule:
 Reference specific content from the curriculum:
 - Algorithm patterns → `content/courses/programming-and-algorithms/{topic}/README.md`
 - Practice exercises → `the language chapter in content/courses/programming-and-algorithms/`
-- Interview prep → `content/courses/interview-preparation/{company}/README.md`
+- Interview prep → `content/courses/interview-preparation/{category}/{company}/README.md`
 - Study routines → `content/courses/README.md` (daily routine sections)
 - Math prerequisites → `content/courses/mathematics/README.md`
 - Competitive programming → `content/courses/programming-and-algorithms/README.md`
-- Worked builds → `content/courses/case-studies/{study-dir}/README.md` (each has a runnable implementation)
+- Worked builds → `content/references/worked-projects.md`

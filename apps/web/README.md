@@ -8,14 +8,14 @@ The reader supports books that derive ideas from first principles, show worked s
 
 ## Shared appearance
 
-The reader follows the [urmzd.com](https://urmzd.com/) appearance, the same as [the project documentation](https://docs.urmzd.com/). Change a value there first, then copy it here.
+The reader follows the [urmzd.com](https://urmzd.com/) appearance. Change a value there first, then copy it here.
 
 | Part | Source in urmzd.com | Here |
 | --- | --- | --- |
 | Palette: neutral surfaces, green accent, gold highlight | `src/styles/global.css` | `src/styles/custom.css` |
-| Instrument Sans and IBM Plex Mono | `docs-site/public/brand/` | `public/fonts/`, `src/styles/fonts.css` |
-| Logo mark and favicon | `docs-site/public/brand/` | `src/assets/logo-mark.svg`, `public/favicon.svg` |
-| Header controls and Lucide icons | `docs-site/public/` | `src/components/SocialIcons.astro`, `src/components/ThemeSelect.astro` |
+| Instrument Sans and IBM Plex Mono | `docs-site/public/brand/` at `bd622bf` (since removed) | `public/fonts/`, `src/styles/fonts.css` |
+| Logo mark and favicon | `docs-site/public/brand/` at `bd622bf` (since removed) | `src/assets/logo-mark.svg`, `public/favicon.svg` |
+| Header controls and Lucide icons | `docs-site/public/` at `bd622bf` (since removed) | `src/components/SocialIcons.astro`, `src/components/ThemeSelect.astro` |
 
 The theme starts with the system setting. The header button saves a light or dark choice on the device. `public/icon.svg` is the install icon; it keeps the book and uses the same palette. See the [asset credits and licenses](public/brand/CREDITS.txt).
 
