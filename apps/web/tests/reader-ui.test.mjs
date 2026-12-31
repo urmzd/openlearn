@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { follow } from '../src/scripts/bars.mjs';
+import { canFollow } from '../src/scripts/restyle.mjs';
 import { SIZES, nearestSize } from '../src/lib/text-size.mjs';
 
 const SRC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../src');
@@ -84,4 +85,12 @@ test('only a table or formula that scrolls gets a shade', () => {
 
 test('a cover picture fills its cover', () => {
 	assert.match(read('styles/custom.css'), /\.sl-markdown-content \.book-cover img \{ position: absolute; inset: 0; margin: 0;/, "Starlight's space above a picture would leave a band");
+});
+
+test('a new text size shows on the screen first, and only text far from it follows', () => {
+	const box = (top, height = 200) => ({ top, height, bottom: top + height });
+	const waits = (holds) => [-900, -250, 0, 700, 900, 1200].map((top) => canFollow(box(top), 800, holds));
+	assert.deepEqual(waits(true), [true, false, false, false, false, true]);
+	assert.deepEqual(waits(false), [false, false, false, false, false, true], 'above the reader it would move the words, unless the browser holds the place');
+	assert.equal(canFollow(box(5000, 0), 800, true), false, 'a hidden block has no height to hold');
 });

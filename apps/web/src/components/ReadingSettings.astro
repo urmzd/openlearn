@@ -18,6 +18,7 @@ import ThemeSelect from './ThemeSelect.astro';
 </div>
 <script>
   import { showBars } from '../scripts/bars.mjs';
+  import { restyle } from '../scripts/restyle.mjs';
   import { SIZE_KEY, SIZES, nearestSize } from '../lib/text-size.mjs';
   const panel = document.querySelector('#reading-settings');
   const root = document.documentElement;
@@ -47,10 +48,11 @@ import ThemeSelect from './ThemeSelect.astro';
   for (const button of buttons) {
     button.addEventListener('click', () => {
       index += Number(button.dataset.size);
-      keepPlace(() => root.style.setProperty('--reader-scale', String(SIZES[index])));
+      keepPlace(() => restyle(() => root.style.setProperty('--reader-scale', String(SIZES[index]))));
       try { localStorage.setItem(SIZE_KEY, String(SIZES[index])); } catch { /* The size lasts for this page only. */ }
       show();
-      dispatchEvent(new Event('resize'));
+      // The new size shows first. Wide formulas and the contents follow it.
+      requestAnimationFrame(() => setTimeout(() => dispatchEvent(new Event('resize'))));
     });
   }
   show();

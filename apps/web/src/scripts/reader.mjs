@@ -14,6 +14,7 @@ import { CONTINUE, distanceTo, placeIn, readPlaces, savePlace } from '../lib/pla
 import { showBars } from './bars.mjs';
 import { startContents } from './contents.mjs';
 import { startExercises } from './exercises.mjs';
+import { fitWide } from './wide.mjs';
 import { adoptAssets } from '../lib/page-assets.mjs';
 
 function el(tag, className, text) {
@@ -91,37 +92,13 @@ async function diagrams(root) {
 	await drawDiagrams(blocks);
 }
 
-// A table or formula wider than the column scrolls sideways, so the keyboard
-// needs to reach it. One that fits is not a stop.
-function reachTables(root) {
-	const fit = () => {
-		for (const table of root.querySelectorAll('table, .katex-display')) {
-			if (table.scrollWidth > table.clientWidth) table.tabIndex = 0;
-			else table.removeAttribute('tabindex');
-		}
-	};
-	fit();
-	addEventListener('resize', fit, { passive: true });
-}
-
-// An inline formula cannot wrap inside a long product or list, so on a phone
-// it can run past the screen. Only a formula wider than its line becomes its
-// own sideways scroll; every other formula keeps its normal inline flow.
-function containMath(root) {
-	const fit = () => {
-		for (const math of root.querySelectorAll('.katex:not(.katex-display .katex)')) {
-			math.classList.remove('katex-scroll');
-			const line = math.closest('p, li, td, th, dd, blockquote, .sl-markdown-content');
-			if (line && math.getBoundingClientRect().width > line.getBoundingClientRect().width) math.classList.add('katex-scroll');
-		}
-	};
-	fit();
-	addEventListener('resize', fit, { passive: true });
+function containWide(root) {
+	fitWide(root);
+	addEventListener('resize', () => fitWide(root), { passive: true });
 }
 
 export function enhance(root) {
-	containMath(root);
-	reachTables(root);
+	containWide(root);
 	diagrams(root);
 	startExercises(root);
 }

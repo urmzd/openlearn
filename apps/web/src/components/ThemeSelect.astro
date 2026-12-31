@@ -9,6 +9,7 @@
   </button>
 </theme-toggle>
 <script>
+  import { restyle } from '../scripts/restyle.mjs';
   // Starlight's ThemeProvider reads this key before the first paint.
   const storageKey = 'starlight-theme';
   const root = document.documentElement;
@@ -40,7 +41,7 @@
   class ThemeToggle extends HTMLElement {
     connectedCallback() {
       this.querySelector('button')?.addEventListener('click', () => {
-        root.dataset.theme = current() === 'dark' ? 'light' : 'dark';
+        restyle(() => { root.dataset.theme = current() === 'dark' ? 'light' : 'dark'; });
         try { localStorage.setItem(storageKey, root.dataset.theme); } catch { /* The choice lasts for this page only. */ }
         label();
         tint();

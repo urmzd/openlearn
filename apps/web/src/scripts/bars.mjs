@@ -32,13 +32,18 @@ export function showBars(shown = true) {
 	paint();
 }
 
+// While blocks above the reader change height, the browser scrolls to hold the
+// place. That is not the reader moving either.
+let held = false;
+export function holdBars(on) { held = on; }
+
 export function startBars() {
 	let frame = 0;
 	showBars(false);
 	addEventListener('scroll', () => {
 		frame ||= requestAnimationFrame(() => {
 			frame = 0;
-			state = follow(state, position());
+			state = held ? rest(position(), state.shown) : follow(state, position());
 			paint();
 		});
 	}, { passive: true });
