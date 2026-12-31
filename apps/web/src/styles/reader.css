@@ -2,6 +2,11 @@
 @import "@fontsource-variable/source-serif-4/wght-italic.css";
 @import "@fontsource-variable/jetbrains-mono/wght.css";
 
+/* Until the book face arrives, Georgia stands in at the same width, so the text
+   does not move. The numbers are the measured ratios of the two faces. */
+@font-face { font-family: 'Book Stand-in'; font-weight: 200 500; src: local('Georgia'); size-adjust: 106.6%; ascent-override: 97.6%; descent-override: 31.9%; line-gap-override: 0%; }
+@font-face { font-family: 'Book Stand-in'; font-weight: 501 900; src: local('Georgia Bold'), local('Georgia-Bold'); size-adjust: 93.1%; ascent-override: 111.7%; descent-override: 36.5%; line-gap-override: 0%; }
+
 /* Scope the reading palette to book pages. The library uses the brand theme. */
 @media screen {
   :root[data-has-sidebar] {
@@ -36,12 +41,12 @@
   }
 
   [data-has-sidebar] .sl-markdown-content {
-    font-family: 'Source Serif 4 Variable', var(--book-more), Georgia, serif;
+    font-family: 'Source Serif 4 Variable', 'Book Stand-in', var(--book-more), Georgia, serif;
     font-size: calc(1.125rem * var(--reader-scale, 1));
   }
   [data-has-sidebar] :is(.book-heading h1, .sl-markdown-content :is(h2,h3,h4), .reader-title) {
     color: var(--book-heading);
-    font-family: 'Source Serif 4 Variable', var(--book-more), Georgia, serif;
+    font-family: 'Source Serif 4 Variable', 'Book Stand-in', var(--book-more), Georgia, serif;
     font-weight: 600;
     letter-spacing: -.012em;
   }

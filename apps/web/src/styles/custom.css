@@ -240,7 +240,7 @@ h1 { font-size: clamp(2rem, 4vw, 2.25rem); font-weight: 700; letter-spacing: -.0
 .book-cover { position: relative; display: block; overflow: hidden; aspect-ratio: 2 / 3; container-type: inline-size; border-radius: .25rem; background: var(--ground, #2b3a33); color: #fbf3e2; box-shadow: 0 1px 2px rgb(0 0 0 / .2), 0 6px 16px rgb(0 0 0 / .12); }
 .book-cover-dark { color: #221c14; }
 .book-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.book-cover-title { position: absolute; inset: 9cqi 8cqi auto; font: 600 11.5cqi/1.12 'Source Serif 4 Variable', Georgia, serif; letter-spacing: -.01em; text-wrap: balance; }
+.book-cover-title { position: absolute; inset: 9cqi 8cqi auto; font: 600 11.5cqi/1.12 'Source Serif 4 Variable', 'Book Stand-in', Georgia, serif; letter-spacing: -.01em; text-wrap: balance; }
 :root:not([data-theme='light']) .book-cover img { filter: brightness(.88); }
 .book-link:hover .book-cover { box-shadow: 0 1px 2px rgb(0 0 0 / .2), 0 10px 24px rgb(0 0 0 / .22); }
 /* A thumb's cover sinks a little when pressed. */
