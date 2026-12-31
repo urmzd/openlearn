@@ -39,13 +39,13 @@ Now you know what to look for, and what would prove you wrong.
 
 The dates below come from the [article on the stab-in-the-back myth](https://en.wikipedia.org/wiki/Stab-in-the-back_myth), which lists its own sources. Check them before you use them elsewhere.
 
-| Date | Who | What | Closeness | What they gained |
-|---|---|---|---|---|
-| Late September 1918 | Ludendorff and Hindenburg, who led the army | They told the Kaiser that the war was lost and pressed for an armistice. | They ran the war. | Nothing. It was an admission. |
-| 1 October 1918 | Ludendorff | He told his staff that politicians would now have to sign the peace. | He ran the war. | The blame would fall on others. |
-| 11 November 1918 | Civilian politicians | They signed the armistice. | They were there. | Nothing. They took the blame. |
-| Autumn 1919 | Ludendorff | He blamed the home front. When a British general asked whether he meant a stab in the back, he took up the phrase. | He knew the facts of 1918. | If others lost the war, he did not. |
-| 18 November 1919 | Hindenburg | He told an inquiry that an English general had said the army was stabbed in the back. | He read out a statement that Ludendorff had written. | The same as Ludendorff |
+| When and who | What they said or did | Closeness and gain |
+|---|---|---|
+| Late September 1918, Ludendorff and Hindenburg | They told the Kaiser that the war was lost and pressed for an armistice. | They led the army. It was an admission of defeat. |
+| 1 October 1918, Ludendorff | He told his staff that politicians would now have to sign the peace. | He led the army. The blame would fall on others. |
+| 11 November 1918, civilian politicians | They signed the armistice. | They were there. They gained nothing and took the blame. |
+| Autumn 1919, Ludendorff | He blamed the home front. When a British general asked whether he meant a stab in the back, he took up the phrase. | He knew the facts of 1918. If others lost the war, he did not. |
+| 18 November 1919, Hindenburg | He told an inquiry that an English general had said the army was stabbed in the back. | He read out a statement that Ludendorff had written. He gained the same as Ludendorff. |
 
 Predict which rows carry the most weight before you go on.
 
