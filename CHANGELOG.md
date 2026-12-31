@@ -1,5 +1,15 @@
 # Changelog
 
+<!-- sr:release 0.45.1 -->
+## 0.45.1 (2026-12-31)
+
+### Bug Fixes
+
+- **web**: link every book to its PDF in the latest release (#112) ([3092148](https://github.com/urmzd/openlearn/commit/309214875d05058169fd7b35c27dad9a1fe3a927))
+
+[Full Changelog](https://github.com/urmzd/openlearn/compare/v0.45.0...v0.45.1)
+
+
 <!-- sr:release 0.45.0 -->
 ## 0.45.0 (2026-12-31)
 
