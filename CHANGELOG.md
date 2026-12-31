@@ -1,5 +1,25 @@
 # Changelog
 
+<!-- sr:release 0.43.0 -->
+## 0.43.0 (2026-12-31)
+
+### Features
+
+- **web**: add the PDF download button to Clear Thinking (#107) ([d5add4c](https://github.com/urmzd/openlearn/commit/d5add4c6d449dfe930d5ca4a9adab64b253c7b46))
+
+[Full Changelog](https://github.com/urmzd/openlearn/compare/v0.42.0...v0.43.0)
+
+
+<!-- sr:release 0.42.0 -->
+## 0.42.0 (2026-12-31)
+
+### Features
+
+- **web**: a phone reader with controls in thumb reach and Next at the right (#108) ([f9e8c5c](https://github.com/urmzd/openlearn/commit/f9e8c5c3efa3cf8b44acae8544f4f24fc37230d0))
+
+[Full Changelog](https://github.com/urmzd/openlearn/compare/v0.41.1...v0.42.0)
+
+
 <!-- sr:release 0.41.1 -->
 ## 0.41.1 (2026-12-31)
 
