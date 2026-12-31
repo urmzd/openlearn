@@ -1,5 +1,31 @@
 # Changelog
 
+<!-- sr:release 0.41.1 -->
+## 0.41.1 (2026-12-31)
+
+### Bug Fixes
+
+- **content**: stop a plain word in Clear Thinking from linking to tries (#106) ([ed2ff64](https://github.com/urmzd/openlearn/commit/ed2ff644772125c5a6af9fae53c39097a43bb86f))
+- **book**: keep table text in its column and print every figure (#105) ([b1adf1c](https://github.com/urmzd/openlearn/commit/b1adf1c787d0eea3a9d101af112add4c19aa9e26))
+
+[Full Changelog](https://github.com/urmzd/openlearn/compare/v0.41.0...v0.41.1)
+
+
+<!-- sr:release 0.41.0 -->
+## 0.41.0 (2026-12-31)
+
+### Features
+
+- **content**: add the Clear Thinking field guide (#98) ([2c4ec50](https://github.com/urmzd/openlearn/commit/2c4ec5050b21d03d8301797de884c29af8b1dcb6))
+
+### Misc
+
+- **deps**: bump actions/upload-pages-artifact from 4 to 5 (#104) ([d82f156](https://github.com/urmzd/openlearn/commit/d82f156f54d55d3c715463ff46784875118ccbed))
+- **deps**: bump pnpm/action-setup from 4 to 6 (#101) ([2cad1dc](https://github.com/urmzd/openlearn/commit/2cad1dceffef0c9cd9b2043aef7a2da7ef215702))
+
+[Full Changelog](https://github.com/urmzd/openlearn/compare/v0.40.1...v0.41.0)
+
+
 <!-- sr:release 0.40.1 -->
 ## 0.40.1 (2026-12-31)
 
