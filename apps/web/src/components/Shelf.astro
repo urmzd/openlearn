@@ -1,6 +1,6 @@
 ---
 import library from '../generated/library.json';
-import { sectionsOf } from '../lib/book-nav.mjs';
+import BookCover from './BookCover.astro';
 const groups = [
   { kind: 'book', title: 'Books' },
   { kind: 'field-guide', title: 'Field guides' },
@@ -10,9 +10,12 @@ const groups = [
 ---
 <div class="shelf">
   <a class="continue-card" id="continue-card" hidden>
-    <span>Continue reading</span>
-    <strong id="continue-title"></strong>
-    <span id="continue-book" class="continue-book"></span>
+    <span id="continue-cover"></span>
+    <span class="continue-words">
+      <small>Continue reading</small>
+      <strong id="continue-title"></strong>
+      <span id="continue-book"></span>
+    </span>
   </a>
   <p class="library-intro">Books on computing, mathematics, and engineering. {library.courses.some((course) => course.kind === 'language') && <a href="#languages">Browse language guides</a>}</p>
   <label class="book-filter" for="book-filter">Find a book or guide
@@ -27,13 +30,10 @@ const groups = [
           {group.courses.map((course) => (
             <li class="book" data-course={course.id} data-words={[course.title, course.description, ...new Set(course.lessons.map((lesson) => lesson.chapterTitle))].join(' ')}>
               <a class="book-link" href={course.href}>
-                <span class="book-title">{course.title}</span>
-                <span class="book-description">{course.description}</span>
+                <BookCover id={course.id} title={course.title} eager={group.kind === 'book'} />
+                <span class="sr-only">{course.description}</span>
               </a>
-              <div class="book-meta">
-                <span data-course-progress={course.id}>{sectionsOf(course).filter((lesson) => !lesson.reference).length} sections</span>
-                {course.pdf && <a href={course.pdf} aria-label={`Download ${course.title} PDF`}><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path><path d="M12 15V3"></path></svg>PDF</a>}
-              </div>
+              <span class="book-progress" data-course-progress={course.id}></span>
             </li>
           ))}
         </ol>

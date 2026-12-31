@@ -59,14 +59,20 @@ async function init() {
       const kept = Object.keys(places).find((id) => places[id]?.url === resume.url);
       card.href = resumeLink(places, kept) ?? resume.url;
       document.querySelector('#continue-title').textContent = resume.title;
-      document.querySelector('#continue-book').textContent = library.courses.find((item) => item.lessons.some((item) => item.key === resume.key))?.title ?? '';
+      const book = library.courses.find((item) => item.id === kept) ?? library.courses.find((item) => item.lessons.some((item) => item.key === resume.key));
+      document.querySelector('#continue-book').textContent = book?.title ?? '';
+      const cover = document.querySelector(`[data-course="${book?.id}"] .book-cover`)?.cloneNode(true);
+      if (cover) {
+        cover.setAttribute('aria-hidden', 'true');
+        document.querySelector('#continue-cover').replaceChildren(cover);
+      }
       card.hidden = false;
     }
     for (const book of library.courses) {
       const reading = courseProgress({ ...book, lessons: sectionsOf(book) }, state);
       if (!reading.next) continue;
       const { read, total } = courseProgress({ ...book, lessons: sectionsOf(book).filter((item) => !item.reference) }, state);
-      if (read) for (const count of document.querySelectorAll(`[data-course-progress="${book.id}"]`)) { count.textContent = `${read} of ${total} sections read`; count.dataset.started = ''; }
+      if (read) for (const count of document.querySelectorAll(`[data-course-progress="${book.id}"]`)) { count.textContent = `${read} of ${total}${count.matches('.book-progress') ? '' : ' sections'} read`; count.dataset.started = ''; }
       for (const begin of document.querySelectorAll(`[data-begin="${book.id}"]`)) {
         const place = resumeLink(places, book.id);
         begin.href = place ?? reading.next.url;

@@ -26,8 +26,6 @@ test('the built app has a scoped install manifest and correctly sized icons', as
   assert.ok(home.includes(expectedTitle.replaceAll('&', '&amp;')), `Home page must show ${expectedTitle}`);
   assert.doesNotMatch(home, /Supersource/);
   assert.match(home, /manifest.webmanifest/); assert.match(home, /Continue reading/); assert.match(home, /Find a book/);
-  if (library.courses.some((course) => course.pdf)) assert.match(home, /Download [^"]+ PDF/);
-  else assert.doesNotMatch(home, /aria-label="Download [^"]+ PDF/);
   assert.doesNotMatch(home, /Save offline|Export progress|Import progress/);
   assert.doesNotMatch(home, /update-banner|app-dock/);
 });
@@ -169,9 +167,8 @@ test('a section has Previous and Next without a script, and a book counts its se
     const sections = course.lessons.filter((lesson) => lesson.url !== course.href);
     const count = sections.filter((lesson) => !lesson.reference).length;
     const front = (await read(course.href.slice(1) + 'index.html')).toString();
-    for (const [name, html] of [['shelf', home], ['front page', front]]) {
-      assert.match(html, new RegExp(`data-course-progress="${course.id}"[^>]*>${count} sections<`), `${course.title}: ${name}`);
-    }
+    assert.match(front, new RegExp(`data-course-progress="${course.id}"[^>]*>${count} sections<`), course.title);
+    assert.match(home, new RegExp(`class="book-progress" data-course-progress="${course.id}"`), course.title);
     // A shared section is built under one of its books. Take one that is not shared.
     const index = sections.findIndex((lesson, i) => i && sections[i + 1] && library.courses.filter((item) => item.lessons.some(({ url }) => url === lesson.url)).length === 1);
     if (index < 0) continue;
@@ -205,5 +202,19 @@ test('answers are Markdown: no page shows its marks', async () => {
       const text = body.replace(/<(pre|code|script|annotation)[^>]*>[\s\S]*?<\/\1>/g, '').replace(/<[^>]+>/g, '');
       assert.doesNotMatch(text, /`[^`\n]+`|\*\*[^*\n]+\*\*/, url);
     }
+  }
+});
+
+test('every title is a cover: its own picture, with the title as text', async () => {
+  const library = await json('app/catalog.json');
+  const home = (await read('index.html')).toString();
+  const seen = new Set();
+  for (const course of library.courses) {
+    const row = home.slice(home.indexOf(`data-course="${course.id}"`)).split('</li>')[0];
+    const picture = row.match(/<img src="([^"]+)"/)?.[1];
+    assert.ok(picture, `${course.title} has no cover. Add one with design/covers/README.md`);
+    assert.ok(!seen.has(picture), `${course.title} shares a cover`);
+    seen.add(picture);
+    assert.ok(row.includes(`<span class="book-cover-title">${course.title.replaceAll('&', '&amp;')}</span>`), course.title);
   }
 });

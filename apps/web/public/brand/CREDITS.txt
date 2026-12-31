@@ -16,3 +16,6 @@ See /fonts/OFL-IBM-Plex-Mono.txt for the full license.
 
 The GitHub, sun and moon icons in the header are from lucide-react 0.562.0.
 See Lucide-LICENSE.txt for the ISC and MIT notices.
+
+The book covers are original pictures made for this site with OpenAI image generation in December 2026.
+The prompts and the uncut sheets are in apps/web/design/covers.

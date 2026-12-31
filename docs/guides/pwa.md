@@ -10,7 +10,7 @@ The interface supports that method: code, equations, and definitions remain visi
 
 ## Find a book
 
-The library lists books alphabetically, under the book you were reading. On a wide screen, **Find a book** filters by title, description and chapter. The header's **Search** searches the published text, links directly to matching sections and names each result's book. Full-text search requires a production build; use the preview server to test it.
+The library shows a cover for each title, in alphabetical order under the book you were reading. A count appears under a cover once you have read from it. On a wide screen, **Find a book** filters by title, description and chapter. The header's **Search** searches the published text, links directly to matching sections and names each result's book. Full-text search requires a production build; use the preview server to test it.
 
 A book opens with one line on what it is, a Start or Continue reading button, and its contents. A chapter with sections opens in place, and a check marks each section you finished. The introduction, the glossary and the PDF follow.
 
@@ -30,7 +30,7 @@ Without JavaScript, each section remains available as its own page with previous
 
 ## PDFs and device storage
 
-A PDF link appears after a book's contents, and on the shelf on a wide screen, when `apps/web/release-assets.json` contains a matching published asset. Links point to a specific release rather than assuming a file exists in the latest release. Refresh the snapshot after publishing PDFs using the command in the [reader README](../../apps/web/README.md). Download a PDF to read offline; source packs remain available from [releases](https://github.com/urmzd/openlearn/releases/latest).
+A PDF link appears after a book's contents when `apps/web/release-assets.json` contains a matching published asset. Links point to a specific release rather than assuming a file exists in the latest release. Refresh the snapshot after publishing PDFs using the command in the [reader README](../../apps/web/README.md). Download a PDF to read offline; source packs remain available from [releases](https://github.com/urmzd/openlearn/releases/latest).
 
 Reading position and completion markers stay in browser storage, with no account or synchronization server. Clearing site data removes them. The current reader has no offline-course download, note editor, or progress import/export controls. Existing stored records are retained when progress is updated.
 
@@ -66,6 +66,7 @@ Select one course with `OPENLEARN_COURSE=mathematics pnpm build`, or omit the va
 | `src/scripts/reader.mjs` | Loads subsequent sections, renders diagrams, follows the active section, returns to the saved place, and records what is read |
 | `src/lib/learning.mjs` | Validates and merges stored records and calculates reading progress |
 | `src/routeData.ts` | Limits the menu to the book being read |
+| `src/components/BookCover.astro`, `src/lib/covers.mjs` | Set a title on its cover picture. [design/covers](../../apps/web/design/covers/README.md) holds the sheets and prompts |
 | `src/styles/custom.css` | Defines the palette, the shelf, book pages, code and table containment, and print styling |
 | `src/styles/reader.css`, `contents.css`, `bars.css` | Define reading typography, the contents, and the bars and settings |
 
