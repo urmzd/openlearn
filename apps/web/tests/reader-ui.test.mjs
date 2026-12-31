@@ -59,3 +59,8 @@ test('a saved text size maps to a step, and the normal size is one', () => {
 	assert.ok(head.includes(`size >= ${SIZES[0]} && size <= ${SIZES.at(-1)}`), 'Head.astro accepts every step');
 	assert.ok(head.includes("'openlearn-text-size'"), 'Head.astro reads the saved size');
 });
+
+test('a book cover and a covered practice answer do not share a class', () => {
+	assert.match(read('styles/languages.css'), /^\.cover \{/m, 'the practice answer keeps .cover');
+	assert.doesNotMatch(read('styles/custom.css'), /(?<![\w-])\.cover(?![\w-])/, 'a book uses .book-cover');
+});

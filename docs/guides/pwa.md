@@ -10,7 +10,9 @@ The interface supports that method: code, equations, and definitions remain visi
 
 ## Find a book
 
-The library lists books alphabetically, under the book you were reading. On a wide screen, **Find a book** filters by title, description and chapter. The header's **Search** searches the published text, links directly to matching sections and names each result's book. Full-text search requires a production build; use the preview server to test it.
+The library shows a cover for each title, under the book you were reading. **All**, **Books**, **Guides**, **Languages** and **Paths** choose what is on the shelf. The number of chapters is under each cover, and your progress replaces it once you have started.
+
+One search covers everything. It finds titles first, then chapters and sections by name, then passages in the text with your words marked. Each result shows its book. On the library page the address keeps your search, so Back returns to it. On any other page, press Search, `/` or Command K. Text results require a production build; titles and names work in development too.
 
 A book opens with one line on what it is, a Start or Continue reading button, and its contents. A chapter with sections opens in place, and a check marks each section you finished. The introduction, the glossary and the PDF follow.
 
@@ -30,7 +32,7 @@ Without JavaScript, each section remains available as its own page with previous
 
 ## PDFs and device storage
 
-A PDF link appears after a book's contents, and on the shelf on a wide screen, when `apps/web/release-assets.json` contains a matching published asset. Links point to a specific release rather than assuming a file exists in the latest release. Refresh the snapshot after publishing PDFs using the command in the [reader README](../../apps/web/README.md). Download a PDF to read offline; source packs remain available from [releases](https://github.com/urmzd/openlearn/releases/latest).
+A PDF link appears after a book's contents when `apps/web/release-assets.json` contains a matching published asset. Links point to a specific release rather than assuming a file exists in the latest release. Refresh the snapshot after publishing PDFs using the command in the [reader README](../../apps/web/README.md). Download a PDF to read offline; source packs remain available from [releases](https://github.com/urmzd/openlearn/releases/latest).
 
 Reading position and completion markers stay in browser storage, with no account or synchronization server. Clearing site data removes them. The current reader has no offline-course download, note editor, or progress import/export controls. Existing stored records are retained when progress is updated.
 
@@ -56,7 +58,8 @@ Select one course with `OPENLEARN_COURSE=mathematics pnpm build`, or omit the va
 | `scripts/sync-content.mjs` | Generates lesson pages, numbered book contents, navigation, and the course inventory from canonical sources |
 | `release-assets.json` | Records verified PDF filenames and release URLs used to generate download links |
 | `src/components/Shelf.astro` | Renders the library, local book filter, reading links, and PDF links |
-| `src/scripts/app.mjs` | Filters books, restores reading position, and connects the continuous reader to local progress |
+| `src/lib/search.mjs`, `src/scripts/search.mjs` | Match titles and names, read the text index, and draw the results |
+| `src/scripts/app.mjs` | Restores the last book, and connects the continuous reader to local progress |
 | `src/lib/book-nav.mjs` | Decides a page's book, its Previous and Next, and its place, for the built pages and the scripts |
 | `src/components/ReaderBar.astro`, `Pagination.astro`, `SiteTitle.astro` | Render the reading bar, the end of a page and the header's back link and steps |
 | `src/scripts/bars.mjs` | Shows the controls on a tap or a long move up, and hides them on the way down |
@@ -66,6 +69,7 @@ Select one course with `OPENLEARN_COURSE=mathematics pnpm build`, or omit the va
 | `src/scripts/reader.mjs` | Loads subsequent sections, renders diagrams, follows the active section, returns to the saved place, and records what is read |
 | `src/lib/learning.mjs` | Validates and merges stored records and calculates reading progress |
 | `src/routeData.ts` | Limits the menu to the book being read |
+| `src/components/BookCover.astro`, `src/lib/covers.mjs` | Set a title on its cover picture. [design/covers](../../apps/web/design/covers/README.md) holds the sheets and prompts |
 | `src/styles/custom.css` | Defines the palette, the shelf, book pages, code and table containment, and print styling |
 | `src/styles/reader.css`, `contents.css`, `bars.css` | Define reading typography, the contents, and the bars and settings |
 

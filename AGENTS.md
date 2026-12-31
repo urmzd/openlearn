@@ -30,6 +30,8 @@ A phone page reads like an e-reader. The owner, 2026-12-31: "still way too clust
 - **One navigation system on a phone. Checked.** Do not add a menu button or a second fixed bar.
 - **No chevrons. Checked.** An eye shows and a slashed eye hides. An arrow has a shaft.
 - **A book opens with one line, Start or Continue, and its contents.** Its longer introduction comes after.
+- **One search. Checked.** It finds titles, then chapters and sections by name, then the text, and each result shows its book's cover. The shelf holds it, and other pages open the same one in a dialog. Do not add a filter or a second field.
+- **A title is a cover. Checked.** The shelf is one wall of covers, five to a row on a desktop and two on a phone. Tabs choose a kind. No heading breaks a row. Each picture shows the book's idea, and the title is live text on it. See [how to add one](apps/web/design/covers/README.md).
 - **Touch targets are at least 44 by 44 pixels**, also where no frame shows it.
 - **Look at it in the iOS Simulator.** Safari's own bar floats over the page, and a desktop browser does not show that.
 

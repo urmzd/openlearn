@@ -47,7 +47,7 @@
   div.header { gap: 0; }
   /* Icons alone: a frame around each is more to look at than the icon. */
   header.header { border: 0; }
-  .header :is(.control, site-search button[data-open-modal]) {
+  .header .control {
     display: inline-grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0;
     border: 0; background: none; box-shadow: none; color: var(--book-ink);
   }
