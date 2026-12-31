@@ -28,25 +28,14 @@ export function sectionLinks(chapter, current, headings) {
 const plain = (event) => !(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey);
 
 export function startContents(course, chapter, sections, isRead = () => false) {
-	const rail = document.querySelector('#chapter-rail');
 	const sheet = document.querySelector('#chapter-sheet');
-	const toggle = document.querySelector('.contents-toggle');
-	const locationLink = document.querySelector('.reading-location');
 	const place = document.querySelector('.reader-place');
-	if (!rail || !sheet || !toggle || !locationLink || !place) return;
+	const openers = [place, document.querySelector('.contents-toggle')];
+	if (!sheet || openers.includes(null)) return;
 	const rows = sheet.querySelector('nav');
 	const options = sheet.querySelectorAll('.contents-options > button');
-	const root = document.documentElement;
 	const current = chapter[0];
 	const chapters = chapterLinks(course);
-	const outline = document.createElement('div');
-	const book = document.createElement('a');
-	book.href = course.href;
-	book.textContent = course.title;
-	book.className = 'book-home';
-	rail.append(book);
-	locationLink.href = course.href;
-	locationLink.querySelector('small').textContent = current.chapterTitle;
 	sheet.querySelector('strong').textContent = current.chapterTitle;
 	// A shared section was built under its first book. Name the one being read.
 	for (const link of document.querySelectorAll('[data-book-link]')) {
@@ -67,11 +56,7 @@ export function startContents(course, chapter, sections, isRead = () => false) {
 			a.textContent = lesson.chapterTitle;
 			mark(a, course.lessons.filter((item) => item.chapter === lesson.chapter).every((item) => isRead(item.key)));
 			container.append(a);
-			if (lesson.chapter === current.chapter) {
-				a.className = 'current-chapter';
-				if (container === rail) container.append(outline);
-				else a.setAttribute('aria-current', 'page');
-			}
+			if (lesson.chapter === current.chapter) a.setAttribute('aria-current', 'page');
 		}
 		if (!course.glossary) return;
 		const glossary = document.createElement('a');
@@ -79,8 +64,6 @@ export function startContents(course, chapter, sections, isRead = () => false) {
 		glossary.textContent = 'Glossary';
 		container.append(glossary);
 	}
-	listChapters(rail);
-
 	// A fetched lesson can repeat IDs from earlier lessons. Jump to the actual
 	// heading in the live document and keep its canonical URL.
 	function jump(target, url) {
@@ -141,13 +124,11 @@ export function startContents(course, chapter, sections, isRead = () => false) {
 		place.querySelector('small').textContent = placeOf(course, lesson).count;
 	}
 
-	function reveal(container, item) {
+	function reveal(item) {
 		if (!item) return;
-		const bounds = container.getBoundingClientRect();
+		const bounds = rows.getBoundingClientRect();
 		const rect = item.getBoundingClientRect();
-		if (container === rows || rect.top < bounds.top || rect.bottom > bounds.bottom) {
-			container.scrollTop += rect.top - bounds.top - (bounds.height - rect.height) / 2;
-		}
+		rows.scrollTop += rect.top - bounds.top - (bounds.height - rect.height) / 2;
 	}
 
 	function showChapters(all) {
@@ -156,7 +137,7 @@ export function startContents(course, chapter, sections, isRead = () => false) {
 		rows.replaceChildren();
 		if (all) listChapters(rows);
 		else listSections(rows);
-		reveal(rows, rows.querySelector('[aria-current]'));
+		reveal(rows.querySelector('[aria-current]'));
 	}
 	options[0].onclick = () => showChapters(false);
 	options[1].onclick = () => showChapters(true);
@@ -171,52 +152,30 @@ export function startContents(course, chapter, sections, isRead = () => false) {
 	handle.onpointerup = (event) => {
 		if (handle.hasPointerCapture(event.pointerId) && event.clientY - startY > 45) sheet.close();
 	};
+	// A press outside the sheet closes it.
 	sheet.onclick = (event) => {
-		if (event.target === sheet && event.clientY < sheet.getBoundingClientRect().top) sheet.close();
+		const box = sheet.getBoundingClientRect();
+		if (event.target === sheet && (event.clientY < box.top || event.clientX > box.right)) sheet.close();
 	};
 
-	// A phone opens the sheet from the reading bar, or from the header when it
-	// is on its side. A wide screen shows the rail, and its header button hides it.
-	place.setAttribute('role', 'button');
-	place.setAttribute('aria-haspopup', 'dialog');
-	const openSheet = () => { sheet.showModal(); showChapters(false); };
-	place.addEventListener('click', (event) => {
-		if (!plain(event)) return;
-		event.preventDefault();
-		openSheet();
-	});
-	place.addEventListener('keydown', (event) => {
-		if (event.key !== ' ') return;
-		event.preventDefault();
-		openSheet();
-	});
-	const desktop = matchMedia('(min-width: 50rem) and (min-height: 30rem)');
-	function layout() {
-		sheet.close();
-		toggle.setAttribute('aria-controls', desktop.matches ? rail.id : sheet.id);
-		if (desktop.matches) toggle.setAttribute('aria-expanded', String(!root.classList.contains('hide-rail')));
-		else toggle.removeAttribute('aria-expanded');
-		if (desktop.matches) reveal(rail, outline.querySelector('[aria-current]'));
+	for (const opener of openers) {
+		opener.setAttribute('role', 'button');
+		opener.setAttribute('aria-haspopup', 'dialog');
+		const open = (event) => {
+			event.preventDefault();
+			sheet.showModal();
+			showChapters(false);
+		};
+		opener.addEventListener('click', (event) => { if (plain(event)) open(event); });
+		opener.addEventListener('keydown', (event) => { if (event.key === ' ') open(event); });
 	}
-	toggle.onclick = () => {
-		if (!desktop.matches) { openSheet(); return; }
-		root.classList.toggle('hide-rail');
-		layout();
-	};
-	desktop.addEventListener('change', layout);
-	layout();
-	root.classList.add('has-contents');
-	toggle.hidden = locationLink.hidden = rail.hidden = false;
 
 	// Share the continuous reader's animation frame and active lesson.
 	return (active) => {
 		if (sheet.open) return;
 		if (active !== section) {
 			section = active;
-			const headings = active.node.querySelectorAll('h2[id]');
-			links = sectionLinks(chapter, active.lesson, headings);
-			outline.replaceChildren();
-			listSections(outline);
+			links = sectionLinks(chapter, active.lesson, active.node.querySelectorAll('h2[id]'));
 			pointSteps(active.lesson);
 		}
 		let index = links.findIndex((link) => link.url === active.lesson.url);
@@ -225,11 +184,6 @@ export function startContents(course, chapter, sections, isRead = () => false) {
 		}
 		if (selected === links[index]) return;
 		selected = links[index];
-		locationLink.querySelector('strong').textContent = selected.title;
 		place.querySelector('strong').textContent = selected.heading ? selected.title : placeOf(course, active.lesson).title;
-		outline.querySelector('[aria-current]')?.removeAttribute('aria-current');
-		const item = outline.children[index];
-		item.setAttribute('aria-current', 'location');
-		reveal(rail, item);
 	};
 }

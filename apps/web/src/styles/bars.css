@@ -1,64 +1,31 @@
-/* The header's back link, the phone's reading bar, the end of a page and the
-   reading settings. Previous is always at the left edge and Next at the right. */
+/* The frame around every page: a way back and three icons at the top, Previous
+   and Next at the sides of the text, and nothing else. A phone and a desktop use
+   the same one. Previous is always at the left edge and Next at the right. */
 @media screen {
   .control[disabled] { color: var(--book-muted); opacity: .5; cursor: default; }
-  .control:is(.step) { flex: none; text-decoration: none; }
+  .control.step { flex: none; text-decoration: none; }
   .control.step svg, .page-end svg, .book-back svg { width: 1.25rem; height: 1.25rem; flex: none; }
-  .book-back { display: none; }
-  .header-steps { display: flex; gap: .5rem; margin-inline-start: auto; }
-  .reader-bar { display: none; }
 
-  /* The end of a page: Previous at the left edge, Next at the right with its
-     arrow last. Words and white space, no slab. */
-  .page-end { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 5rem; font-family: var(--sl-font); }
-  .page-end .control { width: 2.75rem; height: 2.75rem; margin-inline-start: -.75rem; border: 0; background: none; box-shadow: none; color: var(--book-muted); }
-  .page-next { display: flex; align-items: center; justify-content: flex-end; gap: 1rem; min-width: 0; min-height: 3.5rem; margin-inline-start: auto; color: var(--book-ink); text-align: end; text-decoration: none; }
-  .page-next:hover strong { text-decoration: underline; }
-  .page-next span { min-width: 0; }
-  .page-next :is(small, strong) { display: block; }
-  .page-next small { color: var(--book-muted); font-size: .9375rem; }
-  .page-next strong { font-size: 1.1875rem; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
-  .reader .page-end:not(.ready) { display: none; }
-  .page-meta { margin-top: 1.5rem; font-size: .875rem; }
-
-  /* Reading settings: a panel under its button, or a sheet on a phone. */
-  .aa { font-size: 1.0625rem; font-weight: 600; letter-spacing: -.02em; }
-  #reading-settings {
-    position: fixed; inset: calc(var(--sl-nav-height) + .25rem) var(--sl-nav-pad-x) auto auto;
-    width: 19rem; margin: 0; padding: .5rem 1rem;
-    border: 1px solid var(--book-rule); border-radius: .875rem;
-    background: var(--book-paper); color: var(--book-ink);
-    box-shadow: 0 10px 30px rgb(0 0 0 / .18);
-    font: 500 1rem/1.4 var(--sl-font);
-  }
-  .setting { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.75rem; }
-  .setting + .setting { border-top: 1px solid var(--book-rule); }
-  .setting .control { width: 2.75rem; height: 2.75rem; }
-  .setting-size { display: flex; align-items: center; gap: .5rem; }
-  .setting-size output { min-width: 3.25rem; text-align: center; font-variant-numeric: tabular-nums; }
-  .setting-size [data-size='-1'] span { font-size: .875rem; }
-  .setting-size [data-size='1'] span { font-size: 1.375rem; line-height: 1; }
-}
-
-@media screen and (width < 50rem) {
-  .header .right-group { display: flex; gap: 0; }
-  .header .social-icons { display: none; }
+  /* Header. Icons stand alone: a frame around each is more to look at. */
+  header.header, [data-has-sidebar] header.header { padding-inline: .75rem; border: 0; }
+  div.header { display: flex; gap: 0; }
   .header .title-wrapper { flex: 1; align-items: center; }
-  div.header { gap: 0; }
-  /* Icons alone: a frame around each is more to look at than the icon. */
-  header.header { border: 0; }
-  .header .control {
-    display: inline-grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0;
-    border: 0; background: none; box-shadow: none; color: var(--book-ink);
-  }
+  .header .right-group { display: flex; gap: 0; }
+  .header .social-icons, [data-has-sidebar] .site-title { display: none; }
+  /* The mark has space inside its own box, so its edge meets the text. */
+  .site-title { padding-inline-start: .475rem; }
+  .header .control { display: inline-grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; border-radius: .5rem; background: none; box-shadow: none; color: var(--book-ink); }
   .header .control svg { width: 1.25rem; height: 1.25rem; }
-  [data-has-sidebar] :is(.site-title, .header-steps, .book-context, .page-meta) { display: none; }
-  [data-has-sidebar] header.header { padding-inline: .75rem; }
   .book-back { display: flex; align-items: center; gap: .5rem; min-width: 0; min-height: 2.75rem; padding-inline: .75rem .5rem; color: var(--book-ink); font-size: 1rem; font-weight: 500; text-decoration: none; }
   .book-back span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .contents-toggle { flex: none; justify-content: center; width: 2.75rem; margin-inline-start: auto; color: var(--book-ink); }
-  .contents-toggle span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .contents-toggle { margin-inline-start: auto; cursor: pointer; }
+  @media (hover: hover) { .header .control:hover, .book-back:hover { background: var(--book-hover); border-radius: .5rem; } }
 
+  /* No menu beside the text, on any screen. The contents open on request. */
+  .sidebar { display: none; }
+  :root[data-has-sidebar] { --sl-content-inline-start: 0px; }
+
+  /* Previous, the place and Next: a bar under a thumb. */
   .reader-bar {
     position: fixed; inset: auto 0 0; z-index: var(--sl-z-index-navbar);
     display: flex; align-items: center; justify-content: space-between;
@@ -71,16 +38,45 @@
   .reader-place strong { overflow: hidden; font-size: .9375rem; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
   .reader-place small { color: var(--book-muted); font-size: .8125rem; font-variant-numeric: tabular-nums; }
 
-  #reading-settings { inset: auto 0 0; width: 100%; max-width: none; padding: .75rem 1.5rem max(1rem, env(safe-area-inset-bottom)); border: 0; border-radius: 1.4rem 1.4rem 0 0; }
+  /* The end of a page: words and white space, no slab. */
+  .page-end { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 5rem; font-family: var(--sl-font); }
+  .page-end .control { width: 2.75rem; height: 2.75rem; margin-inline-start: -.75rem; border: 0; background: none; box-shadow: none; color: var(--book-muted); }
+  .page-next { display: flex; align-items: center; justify-content: flex-end; gap: 1rem; min-width: 0; min-height: 3.5rem; margin-inline-start: auto; color: var(--book-ink); text-align: end; text-decoration: none; }
+  .page-next:hover strong { text-decoration: underline; }
+  .page-next span { min-width: 0; }
+  .page-next :is(small, strong) { display: block; }
+  .page-next small { color: var(--book-muted); font-size: .9375rem; }
+  .page-next strong { font-size: 1.1875rem; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
+  .reader .page-end:not(.ready) { display: none; }
   /* Without the script the bar never steps aside, so the last line clears it. */
   :root:not(.js):has(.reader-bar) .page-end { margin-bottom: 4rem; }
-}
-/* An e-reader page, on a phone held either way: text alone until a tap. The
-   header rests at the top of a page and leaves with it. Both bars stay in the
-   accessibility tree, and show for a keyboard. An open panel keeps its header. */
-@media screen and (width < 50rem), screen and (height < 30rem) {
+
+  /* An e-reader page: text alone until the reader asks. The header rests at the
+     top of a page and leaves with it. A tap, a long move up, a pointer near the
+     top or the keyboard brings it back. An open panel keeps its header. */
   header.header, .reader-bar { transition: transform .2s ease-out, opacity .2s; }
   .js:not(.controls, .at-top) header.header:not(:has(:focus-visible, :popover-open)) { transform: translateY(-100%); opacity: 0; pointer-events: none; }
   .js:not(.controls) .reader-bar:not(:has(:focus-visible)), .at-end .reader-bar:not(:has(:focus-visible)) { transform: translateY(100%); opacity: 0; pointer-events: none; }
+
+  /* Reading settings: a sheet on a phone, a panel under its icon elsewhere. */
+  .aa { font-size: 1.0625rem; font-weight: 600; letter-spacing: -.02em; }
+  #reading-settings { position: fixed; inset: auto 0 0; width: 100%; max-width: none; margin: 0; padding: .75rem 1.5rem max(1rem, env(safe-area-inset-bottom)); border: 0; border-radius: 1.4rem 1.4rem 0 0; background: var(--book-paper); color: var(--book-ink); box-shadow: 0 10px 30px rgb(0 0 0 / .18); font: 500 1rem/1.4 var(--sl-font); }
+  .setting { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.75rem; }
+  .setting + .setting { border-top: 1px solid var(--book-rule); }
+  .setting .control { width: 2.75rem; height: 2.75rem; }
+  .setting-size { display: flex; align-items: center; gap: .5rem; }
+  .setting-size output { min-width: 3.25rem; text-align: center; font-variant-numeric: tabular-nums; }
+  .setting-size [data-size='-1'] span { font-size: .875rem; }
+  .setting-size [data-size='1'] span { font-size: 1.375rem; line-height: 1; }
+}
+/* With room beside the text, the arrows stand at its two sides, always there and
+   always quiet, as on an e-reader's own desktop app. */
+@media screen and (min-width: 64rem) and (min-height: 30rem) {
+  header.header, [data-has-sidebar] header.header { padding-inline: 1.25rem; }
+  .js .reader-bar, .js:not(.controls) .reader-bar:not(:has(:focus-visible)), .js.at-end .reader-bar:not(:has(:focus-visible)) { inset: 50% 1.25rem auto; padding: 0; background: none; opacity: 1; transform: translateY(-50%); pointer-events: none; }
+  .js .reader-bar .control { color: var(--book-muted); pointer-events: auto; }
+  .js .reader-bar .control:hover { background: var(--book-hover); color: var(--book-ink); }
+  .js .reader-place { display: none; }
+  #reading-settings { inset: calc(var(--sl-nav-height) + .25rem) 1.25rem auto auto; width: 19rem; padding: .5rem 1.25rem; border: 1px solid var(--book-rule); border-radius: .875rem; }
 }
 @media print { .reader-bar, .page-end, #reading-settings { display: none !important; } }

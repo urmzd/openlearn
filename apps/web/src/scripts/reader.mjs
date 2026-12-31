@@ -275,11 +275,6 @@ export function startReader({ course, lesson, isRead, markRead, onSection, onApp
 			shown = active.lesson;
 			history.replaceState(history.state, '', shown.url);
 			document.title = document.title.replace(/^.*?( \| [^|]+)$/, `${shown.title}$1`);
-			// The menu highlights the section on screen.
-			for (const a of document.querySelectorAll('#starlight__sidebar a')) {
-				if (new URL(a.href).pathname === shown.url) a.setAttribute('aria-current', 'page');
-				else a.removeAttribute('aria-current');
-			}
 			onSection?.(shown);
 		}
 		trackContents?.(active);

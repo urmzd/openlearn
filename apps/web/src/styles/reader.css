@@ -2,46 +2,32 @@
 @import "@fontsource-variable/source-serif-4/wght-italic.css";
 @import "@fontsource-variable/jetbrains-mono/wght.css";
 
-/* Scope the reading palette to book pages. The library uses the brand theme. */
+/* Until the book face arrives, Georgia stands in at the same width, so the text
+   does not move. The numbers are the measured ratios of the two faces. */
+@font-face { font-family: 'Book Stand-in'; font-weight: 200 500; src: local('Georgia'); size-adjust: 106.6%; ascent-override: 97.6%; descent-override: 31.9%; line-gap-override: 0%; }
+@font-face { font-family: 'Book Stand-in'; font-weight: 501 900; src: local('Georgia Bold'), local('Georgia-Bold'); size-adjust: 93.1%; ascent-override: 111.7%; descent-override: 36.5%; line-gap-override: 0%; }
+
+/* A book page. The colours are the site's own, in custom.css. */
 @media screen {
   :root[data-has-sidebar] {
-    --book-paper: #191a1c;
-    --book-ink: #e3e1dc;
-    --book-heading: #f5f3ee;
-    --book-muted: #aaa9a3;
-    --book-link: #8bbce0;
-    --book-rule: #393b40;
-    --book-panel: #232528;
-    --book-card: #202225;
-    --book-hover: #292c30;
-    --book-chip: #303237;
     /* A phone may lack a character such as 日. The language fonts have it, and
        load only the part of the font that a page uses. */
     --book-more: 'Noto Sans JP Variable', 'Noto Sans SC Variable', 'Noto Sans Arabic Variable';
     --sl-font-mono: 'JetBrains Mono Variable', var(--book-more), monospace;
     /* About 68 characters. The title, the text and Next share its two edges. */
-    --sl-content-width: calc(40.5rem * var(--reader-scale, 1));
+    --book-text: 1.125rem;
+    --sl-content-width: calc(var(--book-text) * 36 * var(--reader-scale, 1));
   }
-  :root[data-has-sidebar][data-theme='light'] {
-    --book-paper: #faf9f6;
-    --book-ink: #292824;
-    --book-heading: #171715;
-    --book-muted: #686761;
-    --book-link: #275d82;
-    --book-rule: #dedbd3;
-    --book-panel: #f0efea;
-    --book-card: #f6f5f1;
-    --book-hover: #eeede7;
-    --book-chip: #eae8e1;
-  }
+  /* A desktop is read from further away. */
+  @media (min-width: 64rem) { :root[data-has-sidebar] { --book-text: 1.25rem; } }
 
   [data-has-sidebar] .sl-markdown-content {
-    font-family: 'Source Serif 4 Variable', var(--book-more), Georgia, serif;
-    font-size: calc(1.125rem * var(--reader-scale, 1));
+    font-family: 'Source Serif 4 Variable', 'Book Stand-in', var(--book-more), Georgia, serif;
+    font-size: calc(var(--book-text) * var(--reader-scale, 1));
   }
   [data-has-sidebar] :is(.book-heading h1, .sl-markdown-content :is(h2,h3,h4), .reader-title) {
     color: var(--book-heading);
-    font-family: 'Source Serif 4 Variable', var(--book-more), Georgia, serif;
+    font-family: 'Source Serif 4 Variable', 'Book Stand-in', var(--book-more), Georgia, serif;
     font-weight: 600;
     letter-spacing: -.012em;
   }
@@ -49,23 +35,24 @@
   [data-has-sidebar] .sl-markdown-content > .sl-heading-wrapper.level-h2:not(:first-child) { margin-top: 3rem; }
   [data-has-sidebar] .sl-markdown-content > .sl-heading-wrapper.level-h2 > h2 { margin-top: 0; }
   [data-has-sidebar] .sl-markdown-content > hr:has(+ .level-h2) { display: none; }
-  [data-has-sidebar] .site-title span { overflow: hidden; text-overflow: ellipsis; }
-  [data-has-sidebar] .sl-markdown-content h2 { font-size: calc(1.4375rem * var(--reader-scale, 1)); }
-  [data-has-sidebar] .sl-markdown-content h3 { font-size: calc(1.1875rem * var(--reader-scale, 1)); }
+  [data-has-sidebar] .sl-markdown-content h2 { font-size: calc(var(--book-text) * 1.28 * var(--reader-scale, 1)); }
+  [data-has-sidebar] .sl-markdown-content h3 { font-size: calc(var(--book-text) * 1.06 * var(--reader-scale, 1)); }
   [data-has-sidebar] .sl-markdown-content :is(summary, .check-prompt, .button, .primary) { font-family: var(--sl-font); }
   /* Objectives are something to read, not an aside. */
   [data-has-sidebar] .sl-markdown-content blockquote:has(li) { padding: 0; border: 0; color: var(--book-ink); }
   [data-has-sidebar] .sl-markdown-content :not(pre) > code { padding: 0; background: none; }
   .previews .sl-markdown-content details.concepts { display: none; }
   .title-label { display: block; margin-bottom: .5rem; color: var(--book-muted); font: 500 1rem/1.3 var(--sl-font); letter-spacing: 0; }
-  [data-has-sidebar] .book-heading h1 { font-size: calc(2rem * var(--reader-scale, 1)); line-height: 1.2; }
-  [data-has-sidebar] .reader-title { font-size: calc(1.75rem * var(--reader-scale, 1)); line-height: 1.2; }
+  [data-has-sidebar] .book-heading h1 { font-size: calc(var(--book-text) * 1.8 * var(--reader-scale, 1)); line-height: 1.2; }
+  [data-has-sidebar] .reader-title { font-size: calc(var(--book-text) * 1.56 * var(--reader-scale, 1)); line-height: 1.2; }
+  [data-has-sidebar] .content-panel:has(.book-heading) { padding-bottom: .25rem; }
+  [data-has-sidebar] .content-panel + .content-panel { padding-top: 1.25rem; }
   .book-lead { color: var(--book-muted); }
   .sl-markdown-content .book-links { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-block: 1rem 3rem; font: 500 1rem var(--sl-font); }
   .book-links a { display: inline-flex; align-items: center; min-height: 2.75rem; }
   [data-has-sidebar] .sl-markdown-content :is(p, li) a:where(:not(.term, .button, .primary, .stage-read a)) { color: var(--book-link); }
   [data-has-sidebar] .sl-markdown-content .expressive-code {
-    font-size: calc(.9375rem * var(--reader-scale, 1));
+    font-size: calc(var(--book-text) * .83 * var(--reader-scale, 1));
     margin-block: 1.6rem;
   }
   [data-has-sidebar] .sl-markdown-content .expressive-code pre {
@@ -84,7 +71,6 @@
   [data-has-sidebar] .sl-markdown-content :is(th, td):first-child { padding-inline-start: 0; }
   /* A fourth column is often a note. Squeezed, it makes every row tall. */
   [data-has-sidebar] .sl-markdown-content td:nth-child(n + 4):last-child { min-width: 11rem; }
-  [data-has-sidebar] .content-panel + .content-panel { padding-top: 1.25rem; }
   /* On a phone the copy button covers the ends of lines. Code is there to read. */
   [data-has-sidebar] .expressive-code .copy { display: none; }
 }

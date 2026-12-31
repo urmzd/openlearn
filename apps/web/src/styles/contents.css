@@ -1,130 +1,33 @@
-/* Keep Starlight navigation available until the book catalogue loads. */
-#chapter-rail, #chapter-sheet { display: none; margin: 0; }
+/* The contents of a book, on request: a sheet from the bottom of a phone, a
+   panel from the left on a wide screen. */
+#chapter-sheet { display: none; margin: 0; }
 @media screen {
-  .has-contents :is(.sidebar, .site-title) { display: none; }
-  .has-contents header.header { padding-inline-end: var(--sl-nav-pad-x); }
-  .has-contents .title-wrapper { align-items: center; gap: 1rem; flex: 1; }
-  .contents-toggle, .contents-options > button {
-    background: none;
-    border: 0;
-    font: inherit;
-    font-size: .9375rem;
-    font-weight: 600;
-    color: var(--book-green);
-    cursor: pointer;
-    padding: 0;
-    min-height: 44px;
-  }
-  .contents-toggle { display: flex; align-items: center; gap: .4rem; }
-  .reading-location { min-width: 0; line-height: 1.3; color: var(--book-ink); text-decoration: none; }
-  .reading-location :is(small, strong) { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .reading-location small { color: var(--book-muted); font-size: .8125rem; }
-
-  #chapter-rail, #chapter-sheet {
-    font: 500 1rem/1.4 var(--sl-font);
-    color: var(--book-ink);
-    background: var(--book-paper);
-  }
-  :is(#chapter-rail, #chapter-sheet) a {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: .5rem;
-    color: inherit;
-    padding: .65rem .75rem;
-    border-radius: .5rem;
-    text-decoration: none;
-    overflow-wrap: anywhere;
-  }
-  :is(#chapter-rail, #chapter-sheet) a:hover { background: var(--book-hover); }
-  #chapter-rail .current-chapter,
-  :is(#chapter-rail, #chapter-sheet) a[aria-current] { color: var(--book-green); font-weight: 650; }
-  :is(#chapter-rail, #chapter-sheet) a[aria-current] { background: var(--sl-color-accent-low); }
-  #chapter-rail .book-home { margin-bottom: .75rem; font-weight: 700; font-size: 1.0625rem; }
-  #chapter-rail > div { margin: 0 0 .5rem 1.2rem; padding-inline-start: .45rem; border-inline-start: 1px solid var(--book-rule); }
-  #chapter-rail > div a { padding-block: .5rem; }
-  #chapter-rail > div a:not([aria-current]) { color: var(--book-muted); }
-
-  #chapter-sheet[open] {
-    display: flex;
-    flex-direction: column;
-    position: fixed;
-    inset: auto 0 0;
-    margin: auto auto 0;
-    width: 100%;
-    max-width: 38rem;
-    max-height: 84dvh;
-    padding: 0 1rem max(1rem, env(safe-area-inset-bottom));
-    border: 0;
-    border-radius: 1.4rem 1.4rem 0 0;
-  }
-  #chapter-sheet::backdrop { background: #171a1860; }
-  html:has(#chapter-sheet[open]) { overflow: hidden; }
-  .sheet-handle {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    padding-top: .75rem;
-    touch-action: none;
-  }
-  .sheet-handle::before {
-    content: '';
-    grid-column: 1 / -1;
-    width: 2.5rem;
-    height: 4px;
-    border-radius: 4px;
-    margin: 0 auto .5rem;
-    background: var(--book-rule);
-  }
-  #chapter-name { font-size: 1.0625rem; line-height: 1.3; overflow-wrap: anywhere; }
-  .sheet-handle .control {
-    width: 2.75rem;
-    height: 2.75rem;
-    border: 0;
-    box-shadow: none;
-    background: transparent;
-  }
-  .sheet-handle .control:hover { background: var(--book-hover); }
-  .sheet-handle .control svg { width: 1.25rem; height: 1.25rem; }
-  .contents-options { display: flex; align-items: center; gap: .875rem; border-bottom: 1px solid var(--book-rule); margin-bottom: .5rem; }
-  .contents-options button[aria-pressed='false'] { color: var(--book-muted); }
-  .contents-options button[aria-pressed='true'] { border-bottom: 2px solid; }
-  #chapter-sheet nav { overflow-y: auto; overscroll-behavior: contain; padding: 4px; }
-  #chapter-sheet nav a { min-height: 3rem; }
+  #chapter-sheet { color: var(--book-ink); background: var(--book-paper); font: 500 1rem/1.4 var(--sl-font); }
+  #chapter-sheet a { display: flex; align-items: center; justify-content: space-between; gap: .5rem; min-height: 3rem; padding: .5rem .75rem; border-radius: .5rem; color: inherit; text-decoration: none; overflow-wrap: anywhere; }
+  #chapter-sheet a:hover { background: var(--book-hover); }
+  #chapter-sheet a[aria-current] { background: var(--book-hover); font-weight: 650; }
+  #chapter-sheet a[aria-current]::after { content: 'Reading'; flex: none; width: auto; height: auto; background: none; mask: none; color: var(--book-muted); font-size: .8125rem; font-weight: 500; }
   /* A heading belongs to the section above it. */
   #chapter-sheet a.heading-link { min-height: 2.75rem; padding-inline-start: 1.75rem; font-size: .9375rem; }
   #chapter-sheet a.heading-link:not([aria-current]) { color: var(--book-muted); }
-  #chapter-rail > div a.heading-link { padding-inline-start: 1.5rem; font-size: .875rem; }
-  #chapter-sheet a[aria-current]::after { content: 'Reading'; flex: none; width: auto; height: auto; background: none; mask: none; font-size: .8125rem; }
+  #chapter-sheet[open] { position: fixed; inset: auto 0 0; display: flex; flex-direction: column; width: 100%; max-width: none; max-height: 84dvh; padding: 0 1rem max(1rem, env(safe-area-inset-bottom)); border: 0; border-radius: 1.4rem 1.4rem 0 0; }
+  #chapter-sheet::backdrop { background: rgb(0 0 0 / .35); }
+  html:has(#chapter-sheet[open]) { overflow: hidden; }
+  .sheet-handle { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; padding: .75rem 0 0 .75rem; touch-action: none; }
+  .sheet-handle::before { content: ''; grid-column: 1 / -1; width: 2.5rem; height: 4px; margin: 0 auto .5rem; border-radius: 4px; background: var(--book-rule); }
+  #chapter-name { font-size: 1.0625rem; line-height: 1.3; overflow-wrap: anywhere; }
+  .sheet-handle .control { width: 2.75rem; height: 2.75rem; border: 0; background: none; box-shadow: none; }
+  .sheet-handle .control:hover { background: var(--book-hover); }
+  .sheet-handle .control svg { width: 1.25rem; height: 1.25rem; }
+  .contents-options { display: flex; gap: 1.25rem; margin: 0 .75rem .5rem; border-bottom: 1px solid var(--book-rule); }
+  .contents-options > button { position: relative; min-height: 2.75rem; padding: 0; border: 0; background: none; color: var(--book-muted); font: inherit; cursor: pointer; }
+  .contents-options > button[aria-pressed='true'] { color: var(--book-ink); }
+  .contents-options > button[aria-pressed='true']::after { content: ''; position: absolute; inset: auto 0 -1px; height: 2px; background: var(--book-ink); }
+  #chapter-sheet nav { overflow-y: auto; overscroll-behavior: contain; padding: 4px 0; scrollbar-width: thin; }
 }
-@media screen and (min-width: 50rem) {
-  .has-contents { --sl-sidebar-width: 18rem; }
-  .has-contents.hide-rail { --sl-content-inline-start: 0px; }
-  .has-contents div.header { grid-template-columns: minmax(0, 1fr) minmax(9rem, 26rem) auto; }
-  .has-contents:not(.hide-rail) #chapter-rail {
-    display: block;
-    position: fixed;
-    inset: var(--sl-nav-height) auto 0 0;
-    width: var(--sl-sidebar-width);
-    border-inline-end: 1px solid var(--book-rule);
-    padding: 1rem .875rem;
-    font-size: .9375rem;
-    overflow-y: auto;
-    scrollbar-width: thin;
-  }
+@media screen and (min-width: 50rem) and (min-height: 30rem) {
+  #chapter-sheet[open] { inset: 0 auto 0 0; width: 26rem; max-height: none; height: 100dvh; padding: .5rem 1rem 1rem; border-radius: 0; box-shadow: 0 0 40px rgb(0 0 0 / .25); }
+  .sheet-handle { touch-action: auto; }
+  .sheet-handle::before { display: none; }
 }
-@media screen and (width < 50rem) {
-  .reading-location { display: none; }
-  .has-contents .title-wrapper { gap: 0; }
-}
-/* The place needs room beside the steps before search does. */
-@media screen and (min-width: 50rem) and (width < 70rem) {
-  .has-contents div.header { grid-template-columns: minmax(0, 1fr) 12rem auto; }
-}
-/* A phone on its side: the text gets the width, and Contents opens the sheet. */
-@media screen and (min-width: 50rem) and (height < 30rem) {
-  :root[data-has-sidebar] { --sl-content-inline-start: 0px; }
-  .sidebar, .has-contents:not(.hide-rail) #chapter-rail { display: none; }
-  #chapter-sheet[open] { max-height: 92dvh; }
-  .book-heading { padding-top: 0; }
-}
+@media screen and (height < 30rem) { #chapter-sheet[open] { max-height: 92dvh; } }

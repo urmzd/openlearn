@@ -1,11 +1,7 @@
 ---
-import EditLink from '@astrojs/starlight/components/EditLink.astro';
 import Pagination from './Pagination.astro';
 import ReaderBar from './ReaderBar.astro';
 import ReaderContents from './ReaderContents.astro';
 ---
-<footer>
-  <Pagination />
-  <div class="page-meta"><EditLink /></div>
-</footer>
+<footer><Pagination /></footer>
 {Astro.locals.starlightRoute.hasSidebar && <><ReaderBar /><ReaderContents /></>}

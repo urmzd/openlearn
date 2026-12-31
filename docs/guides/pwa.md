@@ -12,13 +12,13 @@ The interface supports that method: code, equations, and definitions remain visi
 
 The library shows a cover for each title, under the book you were reading. **All**, **Books**, **Guides**, **Languages** and **Paths** choose what is on the shelf. The number of chapters is under each cover, and your progress replaces it once you have started.
 
-One search covers everything. It finds titles first, then chapters and sections by name, then passages in the text with your words marked. Each result shows its book. On the library page the address keeps your search, so Back returns to it. On any other page, press Search, `/` or Command K. Text results require a production build; titles and names work in development too.
+One search covers everything. It finds titles first, then chapters and sections by name, then passages in the text with your words marked. Each result shows its book. On the library page the address keeps your search, so Back returns to it. On any other page, press the search icon, `/` or Command K. Text results require a production build; titles and names work in development too.
 
 A book opens with one line on what it is, a Start or Continue reading button, and its contents. A chapter with sections opens in place, and a check marks each section you finished. The introduction, the glossary and the PDF follow.
 
 ## Read and check your understanding
 
-On a phone, the page is the text, like an e-reader. Tap the page to bring the controls: the way back, contents, search and settings at the top, and Previous, your section and Next at the bottom. Tap again, or read on, and they leave. On a wide screen, the header and the contents stay beside the text.
+The page is the text, like an e-reader, on every screen. The controls are the way back, contents, search and settings at the top, with Previous at the left and Next at the right. On a phone, tap the page to bring them, and tap again or read on to send them away. On a desktop, move the pointer to the top of the page. The two arrows stay at the sides of the text.
 
 Openlearn keeps your place in each book. Continue reading opens the same line, also after you change the text size. **Aa** sets the text size and the theme. All of this stays on the device.
 
@@ -60,14 +60,13 @@ Select one course with `OPENLEARN_COURSE=mathematics pnpm build`, or omit the va
 | `src/lib/search.mjs`, `src/scripts/search.mjs` | Match titles and names, read the text index, and draw the results |
 | `src/scripts/app.mjs` | Restores the last book, and connects the continuous reader to local progress |
 | `src/lib/book-nav.mjs` | Decides a page's book, its Previous and Next, and its place, for the built pages and the scripts |
-| `src/components/ReaderBar.astro`, `Pagination.astro`, `SiteTitle.astro` | Render the reading bar, the end of a page and the header's back link and steps |
+| `src/components/ReaderBar.astro`, `Pagination.astro`, `SiteTitle.astro` | Render Previous and Next, the end of a page and the header's back link |
 | `src/scripts/bars.mjs` | Shows the controls on a tap or a long move up, and hides them on the way down |
 | `src/lib/places.mjs` | Keeps the reader's place in each book |
 | `scripts/answers.mjs` | Makes the text of an answer Markdown |
-| `src/scripts/contents.mjs` | Fills the contents rail and sheet, and keeps the steps on the section on screen |
+| `src/scripts/contents.mjs` | Fills the contents, and keeps Previous and Next on the section on screen |
 | `src/scripts/reader.mjs` | Loads subsequent sections, renders diagrams, follows the active section, returns to the saved place, and records what is read |
 | `src/lib/learning.mjs` | Validates and merges stored records and calculates reading progress |
-| `src/routeData.ts` | Limits the menu to the book being read |
 | `src/components/BookCover.astro`, `src/lib/covers.mjs` | Set a title on its cover picture. [design/covers](../../apps/web/design/covers/README.md) holds the sheets and prompts |
 | `src/styles/custom.css` | Defines the palette, the shelf, book pages, code and table containment, and print styling |
 | `src/styles/reader.css`, `contents.css`, `bars.css` | Define reading typography, the contents, and the bars and settings |
