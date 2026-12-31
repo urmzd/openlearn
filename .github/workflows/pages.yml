@@ -53,7 +53,7 @@ jobs:
       - name: Verify installable PWA
         run: node --test tests/build.test.mjs
 
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/upload-pages-artifact@v5
         if: github.event_name != 'pull_request'
         with:
           path: apps/web/dist
