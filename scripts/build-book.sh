@@ -198,7 +198,10 @@ else
     echo '{"args":["--no-sandbox","--disable-setuid-sandbox"]}' > "$PUPPETEER_CFG"
     CREATED_PUPPETEER=true
   fi
-  export MERMAID_FILTER_FORMAT="${MERMAID_FILTER_FORMAT:-png}"
+  # Vector output: a PNG is at most 800 pixels wide, so the text of a wide
+  # diagram is unreadable at any zoom. The filter leaves its PDF files in TMPDIR.
+  export MERMAID_FILTER_FORMAT="${MERMAID_FILTER_FORMAT:-pdf}"
+  export TMPDIR="$WORK_DIR"
   # Diagrams use the reader's palette; scripts/figures/brand.py writes it. That
   # config sets the "base" theme, which mmdc accepts only from the config file:
   # it rejects `-t base`. The config wins over the flag, so pass a valid name.
