@@ -2,6 +2,11 @@
 
 A fallacy is a pattern of argument that persuades without giving a good reason. Naming one is useful only when you can point to the step that fails.
 
+This page lists the common patterns and shows how to be fair to the other side. Two sections go deeper:
+
+1. [Flaws in the form](01-flaws-in-the-form.md): steps that fail whatever the topic is.
+2. [Flaws in the words](02-flaws-in-the-words.md): arguments that look right until you ask what a word means.
+
 > **Learning objectives**
 > - Recognize common fallacies and say which step each one breaks.
 > - Rebuild the strongest version of an argument before you criticize it.

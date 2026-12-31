@@ -2,6 +2,13 @@
 
 An argument is a list of statements in which some are meant to support another. Writing the list out is the fastest way to find out what you really claim.
 
+This page gives you the whole idea in a few minutes. The sections after it slow down and teach the wording:
+
+1. [Valid, sound, and true](01-valid-and-sound.md): three words that people mix up.
+2. [From words to symbols](02-words-to-symbols.md): what "only if", "unless", "all", and "some" really claim.
+3. [Rules you can rely on](03-rules-of-inference.md): the short steps that never fail, and how to prove it.
+4. [Write the argument out](04-write-the-argument.md): from a paragraph to numbered lines that anyone can check.
+
 > **Learning objectives**
 > - Write an argument as numbered premises and one conclusion.
 > - Decide whether a conclusion follows, separately from whether the premises are true.
@@ -46,7 +53,7 @@ The last two columns differ, so a rule and its reverse are different claims. Thi
 | Q, so P | The street is wet, so it rained. | No. A water main could have burst. |
 | Not P, so not Q | It did not rain, so the street is dry. | No, for the same reason. |
 
-*Mathematics* gives the general tools for [logic and proof](../../mathematics/11-discrete-math-1/03-problem-set/01-tools-and-worked-proof.md).
+The first yes and the second yes are the two rules you will use most. [Rules you can rely on](03-rules-of-inference.md) names them and proves that they work.
 
 ## Reasoning check
 
@@ -70,8 +77,6 @@ Fewer than one in ten people solved this in [Peter Wason's original study](https
 ## Key terms
 
 - **Premise**: a statement that an argument offers as support. If a premise is false, the argument gives no reason to accept its conclusion.
-- **Valid argument**: an argument whose conclusion cannot be false when all its premises are true. Validity says nothing about whether the premises are true.
-- **Sound argument**: a valid argument whose premises are all true, so its conclusion is true.
 - **Hidden premise**: a step that an argument needs but does not state. Writing it down often shows the weak point.
 
 ## Summary

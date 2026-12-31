@@ -68,7 +68,7 @@ References for [Engineering Acronyms](../courses/software-engineering/13-enginee
 
 ## Clear Thinking
 
-References for the [Clear Thinking](../courses/clear-thinking/README.md) field guide, checked 2026-12-30. The disease test, the traveler screening, and the income list in that guide are teaching examples, not measurements.
+References for the [Clear Thinking](../courses/clear-thinking/README.md) field guide, checked 2026-12-30. The disease test, the traveler screening, and the income list in that guide are teaching examples, not measurements. Every rule, broken form, and negation in chapters 2 to 4 was checked by script over all truth values, and over all groups of up to three members.
 
 | Source | Access and evidence | Scope supported |
 |---|---|---|
@@ -79,7 +79,9 @@ References for the [Clear Thinking](../courses/clear-thinking/README.md) field g
 | Baruch Fischhoff, [Hindsight is not equal to foresight](https://doi.org/10.1037/0096-1523.1.3.288), 1975 | Publication record checked; paid text not read | Hindsight bias |
 | Fanous and others, [SycEval: Evaluating LLM Sycophancy](https://arxiv.org/abs/2502.08177), 2025 | Abstract read | Assistants moved to a correct answer in 43.52 percent of cases and to a wrong one in 14.66 percent |
 | [Stab-in-the-back myth](https://en.wikipedia.org/wiki/Stab-in-the-back_myth) | Read in part; secondary source | The dates and statements in the practice lab |
-| Stanford Encyclopedia of Philosophy, [Fallacies](https://plato.stanford.edu/entries/fallacies/) and [Karl Popper](https://plato.stanford.edu/entries/popper/) | Links checked | Further reading |
+| Stanford Encyclopedia of Philosophy, [Fallacies](https://plato.stanford.edu/entries/fallacies/) | Read in part | Equivocation, amphiboly, composition and division, the two formal fallacies about "if", and why begging the question is valid |
+| Stanford Encyclopedia of Philosophy, [Karl Popper](https://plato.stanford.edu/entries/popper/) | Link checked | Further reading |
+| [Stephen Toulmin](https://en.wikipedia.org/wiki/Stephen_Toulmin) | Read in part; secondary source for *The Uses of Argument* (1958) | The six parts of a practical argument |
 
 ## Training-to-inference science and engineering
 

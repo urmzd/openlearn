@@ -2,6 +2,8 @@
 
 Some claims can be proved. Most claims about the world can only be supported. If you use the wrong standard, you will either demand the impossible or accept too little.
 
+This page helps you choose the standard and the method. Then [Proofs in words and symbols](01-proofs-in-words-and-symbols.md) shows how to write each one, and the [problem set](02-problem-set.md) covers chapters 2 to 4.
+
 > **Learning objectives**
 > - Decide whether a claim calls for a proof or for evidence.
 > - Choose between a direct proof, a contrapositive, a contradiction, a counterexample, and an induction.
