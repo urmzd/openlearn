@@ -43,9 +43,9 @@ test('back goes up one level', () => {
 });
 
 test('a numbered title splits into a label and a name', () => {
-	assert.deepEqual(splitTitle('Chapter 7: Tokenizers'), { label: 'Chapter 7', name: 'Tokenizers' });
-	assert.deepEqual(splitTitle('7.2 Byte-level BPE'), { label: '7.2', name: 'Byte-level BPE' });
-	assert.deepEqual(splitTitle('A.1 Sources'), { label: 'A.1', name: 'Sources' });
-	assert.deepEqual(splitTitle('Appendix B: Sources'), { label: 'Appendix B', name: 'Sources' });
+	assert.deepEqual(splitTitle('Chapter 7: Tokenizers'), { label: 'Chapter 7', name: 'Tokenizers', join: ': ' });
+	assert.deepEqual(splitTitle('7.2 Byte-level BPE'), { label: '7.2', name: 'Byte-level BPE', join: ' ' });
+	assert.deepEqual(splitTitle('A.1 Sources'), { label: 'A.1', name: 'Sources', join: ' ' });
+	assert.deepEqual(splitTitle('Appendix B: Sources'), { label: 'Appendix B', name: 'Sources', join: ': ' });
 	assert.deepEqual(splitTitle('Writing system'), { name: 'Writing system' });
 });

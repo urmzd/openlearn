@@ -1,14 +1,19 @@
 ---
 import library from '../generated/library.json';
 import BookCover from './BookCover.astro';
-const groups = [
+import SearchField from './SearchField.astro';
+const kinds = [
   { kind: 'book', title: 'Books' },
-  { kind: 'field-guide', title: 'Field guides' },
+  { kind: 'field-guide', title: 'Guides' },
   { kind: 'language', title: 'Languages' },
-  { kind: 'reading-path', title: 'Reading paths' },
-].map((group) => ({ ...group, courses: library.courses.filter((course) => course.kind === group.kind) }));
+  { kind: 'reading-path', title: 'Paths' },
+].filter(({ kind }) => library.courses.some((course) => course.kind === kind));
+// One shelf in the order of the tabs, so no row stops half way for a heading.
+const books = kinds.flatMap(({ kind }) => library.courses.filter((course) => course.kind === kind));
+const chaptersOf = (course) => new Set(course.lessons.filter((lesson) => lesson.url !== course.href && !lesson.reference).map((lesson) => lesson.chapter)).size;
 ---
-<div class="shelf">
+<div class="shelf" data-search>
+  <SearchField results={false} />
   <a class="continue-card" id="continue-card" hidden>
     <span id="continue-cover"></span>
     <span class="continue-words">
@@ -17,29 +22,22 @@ const groups = [
       <span id="continue-book"></span>
     </span>
   </a>
-  <p class="library-intro">Books on computing, mathematics, and engineering. {library.courses.some((course) => course.kind === 'language') && <a href="#languages">Browse language guides</a>}</p>
-  <label class="book-filter" for="book-filter">Find a book or guide
-    <input id="book-filter" type="search" placeholder="Title or subject…" autocomplete="off" aria-controls="book-list" />
-  </label>
-  <p class="filter-count" id="filter-count" role="status" aria-live="polite">{library.courses.length} titles</p>
-  <div id="book-list">
-    {groups.filter((group) => group.courses.length).map((group) => (
-      <section id={group.kind === 'language' ? 'languages' : undefined} class="shelf-group" data-shelf-group aria-label={group.title}>
-        <h2>{group.title}</h2>
-        <ol class="book-list">
-          {group.courses.map((course) => (
-            <li class="book" data-course={course.id} data-words={[course.title, course.description, ...new Set(course.lessons.map((lesson) => lesson.chapterTitle))].join(' ')}>
-              <a class="book-link" href={course.href}>
-                <BookCover id={course.id} title={course.title} eager={group.kind === 'book'} />
-                <span class="sr-only">{course.description}</span>
-              </a>
-              <span class="book-progress" data-course-progress={course.id}></span>
-            </li>
-          ))}
-        </ol>
-      </section>
+  {kinds.length > 1 && <div class="shelf-browse" role="group" aria-label="Show">
+    <button type="button" data-kind-tab="all" aria-pressed="true">All</button>
+    {kinds.map(({ kind, title }) => <button type="button" data-kind-tab={kind} aria-pressed="false">{title}</button>)}
+  </div>}
+  <h2 class="shelf-titles" hidden>Titles</h2>
+  <ol class="book-list" id="book-list">
+    {books.map((course, index) => (
+      <li class="book" data-course={course.id} data-kind={course.kind}>
+        <a class="book-link" href={course.href}>
+          <BookCover id={course.id} title={course.title} eager={index < 5} />
+          <span class="sr-only">{course.description}</span>
+        </a>
+        <span class="book-size" data-course-progress={course.id}>{chaptersOf(course)} {chaptersOf(course) === 1 ? 'chapter' : 'chapters'}</span>
+      </li>
     ))}
-  </div>
+  </ol>
+  <div class="search-results" data-search-results hidden></div>
   <p class="shelf-end"><a href="https://github.com/urmzd/openlearn">Openlearn on GitHub</a></p>
-  <p id="no-books" hidden>No titles match your search. Try a broader subject.</p>
 </div>

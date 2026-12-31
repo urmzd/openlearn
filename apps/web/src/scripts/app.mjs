@@ -4,6 +4,7 @@ import { readPlaces, resumeLink } from '../lib/places.mjs';
 import { startBars } from './bars.mjs';
 import { markContents } from './front.mjs';
 import { enhance, startReader } from './reader.mjs';
+import { startSearches } from './search.mjs';
 import { startConcepts, startGlossary } from './concepts.mjs';
 
 startConcepts();
@@ -24,20 +25,7 @@ function persist() {
   } catch { /* Reading does not depend on saving progress. */ }
 }
 
-// A small, local title/subject filter complements full-text search in the header.
-const filter = document.querySelector('#book-filter');
-filter?.addEventListener('input', () => {
-  const words = filter.value.toLocaleLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
-  let count = 0;
-  for (const row of document.querySelectorAll('#book-list [data-course]')) {
-    const terms = row.dataset.words.toLocaleLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
-    row.hidden = !words.every((word) => terms.some((term) => term.startsWith(word)));
-    if (!row.hidden) count++;
-  }
-  document.querySelector('#filter-count').textContent = `${count} ${count === 1 ? 'title' : 'titles'}`;
-  for (const group of document.querySelectorAll('[data-shelf-group]')) group.hidden = !group.querySelector('[data-course]:not([hidden])');
-  document.querySelector('#no-books').hidden = count !== 0;
-});
+startSearches(state.activeCourse);
 
 async function init() {
   try {
@@ -72,7 +60,7 @@ async function init() {
       const reading = courseProgress({ ...book, lessons: sectionsOf(book) }, state);
       if (!reading.next) continue;
       const { read, total } = courseProgress({ ...book, lessons: sectionsOf(book).filter((item) => !item.reference) }, state);
-      if (read) for (const count of document.querySelectorAll(`[data-course-progress="${book.id}"]`)) { count.textContent = `${read} of ${total}${count.matches('.book-progress') ? '' : ' sections'} read`; count.dataset.started = ''; }
+      if (read) for (const count of document.querySelectorAll(`[data-course-progress="${book.id}"]`)) { count.textContent = `${read} of ${total}${count.matches('.book-size') ? '' : ' sections'} read`; count.dataset.started = ''; }
       for (const begin of document.querySelectorAll(`[data-begin="${book.id}"]`)) {
         const place = resumeLink(places, book.id);
         begin.href = place ?? reading.next.url;

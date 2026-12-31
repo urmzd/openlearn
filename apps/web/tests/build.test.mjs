@@ -25,7 +25,7 @@ test('the built app has a scoped install manifest and correctly sized icons', as
   assert.equal(library.title, expectedTitle);
   assert.ok(home.includes(expectedTitle.replaceAll('&', '&amp;')), `Home page must show ${expectedTitle}`);
   assert.doesNotMatch(home, /Supersource/);
-  assert.match(home, /manifest.webmanifest/); assert.match(home, /Continue reading/); assert.match(home, /Find a book/);
+  assert.match(home, /manifest.webmanifest/); assert.match(home, /Continue reading/); assert.match(home, /Search titles, chapters and text/);
   assert.doesNotMatch(home, /Save offline|Export progress|Import progress/);
   assert.doesNotMatch(home, /update-banner|app-dock/);
 });
@@ -168,7 +168,7 @@ test('a section has Previous and Next without a script, and a book counts its se
     const count = sections.filter((lesson) => !lesson.reference).length;
     const front = (await read(course.href.slice(1) + 'index.html')).toString();
     assert.match(front, new RegExp(`data-course-progress="${course.id}"[^>]*>${count} sections<`), course.title);
-    assert.match(home, new RegExp(`class="book-progress" data-course-progress="${course.id}"`), course.title);
+    assert.match(home, new RegExp(`class="book-size" data-course-progress="${course.id}"[^>]*>\\d+ chapters?<`), course.title);
     // A shared section is built under one of its books. Take one that is not shared.
     const index = sections.findIndex((lesson, i) => i && sections[i + 1] && library.courses.filter((item) => item.lessons.some(({ url }) => url === lesson.url)).length === 1);
     if (index < 0) continue;
@@ -217,4 +217,17 @@ test('every title is a cover: its own picture, with the title as text', async ()
     seen.add(picture);
     assert.ok(row.includes(`<span class="book-cover-title">${course.title.replaceAll('&', '&amp;')}</span>`), course.title);
   }
+});
+
+test('there is one search: on the shelf, and in a dialog everywhere else', async () => {
+  const library = await json('app/catalog.json');
+  const home = (await read('index.html')).toString();
+  assert.equal(home.match(/type="search"/g).length, 1, 'the shelf has one search field');
+  assert.doesNotMatch(home, /search-button/, 'and no second one in the header');
+  const page = (await read(library.courses[0].lessons.at(-1).url.slice(1) + 'index.html')).toString();
+  assert.match(page, /class="search-dialog"/);
+  assert.doesNotMatch(page, /<site-search/);
+  const covers = await json('app/covers.json');
+  for (const course of library.courses) assert.ok(covers[course.id], `${course.title} has no picture for search results`);
+  assert.match((await read('pagefind/pagefind.js')).toString(), /debouncedSearch/, 'the text index is published');
 });

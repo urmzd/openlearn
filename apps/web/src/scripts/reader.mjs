@@ -206,10 +206,10 @@ export function startReader({ course, lesson, isRead, markRead, onSection, onApp
 			article.dataset.key = next.key;
 			const header = el('header', 'reader-section-header');
 			const title = el('h2', 'reader-title');
-			const { label, name } = splitTitle(next.title);
+			const { label, name, join } = splitTitle(next.title);
 			if (label) {
 				const small = el('span', 'title-label', label);
-				small.append(el('span', 'sr-only', ': '));
+				small.append(el('span', 'sr-only', join));
 				title.append(small);
 			}
 			title.append(name);

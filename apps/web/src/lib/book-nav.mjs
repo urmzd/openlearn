@@ -51,5 +51,5 @@ export const overview = (lesson) => (lesson.title.startsWith('Chapter ') ? 'Over
 // A numbered title reads as a small label over the name, as a book sets it.
 export function splitTitle(title) {
 	const [, label, name] = title.match(/^(Chapter \d+|Appendix [A-Z]+|[A-Z\d]+\.\d+):?\s+(.+)$/) ?? [];
-	return label ? { label, name } : { name: title };
+	return label ? { label, name, join: /^(Chapter|Appendix)/.test(label) ? ': ' : ' ' } : { name: title };
 }

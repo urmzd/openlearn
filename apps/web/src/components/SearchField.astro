@@ -1,0 +1,14 @@
+---
+// The search field and its results. The shelf holds one, and every other page
+// opens the same one in a dialog.
+const { results = true } = Astro.props as { results?: boolean };
+---
+<div class="library-search" data-search={results || undefined}>
+  <label class="search-field">
+    <span class="sr-only">Search the library</span>
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></svg>
+    <input type="search" placeholder="Search titles, chapters and text" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" maxlength="120" />
+  </label>
+  <p class="sr-only" role="status" aria-live="polite" data-search-count></p>
+  {results && <div class="search-results" data-search-results hidden></div>}
+</div>
