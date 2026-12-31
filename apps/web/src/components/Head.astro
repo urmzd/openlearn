@@ -1,8 +1,10 @@
 ---
 import DefaultHead from '@astrojs/starlight/components/Head.astro';
+import readingFont from '@fontsource-variable/source-serif-4/files/source-serif-4-latin-wght-normal.woff2?url';
 // The browser's own bars take the page colour. Book pages are warmer than the
 // shelf; the values match reader.css and custom.css.
-const paper = Astro.locals.starlightRoute.hasSidebar ? { light: '#faf9f6', dark: '#191a1c' } : { light: '#ffffff', dark: '#0a0a0a' };
+const inBook = Astro.locals.starlightRoute.hasSidebar;
+const paper = inBook ? { light: '#faf9f6', dark: '#191a1c' } : { light: '#ffffff', dark: '#0a0a0a' };
 ---
 <DefaultHead />
 <link rel="manifest" href="/manifest.webmanifest" />
@@ -10,6 +12,8 @@ const paper = Astro.locals.starlightRoute.hasSidebar ? { light: '#faf9f6', dark:
 <meta name="theme-color" content={paper.light} data-light={paper.light} data-dark={paper.dark} media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content={paper.dark} data-light={paper.light} data-dark={paper.dark} media="(prefers-color-scheme: dark)" />
 <link rel="preload" href="/fonts/instrument-sans-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin />
+{/* The words wrap at other places in the fallback face, so a late font moves the text. */}
+{inBook && <link rel="preload" href={readingFont} as="font" type="font/woff2" crossorigin />}
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <script is:inline>

@@ -219,6 +219,16 @@ test('every title is a cover: its own picture, with the title as text', async ()
   }
 });
 
+test('a page appears in its own typeface, and the shelf does not wait for its covers', async () => {
+  // A reading font that starts late moves every paragraph when it arrives.
+  const lesson = (await json('app/catalog.json')).courses.flatMap((course) => course.lessons)[1];
+  const page = (await read(`${lesson.url.slice(1)}index.html`)).toString();
+  assert.match(page, /<link rel="preload" href="[^"]*source-serif-4-latin-wght-normal[^"]*" as="font"/, lesson.url);
+  // Covers that load at once compete with the stylesheet on a slow phone.
+  const shelf = (await read('index.html')).toString();
+  assert.ok((shelf.match(/loading="eager"/g) ?? []).length <= 2, 'only the covers a phone shows first load at once');
+});
+
 test('there is one search: on the shelf, and in a dialog everywhere else', async () => {
   const library = await json('app/catalog.json');
   const home = (await read('index.html')).toString();

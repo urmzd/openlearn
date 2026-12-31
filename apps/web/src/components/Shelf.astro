@@ -28,10 +28,11 @@ const chaptersOf = (course) => new Set(course.lessons.filter((lesson) => lesson.
   </div>}
   <h2 class="shelf-titles" hidden>Titles</h2>
   <ol class="book-list" id="book-list">
+    {/* A phone opens on two covers. More would compete with the stylesheet, and the page waits for that. */}
     {books.map((course, index) => (
       <li class="book" data-course={course.id} data-kind={course.kind}>
         <a class="book-link" href={course.href}>
-          <BookCover id={course.id} title={course.title} eager={index < 5} />
+          <BookCover id={course.id} title={course.title} eager={index < 2} />
           <span class="sr-only">{course.description}</span>
         </a>
         <span class="book-size" data-course-progress={course.id}>{chaptersOf(course)} {chaptersOf(course) === 1 ? 'chapter' : 'chapters'}</span>
