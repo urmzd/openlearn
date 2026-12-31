@@ -38,7 +38,7 @@ One hundred teams test a treatment that does nothing. Each test has a 5 percent 
 
 You read five studies, and all five say that it works. Each team was honest. The library is still wrong.
 
-The same thing can happen inside one study. If a team tries many measures, many groups, and many ways to clean the data, and reports only the one that worked, the reader sees one test in place of twenty.
+The same thing can happen inside one study. If a team tests many measures, many groups, and many ways to clean the data, and reports only the one that worked, the reader sees one test in place of twenty.
 
 **Ask:** was the study announced before the data came in? Is there a register of the ones that found nothing?
 
