@@ -43,10 +43,9 @@ test('every offline page and diagram matches the content manifest', async () => 
 });
 
 // Verify the public book surface, including chapters that are otherwise below the fold.
-test('books provide ordered contents and only verified PDF downloads', async () => {
+test('books provide ordered contents and link their PDF in the latest release', async () => {
   const library = await json('app/catalog.json');
-  const assets = JSON.parse(await fs.readFile(new URL('../release-assets.json', import.meta.url)));
-  const published = new Set(assets.map((asset) => asset.url));
+  const published = new Set((await fs.readFile(new URL('../../../sr.yaml', import.meta.url), 'utf8')).match(/openlearn-[a-z-]+\.pdf/g));
   for (const course of library.courses) {
     const html = (await read(course.href.slice(1) + 'index.html')).toString();
     for (const lesson of course.lessons) {
@@ -54,12 +53,10 @@ test('books provide ordered contents and only verified PDF downloads', async () 
       assert.doesNotMatch(page, /http-equiv="refresh"/i, lesson.url + ' must contain its lesson, not a redirect');
     }
     assert.doesNotMatch(html, /Save offline|data-download=/, course.title);
-    if (course.pdf) {
-      if (course.kind === 'language') {
-        assert.equal(course.pdf, 'https://github.com/urmzd/openlearn/releases/latest/download/openlearn-' + course.id.slice(9) + '-guide.pdf');
-      } else assert.ok(published.has(course.pdf), course.title);
-      assert.ok(html.includes(course.pdf), course.title);
-    }
+    const file = course.kind === 'language' ? `openlearn-${course.id.slice(9)}-guide.pdf` : `openlearn-${course.id}.pdf`;
+    assert.equal(course.pdf, published.has(file) ? `https://github.com/urmzd/openlearn/releases/latest/download/${file}` : undefined, course.title);
+    if (course.pdf) assert.ok(html.includes(course.pdf), course.title);
+    assert.doesNotMatch(html, /releases\/download\/v/, course.title + ' must not link a file of one fixed release');
     if (course.lessons.some((lesson) => /^Chapter [0-9]+:/.test(lesson.title))) {
       assert.match(html, /contents-chapter/, course.title);
     }

@@ -39,13 +39,6 @@ pnpm preview --host 127.0.0.1
 
 Use the production preview to test the full-text search index. Select one course with `OPENLEARN_COURSE=mathematics pnpm build`, or omit the variable to publish the catalogue. Set `OPENLEARN_SITE_URL` to the deployment's public URL.
 
-PDF links come from the verified release asset snapshot in `release-assets.json`. Refresh it after publishing a release:
-
-```bash
-gh api repos/urmzd/openlearn/releases/latest \
-  --jq '[.assets[] | select(.name | endswith(".pdf")) | {name,url:.browser_download_url}]' \
-  > release-assets.json
-pnpm build
-```
+Each book links its PDF in the latest release. The PDFs that `sr.yaml` declares decide which books get a link, so nothing needs a refresh after a release.
 
 See [course publication](../../docs/guides/courses.md) for source packs and PDF generation.
