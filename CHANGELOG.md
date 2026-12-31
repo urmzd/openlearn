@@ -1,5 +1,23 @@
 # Changelog
 
+<!-- sr:release 0.40.1 -->
+## 0.40.1 (2026-12-31)
+
+### Bug Fixes
+
+- **book**: render Mermaid diagrams and print labelled answers in the PDF (#103) ([2f3dae6](https://github.com/urmzd/openlearn/commit/2f3dae67df3963e788d7064ec6ca19915628b002))
+
+### Misc
+
+- **deps**: bump actions/deploy-pages from 4 to 5 (#102) ([500186a](https://github.com/urmzd/openlearn/commit/500186a6dd8482c136da272adb273976e91c71b2))
+- **deps**: bump actions/checkout from 6 to 7 (#99) ([2129968](https://github.com/urmzd/openlearn/commit/212996876391ad29ed8604f62dc056a24de6326f))
+- **deps**: bump actions/setup-node from 6 to 7 (#100) ([6ab3aed](https://github.com/urmzd/openlearn/commit/6ab3aedfa9ad39b94c88fff9dafae5c24bff1a0b))
+- replace links to retired pages and moved chapters (#97) ([8fcacac](https://github.com/urmzd/openlearn/commit/8fcacac66babc7ed0b01adc73598fd55378ec216))
+- update the project index and path PDF instructions (#95) ([7fc3ae9](https://github.com/urmzd/openlearn/commit/7fc3ae9ffe3b8cd364c99f227e1c9f789a299139))
+
+[Full Changelog](https://github.com/urmzd/openlearn/compare/v0.40.0...v0.40.1)
+
+
 <!-- sr:release 0.40.0 -->
 ## 0.40.0 (2026-12-21)
 
