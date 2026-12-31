@@ -88,6 +88,8 @@
 
   #reading-settings { inset: auto 0 0; width: 100%; max-width: none; padding: .75rem 1.25rem max(1rem, env(safe-area-inset-bottom)); border-width: 1px 0 0; border-radius: 1.4rem 1.4rem 0 0; }
   .page-end { margin-top: 2.5rem; }
+  /* Without the script the bar never steps aside, so the last button clears it. */
+  :root:not(.reader):has(.reader-bar) .page-end { margin-bottom: 4rem; }
 }
 /* Focus: both bars leave while the reader moves down the page, on a phone held
    either way. They stay for a keyboard, which would otherwise land on a control
