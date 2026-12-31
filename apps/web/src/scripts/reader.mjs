@@ -12,6 +12,7 @@
 import { stepsFrom } from '../lib/book-nav.mjs';
 import { startContents } from './contents.mjs';
 import { startExercises } from './exercises.mjs';
+import { adoptAssets } from '../lib/page-assets.mjs';
 
 const clamp = (n) => Math.min(1, Math.max(0, n));
 function el(tag, className, text) {
@@ -207,6 +208,7 @@ export function startReader({ course, lesson, isRead, markRead, onSection, onApp
 			const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
 			const content = doc.querySelector('.sl-markdown-content');
 			if (!content) throw new Error('no content');
+			adoptAssets(content);
 			const article = el('article', 'reader-section');
 			article.dataset.key = next.key;
 			const header = el('header', 'reader-section-header');
