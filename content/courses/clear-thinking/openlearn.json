@@ -1,0 +1,66 @@
+{
+  "id": "clear-thinking",
+  "title": "Clear Thinking",
+  "tagline": "Question a belief, test it with logic and evidence, and find your own bias.",
+  "repo": "https://github.com/urmzd/openlearn",
+  "start": [
+    {
+      "file": "content/courses/clear-thinking/README.md",
+      "title": "Start here"
+    }
+  ],
+  "tracks": [
+    {
+      "dir": "content/courses/clear-thinking/01-ask-a-clear-question",
+      "title": "Ask a Clear Question",
+      "part": "Reason"
+    },
+    {
+      "dir": "content/courses/clear-thinking/02-build-an-argument",
+      "title": "Build an Argument",
+      "part": "Reason"
+    },
+    {
+      "dir": "content/courses/clear-thinking/03-find-the-broken-step",
+      "title": "Find the Broken Step",
+      "part": "Reason"
+    },
+    {
+      "dir": "content/courses/clear-thinking/04-prove-it-or-support-it",
+      "title": "Prove It or Support It",
+      "part": "Reason"
+    },
+    {
+      "dir": "content/courses/clear-thinking/05-weigh-the-evidence",
+      "title": "Weigh the Evidence",
+      "part": "Use Evidence"
+    },
+    {
+      "dir": "content/courses/clear-thinking/06-read-a-statistic",
+      "title": "Read a Statistic",
+      "part": "Use Evidence"
+    },
+    {
+      "dir": "content/courses/clear-thinking/07-test-an-explanation",
+      "title": "Test an Explanation",
+      "part": "Use Evidence"
+    },
+    {
+      "dir": "content/courses/clear-thinking/08-check-yourself",
+      "title": "Check Yourself",
+      "part": "Apply It"
+    },
+    {
+      "dir": "content/courses/clear-thinking/09-practice-lab",
+      "title": "Practice Lab",
+      "part": "Apply It"
+    }
+  ],
+  "reference": [
+    {
+      "dir": "content/references",
+      "title": "Sources"
+    }
+  ],
+  "kind": "field-guide"
+}

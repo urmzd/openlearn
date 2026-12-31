@@ -66,6 +66,29 @@ References for [Engineering Acronyms](../courses/software-engineering/13-enginee
 | Chris Jones, John Wilkes, Niall Murphy, and Cody Smith, [Service Level Objectives](https://sre.google/sre-book/service-level-objectives/), *Site Reliability Engineering*, chapter 4 | Distinguishing SLIs, SLOs, and SLAs; defining measurements and agreement consequences |
 | AWS Well-Architected Reliability Pillar, [Disaster Recovery objectives](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/disaster-recovery-dr-objectives.html) | RTO as acceptable restoration delay and RPO as acceptable data loss expressed in time |
 
+## Clear Thinking
+
+References for the [Clear Thinking](../courses/clear-thinking/README.md) field guide, checked 2026-12-30. The disease test, the traveler screening, the income list, the coin guesses, and the two districts in that guide are teaching examples, not measurements. Every rule, broken form, and negation in chapters 2 to 4 was checked by script over all truth values, and over all groups of up to three members.
+
+| Source | Access and evidence | Scope supported |
+|---|---|---|
+| Charig, Webb, Payne, and Wickham, [Comparison of treatment of renal calculi](https://pmc.ncbi.nlm.nih.gov/articles/PMC1339981/), *BMJ*, 1986 | Link and publication record checked. The counts were read in a secondary summary, not in the paper | The kidney stone counts used for Simpson's paradox |
+| Peter Wason, [On the Failure to Eliminate Hypotheses in a Conceptual Task](https://doi.org/10.1080/17470216008416717), 1960 | Publication record checked; paid text not read | The 2, 4, 6 task |
+| [Wason selection task](https://en.wikipedia.org/wiki/Wason_selection_task) | Read; secondary source | The four-card task, devised in 1966, and its low success rate |
+| Ziva Kunda, [The case for motivated reasoning](https://doi.org/10.1037/0033-2909.108.3.480), *Psychological Bulletin*, 1990 | Publication record checked; paid text not read | Motivated reasoning |
+| Baruch Fischhoff, [Hindsight is not equal to foresight](https://doi.org/10.1037/0096-1523.1.3.288), 1975 | Publication record checked; paid text not read | Hindsight bias |
+| Fanous and others, [SycEval: Evaluating LLM Sycophancy](https://arxiv.org/abs/2502.08177), 2025 | Abstract read | Assistants moved to a correct answer in 43.52 percent of cases and to a wrong one in 14.66 percent |
+| Klein and others, [Investigating Variation in Replicability](https://doi.org/10.1027/1864-9335/a000178), 2014 | Publication record checked. Results read in a summary by the Berkeley Initiative for Transparency in the Social Sciences | Anchoring, framing, and sunk cost were found again. Two effects failed, and one was weak |
+| Vaidis and others, [A Multilab Replication of the Induced-Compliance Paradigm of Cognitive Dissonance](https://doi.org/10.1177/25152459231213375), 2024 | Abstract read in a search extract | 39 laboratories and 4,898 people; no clear difference between high and low choice |
+| Festinger and Carlsmith, [Cognitive consequences of forced compliance](https://doi.org/10.1037/h0041593), 1959 | Publication record checked; paid text not read | The 1 dollar and 20 dollar experiment |
+| Tversky and Kahneman, [Judgment under Uncertainty](https://doi.org/10.1126/science.185.4157.1124), 1974 | Publication record checked; paid text not read. The probabilities were recomputed | The two hospitals; anchoring and availability |
+| Wood and Porter, [The Elusive Backfire Effect](https://doi.org/10.1007/s11109-018-9443-y), 2018 | Findings read in a search extract | Corrections on 36 topics; backfire on one |
+| Wikipedia on the [illusory truth effect](https://en.wikipedia.org/wiki/Illusory_truth_effect), [Dunning-Kruger effect](https://en.wikipedia.org/wiki/Dunning%E2%80%93Kruger_effect), [halo effect](https://en.wikipedia.org/wiki/Halo_effect), [attribution error](https://en.wikipedia.org/wiki/Fundamental_attribution_error), [in-group favoritism](https://en.wikipedia.org/wiki/In-group_favoritism), and [Goodhart's law](https://en.wikipedia.org/wiki/Goodhart%27s_law) | Read in part; secondary sources | What each effect claims, and the criticism of it |
+| [Stab-in-the-back myth](https://en.wikipedia.org/wiki/Stab-in-the-back_myth) | Read in part; secondary source | The dates and statements in the practice lab |
+| Stanford Encyclopedia of Philosophy, [Fallacies](https://plato.stanford.edu/entries/fallacies/) | Read in part | Equivocation, amphiboly, composition and division, the two formal fallacies about "if", and why begging the question is valid |
+| Stanford Encyclopedia of Philosophy, [Karl Popper](https://plato.stanford.edu/entries/popper/) | Link checked | Further reading |
+| [Stephen Toulmin](https://en.wikipedia.org/wiki/Stephen_Toulmin) | Read in part; secondary source for *The Uses of Argument* (1958) | The six parts of a practical argument |
+
 ## Training-to-inference science and engineering
 
 Primary sources checked on **2026-10-26** for the [training-to-inference route](../courses/ai-engineering/training-to-inference.md). Papers establish algorithms and their reported experiments; runtime references establish documented controls for their stated versions. The curriculum's analytical examples are teaching scenarios, not measurements of local GPU performance.

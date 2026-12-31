@@ -88,6 +88,8 @@ packages:
       - outputs/openlearn-interview-preparation.zip
       - outputs/openlearn-sales-development.pdf
       - outputs/openlearn-sales-development.zip
+      - outputs/openlearn-clear-thinking.pdf
+      - outputs/openlearn-clear-thinking.zip
       - outputs/openlearn-computer-science.pdf
       - outputs/openlearn-computer-science.zip
       - outputs/openlearn-research.pdf
