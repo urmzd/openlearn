@@ -193,9 +193,11 @@ local function breakable(cell, words, width)
   for _, block in ipairs(cell.contents) do
     if block.t == "Plain" or block.t == "Para" then
       block.content = visit(block.content)
-      -- LaTeX hyphenates a word only after a space, so not the first one. The
-      -- \nobreak keeps the word on the first line of its cell.
-      block.content:insert(1, pandoc.RawInline("latex", "\\nobreak\\hspace{0pt}"))
+      -- LaTeX hyphenates a word only after a space, so not the first one. Start
+      -- the paragraph, then add an empty space where the line may not break, or
+      -- a word that is too wide would move to the second line of its cell.
+      local start = "\\leavevmode\\nobreak\\hspace{0pt}"
+      block.content:insert(1, pandoc.RawInline("latex", start))
     end
   end
 end
