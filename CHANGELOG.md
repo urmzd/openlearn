@@ -1,5 +1,35 @@
 # Changelog
 
+<!-- sr:release 0.45.0 -->
+## 0.45.0 (2026-12-31)
+
+### Features
+
+- **web**: a shelf of covers with one search for the whole library (#110) ([fe49dcf](https://github.com/urmzd/openlearn/commit/fe49dcfa548816a1176c6e2d35d05bc594555101))
+
+[Full Changelog](https://github.com/urmzd/openlearn/compare/v0.44.0...v0.45.0)
+
+
+<!-- sr:release 0.44.0 -->
+## 0.44.0 (2026-12-31)
+
+### Features
+
+- **web**: read like an e-reader, with text alone until a tap (#109) ([0f483e3](https://github.com/urmzd/openlearn/commit/0f483e361efe33b670c9b4cb0cbedb462737dc89))
+
+[Full Changelog](https://github.com/urmzd/openlearn/compare/v0.43.1...v0.44.0)
+
+
+<!-- sr:release 0.43.1 -->
+## 0.43.1 (2026-12-31)
+
+### Bug Fixes
+
+- **web**: link every book to its current PDF (#111) ([1989d0b](https://github.com/urmzd/openlearn/commit/1989d0b011264d6099e77bb88c95707fab946545))
+
+[Full Changelog](https://github.com/urmzd/openlearn/compare/v0.43.0...v0.43.1)
+
+
 <!-- sr:release 0.43.0 -->
 ## 0.43.0 (2026-12-31)
 
