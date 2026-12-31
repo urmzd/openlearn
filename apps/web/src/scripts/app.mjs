@@ -67,7 +67,7 @@ async function init() {
       const reading = courseProgress({ ...book, lessons: sectionsOf(book) }, state);
       if (!reading.next) continue;
       const { read, total } = courseProgress({ ...book, lessons: sectionsOf(book).filter((item) => !item.reference) }, state);
-      if (read) for (const count of document.querySelectorAll(`[data-course-progress="${book.id}"]`)) count.textContent = `${read} of ${total} sections read`;
+      if (read) for (const count of document.querySelectorAll(`[data-course-progress="${book.id}"]`)) { count.textContent = `${read} of ${total} sections read`; count.dataset.started = ''; }
       for (const begin of document.querySelectorAll(`[data-begin="${book.id}"]`)) {
         begin.href = reading.next.url;
         if (reading.read) begin.textContent = 'Continue reading';

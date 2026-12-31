@@ -9,11 +9,10 @@
 // Everything here enhances server-rendered pages: without JavaScript each
 // section is still its own page with previous and next links.
 
-import { stepsFrom } from '../lib/book-nav.mjs';
+import { splitTitle, stepsFrom } from '../lib/book-nav.mjs';
 import { startContents } from './contents.mjs';
 import { startExercises } from './exercises.mjs';
 
-const clamp = (n) => Math.min(1, Math.max(0, n));
 function el(tag, className, text) {
 	const node = document.createElement(tag);
 	if (className) node.className = className;
@@ -136,12 +135,6 @@ export function startReader({ course, lesson, isRead, markRead, onSection, onApp
 	const chapter = lessons.filter((l) => l.chapter === lesson.chapter);
 	document.documentElement.classList.add('reader');
 
-	const bar = el('div', 'reading-progress');
-	bar.setAttribute('aria-hidden', 'true');
-	const fill = el('span');
-	bar.append(fill);
-	document.body.append(bar);
-
 	const sections = [{ lesson, node: first }];
 	const trackContents = startContents(course, chapter, sections, isRead);
 	const flow = el('div', 'reader-flow');
@@ -210,7 +203,15 @@ export function startReader({ course, lesson, isRead, markRead, onSection, onApp
 			const article = el('article', 'reader-section');
 			article.dataset.key = next.key;
 			const header = el('header', 'reader-section-header');
-			header.append(el('h2', 'reader-title', next.title));
+			const title = el('h2', 'reader-title');
+			const { label, name } = splitTitle(next.title);
+			if (label) {
+				const small = el('span', 'title-label', label);
+				small.append(el('span', 'sr-only', ': '));
+				title.append(small);
+			}
+			title.append(name);
+			header.append(title);
 			const body = el('div', 'sl-markdown-content');
 			body.append(...[...content.childNodes].map((n) => document.importNode(n, true)));
 			body.append(marker(next.key));
@@ -248,10 +249,6 @@ export function startReader({ course, lesson, isRead, markRead, onSection, onApp
 			onSection?.(shown);
 		}
 		trackContents?.(active);
-		const rect = active.node.getBoundingClientRect();
-		const within = clamp(-rect.top / Math.max(1, rect.height - innerHeight));
-		const position = Math.max(0, chapter.indexOf(active.lesson));
-		fill.style.transform = `scaleX(${clamp((position + within) / Math.max(1, chapter.length))})`;
 	}
 	addEventListener('scroll', () => { frame ||= requestAnimationFrame(track); }, { passive: true });
 	addEventListener('resize', () => { frame ||= requestAnimationFrame(track); });

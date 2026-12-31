@@ -138,9 +138,7 @@ export function startContents(course, chapter, sections, isRead = () => false) {
 			link.title = `${step.label}: ${step.title}`;
 			link.setAttribute('aria-label', link.title);
 		}
-		const { within, count } = placeOf(course, lesson);
-		place.querySelector('[data-within]').textContent = within;
-		place.querySelector('[data-count]').textContent = count;
+		place.querySelector('small').textContent = placeOf(course, lesson).count;
 	}
 
 	function reveal(container, item) {

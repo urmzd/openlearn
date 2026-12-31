@@ -190,28 +190,30 @@ h1 { font-size: clamp(2rem, 4vw, 2.25rem); font-weight: 700; letter-spacing: -.0
 .sl-markdown-content pre.mermaid { background: transparent; border: none; overflow-x: auto; text-align: center; }
 .sl-markdown-content pre.mermaid svg { max-width: 100%; height: auto; }
 
-/* Disclosures: a bordered row that opens in place. An eye shows the answer and
-   a slashed eye hides it. */
-.sl-markdown-content details { padding: 0 .9rem; border: 1px solid var(--book-rule); border-radius: .5rem; background: var(--book-paper); }
-.sl-markdown-content details:hover, .sl-markdown-content details:has(> summary:hover) { border-color: var(--book-rule); }
-.sl-markdown-content details > summary { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin: 0 -.9rem; min-height: 2.75rem; padding: .5rem .9rem; border-radius: .5rem; font-size: .9375rem; font-weight: 500; list-style: none; cursor: pointer; }
-.sl-markdown-content details > summary:hover { background: var(--book-hover); }
+/* Disclosures: a quiet line that opens in place. An eye after the words shows,
+   and a slashed eye hides. */
+.sl-markdown-content details { padding: 0; border: 0; }
+.sl-markdown-content details > summary { margin: 0; display: flex; align-items: center; gap: .5rem; min-height: 2.75rem; color: var(--book-muted); font-size: 1rem; font-weight: 500; list-style: none; cursor: pointer; }
+.sl-markdown-content details > summary:hover { color: var(--book-ink); }
 .sl-markdown-content details > summary::before { content: none; }
-.sl-markdown-content details > summary::after { content: ''; flex: none; width: 1.25rem; height: 1.25rem; background: var(--book-muted); mask: var(--icon-show) center / contain no-repeat; }
+.sl-markdown-content details > summary::after { content: ''; flex: none; width: 1.25rem; height: 1.25rem; background: currentColor; mask: var(--icon-show) center / contain no-repeat; }
 .sl-markdown-content details[open] > summary::after { mask-image: var(--icon-hide); }
 .sl-markdown-content details > summary::-webkit-details-marker { display: none; }
 .sl-markdown-content details[open] { padding-bottom: .75rem; }
-.sl-markdown-content details[open] > summary { margin-bottom: .75rem; border-bottom: 1px solid var(--book-rule); border-radius: .5rem .5rem 0 0; }
+.sl-markdown-content details[open] > summary { margin-bottom: .25rem; }
 
 /* Buttons. */
-.button, .check-prompt { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; padding: .4rem 1rem; border: 1px solid var(--book-rule); border-radius: .5rem; background: var(--book-paper); color: var(--book-ink) !important; box-shadow: 0 1px 2px #0000000d; font: inherit; font-size: .9375rem; font-weight: 500; line-height: 1.25; text-decoration: none; cursor: pointer; }
-.button:hover, .check-prompt:hover { background: var(--book-hover); }
-:is(.button, .check-prompt, .book-meta a) svg { flex: none; width: 1rem; height: 1rem; }
+.button { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; padding: .4rem 1rem; border: 1px solid var(--book-rule); border-radius: .5rem; background: var(--book-paper); color: var(--book-ink) !important; box-shadow: 0 1px 2px #0000000d; font: inherit; font-size: .9375rem; font-weight: 500; line-height: 1.25; text-decoration: none; cursor: pointer; }
+.button:hover { background: var(--book-hover); }
+:is(.button, .book-meta a) svg { flex: none; width: 1rem; height: 1rem; }
 
 /* Review questions: copy a prompt, then open the answer. */
 .sl-markdown-content .exercise-method { color: var(--book-muted); font-size: .9375rem; }
-.sl-markdown-content .check-prompt { display: flex; width: fit-content; margin-block: .75rem .5rem; }
-.sl-markdown-content li > .check-prompt + details { margin-top: 0; }
+.answer-row { position: relative; margin-top: .25rem; }
+.sl-markdown-content .answer-row > * { margin: 0; }
+.check-prompt { position: absolute; inset: 0 0 auto auto; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; background: none; color: var(--book-muted); cursor: pointer; }
+.check-prompt:hover { color: var(--book-ink); }
+.check-prompt svg { width: 1.125rem; height: 1.125rem; }
 
 /* Menu: the current section carries the green marker. */
 #starlight__sidebar { scrollbar-width: thin; }
@@ -228,6 +230,8 @@ h1 { font-size: clamp(2rem, 4vw, 2.25rem); font-weight: 700; letter-spacing: -.0
 #starlight__sidebar details[open] > summary::after { mask-image: var(--icon-hide); }
 
 /* Shelf: one card for each book. */
+.shelf-end { display: none; }
+@media (max-width: 50rem) { .shelf-end { display: block; margin-top: 3rem; font-size: .9375rem; } .shelf-end a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--book-muted); } }
 .shelf { max-width: 42rem; margin-inline: auto; }
 .library-intro { max-width: 60ch; margin: 0 0 2.5rem; color: var(--book-muted); font-size: 1rem; line-height: 1.6; }
 .book-filter { display: grid; gap: .5rem; font-size: .875rem; font-weight: 500; }
@@ -260,7 +264,7 @@ h1 { font-size: clamp(2rem, 4vw, 2.25rem); font-weight: 700; letter-spacing: -.0
 .book-context { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .6rem; color: var(--book-muted); font-size: .875rem; }
 .book-context a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--book-muted); text-underline-offset: .17em; }
 .book-context a:hover { color: var(--book-ink); }
-.book-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-block: 0 2rem; font-family: var(--sl-font); }
+.sl-markdown-content .book-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-block: 1.5rem 2.5rem; font-family: var(--sl-font); }
 .sl-markdown-content .book-actions > * { margin: 0; }
 .book-actions p { color: var(--book-muted); font-size: .9375rem; }
 .primary { display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; padding: .4rem 1.25rem; font-size: .9375rem; line-height: 1.25; border: 1px solid var(--book-ink); border-radius: .5rem; background: var(--book-ink); color: var(--book-paper) !important; font-weight: 600; text-decoration: none; }
@@ -268,64 +272,62 @@ h1 { font-size: clamp(2rem, 4vw, 2.25rem); font-weight: 700; letter-spacing: -.0
 
 /* Contents: one row for each chapter. What opens starts where the row's words
    do, and marks share one column at the right edge. */
-.sl-markdown-content .contents-chapter { margin: 0 !important; padding: 0; border: 0; border-bottom: 1px solid var(--book-rule); border-radius: 0; background: none; font-family: var(--sl-font); }
+.sl-markdown-content .contents-chapter { margin: 0 !important; padding: 0; border: 0; background: none; font-family: var(--sl-font); }
 .sl-markdown-content .contents-chapter .sl-heading-wrapper { flex: 1; min-width: 0; margin: 0; }
-.sl-markdown-content .contents-chapter :is(h3, h4) { margin: 0; font-size: 1.0625rem; font-weight: 600; line-height: 1.35; }
-.sl-markdown-content .contents-chapter > summary { min-height: 3.25rem; margin: 0; padding: .5rem 0; border: 0; border-radius: .5rem; }
+.sl-markdown-content .contents-chapter :is(h3, h4) { margin: 0; font-size: 1.0625rem; font-weight: 500; line-height: 1.35; }
+.sl-markdown-content .contents-chapter > summary { justify-content: space-between; gap: .75rem; min-height: 3rem; padding: .375rem 0; }
 .sl-markdown-content .contents-chapter .sl-heading-wrapper > :is(h3, h4) { display: block; padding: 0; }
 .sl-markdown-content .contents-chapter .sl-anchor-link { display: none; }
 .sl-markdown-content .contents-chapter a { display: flex; align-items: center; justify-content: space-between; gap: .75rem; min-height: 2.75rem; padding: .35rem 0; border-radius: .5rem; color: var(--book-ink); font-size: 1rem; line-height: 1.35; text-decoration: none; }
-.sl-markdown-content .contents-chapter :is(h3, h4) a { min-height: 3.25rem; font-size: inherit; }
+.sl-markdown-content .contents-chapter :is(h3, h4) a { min-height: 3rem; font-size: inherit; }
 .sl-markdown-content .contents-chapter :is(a, summary):hover { background: none; text-decoration: underline; }
 .sl-markdown-content .contents-chapter ul { margin: 0; padding: 0 0 .5rem; list-style: none; }
 .sl-markdown-content .contents-chapter li { margin: 0; }
 .sl-markdown-content .contents-chapter li a { color: var(--book-muted); }
 .read-count { flex: none; color: var(--book-muted); font-size: .8125rem; font-weight: 400; font-variant-numeric: tabular-nums; }
 a[data-read]::after { content: ''; flex: none; width: 1.25rem; height: 1.25rem; background: var(--book-green); mask: var(--icon-read) center / contain no-repeat; }
-.reader-section { margin-top: 4rem; padding-top: 2.5rem; border-top: 1px solid var(--book-rule); }
+.reader-section { margin-top: 6rem; }
 .reader-title { margin: 0 !important; font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 700; line-height: 1.2; color: var(--book-ink); }
 .reader-section-header { margin-bottom: 1.5rem; }
 .read-marker { height: 1px; }
-.reading-progress { position: fixed; inset: 0 0 auto; z-index: 1000; height: 3px; pointer-events: none; }
-.reading-progress span { display: block; height: 100%; background: var(--book-green); transform: scaleX(0); transform-origin: left; }
 @media (max-width: 50rem) {
-  :root { --sl-content-pad-x: 1.25rem; }
+  :root { --sl-content-pad-x: 1.5rem; }
   .control { width: 2.75rem; height: 2.75rem; }
   .book-heading { padding-block: .5rem 0; }
   .book-heading h1 { margin-top: 0; }
   .content-panel:has(.book-heading) { padding-bottom: .25rem; }
   .sl-markdown-content .expressive-code { font-size: .78rem; }
-  /* One main action the width of the page, then the rest in equal parts. */
   .book-actions > .primary { flex: 1 0 100%; min-height: 3rem; font-size: 1rem; }
-  .book-actions > .button { flex: 1; justify-content: center; }
-  .book-actions > p { flex-basis: 100%; }
-  /* The shelf is a list: one row, one place to press. The book has its PDF. */
-  .continue-card { margin-block: 0 1.25rem; }
-  .library-intro { margin-bottom: 1.5rem; }
-  .shelf-group { margin-block: 1.75rem 0; }
-  .shelf-group:first-child { margin-top: 1rem; }
-  .shelf-group h2 { margin-bottom: 0; }
+  /* A count waits until it says something about the reader. */
+  [data-course-progress]:not([data-started]) { display: none; }
+  /* The shelf: where you were, then the titles. Search is in the header. */
+  :is(.library-intro, .book-filter, .filter-count) { display: none !important; }
+  .continue-card { margin-block: 0 .5rem; padding: .5rem 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+  .continue-card strong { font-size: 1.375rem; line-height: 1.3; }
+  .shelf-group { margin-block: 2.5rem 0; }
+  .shelf-group h2 { margin: 0 0 .25rem; color: var(--book-muted); font-size: 1rem; font-weight: 500; letter-spacing: 0; }
   .book-list { gap: 0; }
-  .book-list .book { padding: 1rem 0; border: 0; border-bottom: 1px solid var(--book-rule); border-radius: 0; background: none; box-shadow: none; }
+  .book-list .book { padding: .75rem 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+  .book-title { font-size: 1.1875rem; line-height: 1.35; }
   .book-description { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }
-  .book-list .book-meta { margin-top: .375rem; }
-  .book-meta a { display: none; }
-  .reader-section { margin-top: 3rem; padding-top: 2rem; }
+  .book-list .book-meta { margin-top: .25rem; }
+  .book-meta:not(:has([data-started])), .book-meta a { display: none !important; }
+  .reader-section { margin-top: 5rem; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; } }
 @media print {
-  .header, .sidebar, .book-actions, .reading-progress, .pagination-links, footer { display: none !important; }
+  .header, .sidebar, .book-actions, .pagination-links, footer { display: none !important; }
   .main-frame { padding: 0 !important; }
   .sl-markdown-content { font-size: 11pt; color: black; }
   pre, table, blockquote { break-inside: avoid; }
   a { color: inherit; }
 }
 
-/* Concept previews: a dotted term opens its definition; the box at the top of
-   a section lists every concept borrowed from another section. */
-.sl-markdown-content a.term { color: inherit; text-decoration-line: underline; text-decoration-style: dotted; text-decoration-color: var(--book-green); text-decoration-thickness: 1.5px; text-underline-offset: .25em; }
+/* Concept previews: a dotted term opens its definition. The list of borrowed
+   concepts shows only where previews cannot run. */
+.sl-markdown-content a.term { color: inherit; text-decoration-line: underline; text-decoration-style: dotted; text-decoration-color: color-mix(in oklab, currentColor 45%, transparent); text-decoration-thickness: 1px; text-underline-offset: .25em; }
 .sl-markdown-content a.term:hover { color: var(--book-green); }
-.sl-markdown-content details.concepts { margin-block: 1.5rem; padding: 0 .9rem; border: 1px solid var(--book-rule); border-radius: .5rem; background: var(--book-card); font-size: .93em; }
+.sl-markdown-content details.concepts { margin-block: 1.5rem; font-size: .93em; }
 .sl-markdown-content details.concepts > summary { color: var(--book-muted); }
 .sl-markdown-content details.concepts > p { font-size: .9em; color: var(--book-muted); }
 .sl-markdown-content details.concepts ul { padding-inline-start: 1.1rem; }

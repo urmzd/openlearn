@@ -11,7 +11,7 @@ const place = lesson && placeOf(course, lesson);
   <Steps steps={stepsFrom(course, lesson)}>
     <a class="reader-place" href={course.href}>
       <strong>{place.title}</strong>
-      <small><span data-within>{place.within}</span><span data-count>{place.count}</span></small>
+      <small>{place.count}</small>
     </a>
   </Steps>
 </nav>}

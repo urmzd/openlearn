@@ -1,9 +1,9 @@
 ---
-import DefaultTitle from '@astrojs/starlight/components/PageTitle.astro';
 import library from '../generated/library.json';
-import { findPlace } from '../lib/book-nav.mjs';
+import { findPlace, splitTitle } from '../lib/book-nav.mjs';
 const path = Astro.url.pathname;
 const { course } = findPlace(library.courses, path);
+const { label, name } = splitTitle(Astro.locals.starlightRoute.entry.data.title);
 // On a phone the header's back link does this job.
 ---
 <div class="book-heading" data-book-title={course?.title}>
@@ -11,5 +11,5 @@ const { course } = findPlace(library.courses, path);
   <a href="/">Library</a>
   {course.href !== path && <><span aria-hidden="true">/</span><a href={course.href} data-book-link data-pagefind-meta="book">{course.title}</a></>}
 </nav>}
-<DefaultTitle />
+<h1 id="_top">{label && <span class="title-label">{label}<span class="sr-only">: </span></span>}{name}</h1>
 </div>

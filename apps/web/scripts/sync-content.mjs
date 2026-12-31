@@ -15,6 +15,7 @@
 //
 // Usage: node scripts/sync-content.mjs   (run from apps/web/, wired into dev/build)
 
+import { openAnswer } from './answers.mjs';
 import { syncLanguages } from './languages.mjs';
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -35,7 +36,6 @@ const GITHUB = 'https://github.com/urmzd/openlearn';
 // Verified release assets: omit downloads for books without a published PDF.
 const releaseAssets = JSON.parse(fs.readFileSync(path.join(SITE, 'release-assets.json'), 'utf8'));
 // The Lucide download glyph, as in the shelf and the book menu.
-const DOWNLOAD_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path><path d="M12 15V3"></path></svg>';
 const pdfOf = (id) => releaseAssets.find((asset) => asset.name === `openlearn-${id}.pdf`)?.url;
 
 const selected = process.env.OPENLEARN_COURSE;
@@ -260,12 +260,12 @@ function transform(repoPath, text) {
 			out.push('$$', display[1] + display[2], '$$');
 			continue;
 		}
-		out.push(
+		out.push(...openAnswer(
 			themedFigures(escapeLoneDollars(line), (target) => themedFigure(repoPath, target))
 				.replace(/(!?\[(?:[^\[\]]|\[[^\[\]]*\])*\]\()([^)\s]+)((?:\s+"[^"]*")?\))/g, (_, a, t, b) => a + rewriteTarget(repoPath, t) + b)
 				.replace(/^(\[[^\]]+\]:\s*)(\S+)/, (_, a, t) => a + rewriteTarget(repoPath, t))
 				.replace(/\b(href|src)="([^"]+)"/g, (_, attr, t) => `${attr}="${rewriteTarget(repoPath, t)}"`),
-		);
+		));
 	}
 	if (!title) title = path.posix.basename(path.posix.dirname(repoPath)) || 'Openlearn';
 	if (repoPath === 'README.md') title = 'Overview';
@@ -383,7 +383,6 @@ for (const { course, chapters } of outlines) {
 	const actions = [
 		`<section class="book-actions" data-course="${course.id}" aria-label="This book">`,
 		...(first ? [`<a class="primary" data-begin="${course.id}" href="${routeOf(first)}">Start reading</a>`] : []),
-		...(pdfOf(course.id) ? [`<a class="button" href="${pdfOf(course.id)}">${DOWNLOAD_ICON}Download PDF</a>`] : []),
 		`<p data-course-progress="${course.id}">${total} sections</p>`,
 		'</section>',
 	].join('');
@@ -398,17 +397,22 @@ for (const { course, chapters } of outlines) {
 	landing.set(home, {
 		actions,
 		contents: contents.length ? `\n\n## Contents\n\n${contents.join('\n\n')}\n` : '',
+		lead: describe(course),
+		links: pdfOf(course.id) ? [`<a href="${pdfOf(course.id)}">Download PDF</a>`] : [],
 	});
 }
 const homeOf = (id) => routeOf(bookHome.get(id) ?? 'README.md');
-// Actions come first: the shelf already gave the pitch, and on a phone the
-// opening paragraph would push Start reading off the screen. The contents
-// follow that paragraph.
-function withLanding(body, { actions, contents }) {
-	const blocks = body.split(/\n\s*\n/);
-	const i = blocks.findIndex((b) => b.trim());
-	blocks.splice(i + 1, 0, contents);
-	return [actions, ...blocks].join('\n\n');
+// A book opens like a book: what it is, Start, and the contents. The README's
+// own introduction follows, less the words already used at the top.
+function withLanding(body, { lead, actions, contents, links }) {
+	const rest = body.trimStart();
+	return [
+		`<p class="book-lead">${lead.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</p>`,
+		actions,
+		contents,
+		links.length ? `<p class="book-links">${links.join('')}</p>` : '',
+		rest.startsWith(lead) ? rest.slice(lead.length).trimStart() : rest,
+	].join('\n\n');
 }
 
 // Each book's glossary: every term it defines, A to Z, with the section that
@@ -458,7 +462,7 @@ for (const { manifest: course, documents } of publications) {
 }
 for (const [id, { route }] of glossaries) {
 	const book = landing.get(bookHome.get(id));
-	if (book) book.actions = book.actions.replace('<p data-course-progress', `<a class="button" href="${route}">Glossary</a><p data-course-progress`);
+	if (book) book.links.unshift(`<a href="${route}">Glossary</a>`);
 }
 
 for (const [f, { title, body: original }] of pages) {
@@ -550,6 +554,9 @@ function blurb(file, enough = 90) {
 	}
 	return undefined;
 }
+function describe(course) {
+	return course.tagline ?? blurb(course.start?.[0]?.file) ?? course.tracks.map((t) => t.title).slice(0, 3).join(', ');
+}
 const referenceFiles = new Map(outlines.map(({ course, references }) => [course.id, new Set(references.flatMap((section) => section.files))]));
 const library = {
 	title: manifest.title,
@@ -557,7 +564,7 @@ const library = {
 		id: course.id,
 		kind: course.kind ?? 'book',
 		title: course.title,
-		description: course.tagline ?? blurb(course.start?.[0]?.file) ?? course.tracks.map((t) => t.title).slice(0, 3).join(', '),
+		description: describe(course),
 		href: homeOf(course.id),
 		pdf: pdfOf(course.id),
 		glossary: glossaries.get(course.id)?.route,

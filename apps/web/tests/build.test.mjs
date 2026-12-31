@@ -195,3 +195,15 @@ test('search does not quote TeX source', async (t) => {
   }
   assert.ok(formulas > 0, 'Mathematics has formulas');
 });
+
+test('answers are Markdown: no page shows its marks', async () => {
+  const library = await json('app/catalog.json');
+  const urls = new Set(library.courses.flatMap((course) => course.lessons.map((lesson) => lesson.url)));
+  for (const url of urls) {
+    const html = (await read(url.slice(1) + 'index.html')).toString();
+    for (const [, body] of html.matchAll(/<details>([\s\S]*?)<\/details>/g)) {
+      const text = body.replace(/<(pre|code|script|annotation)[^>]*>[\s\S]*?<\/\1>/g, '').replace(/<[^>]+>/g, '');
+      assert.doesNotMatch(text, /`[^`\n]+`|\*\*[^*\n]+\*\*/, url);
+    }
+  }
+});

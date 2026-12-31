@@ -39,11 +39,17 @@ export function stepsFrom(course, lesson) {
 export function placeOf(course, lesson) {
 	const chapter = sectionsOf(course).filter((item) => item.chapter === lesson.chapter);
 	if (chapter.length > 1) {
-		return { title: overview(lesson) ?? lesson.title, within: lesson.chapterTitle, count: `${chapter.indexOf(lesson) + 1} of ${chapter.length}` };
+		return { title: overview(lesson) ?? lesson.title, count: `${chapter.indexOf(lesson) + 1} of ${chapter.length}` };
 	}
 	const chapters = [...new Set(sectionsOf(course).map((item) => item.chapter))];
-	return { title: lesson.chapterTitle, within: course.title, count: `${chapters.indexOf(lesson.chapter) + 1} of ${chapters.length}` };
+	return { title: lesson.chapterTitle, count: `${chapters.indexOf(lesson.chapter) + 1} of ${chapters.length}` };
 }
 
 // A chapter's opening section repeats the chapter's name, so lists call it Overview.
 export const overview = (lesson) => (lesson.title.startsWith('Chapter ') ? 'Overview' : undefined);
+
+// A numbered title reads as a small label over the name, as a book sets it.
+export function splitTitle(title) {
+	const [, label, name] = title.match(/^(Chapter \d+|Appendix [A-Z]+|[A-Z\d]+\.\d+):?\s+(.+)$/) ?? [];
+	return label ? { label, name } : { name: title };
+}

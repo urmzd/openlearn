@@ -99,6 +99,8 @@ function open(anchor, item, { hover = false } = {}) {
 
 export function startConcepts() {
 	if (!supported) return;
+	// The preview shows the definition, so the page does not list them too.
+	document.documentElement.classList.add('previews');
 	document.addEventListener('click', (event) => {
 		const anchor = event.target.closest?.('a.term[data-term]');
 		if (!anchor || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
