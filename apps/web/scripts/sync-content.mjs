@@ -434,7 +434,7 @@ for (const { manifest: course, documents } of publications) {
 	}
 	const route = `${homeOf(course.id)}glossary/`;
 	const body = [
-		`Every term *${course.title}* defines, from A to Z, with the section that teaches it. A section that uses a term from elsewhere, in this book or another, also lists it under "Concepts from other sections" at the top of the page.`,
+		`Every term *${course.title}* defines, from A to Z, with the section that teaches it. While you read, a dotted word opens its meaning.`,
 		'',
 		'<div class="glossary-filter">',
 		`<label for="glossary-filter">Find a term</label>`,
@@ -589,6 +589,12 @@ const home = [
 	"import Shelf from '../../components/Shelf.astro';", '', '<Shelf />', '',
 ];
 fs.writeFileSync(path.join(DOCS, 'index.mdx'), home.join('\n'));
+// An address that leads nowhere shows the way back.
+fs.writeFileSync(path.join(DOCS, '404.md'), [
+	'---', 'title: Page not found', 'template: splash', 'pagefind: false', '---', '',
+	'This page may have moved. Every book is in the library.', '',
+	'<a class="primary" href="/">Go to the library</a>', '',
+].join('\n'));
 
 // One group per book; src/routeData.ts shows only the group of the book
 // being read.

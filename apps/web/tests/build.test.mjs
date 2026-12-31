@@ -112,6 +112,7 @@ test('sections preview borrowed concepts and each book has a glossary', async ()
   assert.ok(previews > 0, 'some section links a borrowed concept');
   const glossaries = await Promise.all(library.courses.map((course) => pageOf(`${course.href}glossary/`).catch(() => '')));
   assert.ok(glossaries.some((html) => html.includes('id="glossary-filter"') && html.includes('Taught in')), 'a book has a glossary page');
+  assert.ok(!glossaries.some((html) => html.includes('Concepts from other sections')), 'and does not send readers to a list that the page hides');
 });
 
 // A lesson references figures/x.svg; the reader also publishes figures/x-dark.svg
@@ -247,4 +248,10 @@ test('a phone downloads little for the shelf, and a book asks for its typeface f
   assert.ok(face, 'a book page preloads the book face');
   const styles = (await Promise.all((await fs.readdir(new URL('_astro/', dist))).filter((name) => name.endsWith('.css')).map((name) => read(`_astro/${name}`)))).join('');
   assert.ok(styles.includes(face.split('/').at(-1)), 'and it is the file that the stylesheet uses');
+});
+
+test('an address that leads nowhere shows the way back', async () => {
+  const page = (await read('404.html')).toString();
+  assert.match(page, /<a class="primary" href="\/">Go to the library<\/a>/);
+  assert.doesNotMatch(page, /search bar/, 'and names only what the page has');
 });

@@ -104,6 +104,12 @@ mark { background: var(--book-gold); color: oklch(0.2 0.04 87); }
 img.figure-light { display: none; }
 :root[data-theme='light'] img.figure-light { display: block; }
 :root[data-theme='light'] img.figure-dark { display: none; }
+/* A figure is drawn on white, or on near-black for dark. Blended, its ground
+   becomes the page's paper, so it does not stand in a box. The frame holds its
+   own paper, because it scrolls apart from the page. */
+.sl-markdown-content .figure-frame { isolation: isolate; background: var(--book-paper); }
+:root[data-theme='light'] .sl-markdown-content img:is(.figure, .figure-light) { mix-blend-mode: multiply; }
+:root[data-theme='dark'] .sl-markdown-content img.figure-dark { mix-blend-mode: lighten; }
 /* A figure fits the column on a wide screen. On a phone it keeps at least 60%
    of its laid-out width, so its labels stay readable, and the frame scrolls. */
 .sl-markdown-content .figure-frame { display: block; max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; }
