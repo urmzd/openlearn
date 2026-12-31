@@ -3,6 +3,11 @@
 // section, inside the loaded chapter when they can.
 import { headingOf, positionOf } from '../lib/book.mjs';
 
+// From here the chapter list fits beside the text. Below it, a phone held
+// either way and an upright tablet use the reading bar. navigation.css and
+// custom.css change at the same width.
+export const WIDE = '(width >= 64rem)';
+
 // Which way the page is moving, ignoring small wobbles of a finger.
 export function scrollIntent({ y, anchor, hidden }) {
 	if (y < 96) return { hidden: false, anchor: y };
@@ -13,17 +18,17 @@ export function scrollIntent({ y, anchor, hidden }) {
 
 export function startChrome() {
 	const root = document.documentElement;
-	const phone = matchMedia('(width < 50rem)');
+	const wide = matchMedia(WIDE);
 	let intent = { hidden: false, anchor: scrollY };
 	function set(next) {
 		intent = next;
-		root.classList.toggle('is-reading', next.hidden && phone.matches);
+		root.classList.toggle('is-reading', next.hidden && !wide.matches);
 	}
 	let frame = 0;
 	addEventListener('scroll', () => {
 		frame ||= requestAnimationFrame(() => { frame = 0; set(scrollIntent({ y: scrollY, ...intent })); });
 	}, { passive: true });
-	phone.addEventListener('change', () => set({ hidden: false, anchor: scrollY }));
+	wide.addEventListener('change', () => set({ hidden: false, anchor: scrollY }));
 	return { reveal: () => set({ hidden: false, anchor: scrollY }) };
 }
 

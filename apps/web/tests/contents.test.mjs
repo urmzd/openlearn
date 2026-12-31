@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import { chaptersOf, duration, findCourse, headingOf, placeOf, positionOf, readingOf, sectionTitle, sizeOf } from '../src/lib/book.mjs';
 import { chapterRows, headingRows, sectionRows } from '../src/lib/contents.mjs';
 import { readingMinutes } from '../src/lib/reading-time.mjs';
-import { scrollIntent } from '../src/scripts/chrome.mjs';
+import fs from 'node:fs';
+import { scrollIntent, WIDE } from '../src/scripts/chrome.mjs';
 import { nextScale, SCALES } from '../src/lib/text-size.mjs';
 
 const lesson = (key, chapter, title, minutes = 5) => ({ key, chapter, title, minutes, url: `/${key}/`, chapterTitle: `${chapter}. Chapter` });
@@ -96,4 +97,10 @@ test('text size moves one step at a time and stops at both ends', () => {
 	assert.equal(nextScale(1, -1), 0.92);
 	assert.equal(nextScale(SCALES[0], -1), SCALES[0]);
 	assert.equal(nextScale(SCALES.at(-1), 1), SCALES.at(-1));
+});
+
+test('the scripts and the styles agree on where the chapter list fits beside the text', () => {
+	const css = fs.readFileSync(new URL('../src/styles/navigation.css', import.meta.url), 'utf8');
+	assert.ok(css.includes(`@media ${WIDE} {`));
+	assert.ok(css.includes(`@media ${WIDE.replace('>=', '<')} {`));
 });

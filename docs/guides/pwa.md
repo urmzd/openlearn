@@ -18,7 +18,7 @@ Open a book for its introduction, Start or Continue link, and numbered chapters 
 
 A chapter reads as one page. When you near the end of a section, the next section of the same chapter loads below it. The address bar, title, and contents follow the section on screen. A chapter ends with a card that opens the next chapter. A thin line at the top shows reading progress; reaching a section's end marks it read.
 
-On a phone the reading bar at the bottom holds Contents on the left, then the position in the chapter, Previous, and Next on the right. Next moves one section forward from anywhere in the text, and a section skipped this way is not marked read. The header and the bar leave the screen while you read down the page and return when you scroll up. On a wide screen the same controls are in the header.
+On a phone, held either way, and on an upright tablet, the reading bar at the bottom holds Contents on the left, then the position in the chapter, Previous, and Next on the right. Next moves one section forward from anywhere in the text, and a section skipped this way is not marked read. The header and the bar leave the screen while you read down the page and return when you scroll up. On a wide screen the same controls are in the header.
 
 **Contents** lists the sections of the chapter with a reading time and a mark for each one read, or all chapters of the book. **Reading settings** (the Aa control) changes the text size, the typeface, and the theme. The choice stays on the device and applies before the page is drawn.
 

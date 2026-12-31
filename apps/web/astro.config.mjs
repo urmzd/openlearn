@@ -25,6 +25,8 @@ export default defineConfig({
 			favicon: '/favicon.svg',
 			description: course.description,
 			social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/urmzd/openlearn' }],
+			// The reader paints to the edges of a phone; navigation.css keeps controls clear of them.
+			head: [{ tag: 'meta', attrs: { name: 'viewport', content: 'width=device-width, initial-scale=1, viewport-fit=cover' } }],
 			customCss: ['katex/dist/katex.min.css', './src/styles/custom.css'],
 			components: {
 				Head: './src/components/Head.astro',

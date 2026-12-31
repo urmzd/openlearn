@@ -115,7 +115,7 @@ img.figure-light { display: none; }
 theme-toggle { display: inline-flex; }
 [data-theme='light'] theme-toggle .moon, [data-theme='dark'] theme-toggle .sun { display: none; }
 site-search button > kbd { background: var(--book-chip); }
-@media (min-width: 50rem) {
+@media (width >= 64rem) {
   .control, .masthead button[data-open-modal] { height: 2.4rem; }
   .control { width: 2.4rem; }
   .masthead button[data-open-modal] { display: flex; justify-content: flex-start; flex: 0 1 20rem; width: auto; padding-inline: .75rem .5rem; background: var(--book-card); color: var(--book-muted); font-size: .875rem; }
@@ -272,7 +272,7 @@ footer .meta a { display: inline-flex; align-items: center; min-height: 2.75rem;
 .read-marker { height: 1px; }
 .reading-progress { position: fixed; inset: 0 0 auto; z-index: 1000; height: 2px; pointer-events: none; }
 .reading-progress span { display: block; height: 100%; background: var(--book-green); transform: scaleX(0); transform-origin: left; }
-@media (width < 50rem) {
+@media (width < 64rem) {
   :root { --sl-content-pad-x: 1.25rem; }
   .content-panel { padding-block: .75rem; }
   .book-heading { padding-block: 0; }

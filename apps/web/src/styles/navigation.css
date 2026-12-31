@@ -140,12 +140,24 @@ dialog.sheet > .book-links { margin: 0; }
 .next-card:hover strong { text-decoration: underline; text-underline-offset: .17em; }
 .reader .pagination-links { display: none; }
 
-@media (width < 50rem) {
-  :root { --sl-nav-height: 3.5rem; --sl-nav-pad-x: .75rem; }
+/* A phone held either way, and an upright tablet. WIDE in chrome.mjs is the
+   same width. The page fills the whole screen, so what touches an edge keeps
+   clear of the camera and the home indicator. */
+@media (width < 64rem) {
+  :root {
+    --sl-nav-height: calc(3.5rem + env(safe-area-inset-top));
+    --sl-nav-pad-x: .75rem;
+    --edge-left: max(.75rem, env(safe-area-inset-left));
+    --edge-right: max(.75rem, env(safe-area-inset-right));
+  }
+  [data-has-sidebar] { --sl-content-inline-start: 0px; }
+  .page > .header { padding: env(safe-area-inset-top) var(--edge-right) 0 var(--edge-left); }
+  .main-frame { padding-inline: env(safe-area-inset-left) env(safe-area-inset-right); }
+  .masthead button[data-open-modal] > :is(span, kbd) { display: none; }
   #chapter-rail, .masthead :is(.contents-toggle, .github, .reader-steps), .masthead[data-in-book] .site-title { display: none; }
   .masthead:not([data-in-book]) { padding-inline-start: .5rem; }
-  .reader-bar { inset: auto 0 0; padding: .5rem .75rem calc(.5rem + env(safe-area-inset-bottom)); border-top: 1px solid var(--book-rule); }
-  .reader-bar-front { padding-inline-start: 1.25rem; }
+  .reader-bar { inset: auto 0 0; padding: .5rem var(--edge-right) calc(.5rem + env(safe-area-inset-bottom)) var(--edge-left); border-top: 1px solid var(--book-rule); }
+  .reader-bar-front { padding-inline-start: max(1.25rem, env(safe-area-inset-left)); }
   [data-has-sidebar] main { padding-bottom: 5rem; }
   /* Reading down the page clears the screen; scrolling up brings both back. */
   .page > .header, .reader-bar { transition: transform .22s ease; }
@@ -154,7 +166,7 @@ dialog.sheet > .book-links { margin: 0; }
 }
 @media (width < 22rem) { .steps-position { visibility: hidden; width: 0; } }
 
-@media (min-width: 50rem) {
+@media (width >= 64rem) {
   [data-has-sidebar] { --sl-sidebar-width: 19rem; }
   .hide-rail { --sl-content-inline-start: 0px !important; }
   .hide-rail #chapter-rail, .masthead .back, .reader-bar { display: none; }

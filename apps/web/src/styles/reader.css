@@ -46,7 +46,6 @@
     font-size: var(--reader-text);
   }
   [data-face='sans'] { --reader-face: 'Inter Variable', var(--sl-font); }
-  [data-has-sidebar] .sl-markdown-content :is(p, li) { text-wrap: pretty; }
   [data-has-sidebar] :is(.book-heading h1, .sl-markdown-content :is(h2,h3,h4), .reader-title) {
     color: var(--book-heading);
     font-family: 'Inter Variable', var(--sl-font);
@@ -91,6 +90,11 @@
       linear-gradient(to right, var(--book-shade), transparent) 0 0 / 1rem 100% no-repeat scroll,
       linear-gradient(to left, var(--book-shade), transparent) 100% 0 / 1rem 100% no-repeat scroll;
   }
+}
+/* Safari evens out every line of a paragraph for this, which would cost a
+   phone a tenth of its narrow column. */
+@media screen and (width >= 50rem) {
+  [data-has-sidebar] .sl-markdown-content :is(p, li) { text-wrap: pretty; }
 }
 @media screen and (width < 50rem) {
   [data-has-sidebar] { --reader-size: 1.0625rem; }

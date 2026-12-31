@@ -2,6 +2,7 @@
 // on a phone. Both follow the section and the heading on screen.
 import { bookLinks, chapterRows, headingRows, sectionRows } from '../lib/contents.mjs';
 import { startSheet } from './sheet.mjs';
+import { WIDE } from './chrome.mjs';
 
 export function startContents({ course, sections, go, isRead }) {
 	const rail = document.querySelector('#chapter-rail');
@@ -9,7 +10,7 @@ export function startContents({ course, sections, go, isRead }) {
 	const toggles = document.querySelectorAll('.contents-toggle, .bar-contents');
 	if (!rail || !sheet) return;
 	const root = document.documentElement;
-	const desktop = matchMedia('(min-width: 50rem)');
+	const desktop = matchMedia(WIDE);
 	const railRows = rail.querySelector('.contents-rows');
 	const rows = sheet.querySelector('.contents-rows');
 	const views = sheet.querySelectorAll('.segments > button');
