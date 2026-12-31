@@ -1,5 +1,23 @@
 # Changelog
 
+<!-- sr:release 0.40.1 -->
+## 0.40.1 (2026-12-31)
+
+### Bug Fixes
+
+- **book**: render Mermaid diagrams and print labelled answers in the PDF (#103) ([2f3dae6](https://github.com/urmzd/openlearn/commit/2f3dae67df3963e788d7064ec6ca19915628b002))
+
+### Misc
+
+- **deps**: bump actions/deploy-pages from 4 to 5 (#102) ([500186a](https://github.com/urmzd/openlearn/commit/500186a6dd8482c136da272adb273976e91c71b2))
+- **deps**: bump actions/checkout from 6 to 7 (#99) ([2129968](https://github.com/urmzd/openlearn/commit/212996876391ad29ed8604f62dc056a24de6326f))
+- **deps**: bump actions/setup-node from 6 to 7 (#100) ([6ab3aed](https://github.com/urmzd/openlearn/commit/6ab3aedfa9ad39b94c88fff9dafae5c24bff1a0b))
+- replace links to retired pages and moved chapters (#97) ([8fcacac](https://github.com/urmzd/openlearn/commit/8fcacac66babc7ed0b01adc73598fd55378ec216))
+- update the project index and path PDF instructions (#95) ([7fc3ae9](https://github.com/urmzd/openlearn/commit/7fc3ae9ffe3b8cd364c99f227e1c9f789a299139))
+
+[Full Changelog](https://github.com/urmzd/openlearn/compare/v0.40.0...v0.40.1)
+
+
 <!-- sr:release 0.40.0 -->
 ## 0.40.0 (2026-12-21)
 
@@ -77,6 +95,28 @@
 [Full Changelog](https://github.com/urmzd/openlearn/compare/v0.36.0...v0.37.0)
 
 
+## 0.36.0 (2026-12-02)
+
+### Features
+
+- **programming**: teaching figures for Programming and Algorithms (#79) ([9c0c96a](https://github.com/urmzd/openlearn/commit/9c0c96a827a9362609fc7d1fe1a381cc63bb4c81))
+- **ai-engineering**: figures for chapters 20 to 38 (#78) ([5a81d13](https://github.com/urmzd/openlearn/commit/5a81d1385e2e09aecfb03a6ad9a61789f978773e))
+- teaching figures for Software Engineering, Field Engineering, Interface Design and Interview Preparation (#77) ([42350f5](https://github.com/urmzd/openlearn/commit/42350f59a60f4ba67764d68a47404114a0a76358))
+- **systems**: teaching figures for Systems Engineering and Data Engineering (#76) ([ece3eb2](https://github.com/urmzd/openlearn/commit/ece3eb2b9678f7672b3c8eabbffb3ad8845342cf))
+- **ai-engineering**: teaching figures for chapters 1 to 19 (#75) ([8545d19](https://github.com/urmzd/openlearn/commit/8545d19280960fce5131266c5b54028cb65809ce))
+
+[Full Changelog](https://github.com/urmzd/openlearn/compare/v0.35.0...v0.36.0)
+
+
+## 0.35.0 (2026-12-02)
+
+### Features
+
+- **figures**: one palette for plots, D2 diagrams and Mermaid (#74) ([a0f034b](https://github.com/urmzd/openlearn/commit/a0f034b9532d04d42b62a28718de135031ad2c45))
+
+[Full Changelog](https://github.com/urmzd/openlearn/compare/v0.34.0...v0.35.0)
+
+
 ## 0.34.0 (2026-12-02)
 
 ### Features
@@ -120,6 +160,24 @@
 - **web**: book menu, a PDF for each book and AI check prompts (#70) ([7b0eb00](https://github.com/urmzd/openlearn/commit/7b0eb0031c96b74926cfa95b220731536ebd4c21))
 
 [Full Changelog](https://github.com/urmzd/openlearn/compare/v0.30.0...v0.31.0)
+
+
+## 0.30.0 (2026-11-26)
+
+### Features
+
+- **web**: follow the urmzd.com appearance (#69) ([1e26535](https://github.com/urmzd/openlearn/commit/1e26535c37490c27b4724c5f1d4901a6f2da3a0a))
+
+### Misc
+
+- **software-engineering**: add Developer Experience chapter (#67) ([75019d3](https://github.com/urmzd/openlearn/commit/75019d3eb398ddd026e35588edc45628b166910e))
+- **showcase**: legible hero and dark-mode card image (#66) ([aa2b492](https://github.com/urmzd/openlearn/commit/aa2b492ff128dc7ee98e2a9c0476182830ea6968))
+- **showcase**: recapture screenshots for the Openlearn library (#65) ([eae4b34](https://github.com/urmzd/openlearn/commit/eae4b34fb49903c4ea55b6adc2a2ad00b524ed31))
+- move docs into the scaffold-docs layout (#63) ([95911d6](https://github.com/urmzd/openlearn/commit/95911d6ed8b9dcca328be93caf0e9fe9e99b8a07))
+- **ai-engineering**: add LoRA, policy-class, and engine drift questions (#64) ([8791ba2](https://github.com/urmzd/openlearn/commit/8791ba27524eeba5b6df125dfe8de6c85c39855c))
+- **deps**: skip npm versions younger than 24h (#62) ([4d6dba0](https://github.com/urmzd/openlearn/commit/4d6dba0c14dba73259c5bb51809d1bdda1611618))
+
+[Full Changelog](https://github.com/urmzd/openlearn/compare/v0.29.2...v0.30.0)
 
 
 ## 0.29.2 (2026-10-29)
@@ -188,6 +246,15 @@
 - one practical Start here page per book (#51) ([67adda2](https://github.com/urmzd/openlearn/commit/67adda221993c08c1919164c95151b02be8e1c4b))
 
 [Full Changelog](https://github.com/urmzd/openlearn/compare/v0.26.0...v0.27.0)
+
+
+## 0.26.0 (2026-10-20)
+
+### Features
+
+- a calmer reader with continuous scrolling and quiet updates (#50) ([6c25d04](https://github.com/urmzd/openlearn/commit/6c25d044dd0dd6c50ffdfcbaf34920fa9b451b78))
+
+[Full Changelog](https://github.com/urmzd/openlearn/compare/v0.25.0...v0.26.0)
 
 
 ## 0.25.0 (2026-10-19)
@@ -471,6 +538,58 @@
 [Full Changelog](https://github.com/urmzd/openlearn/compare/v0.12.0...v0.13.0)
 
 
+## 0.12.0 (2026-10-11)
+
+### Features
+
+- **course**: reuse verdicts in check --all and cache mutation results across runs ([41550de](https://github.com/urmzd/openlearn/commit/41550de9bf5e09bcd8f7de12a1e0c9f99949c3ed))
+- **course**: make L8.3 and load.02 optional side modules ([2c04ad9](https://github.com/urmzd/openlearn/commit/2c04ad93631cdf084845969ccd30fa642aa150fa))
+- **course**: reference durable and worker entry points (dep.06) ([448bdc3](https://github.com/urmzd/openlearn/commit/448bdc31fe214c720993df4ccd73d969e3983252))
+- **course**: give build modules real call sites ([113651f](https://github.com/urmzd/openlearn/commit/113651f7636e8fbae0cb21efbd44156b7e80fce0))
+- **course**: apply shared contract and harness items from open-items ([71d4385](https://github.com/urmzd/openlearn/commit/71d43856a18de08aa6cb06695ca015b92f0dc543))
+- **course**: finish the no-FFI restructure and align DESIGN.md ([d49911f](https://github.com/urmzd/openlearn/commit/d49911ff0c0dea48ce62149799660505ce7c9328))
+- **course**: checkpoint Codex step B progress (work in progress) ([012a495](https://github.com/urmzd/openlearn/commit/012a495eb84456c3a932d60afc66e2ec454f1ed6))
+- **course**: complete Step B process boundaries and optional C ([a897e20](https://github.com/urmzd/openlearn/commit/a897e2066fc72a0cf65568efe9cb55f161a2b8a8))
+- **course**: complete Step A module artifacts ([cec5587](https://github.com/urmzd/openlearn/commit/cec5587ed81c1688d8779986c0bd1a25acbfa131))
+- **course**: checkpoint Codex step A progress (work in progress) ([60d4f8a](https://github.com/urmzd/openlearn/commit/60d4f8a0910b781e5525cdbcbe9e00968de85d58))
+- **course**: checkpoint B7-4 through B10-3, B14 design, and handoff ([ba209bf](https://github.com/urmzd/openlearn/commit/ba209bf74bc6b70e49a5180ce34b0c06dd0cb869))
+- **course**: checkpoint module groups B2 through B7-3 (work in progress) ([7cfc027](https://github.com/urmzd/openlearn/commit/7cfc027b4e3c24b3d62ac0c7d4a0877bd4be6117))
+- **course**: checkpoint foundation and first module groups (work in progress) ([d54ddea](https://github.com/urmzd/openlearn/commit/d54ddea6dc34df7795707a90ec5ac2f40516078b))
+- **course**: verify and harden B1 tracer batch ([1340572](https://github.com/urmzd/openlearn/commit/1340572d5556aa81aa3cb1c26e08c0b03ef21170))
+- **course**: B1 harness, contracts, and tracer modules (work in progress) ([f52bdac](https://github.com/urmzd/openlearn/commit/f52bdac2e57c0fab125f0635884bb1b66709a70a))
+
+### Bug Fixes
+
+- **course**: serve a 1024-position copy of tiny-llama-2l so tool prompts fit ([ef066dd](https://github.com/urmzd/openlearn/commit/ef066dd92b3b6c9ac30435f60abd39eff173d56d))
+- **course**: under --ci a sampled mutation estimate below the bar falls back to the full grade ([fe5a958](https://github.com/urmzd/openlearn/commit/fe5a958816d7da06af5b93d83c9225524cd765ab))
+- **course**: green per-module verify for Go, ops, and gateway modules ([38ac89b](https://github.com/urmzd/openlearn/commit/38ac89bde117a949fc0b23b2a5e45d5cabd2d62c))
+- **course**: batch-invariant candle runner, platform-stable mutants, e2e commit guard ([2e946e1](https://github.com/urmzd/openlearn/commit/2e946e1b34d63d013e316cc65d345d2ef05fd65f))
+- **course**: MS-L5 smoke trains 2000 updates so the EM bar holds on Linux ([c71f3bd](https://github.com/urmzd/openlearn/commit/c71f3bda122f469f7f1dee6059e26b10459931b5))
+- **course**: regenerate mutant patches against marker-free reference text ([d1d1b3a](https://github.com/urmzd/openlearn/commit/d1d1b3ab5773cb07c7a28608ce2ef79c3f71835d))
+- **course**: sample mutation grades for the whole e2e run ([44719a7](https://github.com/urmzd/openlearn/commit/44719a7c7a873acec72f3a63fb6a3854f004a3f5))
+- **course**: regenerate L8.3 mutants, sample e2e mutation grades ([920d3f0](https://github.com/urmzd/openlearn/commit/920d3f0710b036407155f3284d72aaa61ca3c95f))
+- **course**: move the C lowp mutants from M09.4 to the optional M09.7 ([52bc794](https://github.com/urmzd/openlearn/commit/52bc79445a0892ba19a4cc0ad883fa7f95875262))
+- **course**: engine spans, SIGTERM, and crate roots for the v1 reference engine ([3d7a782](https://github.com/urmzd/openlearn/commit/3d7a782b2cdcb1dfa6ef2a272c72dd937f03bef8))
+- **course**: v1 engine in the reference system, parity drivers, sharded PR verify ([ca7740e](https://github.com/urmzd/openlearn/commit/ca7740e61d14466c5d6ad3b381af42b0724961d6))
+- **course**: close e2e and global verify gaps ([a1548a6](https://github.com/urmzd/openlearn/commit/a1548a6a0f36ca11b517376a645f31312581ab0f))
+- **course**: realign harness self-tests and C contracts with the no-FFI design ([8abecd7](https://github.com/urmzd/openlearn/commit/8abecd79ec8c75dd86a436a32c78672cf42b41f9))
+
+### Misc
+
+- **course**: update the handoff with the state after steps B, D, and E ([22638d5](https://github.com/urmzd/openlearn/commit/22638d5451d52e19ee24513a7a79219e9d11eaaf))
+- **course**: 120-minute e2e and kind jobs; e2e names every non-passing module ([bd252d5](https://github.com/urmzd/openlearn/commit/bd252d5f574535711ef2e8c1505865a26e209e96))
+- **release**: read the sr-releaser key from the release environment (#21) ([8f8dc73](https://github.com/urmzd/openlearn/commit/8f8dc7390f4993776aa2903da28ff02db426ca5b))
+- **course**: update the handoff with current status and CI findings ([8a5c9c6](https://github.com/urmzd/openlearn/commit/8a5c9c625a8d24a40551006d45630410cd4a81fa))
+- **course**: give the kind milestone job 60 minutes ([06e90eb](https://github.com/urmzd/openlearn/commit/06e90eb43ff1d230c7102034bfdd896ea0861df9))
+- **course**: fix remaining lint and Linux-only harness test failures ([1e3fcbb](https://github.com/urmzd/openlearn/commit/1e3fcbb417125145ec8a50ace212bf0b879c1df2))
+- **course**: fix course verify, kind deploy, and e2e failures on Linux ([ddb0cd3](https://github.com/urmzd/openlearn/commit/ddb0cd376ff2aea1cb006a9bc95738a10ca328ea))
+- **course**: fix lint on the course tree ([842a438](https://github.com/urmzd/openlearn/commit/842a438f8316a5a22b6338ad454aa66fc9e42aed))
+- upgrade urmzd/sr action to v9 (#20) ([7b54c8d](https://github.com/urmzd/openlearn/commit/7b54c8d5b5ce9bbcf86b100d73ca613203055153))
+- **course**: add end-to-end course design (draft v2) ([fbe0cae](https://github.com/urmzd/openlearn/commit/fbe0cae8025847f45abf5e6ee7ad073cd7d9e3cb))
+
+[Full Changelog](https://github.com/urmzd/openlearn/compare/v0.11.0...v0.12.0)
+
+
 ## 0.11.0 (2026-10-09)
 
 ### Features
@@ -608,6 +727,132 @@
 - add python version specification and project configuration ([b1abbb9](https://github.com/urmzd/supersource/commit/b1abbb954a6534e6d4fb324ea42c0619478f7d5e))
 
 [Full Changelog](https://github.com/urmzd/supersource/compare/v0.9.0...v0.10.0)
+
+
+## 0.9.0 (2026-10-08)
+
+### Features
+
+- **paths**: split the FDE path into six parts composed by Superstar FDE ([3e4b0ea](https://github.com/urmzd/supersource/commit/3e4b0eaf0d00e31816f291ffc15ebb3a268f5c08))
+- **practice**: let paths include other paths in ss learn ([57963b1](https://github.com/urmzd/supersource/commit/57963b1d9bca9960313ceb0e83f22a59e36220c9))
+- **paths**: add the FDE inference role path and wire it into the curriculum ([1056748](https://github.com/urmzd/supersource/commit/10567487ad377d22b18a93500eda595ff3860104))
+- **practice**: add ss learn to read role paths stage by stage ([f3ca3a0](https://github.com/urmzd/supersource/commit/f3ca3a06baf003bf987296304fe63779c73061ab))
+- **practice**: pin the JDK with mise and resolve it inside ss ([be14be3](https://github.com/urmzd/supersource/commit/be14be3358343d9c7835dccd97ad3e0e03e3548f))
+- **practice**: complete the C++ track with five more exercises ([4496480](https://github.com/urmzd/supersource/commit/449648076236fba85d04fbf93654fae0a92f3423))
+- **practice**: add five C++ build exercises ([723f09d](https://github.com/urmzd/supersource/commit/723f09d7b2c3f57143d48330687b4bd969815e34))
+- **practice**: add ten verified C build exercises ([e8467ed](https://github.com/urmzd/supersource/commit/e8467edcb1d176619a06e04c926bd62ec8d9fb7e))
+- **practice**: assert wall time and peak memory per snippet ([ffb1b74](https://github.com/urmzd/supersource/commit/ffb1b74154ec199b05048edd77df17ef0d59933f))
+- **practice**: fill the predict harness with 24 verified snippets ([c08fea3](https://github.com/urmzd/supersource/commit/c08fea3522c5ec950703c304e13308fd0ccacbf9))
+- **practice**: add predict-then-run harness baseline ([ae50471](https://github.com/urmzd/supersource/commit/ae50471ea036db911c96443befb3e1df418f3c1e))
+- **programming-languages**: add Type Systems & Polymorphism track (#14) ([438d929](https://github.com/urmzd/supersource/commit/438d9295c7dad5940a210105c98a1cbfe1f6b7be))
+- **data-engineering**: add runnable Streamflow orders pipeline (Spark + dbt + Airflow) ([4e565e9](https://github.com/urmzd/supersource/commit/4e565e99c86b733c83c5cdff1111534c6b209e7e))
+- **infrastructure**: split diagramming-and-operations into focused tracks ([abc2225](https://github.com/urmzd/supersource/commit/abc222582df212a63a58dfaa11cc9cdcf8226e55))
+- **ml**: Neural Architectures & the History of Deep Learning (#8) ([e3627d1](https://github.com/urmzd/supersource/commit/e3627d19e9240b2168f4f1de0881cae6fafbe935))
+- **swiss-table**: scaffold Swiss Table hash table implementation ([8b15450](https://github.com/urmzd/supersource/commit/8b15450a989777cec383784b073dd3bd9936788e))
+- **skills**: add study-session skill for interactive learning ([8645990](https://github.com/urmzd/supersource/commit/86459906d20eeb42a61c7742428392966398e2c0))
+- **skills**: add study-plan skill for personalized learning ([2c7a645](https://github.com/urmzd/supersource/commit/2c7a64573030e8d33f6e87aaf33f95626aaa30b8))
+- **skills**: add practice-impl skill for scaffolding implementations ([a715ff2](https://github.com/urmzd/supersource/commit/a715ff2081526f6e348f1f490ea6e09739d9f07d))
+- add mathematics curriculum foundation ([9f2a1e7](https://github.com/urmzd/supersource/commit/9f2a1e76b40a8f2acc0fd6b04ebc62994f6d6a97))
+- **patterns**: add existing pattern guides for all topics ([197b976](https://github.com/urmzd/supersource/commit/197b976e2633ce611b7b389de69b9b04102ce5ba))
+- **patterns**: add ML & Statistics patterns guide ([1e56195](https://github.com/urmzd/supersource/commit/1e5619559e4c6c043b9412630e7d2f65b42e680c))
+- **interviews**: add comprehensive interview guides for 19 top companies ([84884f9](https://github.com/urmzd/supersource/commit/84884f9e7a9054df3cf36ac288c36d18f1f7f4e8))
+- **probabilistic-structures**: add bloom filter event validator ([abb499f](https://github.com/urmzd/supersource/commit/abb499fe190e7d69e2afd9099411ed0df00923aa))
+- **ml-stats**: add linear regression implementation ([9de1eda](https://github.com/urmzd/supersource/commit/9de1eda76eb3a88a2c49b365e681be258a8685cb))
+- **greedy**: implement Huffman coding compression algorithm ([d1d6f94](https://github.com/urmzd/supersource/commit/d1d6f9462866ea847fb050d4592887eac92ecf15))
+- **graphs**: add Charles and the Corgi Conundrum solution template ([fdeb949](https://github.com/urmzd/supersource/commit/fdeb9498efef11049fce520662fbf0551316d317))
+- **practice**: add TF-IDF vector search implementation ([e4a5ddd](https://github.com/urmzd/supersource/commit/e4a5ddd7cbe0a2b9fcd81999f6568c8dcf6c602a))
+- **practice**: add k-means clustering implementation ([03efa32](https://github.com/urmzd/supersource/commit/03efa32381ebb10ea26161d1e4320a238c648f60))
+- **main**: add entry point script ([8abb5b3](https://github.com/urmzd/supersource/commit/8abb5b3430cfca0869ab7db8796d4756df636d19))
+
+### Bug Fixes
+
+- **practice**: include stdint.h and memory explicitly so gcc builds the references ([8469e86](https://github.com/urmzd/supersource/commit/8469e8659bd1eee0ea2ca4dfe799e96b3d3f3d70))
+- **ci**: measure child RSS without Python launcher memory ([b1f3a00](https://github.com/urmzd/supersource/commit/b1f3a00ea4d0583e03af12cde526a2dbb1e0e9dc))
+- **book**: one chapter per topic and single section numbering (#10) ([a6ed4a1](https://github.com/urmzd/supersource/commit/a6ed4a139fab15cadbc29724e571b596da1e9186))
+- **ci**: migrate sr v4 to v7 for artifact and input support (#3) ([eefd537](https://github.com/urmzd/supersource/commit/eefd537226c35bd8615ea3a8bf65b1853929a6fd))
+- auto-fix lint errors and suppress pre-existing violations in ruff config ([44b7fb1](https://github.com/urmzd/supersource/commit/44b7fb128116e71ec00ee51aefd7aa2e97b8162b))
+- add ruff and pytest as dev dependencies ([dcc9cbc](https://github.com/urmzd/supersource/commit/dcc9cbcbc17d88f055f49a8dcbb50ebd62efe679))
+- remove --group dev from ci.yml — no dev dependency group defined ([64ea772](https://github.com/urmzd/supersource/commit/64ea77222f3ffe02a8d79db6f5f88a10ad22b6e2))
+
+### Refactoring
+
+- **llm-systems**: rename the serving platforms guide to match its title ([dfcd60d](https://github.com/urmzd/supersource/commit/dfcd60d565018d67941bb69b11cedb04294ca9be))
+- **practice**: split build languages into core and optional ([c70086c](https://github.com/urmzd/supersource/commit/c70086c08c05b2a18ac73c1e8c7cef29e1bf745b))
+- **practice**: consolidate predict and build into one practice path ([f96c416](https://github.com/urmzd/supersource/commit/f96c416341c5f930db145e6bdfbf48763d5c76b5))
+- **algorithms**: move ML practice implementations to canonical location ([0d2232d](https://github.com/urmzd/supersource/commit/0d2232d012f26011b6903985147d3e00884f3992))
+- rename project from superpowers to supersource ([2e7380b](https://github.com/urmzd/supersource/commit/2e7380b3b572b657bd420dc51cae31816a08e534))
+- move algorithms to dedicated directory ([fafdc4e](https://github.com/urmzd/supersource/commit/fafdc4ebe67b43e2b145397c587ecc0aaa4fc0b4))
+- move algorithms to dedicated directory ([462ee88](https://github.com/urmzd/supersource/commit/462ee88c6febc884162ff0e20503fa87417a57fb))
+- move pattern guides into topic READMEs ([3bbdcaf](https://github.com/urmzd/supersource/commit/3bbdcaf1cbc015910854372a1c5210848cbd52e9))
+- **ml-stats**: enhance existing ML implementations ([237e02e](https://github.com/urmzd/supersource/commit/237e02e79b5f88e27ba3e4d6bd27c0f75a5a5a87))
+- **ml-stats**: update assignment references and framework code ([ab9cc18](https://github.com/urmzd/supersource/commit/ab9cc1835377586ae034f4dfc582bf111218de0c))
+- **interview**: categorize each section ([121fca5](https://github.com/urmzd/supersource/commit/121fca57734b6438b20b8e189c1c28ef55c79589))
+- rename example-8.py to example-8.c ([2164e3d](https://github.com/urmzd/supersource/commit/2164e3df56e00ff9256ec06447f6133b7b2359b2))
+
+### Misc
+
+- **quantization**: add FP format family table to the FP8 section ([7c55ebc](https://github.com/urmzd/supersource/commit/7c55ebc941bd3c07f05feb7187b795ef1c449849))
+- **llm-systems**: add serving architecture diagrams in D2 and Mermaid ([2f2a00a](https://github.com/urmzd/supersource/commit/2f2a00a2698b277db3510f830845009c7eada84b))
+- **field-engineering**: add the field engineering track ([3261d29](https://github.com/urmzd/supersource/commit/3261d2989e02835ebd8efa95a1877d367ca7951d))
+- **book**: build composed path PDFs and fail on stale diagram renders ([9767d83](https://github.com/urmzd/supersource/commit/9767d83e87985ba2cd48761919906ee623e580c5))
+- **llm-systems**: apply ruff format to the model loading scripts ([3b1f5b0](https://github.com/urmzd/supersource/commit/3b1f5b005097d49fda2ecb40046f72291ca63a41))
+- add CS curriculum and validated source register ([bc9ac9f](https://github.com/urmzd/supersource/commit/bc9ac9fce7610ecff439659d587dd4e141335745))
+- **book**: build and release one PDF per role path ([1844ffb](https://github.com/urmzd/supersource/commit/1844ffb20ea2cc75b9c79147d96889fd874197aa))
+- **ml**: add training and post-training topic with LoRA, DPO, and memory tooling ([59cf089](https://github.com/urmzd/supersource/commit/59cf0897cc00e01b663b083ae0908f90ffeffe7b))
+- **llm-systems**: add serving and load deep dive with capacity calculator and load generator ([a8b001d](https://github.com/urmzd/supersource/commit/a8b001d4a57b63654fe8232de596312bf9adede3))
+- **llm-systems**: add model loading deep dive with safetensors and config tooling ([e65a686](https://github.com/urmzd/supersource/commit/e65a686203f6ba070bce35c2a85d9a0d289b660e))
+- point measure tests at practice/bin after the merge ([516ec07](https://github.com/urmzd/supersource/commit/516ec070c71429cd2bac70040ea38b38888e1f74))
+- **llm-systems**: add serving platforms guide and link it from framework docs ([f801646](https://github.com/urmzd/supersource/commit/f8016467ce1a031617e63443fd07d6375f0e880a))
+- **case-studies**: add Agent Evaluation Harness worked build ([a5c2e2a](https://github.com/urmzd/supersource/commit/a5c2e2a91893461361b99d388fe0742715e92f88))
+- **platform**: cross-link routing track and serving platforms guide ([fc00373](https://github.com/urmzd/supersource/commit/fc003732f91740041b643f6018b0eaf38ee5cb5c))
+- **platform**: cover System One decision models and specialised models in the pool ([bd330ca](https://github.com/urmzd/supersource/commit/bd330ca8778a7119dca955f028950260df855954))
+- **case-studies**: explain what text-to-SQL benchmarks can and cannot tell you ([5ab5473](https://github.com/urmzd/supersource/commit/5ab54731e6694c48e9ea930cede7bf62257947cf))
+- **platform**: add Model Routing & Cascades track ([fda5cc7](https://github.com/urmzd/supersource/commit/fda5cc79e47292fd2df954816388100571755b94))
+- explain LLM serving platforms and routing trade-offs ([9fdcacb](https://github.com/urmzd/supersource/commit/9fdcacb6c251bb6414628de4a7c418d62e2862b9))
+- **case-studies**: add worked-build track consolidating four projects ([781847d](https://github.com/urmzd/supersource/commit/781847d084809ef186e4040ad26a9c7c65c08da6))
+- **craftsmanship**: add Lessons from Practice, consolidating the lessons archive ([426640d](https://github.com/urmzd/supersource/commit/426640d1d95bfcfa3b594feaa328cf9e17ce2c75))
+- bump GitHub Actions to Node 24 majors and switch app token to client-id ([0af765e](https://github.com/urmzd/supersource/commit/0af765e43b730c9f86012fec10f55a8e9618afcd))
+- bump setup-chrome to v2 for Node 24 support ([12673d4](https://github.com/urmzd/supersource/commit/12673d493b4aafbedad041769b91901aa2e49352))
+- pin setup-uv to v7 (no floating v8 major tag exists) ([b6c4188](https://github.com/urmzd/supersource/commit/b6c4188f0efddafb870ead127fff56a53fc4a3e6))
+- sync uv.lock to 0.5.0 and add it to sr stage_files ([bd61a10](https://github.com/urmzd/supersource/commit/bd61a1073526c0948c93f9af4b58c696b5d3e207))
+- bump all GitHub Actions to latest Node 24 majors ([0a92da2](https://github.com/urmzd/supersource/commit/0a92da2d01c2ca327e6acda915d54616a4fd5d7e))
+- bump checkout to v5 and setup-uv to v6 for Node 24 support ([b8ca677](https://github.com/urmzd/supersource/commit/b8ca6774728aa66717087f980c2ae0a625f6980f))
+- **data-engineering**: ruff-format Spark job and sync uv.lock to 0.4.0 ([b54e9cb](https://github.com/urmzd/supersource/commit/b54e9cb97f51baa746a7db7e2dce9cb72bb6b46a))
+- **infrastructure**: apply ruff format to demo code (#13) ([cefb6de](https://github.com/urmzd/supersource/commit/cefb6dedff0d6c1ad827408e74e112ab42e825e3))
+- **ml**: add LLM development lifecycle section to Foundation Models (#9) ([d60bc49](https://github.com/urmzd/supersource/commit/d60bc49b463fdd0d16e8b9364f57bc9f0442e858))
+- attach curriculum PDF as a release asset via sr (#7) ([5ee5cc8](https://github.com/urmzd/supersource/commit/5ee5cc85cda4e80948045f8e2033ed7055139582))
+- build the whole curriculum into one learnable PDF (#6) ([ca2a1a6](https://github.com/urmzd/supersource/commit/ca2a1a62600211e318abc3d6b11b3bacd3aade4a))
+- add Diagramming & Operations track (#5) ([41074eb](https://github.com/urmzd/supersource/commit/41074eb134426d4102361a2e0c53709fd8bd9df4))
+- add data engineering track and LLM systems & inference topic (#4) ([d769f70](https://github.com/urmzd/supersource/commit/d769f70eaeb04a1930351851a840ff1c61d9ac06))
+- **ci**: bump sr to v8 ([b3ba9d3](https://github.com/urmzd/supersource/commit/b3ba9d383e8ea9f0586cf0796335c9e553ac1fa0))
+- **ci**: remove unused force input from release workflow ([90c4dc5](https://github.com/urmzd/supersource/commit/90c4dc57f51e76193bd7048e04bf6a2d22338d48))
+- **fix**: add CI badge to README ([4841e57](https://github.com/urmzd/supersource/commit/4841e57f8fa77ead1b6e6172b4cc882634f99000))
+- update internal references from superpowers to supersource ([559cba3](https://github.com/urmzd/supersource/commit/559cba3f901c603cc2f9670f8881eb91d1b5165b))
+- **community**: add GitHub community-health files ([0892131](https://github.com/urmzd/supersource/commit/08921314378366be496771e9f101ecee9c2670c5))
+- **fix**: rewrite README with standard structure ([ee66c07](https://github.com/urmzd/supersource/commit/ee66c07a757ea1d2fca44120a38af40bd03c8257))
+- migrate sr config and action to v4 ([67a66c3](https://github.com/urmzd/supersource/commit/67a66c3c4b794d35623915ae7fad6dc7cbff98fd))
+- add linguist overrides to fix language stats ([8b0132f](https://github.com/urmzd/supersource/commit/8b0132fcce12972090b150d1c9fba18f289a60d6))
+- update sr action from v2 to v3 ([ce2dfb6](https://github.com/urmzd/supersource/commit/ce2dfb67d32a391a85f6103dc691effa4acb768e))
+- auto-format Python files with ruff ([05e7c9a](https://github.com/urmzd/supersource/commit/05e7c9a9a3be0c866f79c4aff68fa5bf34085723))
+- standardize CI/CD — add sr.yaml, ci.yml, release workflow ([d8b2505](https://github.com/urmzd/supersource/commit/d8b25050910588b3354028294a3645b8cc35d863))
+- **practice**: remove incomplete practice implementations ([4a354da](https://github.com/urmzd/supersource/commit/4a354daffe5b0130d21b9e97e1ccc7598dbd6f04))
+- **software-craftsmanship**: add professional development track documentation ([bb7f674](https://github.com/urmzd/supersource/commit/bb7f674eaff0bb6eb8b4087ecf7189896bafdd59))
+- **practice**: add polyglot practice guide for nine languages ([1a02774](https://github.com/urmzd/supersource/commit/1a027745f2d552da0acea698539422dd27e59728))
+- **systems**: add comprehensive README for systems and architecture tracks ([f4cb6e2](https://github.com/urmzd/supersource/commit/f4cb6e2a5c0a293bea6dc896dacc426b7ae39e60))
+- **ml**: add comprehensive README for all machine learning tracks ([51e3fdf](https://github.com/urmzd/supersource/commit/51e3fdf4088a65d2bfd743264b9a222b25a6af6f))
+- **math**: add comprehensive README for all mathematics tracks ([b722838](https://github.com/urmzd/supersource/commit/b7228386dc33f6ad0d2674cb72b6ec228d92db7f))
+- **interviews**: add OpenAI preparation resources ([2da8c50](https://github.com/urmzd/supersource/commit/2da8c501ea641134fa206ea17e52be54a5238811))
+- **curriculum**: expand with ML/AI, systems, competitive programming, and information theory tracks ([c5588c5](https://github.com/urmzd/supersource/commit/c5588c5115d2b6d20ab3b2253956d8bb284e9d32))
+- add structured 21-day study plan ([c513458](https://github.com/urmzd/supersource/commit/c513458504aeee62c7cbaa7934cfc9fefef29497))
+- restructure main readme for new curriculum ([115d5cb](https://github.com/urmzd/supersource/commit/115d5cb042cbdda309373e586c03e085c3ce5466))
+- add agent skill following agentskills.io spec ([3ac34ca](https://github.com/urmzd/supersource/commit/3ac34ca46aefd294e5536741501fb9e97f3c6033))
+- rewrite root README with linked topics table and 21-day study plan ([de08ad2](https://github.com/urmzd/supersource/commit/de08ad2db1f2c9da05195d2f560e35fe345529b8))
+- add sensitive paths to .gitignore ([73358a5](https://github.com/urmzd/supersource/commit/73358a58683a0b352a061d879bb33b9251942986))
+- license under Apache 2.0 ([b4168d6](https://github.com/urmzd/supersource/commit/b4168d64b3b13113b74bc4435239c4243d9b18fc))
+- **ml-stats**: add clustering analysis conclusions ([9ae32c7](https://github.com/urmzd/supersource/commit/9ae32c747d8233fc38686b8268e7dc3ac5f7d71b))
+- add python version specification and project configuration ([510f303](https://github.com/urmzd/supersource/commit/510f303f6fec29441cb665484f70860dd817d406))
+
+[Full Changelog](https://github.com/urmzd/supersource/compare/v0.8.0...v0.9.0)
 
 
 ## 0.8.0 (2026-10-07)
@@ -830,3 +1075,66 @@
 - add python version specification and project configuration ([510f303](https://github.com/urmzd/supersource/commit/510f303f6fec29441cb665484f70860dd817d406))
 
 [Full Changelog](https://github.com/urmzd/supersource/compare/v0.1.0...v0.2.0)
+
+
+## 0.1.0 (2026-03-29)
+
+### Features
+
+- **swiss-table**: scaffold Swiss Table hash table implementation ([0843855](https://github.com/urmzd/supersource/commit/084385545948b6a1229230323e2121a25c10e257))
+- **skills**: add study-session skill for interactive learning ([21e9a39](https://github.com/urmzd/supersource/commit/21e9a398165d7c7bd1a5e6d67e9027e1749d3ffe))
+- **skills**: add study-plan skill for personalized learning ([609debf](https://github.com/urmzd/supersource/commit/609debfb493a6fa7f5485a649ddbac3809810321))
+- **skills**: add practice-impl skill for scaffolding implementations ([fe9e2cc](https://github.com/urmzd/supersource/commit/fe9e2ccf8a6ec3f6f6a98cdc3e7de1f83eec7f37))
+- add mathematics curriculum foundation ([7178389](https://github.com/urmzd/supersource/commit/71783895e89d9bb8637b267cde4f5aa0ec86c9ac))
+- **patterns**: add existing pattern guides for all topics ([ccbec91](https://github.com/urmzd/supersource/commit/ccbec918698ee991c28d9c2d3800a25a8cba852c))
+- **patterns**: add ML & Statistics patterns guide ([a9e24b9](https://github.com/urmzd/supersource/commit/a9e24b9bf692afc8535e22c58948c791a6ea9936))
+- **interviews**: add comprehensive interview guides for 19 top companies ([14c3cbd](https://github.com/urmzd/supersource/commit/14c3cbd63ac8140dc4a64a0c9af46d4f9723460c))
+- **probabilistic-structures**: add bloom filter event validator ([c328f09](https://github.com/urmzd/supersource/commit/c328f099c1ad66d96884ba18ee366bc2beb69507))
+- **ml-stats**: add linear regression implementation ([04ae807](https://github.com/urmzd/supersource/commit/04ae807eabd2bb3207135a4ee91e50c7794627e6))
+- **greedy**: implement Huffman coding compression algorithm ([c1fa269](https://github.com/urmzd/supersource/commit/c1fa269aca976dee7adc1a397190e25ab4e6a54e))
+- **graphs**: add Charles and the Corgi Conundrum solution template ([be99611](https://github.com/urmzd/supersource/commit/be99611e5d00f26df169bea2c6dcea0eafa4bff0))
+- **practice**: add TF-IDF vector search implementation ([3396d64](https://github.com/urmzd/supersource/commit/3396d64beecb9942aebf581273e2c730af03a70e))
+- **practice**: add k-means clustering implementation ([8cee880](https://github.com/urmzd/supersource/commit/8cee8801d17868b3d7f99e32cf2c95bffd5327b2))
+- **main**: add entry point script ([fb6137f](https://github.com/urmzd/supersource/commit/fb6137fb24ece8880a888923196ef4193a48bd7d))
+
+### Bug Fixes
+
+- auto-fix lint errors and suppress pre-existing violations in ruff config ([8c4923a](https://github.com/urmzd/supersource/commit/8c4923ab452087685e1fd0a5166ecb2fa290b1e0))
+- add ruff and pytest as dev dependencies ([65e8660](https://github.com/urmzd/supersource/commit/65e8660f1e14ad6318b475c0b3bc0a835283ee13))
+- remove --group dev from ci.yml — no dev dependency group defined ([9327074](https://github.com/urmzd/supersource/commit/932707430330c3d46080e1e294e7369f65b664c6))
+
+### Documentation
+
+- **software-craftsmanship**: add professional development track documentation ([ac07135](https://github.com/urmzd/supersource/commit/ac07135c760678ba29fae91750726a859313c209))
+- **practice**: add polyglot practice guide for nine languages ([4a73948](https://github.com/urmzd/supersource/commit/4a739485272238312304c113233149381d62fb18))
+- **systems**: add comprehensive README for systems and architecture tracks ([02fdd4a](https://github.com/urmzd/supersource/commit/02fdd4a1a147607a2c0f58910e96d1492ef3e419))
+- **ml**: add comprehensive README for all machine learning tracks ([86c6aea](https://github.com/urmzd/supersource/commit/86c6aea977ae1c3dc7058a016ec9a5229bec1bc7))
+- **math**: add comprehensive README for all mathematics tracks ([25c7afb](https://github.com/urmzd/supersource/commit/25c7afbbcffa2a796cee021c24b3bcbc41c9b8d4))
+- **interviews**: add OpenAI preparation resources ([c5a84d1](https://github.com/urmzd/supersource/commit/c5a84d1d6d0365402c244c2ce3d31b4ff5be22b0))
+- **curriculum**: expand with ML/AI, systems, competitive programming, and information theory tracks ([6d3269b](https://github.com/urmzd/supersource/commit/6d3269b8625a1b99d7277b645491012c340bed35))
+- add structured 21-day study plan ([2ad526e](https://github.com/urmzd/supersource/commit/2ad526eda6e7c1d615a71c31a85e5db79981ef8a))
+- restructure main readme for new curriculum ([67e4b97](https://github.com/urmzd/supersource/commit/67e4b97811ffb2ea8b5f3b4ccc9189e6a81848a5))
+- add agent skill following agentskills.io spec ([114e64d](https://github.com/urmzd/supersource/commit/114e64d27e7fcd5122b5113f6f1b43bbc8674671))
+- rewrite root README with linked topics table and 21-day study plan ([32e057c](https://github.com/urmzd/supersource/commit/32e057ce1641c44a444fef04f7b989b22d941530))
+- **ml-stats**: add clustering analysis conclusions ([5db41c5](https://github.com/urmzd/supersource/commit/5db41c5391672ba192a2a136b1ac949d37692de2))
+
+### Refactoring
+
+- **algorithms**: move ML practice implementations to canonical location ([b9ac9ed](https://github.com/urmzd/supersource/commit/b9ac9edfe7d23b77a4fc20bab812d0f97115c124))
+- rename project from superpowers to supersource ([ade21ec](https://github.com/urmzd/supersource/commit/ade21ec8a7466f7ac40dab336597c09aa843bbf3))
+- move algorithms to dedicated directory ([c144537](https://github.com/urmzd/supersource/commit/c14453757ea5ba9da6481ad0a7bc80b32753746c))
+- move algorithms to dedicated directory ([bbc2458](https://github.com/urmzd/supersource/commit/bbc245854024e1c4b7a86b606ae366c5890223eb))
+- move pattern guides into topic READMEs ([8774300](https://github.com/urmzd/supersource/commit/8774300861838b684be42e93a80e711cd214d090))
+- **ml-stats**: enhance existing ML implementations ([e1cfbc3](https://github.com/urmzd/supersource/commit/e1cfbc3f9ef5c019e83e8bf18907fefd168ab497))
+- **ml-stats**: update assignment references and framework code ([bdc4fcc](https://github.com/urmzd/supersource/commit/bdc4fcceb2e1a1bbae03cce43f4a33c626892260))
+- **interview**: categorize each section ([9594406](https://github.com/urmzd/supersource/commit/9594406dc9efe3f6cd18bd0db89c2f038e29ddae))
+- rename example-8.py to example-8.c ([e733ff1](https://github.com/urmzd/supersource/commit/e733ff1f89961e4fa6ca424cc024a3072ed33332))
+
+### Miscellaneous
+
+- auto-format Python files with ruff ([bd8a89d](https://github.com/urmzd/supersource/commit/bd8a89d88ac0a116263c56f99657d2c921fc52b8))
+- standardize CI/CD — add sr.yaml, ci.yml, release workflow ([40d5864](https://github.com/urmzd/supersource/commit/40d58645b98160782ccaa7f65568ab8d8cf9fc08))
+- **practice**: remove incomplete practice implementations ([d98303b](https://github.com/urmzd/supersource/commit/d98303b0583f761d7d26636797ae7377d59a42c7))
+- add sensitive paths to .gitignore ([71fe7ad](https://github.com/urmzd/supersource/commit/71fe7ad11d0d3a1b6d62bb10e81914e7989ddd12))
+- license under Apache 2.0 ([2311824](https://github.com/urmzd/supersource/commit/23118242aed3174ac277de51056bb4cff125c2e1))
+- add python version specification and project configuration ([69e86bb](https://github.com/urmzd/supersource/commit/69e86bb7e053ef685930ae7ce77230826c842fee))

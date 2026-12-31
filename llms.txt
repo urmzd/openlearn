@@ -1,6 +1,6 @@
 # Openlearn
 
-> A self-paced curriculum and course publishing platform for computer science, mathematics, and engineering. Chapters work each idea from first principles and walk through an annotated reference solution. Course manifests reuse canonical lessons across websites, PDFs, downloadable source packs, and an offline PWA; the AI Engineering course also provides interface contracts and the full reference system.
+> A self-paced curriculum and course publishing platform for computer science, mathematics, and engineering. Chapters work each idea from first principles and walk through an annotated reference solution. Course manifests reuse canonical lessons across websites, PDFs, and downloadable source packs; the AI Engineering course also provides interface contracts and the full reference system.
 
 ## Docs
 
@@ -24,5 +24,5 @@
 
 ## Optional
 
-- [PWA guide](https://github.com/urmzd/openlearn/blob/main/docs/guides/pwa.md): Offline downloads, progress, installation, and updates
+- [Web book reader](https://github.com/urmzd/openlearn/blob/main/docs/guides/pwa.md): Finding and reading books, PDFs, and reading progress on the device
 - [License](https://github.com/urmzd/openlearn/blob/main/LICENSE): Apache License 2.0

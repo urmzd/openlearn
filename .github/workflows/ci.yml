@@ -17,7 +17,7 @@ jobs:
     name: Lint
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           # check_diagrams.sh compares commit times of each .d2 and its .svg.
           fetch-depth: 0
@@ -46,7 +46,7 @@ jobs:
     name: Test
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - uses: astral-sh/setup-uv@v7
 
@@ -86,11 +86,11 @@ jobs:
       run:
         working-directory: apps/web
     steps:
-      - uses: actions/checkout@v6
-      - uses: pnpm/action-setup@v4
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
         with:
           package_json_file: apps/web/package.json
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: pnpm
@@ -110,7 +110,7 @@ jobs:
     name: Book PDF
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Install pandoc, LaTeX, fonts, SVG support
         run: |
@@ -127,7 +127,7 @@ jobs:
             fonts-dejavu-extra \
             librsvg2-bin
 
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7
         with:
           node-version: 20
 
@@ -139,8 +139,8 @@ jobs:
 
       - name: Install mermaid-filter
         # mermaid-filter renders Mermaid fences via puppeteer; we point it at the
-        # Chrome above (so we skip puppeteer's bundled-Chromium download). If it
-        # still can't launch, build-book.sh falls back to code blocks.
+        # Chrome above (so we skip puppeteer's bundled-Chromium download). The
+        # build below fails if a diagram does not render.
         run: npm install -g mermaid-filter
         env:
           PUPPETEER_SKIP_DOWNLOAD: "true"
@@ -155,7 +155,7 @@ jobs:
         run: |
           set -euo pipefail
           while IFS= read -r course; do
-            ./scripts/build-book.sh --course "$course" --manifest "outputs/build-manifest-$course.json"
+            ./scripts/build-book.sh --require-mermaid --course "$course" --manifest "outputs/build-manifest-$course.json"
           done < <(python3 scripts/course_catalog.py list)
           python3 scripts/course_catalog.py export --output outputs/packs --zip
           cp outputs/packs/*.zip outputs/
