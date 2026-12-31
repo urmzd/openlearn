@@ -17,7 +17,7 @@ const parent = parentOf(course, Astro.url.pathname);
   <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
     <path d="M2 4h2m3 0h11M2 10h2m3 0h11M2 16h2m3 0h11"/>
   </svg>
-  Contents
+  <span>Contents</span>
 </button>
 <a class="reading-location" hidden><small></small><strong></strong></a>
 {lesson && <nav class="header-steps" aria-label="Sections"><Steps steps={stepsFrom(course, lesson)} /></nav>}

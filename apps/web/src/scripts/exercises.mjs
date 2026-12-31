@@ -6,6 +6,7 @@ import { checkPrompt } from '../lib/check-prompt.mjs';
 const ICONS = {
 	copy: '<rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>',
 	check: '<path d="M20 6 9 17l-5-5"></path>',
+	failed: '<path d="M18 6 6 18M6 6l12 12"></path>',
 };
 const icon = (name) => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[name]}</svg>`;
 
@@ -63,10 +64,16 @@ export function startExercises(root) {
 		const question = questionOf(answer);
 		if (!question) continue;
 		answer.dataset.exercise = '';
+		const list = answer.parentElement?.tagName === 'LI' ? answer.parentElement.parentElement : null;
 		const button = document.createElement('button');
+		const show = (name, text) => {
+			button.innerHTML = icon(name);
+			button.setAttribute('aria-label', text);
+			button.title = text;
+		};
 		button.type = 'button';
 		button.className = 'check-prompt';
-		button.innerHTML = `${icon('copy')}<span>Copy check prompt</span>`;
+		show('copy', 'Copy check prompt');
 		button.addEventListener('click', async () => {
 			const section = answer.closest('.reader-section')?.querySelector('.reader-title') ?? document.querySelector('h1');
 			const copied = await copy(checkPrompt({
@@ -76,16 +83,19 @@ export function startExercises(root) {
 				question,
 				answer: textOf([...answer.childNodes].filter((node) => node !== summary)),
 			}));
-			button.innerHTML = copied ? `${icon('check')}<span>Copied</span>` : `${icon('copy')}<span>Copy failed</span>`;
-			setTimeout(() => { button.innerHTML = `${icon('copy')}<span>Copy check prompt</span>`; }, 2000);
+			show(copied ? 'check' : 'failed', copied ? 'Copied' : 'Copy failed');
+			setTimeout(() => show('copy', 'Copy check prompt'), 2000);
 		});
-		answer.before(button);
+		// One line under the question: show the answer, or copy a prompt.
+		const row = document.createElement('div');
+		row.className = 'answer-row';
+		answer.before(row);
+		row.append(answer, button);
 		// Say the method once, above the first list of questions in a section.
-		const list = answer.parentElement?.tagName === 'LI' ? answer.parentElement.parentElement : null;
 		if (list && !cue && !list.previousElementSibling?.matches('.exercise-method')) {
 			const method = document.createElement('p');
 			method.className = 'exercise-method';
-			method.textContent = 'Work each question on paper. Then copy its check prompt, add your answer and send it to an AI assistant.';
+			method.textContent = 'Work each question on paper before you open its answer. The copy button gives a prompt that asks an AI assistant to check your work.';
 			list.before(method);
 		}
 		if (list) cue = true;

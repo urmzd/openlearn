@@ -1,40 +1,58 @@
-// On a phone the page is the text: both bars leave as the reader moves down
-// and return on a short move up. CSS applies this below 50rem only.
+// On a phone the page is the text, like an e-reader. A tap on the page brings
+// the controls and another tap sends them away. They also leave when the reader
+// moves down, and come back on a long move up. CSS applies this on phones only.
 
-// `turn` is where the direction last changed. The page hides the bars soon and
-// brings them back only on a deliberate move, so a resting thumb does nothing.
+// `turn` is where the direction last changed. Going back a few lines to read
+// them again is not a request for controls.
 export function follow(state, y) {
 	if (y === state.y) return state;
 	const down = y > state.y;
 	const turn = down === state.down ? state.turn : state.y;
-	let away = state.away;
-	if (y < 80) away = false;
-	else if (down && y - turn > 12) away = true;
-	else if (!down && turn - y > 24) away = false;
-	return { y, turn, down, away };
+	let shown = state.shown;
+	if (down && y - turn > 8) shown = false;
+	else if (!down && turn - y > 160) shown = true;
+	return { y, turn, down, shown };
 }
 
-const rest = (y) => ({ y, turn: y, down: false, away: false });
-let state = rest(0);
+const rest = (y, shown) => ({ y, turn: y, down: false, shown });
+let state = rest(0, false);
 
 // Safari scrolls past both ends and springs back. That is not the reader moving.
 const position = () => Math.max(0, Math.min(scrollY, document.documentElement.scrollHeight - innerHeight));
 
+function paint() {
+	const { classList } = document.documentElement;
+	classList.toggle('controls', state.shown);
+	classList.toggle('at-top', state.y < 40);
+}
+
+// After a jump the reader needs to see where they landed.
+export function showBars(shown = true) {
+	state = rest(position(), shown);
+	paint();
+}
+
 export function startBars() {
-	const root = document.documentElement;
 	let frame = 0;
-	state = rest(position());
+	showBars(false);
 	addEventListener('scroll', () => {
 		frame ||= requestAnimationFrame(() => {
 			frame = 0;
 			state = follow(state, position());
-			root.classList.toggle('bars-away', state.away);
+			paint();
 		});
 	}, { passive: true });
-}
 
-// After a jump the reader needs to see where they landed.
-export function showBars() {
-	state = rest(position());
-	document.documentElement.classList.remove('bars-away');
+	// Safari on a phone sends a tap on plain text to the element it is in, and
+	// not to the document, so the page's own frame listens.
+	const page = document.querySelector('.main-frame');
+	const phone = matchMedia('(width < 50rem), (height < 30rem)');
+	let closing = false;
+	addEventListener('pointerdown', () => { closing = !!document.querySelector(':popover-open, dialog[open]'); }, { capture: true });
+	page?.addEventListener('click', (event) => {
+		if (!phone.matches || event.defaultPrevented || closing) return;
+		if (event.target.closest('a, button, input, label, summary, select, textarea, [role="button"]')) return;
+		if (getSelection()?.toString()) return;
+		showBars(!state.shown);
+	});
 }

@@ -114,8 +114,8 @@
   }
 }
 @media screen and (width < 50rem) {
-  /* The reading bar opens the sheet and says where the reader is. */
-  :is(.contents-toggle, .reading-location) { display: none; }
+  .reading-location { display: none; }
+  .has-contents .title-wrapper { gap: 0; }
 }
 /* The place needs room beside the steps before search does. */
 @media screen and (min-width: 50rem) and (width < 70rem) {

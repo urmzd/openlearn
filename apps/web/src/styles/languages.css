@@ -16,14 +16,12 @@
 
 /* Stages on a guide's front page: what to read and when the stage is done. */
 .sl-markdown-content .stages { list-style: none; padding: 0; counter-reset: stage; }
-.sl-markdown-content .stage { position: relative; margin: 0; padding: 1.1rem 0 1.1rem 2.75rem; border-top: 1px solid var(--book-rule); counter-increment: stage; }
-.sl-markdown-content .stage:last-child { border-bottom: 1px solid var(--book-rule); }
-.stage::before { content: counter(stage); position: absolute; inset: 1.1rem auto auto 0; display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border: 1px solid var(--book-rule); border-radius: 50%; color: var(--book-muted); font-size: .8125rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.sl-markdown-content .stage { position: relative; margin: 0; padding: 1rem 0 .5rem 2rem; counter-increment: stage; }
+.stage::before { content: counter(stage); position: absolute; inset: 1rem auto auto 0; color: var(--book-muted); font: 500 1.0625rem/1.6 var(--sl-font); font-variant-numeric: tabular-nums; }
 .sl-markdown-content .stage h3 { margin: 0; font-size: 1.125rem; line-height: 1.5; }
 .sl-markdown-content .stage p { margin: .25rem 0 0; color: var(--book-muted); font-size: .9375rem; line-height: 1.55; }
-.sl-markdown-content .stage .stage-read { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .75rem; }
-.sl-markdown-content .stage-read a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: .25rem 1rem; border: 1px solid var(--book-rule); border-radius: .5rem; background: var(--book-paper); box-shadow: 0 1px 2px #0000000d; color: var(--book-ink); font: 500 .9375rem/1.25 var(--sl-font); text-decoration: none; }
-.sl-markdown-content .stage-read a:hover { background: var(--book-hover); }
+.sl-markdown-content .stage .stage-read { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin-top: .25rem; }
+.sl-markdown-content .stage-read a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--book-link); font: 500 1rem/1.25 var(--sl-font); }
 .sl-markdown-content .stage-read a[data-read]::after { width: 1rem; height: 1rem; margin-inline-start: .5rem; }
 
 /* Practice: the answer column starts covered. One tap uncovers one answer.
@@ -35,3 +33,20 @@
 .cover:hover { background: var(--book-hover); color: var(--book-ink); }
 .cover svg { width: 1.125rem; height: 1.125rem; }
 .answer:focus { outline: none; }
+
+/* On a phone a phrase is an entry, as in a phrasebook: what you mean, what you
+   say, how it sounds, and when. Nothing is off the screen. */
+@media screen and (width < 50rem) {
+  .sl-markdown-content table.phrases { overflow: visible; background: none; font-size: 1em; }
+  table.phrases thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  table.phrases :is(tbody, tr, td) { display: block; }
+  /* The lines of an entry sit together. The space is between entries. */
+  .sl-markdown-content table.phrases :is(tr, td) { margin: 0; }
+  .sl-markdown-content table.phrases tr { padding-block: 0 1.75rem; border: 0; }
+  [data-has-sidebar] .sl-markdown-content table.phrases td { min-width: 0; padding: 0; border: 0; line-height: 1.55; }
+  table.phrases td:empty { display: none !important; }
+  table.phrases .says { font-size: 1.125em; font-weight: 600; }
+  table.phrases :is(.means, .sounds, .note, .also) { color: var(--book-muted); }
+  table.phrases :is(.note, .also) { font-size: .9em; }
+  table.phrases .also::before { content: attr(data-label) ': '; }
+}

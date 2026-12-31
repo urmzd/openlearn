@@ -106,13 +106,12 @@ export function syncLanguages(library, sidebar) {
 			tableOfContents: false,
 			prev: false,
 			next: neighbor(1),
-		}) + `<div class="book-actions">
+		}) + `${readme.lead}
+
+<div class="book-actions">
 <a class="primary" data-begin="language-${slug}" href="${first.chapters[0].url}">Start stage 1: ${escape(first.title)}</a>
-<a class="button" href="${guide.pdf}">Download PDF</a>
 <p data-course-progress="language-${slug}">${chapters.length} sections</p>
 </div>
-
-${readme.lead}
 
 ${readme.rest}
 
@@ -123,6 +122,8 @@ ${stageList}
 </ol>
 
 ${readme.after}
+
+<p class="book-links"><a href="${guide.pdf}">Download PDF</a></p>
 `);
 
 		chapters.forEach((chapter, index) => {

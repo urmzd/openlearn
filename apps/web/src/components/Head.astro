@@ -13,6 +13,8 @@ const paper = Astro.locals.starlightRoute.hasSidebar ? { light: '#faf9f6', dark:
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <script is:inline>
+  // The bars wait for a tap when scripts run. Without them they stay.
+  document.documentElement.classList.add('js', 'at-top');
   // Apply the saved text size before the first paint, so the page never jumps.
   try {
     const size = Number(localStorage.getItem('openlearn-text-size'));

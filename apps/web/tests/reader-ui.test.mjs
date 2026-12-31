@@ -24,19 +24,29 @@ test('Previous comes first and Next last, in the bar and at the end of a page', 
 	const end = read('components/Pagination.astro');
 	assert.ok(end.indexOf('data-end="prev"') < end.indexOf('data-end="next"'));
 	const bars = read('styles/bars.css');
-	assert.match(bars, /\.page-next \{[^}]*justify-content: flex-end;[^}]*text-align: end;/s, 'Next ends at the right edge');
+	assert.match(bars, /\.page-next \{[^}]*justify-content: flex-end;[^}]*margin-inline-start: auto;[^}]*text-align: end;/s, 'Next ends at the right edge');
 	assert.match(bars, /\.reader-bar \[data-step='next'\] \{ margin-inline-start: auto; \}/, 'Next stays right when there is no Previous');
 });
 
-const walk = (from, ...stops) => stops.reduce((state, y) => follow(state, y), { y: from, turn: from, down: false, away: false });
+const walk = (from, ...stops) => stops.reduce((state, y) => follow(state, y), { y: from, turn: from, down: false, shown: true });
 
-test('the bars leave on the way down and return on a deliberate move up', () => {
-	assert.equal(walk(200, 206).away, false, 'a small move down keeps them');
-	assert.equal(walk(200, 206, 214).away, true);
-	assert.equal(walk(200, 400, 390).away, true, 'a resting thumb does not bring them back');
-	assert.equal(walk(200, 400, 390, 370).away, false);
-	assert.equal(walk(200, 400, 40).away, false, 'the top of the page always has them');
-	assert.equal(walk(200, 400, 400).away, true, 'no movement changes nothing');
+test('the controls leave on the way down and stay away while a reader goes back a few lines', () => {
+	assert.equal(walk(200, 206).shown, true, 'a small move down keeps them');
+	assert.equal(walk(200, 206, 214).shown, false);
+	assert.equal(walk(200, 900, 780).shown, false, 'reading a few lines again is not a request for controls');
+	assert.equal(walk(200, 900, 780, 730).shown, true, 'a long move up is');
+	assert.equal(walk(200, 900, 900).shown, false, 'no movement changes nothing');
+});
+
+test('the page is the text: no frames, chips, lines or progress strip on it', () => {
+	const reader = read('styles/reader.css');
+	assert.match(reader, /:not\(pre\) > code \{ padding: 0; background: none; \}/, 'code in a sentence has no chip');
+	assert.match(reader, /\.previews \.sl-markdown-content details\.concepts \{ display: none; \}/, 'a tap on a term replaces the list of concepts');
+	assert.doesNotMatch(reader, /level-h2[^{]*\{[^}]*border-top/, 'white space opens a section');
+	for (const file of files) assert.doesNotMatch(fs.readFileSync(file, 'utf8'), /reading-progress/, path.relative(SRC, file));
+	const phone = read('styles/bars.css').split('@media screen and (width < 50rem) {')[1];
+	assert.match(phone, /\.reader-bar \.control \{[^}]*border: 0; background: none;/, 'the bar has no boxes');
+	assert.match(phone, /\.js:not\(\.controls\) \.reader-bar/, 'the bar waits for a tap');
 });
 
 test('a saved text size maps to a step, and the normal size is one', () => {
@@ -48,4 +58,9 @@ test('a saved text size maps to a step, and the normal size is one', () => {
 	const head = read('components/Head.astro');
 	assert.ok(head.includes(`size >= ${SIZES[0]} && size <= ${SIZES.at(-1)}`), 'Head.astro accepts every step');
 	assert.ok(head.includes("'openlearn-text-size'"), 'Head.astro reads the saved size');
+});
+
+test('a book cover and a covered practice answer do not share a class', () => {
+	assert.match(read('styles/languages.css'), /^\.cover \{/m, 'the practice answer keeps .cover');
+	assert.doesNotMatch(read('styles/custom.css'), /(?<![\w-])\.cover(?![\w-])/, 'a book uses .book-cover');
 });
