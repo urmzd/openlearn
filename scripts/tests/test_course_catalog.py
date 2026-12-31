@@ -182,6 +182,7 @@ def test_six_books_and_separate_guides_have_canonical_aliases():
         "interface-design",
         "interview-preparation",
         "sales-development",
+        "clear-thinking",
     }
     assert {m["id"] for m in courses if m["kind"] == "reading-path"} == {
         "computer-science",

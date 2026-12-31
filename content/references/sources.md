@@ -66,6 +66,21 @@ References for [Engineering Acronyms](../courses/software-engineering/13-enginee
 | Chris Jones, John Wilkes, Niall Murphy, and Cody Smith, [Service Level Objectives](https://sre.google/sre-book/service-level-objectives/), *Site Reliability Engineering*, chapter 4 | Distinguishing SLIs, SLOs, and SLAs; defining measurements and agreement consequences |
 | AWS Well-Architected Reliability Pillar, [Disaster Recovery objectives](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/disaster-recovery-dr-objectives.html) | RTO as acceptable restoration delay and RPO as acceptable data loss expressed in time |
 
+## Clear Thinking
+
+References for the [Clear Thinking](../courses/clear-thinking/README.md) field guide, checked 2026-12-30. The disease test, the traveler screening, and the income list in that guide are teaching examples, not measurements.
+
+| Source | Access and evidence | Scope supported |
+|---|---|---|
+| Charig, Webb, Payne, and Wickham, [Comparison of treatment of renal calculi](https://pmc.ncbi.nlm.nih.gov/articles/PMC1339981/), *BMJ*, 1986 | Link and publication record checked. The counts were read in a secondary summary, not in the paper | The kidney stone counts used for Simpson's paradox |
+| Peter Wason, [On the Failure to Eliminate Hypotheses in a Conceptual Task](https://doi.org/10.1080/17470216008416717), 1960 | Publication record checked; paid text not read | The 2, 4, 6 task |
+| [Wason selection task](https://en.wikipedia.org/wiki/Wason_selection_task) | Read; secondary source | The four-card task, devised in 1966, and its low success rate |
+| Ziva Kunda, [The case for motivated reasoning](https://doi.org/10.1037/0033-2909.108.3.480), *Psychological Bulletin*, 1990 | Publication record checked; paid text not read | Motivated reasoning |
+| Baruch Fischhoff, [Hindsight is not equal to foresight](https://doi.org/10.1037/0096-1523.1.3.288), 1975 | Publication record checked; paid text not read | Hindsight bias |
+| Fanous and others, [SycEval: Evaluating LLM Sycophancy](https://arxiv.org/abs/2502.08177), 2025 | Abstract read | Assistants moved to a correct answer in 43.52 percent of cases and to a wrong one in 14.66 percent |
+| [Stab-in-the-back myth](https://en.wikipedia.org/wiki/Stab-in-the-back_myth) | Read in part; secondary source | The dates and statements in the practice lab |
+| Stanford Encyclopedia of Philosophy, [Fallacies](https://plato.stanford.edu/entries/fallacies/) and [Karl Popper](https://plato.stanford.edu/entries/popper/) | Links checked | Further reading |
+
 ## Training-to-inference science and engineering
 
 Primary sources checked on **2026-10-26** for the [training-to-inference route](../courses/ai-engineering/training-to-inference.md). Papers establish algorithms and their reported experiments; runtime references establish documented controls for their stated versions. The curriculum's analytical examples are teaching scenarios, not measurements of local GPU performance.
