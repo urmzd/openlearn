@@ -1,6 +1,7 @@
 // @ts-check
 import starlight from '@astrojs/starlight';
 import { defineConfig } from 'astro/config';
+import rehypeCodeJoints from './src/lib/rehype-code-joints.mjs';
 import rehypeLanguide from './src/lib/rehype-languide.mjs';
 import rehypeSearch from './src/lib/rehype-search.mjs';
 import rehypeKatex from 'rehype-katex';
@@ -19,7 +20,7 @@ export default defineConfig({
 	// The READMEs write LaTeX as $...$ and $$...$$, the way GitHub renders it.
 	markdown: {
 		remarkPlugins: [remarkMath],
-		rehypePlugins: [rehypeKatex, rehypeSearch, rehypeLanguide],
+		rehypePlugins: [rehypeKatex, rehypeSearch, rehypeLanguide, rehypeCodeJoints],
 	},
 	integrations: [
 		starlight({

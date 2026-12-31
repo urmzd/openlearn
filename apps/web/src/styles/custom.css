@@ -144,6 +144,8 @@ h1 { font-size: clamp(2rem, 4vw, 2.25rem); font-weight: 700; letter-spacing: -.0
 .sl-markdown-content a { text-underline-offset: .17em; }
 .sl-markdown-content strong { font-weight: 700; }
 .sl-markdown-content code { font-size: .85em; overflow-wrap: anywhere; }
+/* In a table it breaks only where its parts meet: see rehype-code-joints.mjs. */
+.sl-markdown-content :is(td, th) code { overflow-wrap: break-word; }
 .sl-markdown-content :not(pre) > code { border-radius: .25rem; }
 .sl-markdown-content pre code { font-size: inherit; overflow-wrap: normal; }
 .sl-markdown-content .expressive-code { font-size: .85rem; max-width: 100%; }

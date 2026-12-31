@@ -7,6 +7,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { follow } from '../src/scripts/bars.mjs';
 import { canFollow } from '../src/scripts/restyle.mjs';
+import rehypeCodeJoints, { joints } from '../src/lib/rehype-code-joints.mjs';
 import { SIZES, nearestSize } from '../src/lib/text-size.mjs';
 
 const SRC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../src');
@@ -93,4 +94,19 @@ test('a new text size shows on the screen first, and only text far from it follo
 	assert.deepEqual(waits(true), [true, false, false, false, false, true]);
 	assert.deepEqual(waits(false), [false, false, false, false, false, true], 'above the reader it would move the words, unless the browser holds the place');
 	assert.equal(canFollow(box(5000, 0), 800, true), false, 'a hidden block has no height to hold');
+});
+
+test('code in a table breaks only where its parts meet', () => {
+	const show = (text) => joints(text).map((part) => part ?? '|').join('');
+	assert.equal(show('processor_config.json'), 'processor_|config.|json');
+	assert.equal(show('go test ./internal/store'), 'go test ./internal/|store');
+	for (const whole of ['math.pi', 'float[2]', '1234567.891', '0.0000001e-5', '__init__']) assert.equal(show(whole), whole);
+
+	const code = (value) => ({ type: 'element', tagName: 'code', children: [{ type: 'text', value }] });
+	const cell = { type: 'element', tagName: 'td', children: [code('attention_mask')] };
+	const line = { type: 'element', tagName: 'p', children: [code('attention_mask')] };
+	rehypeCodeJoints()({ type: 'root', children: [cell, line] });
+	assert.deepEqual(cell.children[0].children.map((child) => child.value ?? child.tagName), ['attention_', 'wbr', 'mask']);
+	assert.equal(line.children[0].children.length, 1, 'code in a line of text is left alone');
+	assert.match(read('styles/custom.css'), /:is\(td, th\) code \{ overflow-wrap: break-word; \}/);
 });
