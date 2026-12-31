@@ -2,6 +2,8 @@
 
 A number can be correct and still mislead. Before you trust one, ask where it came from, what it leaves out, and what it is compared with.
 
+This page covers the traps you will meet first. [Statistical biases](01-statistical-biases.md) adds seven more, from results that drift back to the average to numbers that people are paid to move.
+
 > **Learning objectives**
 > - Find out who was counted and who was missing.
 > - Choose an average that describes a typical case.

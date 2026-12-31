@@ -2,6 +2,8 @@
 
 You now have tools to test other people's claims. The harder skill is to use them on your own. Your mind protects what you already believe, and it does so without telling you.
 
+This page gives you a method for testing one belief. [Cognitive biases](01-cognitive-biases.md) goes through eleven habits of mind one by one, including cognitive dissonance, and says how strong the evidence is for each.
+
 > **Learning objectives**
 > - Recognize five ways that your own thinking protects a belief.
 > - Use a written method to test something you want to be true.
