@@ -134,6 +134,9 @@ site-search button[data-close-modal] { height: 3.6rem; padding: 0 1rem; border: 
 #starlight__search .pagefind-ui__result-inner > .pagefind-ui__result-title { padding-block: .35rem; }
 #starlight__search .pagefind-ui__result-inner > .pagefind-ui__result-title .pagefind-ui__result-link { font-size: 1.0625rem; }
 #starlight__search .pagefind-ui__result-nested { padding-block: .5rem; }
+#starlight__search .pagefind-ui__result-title { line-height: 1.35; }
+/* The focus ring sits on the border, so the box has one outline and not two. */
+#starlight__search .pagefind-ui__search-input:focus-visible { outline-offset: -2px; }
 #starlight__search .pagefind-ui__result-nested .pagefind-ui__result-link { font-size: .9375rem; }
 #starlight__search .pagefind-ui__result-excerpt { color: var(--book-muted); font-size: .9375rem; line-height: 1.5; }
 #starlight__search [data-same-title] .pagefind-ui__result-title { font-size: 0; line-height: 0; }
@@ -261,6 +264,7 @@ footer .meta a { display: inline-flex; align-items: center; min-height: 2.75rem;
 .sl-markdown-content .contents-chapter a:not(.sl-anchor-link) { display: flex; align-items: center; min-height: 2.75rem; color: var(--book-ink); text-decoration: none; }
 .sl-markdown-content .contents-chapter a:hover { text-decoration: underline; }
 .sl-markdown-content .contents-chapter .chapter-size { margin: 0; color: var(--book-muted); font-size: .875rem; }
+.sl-markdown-content .contents-chapter .row-mark { display: none; }
 .sl-markdown-content .contents-chapter ul { margin: .25rem 0 .5rem; padding: 0; list-style: none; font-size: .9375rem; }
 .sl-markdown-content .contents-chapter li + li { margin: 0; }
 .sl-markdown-content .contents-chapter .is-read::after { content: ''; flex: none; width: 1.15rem; height: 1.15rem; margin-inline-start: auto; background: var(--book-green); mask: var(--icon-check) center / contain no-repeat; }
@@ -282,10 +286,18 @@ footer .meta a { display: inline-flex; align-items: center; min-height: 2.75rem;
   .reader-section { margin-top: 3rem; padding-top: 2rem; }
   /* The reading bar holds Start, and the sheet lists every section. */
   .book-actions .primary { display: none; }
-  .book-actions .button { flex: 1; justify-content: center; }
+  .book-actions .button { flex: 1; justify-content: center; white-space: nowrap; }
   .sl-markdown-content .contents-chapter ul { display: none; }
-  .sl-markdown-content .contents-chapter { padding-block: .85rem; }
-  .sl-markdown-content .contents-chapter :is(h3, h4) a { min-height: 0; }
+  /* The rows of the Contents sheet, in one group to press: mark, title, time. */
+  .sl-markdown-content .contents-part { margin-top: .75rem; overflow: hidden; border: 1px solid var(--book-rule); border-radius: .75rem; background: var(--book-card); }
+  .sl-markdown-content .contents-chapter { display: grid; grid-template-columns: 1.25rem minmax(0, 1fr) auto; align-items: center; column-gap: .75rem; min-height: 3.25rem; padding: .7rem .9rem; }
+  .sl-markdown-content .contents-chapter:last-child { border-bottom: 0; }
+  .sl-markdown-content .contents-chapter:is(:hover, :active) { background: var(--book-hover); }
+  .sl-markdown-content .contents-chapter .row-mark { display: grid; margin: 0; }
+  .sl-markdown-content .contents-chapter .is-read::after, .chapter-count { display: none; }
+  .sl-markdown-content .contents-chapter .chapter-size { font-size: .8125rem; font-variant-numeric: tabular-nums; }
+  .sl-markdown-content .contents-chapter :is(h3, h4) { font-size: 1rem; line-height: 1.35; }
+  .sl-markdown-content .contents-chapter :is(h3, h4) a:not(.sl-anchor-link) { min-height: 0; }
   .sl-markdown-content .contents-chapter :is(h3, h4) a::before { content: ''; position: absolute; inset: 0; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; } }
@@ -321,7 +333,7 @@ footer .meta a { display: inline-flex; align-items: center; min-height: 2.75rem;
 .concept-definition .katex-display { overflow-x: auto; }
 .concept-close { position: absolute; top: .75rem; right: .75rem; }
 @media print { .check-prompt, .exercise-method { display: none !important; } .sl-markdown-content details.concepts { display: none; } .sl-markdown-content a.term { text-decoration: none; } }
-.glossary-filter { display: grid; gap: .5rem; margin-block: 1.5rem 1rem; font-size: .875rem; font-weight: 500; }
+.glossary-filter { display: grid; gap: .5rem; margin-block: 1.5rem 1rem; font-family: var(--sl-font); font-size: .875rem; font-weight: 500; }
 .sl-markdown-content .glossary-filter p { margin: 0; font-weight: 400; font-size: .8125rem; color: var(--book-muted); }
 .glossary-letters { display: grid; grid-template-columns: repeat(auto-fill, minmax(2.75rem, 1fr)); gap: .4rem; font-family: var(--sl-font); font-size: .9375rem; }
 .sl-markdown-content .glossary-letters a { display: grid; place-items: center; min-height: 2.75rem; border: 1px solid var(--book-rule); border-radius: .6rem; background: var(--book-card); color: var(--book-ink); font-weight: 500; text-decoration: none; }

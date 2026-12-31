@@ -391,10 +391,12 @@ for (const { course, chapters } of outlines) {
 		...(pdfOf(course.id) ? [`<a class="button" href="${pdfOf(course.id)}">${icon('download')}Download PDF</a>`] : []),
 		'</section>',
 	].join('');
-	const contents = chapterParts(numbered).map((part) => `${part.title ? `\n\n### ${part.title}\n\n` : ''}${part.chapters.map((c) => {
+	// A phone has room for the time only, so the count is its own element.
+	const chapterSize = (c) => sizeOf(c.files.length, minutes(c.files)).replace(/^(.* · )/, '<span class="chapter-count">$1</span>');
+	const contents = chapterParts(numbered).map((part) => `${part.title ? `\n\n### ${part.title}\n\n` : ''}<div class="contents-part">\n\n${part.chapters.map((c) => {
 		const sections = c.files.slice(1).map((file) => `- [${titles.get(file)}](${routeOf(file)})`).join('\n');
-		return `<div class="contents-chapter">\n\n${part.title ? '####' : '###'} [${chapterLabel(c)}](${routeOf(c.files[0])})\n\n<p class="chapter-size">${sizeOf(c.files.length, minutes(c.files))}</p>\n\n${sections}\n\n</div>`;
-	}).join('\n\n')}`);
+		return `<div class="contents-chapter">\n<div class="row-mark" aria-hidden="true"></div>\n\n${part.title ? '####' : '###'} [${chapterLabel(c)}](${routeOf(c.files[0])})\n\n<p class="chapter-size">${chapterSize(c)}</p>\n\n${sections}\n\n</div>`;
+	}).join('\n\n')}\n\n</div>`);
 	landing.set(home, {
 		actions,
 		contents: contents.length ? `\n\n## Contents\n\n${contents.join('\n\n')}\n` : '',

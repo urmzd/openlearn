@@ -64,6 +64,8 @@ test('books provide ordered contents and only verified PDF downloads', async () 
     }
     if (course.lessons.some((lesson) => /^Chapter [0-9]+:/.test(lesson.title))) {
       assert.match(html, /contents-chapter/, course.title);
+      const rows = html.split('class="contents-chapter"').slice(1);
+      for (const row of rows) assert.match(row, /^>\s*<div class="row-mark"[\s\S]*?<h[34][\s\S]*?class="chapter-size"/, `${course.title}: a chapter row is a mark, a title and a time`);
     }
   }
 });

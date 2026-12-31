@@ -1,6 +1,7 @@
 import { STORAGE_KEY, emptyState, validateState, mergeState, courseProgress } from '../lib/learning.mjs';
 import { duration, findCourse, placeOf, readingOf, sectionsOf } from '../lib/book.mjs';
 import { chapterRows } from '../lib/contents.mjs';
+import { icon } from '../lib/icons.mjs';
 import { enhance, startReader } from './reader.mjs';
 import { startConcepts, startGlossary } from './concepts.mjs';
 import { startSearch } from './search.mjs';
@@ -83,6 +84,11 @@ function markFrontPage(course) {
     const done = finished.length;
     // The first link names the whole chapter, so its mark waits for every section.
     for (const link of finished) if (link !== links[0] || done === links.length) link.classList.add('is-read');
+    if (done === links.length) {
+      const mark = chapter.querySelector('.row-mark');
+      mark.classList.add('is-read');
+      mark.innerHTML = icon('check');
+    }
     if (done) chapter.querySelector('.chapter-size').textContent = done === links.length ? 'Read' : `${done} of ${links.length} read`;
   }
   const rail = document.querySelector('#chapter-rail .contents-rows');
