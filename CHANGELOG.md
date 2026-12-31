@@ -1,5 +1,15 @@
 # Changelog
 
+<!-- sr:release 0.46.0 -->
+## 0.46.0 (2026-12-31)
+
+### Features
+
+- **web**: one quiet frame and one paper on every screen (#113) ([9ca3dc1](https://github.com/urmzd/openlearn/commit/9ca3dc13b53dc6a4e5753cee907ab477827e2818))
+
+[Full Changelog](https://github.com/urmzd/openlearn/compare/v0.45.1...v0.46.0)
+
+
 <!-- sr:release 0.45.1 -->
 ## 0.45.1 (2026-12-31)
 
