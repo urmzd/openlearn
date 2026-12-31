@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { findPlace, parentOf, placeOf, sectionsOf, stepsFrom } from '../src/lib/book-nav.mjs';
+import { findPlace, parentOf, placeOf, sectionsOf, splitTitle, stepsFrom } from '../src/lib/book-nav.mjs';
 
 const front = { key: 'front', chapter: 0, chapterTitle: 'Start here', url: '/book/', title: 'Book' };
 const intro = { key: 'intro', chapter: 1, chapterTitle: '1. Languages', url: '/one/', title: 'Chapter 1: Languages' };
@@ -31,13 +31,21 @@ test('Previous and Next follow reading order and name what they open', () => {
 });
 
 test('the reading bar counts sections, or chapters when a chapter is one section', () => {
-	assert.deepEqual(placeOf(book, intro), { title: 'Overview', within: '1. Languages', count: '1 of 2' });
-	assert.deepEqual(placeOf(book, python), { title: '1.1 Python', within: '1. Languages', count: '2 of 2' });
-	assert.deepEqual(placeOf(book, types), { title: '2. Types', within: 'Book', count: '2 of 2' });
+	assert.deepEqual(placeOf(book, intro), { title: 'Overview', count: '1 of 2' });
+	assert.deepEqual(placeOf(book, python), { title: '1.1 Python', count: '2 of 2' });
+	assert.deepEqual(placeOf(book, types), { title: '2. Types', count: '2 of 2' });
 });
 
 test('back goes up one level', () => {
 	assert.deepEqual(parentOf(book, '/one/'), { url: '/book/', title: 'Book' });
 	assert.deepEqual(parentOf(book, '/book/'), { url: '/', title: 'Library' });
 	assert.deepEqual(parentOf(undefined, '/elsewhere/'), { url: '/', title: 'Library' });
+});
+
+test('a numbered title splits into a label and a name', () => {
+	assert.deepEqual(splitTitle('Chapter 7: Tokenizers'), { label: 'Chapter 7', name: 'Tokenizers' });
+	assert.deepEqual(splitTitle('7.2 Byte-level BPE'), { label: '7.2', name: 'Byte-level BPE' });
+	assert.deepEqual(splitTitle('A.1 Sources'), { label: 'A.1', name: 'Sources' });
+	assert.deepEqual(splitTitle('Appendix B: Sources'), { label: 'Appendix B', name: 'Sources' });
+	assert.deepEqual(splitTitle('Writing system'), { name: 'Writing system' });
 });

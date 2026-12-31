@@ -4,7 +4,7 @@ import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { chapterSlug, chapterTitle, parsePath, parseReadme } from '../scripts/languages.mjs';
-import { splitRoman, splitRuns } from '../src/lib/rehype-languide.mjs';
+import { cellKind, splitRoman, splitRuns } from '../src/lib/rehype-languide.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../packs/languide');
 const slugs = fs.readdirSync(path.join(ROOT, 'languages')).filter((slug) => fs.existsSync(path.join(ROOT, 'languages', slug, 'guide.json')));
@@ -69,4 +69,11 @@ test('the README language table matches each guide.json', () => {
 		const { title, script, varieties } = guide(slug);
 		assert.ok(readme.includes(`| ${title} | ${script} | ${varieties} |`), `README.md has no row for ${title} that matches languages/${slug}/guide.json`);
 	}
+});
+
+test('a phrase table names what each cell is', () => {
+	const spanish = ['English', 'Spanish', 'Pronunciation', 'Notes'];
+	assert.deepEqual(spanish.map((_, i) => cellKind(spanish, i)), ['means', 'says', 'sounds', 'note']);
+	const japanese = ['Politeness', 'Japanese', 'Romaji', 'Tokyo', 'Osaka', 'Kyoto', 'Usage'];
+	assert.deepEqual(japanese.map((_, i) => cellKind(japanese, i)), ['means', 'says', 'sounds', 'also', 'also', 'also', 'note']);
 });

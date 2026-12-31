@@ -138,9 +138,7 @@ export function startContents(course, chapter, sections, isRead = () => false) {
 			link.title = `${step.label}: ${step.title}`;
 			link.setAttribute('aria-label', link.title);
 		}
-		const { within, count } = placeOf(course, lesson);
-		place.querySelector('[data-within]').textContent = within;
-		place.querySelector('[data-count]').textContent = count;
+		place.querySelector('small').textContent = placeOf(course, lesson).count;
 	}
 
 	function reveal(container, item) {
@@ -230,9 +228,6 @@ export function startContents(course, chapter, sections, isRead = () => false) {
 		locationLink.querySelector('strong').textContent = selected.title;
 		place.querySelector('strong').textContent = selected.heading ? selected.title : placeOf(course, active.lesson).title;
 		outline.querySelector('[aria-current]')?.removeAttribute('aria-current');
-		try {
-			localStorage.setItem('openlearn-reading-section', selected.url);
-		} catch { /* Storage is optional. */ }
 		const item = outline.children[index];
 		item.setAttribute('aria-current', 'location');
 		reveal(rail, item);

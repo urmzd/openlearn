@@ -1,5 +1,6 @@
 import { STORAGE_KEY, emptyState, validateState, mergeState, courseProgress } from '../lib/learning.mjs';
 import { findPlace, sectionsOf } from '../lib/book-nav.mjs';
+import { readPlaces, resumeLink } from '../lib/places.mjs';
 import { startBars } from './bars.mjs';
 import { markContents } from './front.mjs';
 import { enhance, startReader } from './reader.mjs';
@@ -29,7 +30,7 @@ filter?.addEventListener('input', () => {
   const words = filter.value.toLocaleLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
   let count = 0;
   for (const row of document.querySelectorAll('#book-list [data-course]')) {
-    const terms = row.querySelector('.book-link').textContent.toLocaleLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
+    const terms = row.dataset.words.toLocaleLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
     row.hidden = !words.every((word) => terms.some((term) => term.startsWith(word)));
     if (!row.hidden) count++;
   }
@@ -51,14 +52,12 @@ async function init() {
     };
     if (course) { state.activeCourse = course.id; persist(); }
     if (lesson) opened(lesson);
+    const places = readPlaces(localStorage);
     const resume = lessons.get(state.lastOpened?.key);
     const card = document.querySelector('#continue-card');
     if (resume && card) {
-      card.href = resume.url;
-      try {
-        const section = localStorage.getItem('openlearn-reading-section');
-        if (section?.startsWith(resume.url + '#')) card.href = section;
-      } catch { /* The lesson URL still works without storage. */ }
+      const kept = Object.keys(places).find((id) => places[id]?.url === resume.url);
+      card.href = resumeLink(places, kept) ?? resume.url;
       document.querySelector('#continue-title').textContent = resume.title;
       document.querySelector('#continue-book').textContent = library.courses.find((item) => item.lessons.some((item) => item.key === resume.key))?.title ?? '';
       card.hidden = false;
@@ -67,10 +66,11 @@ async function init() {
       const reading = courseProgress({ ...book, lessons: sectionsOf(book) }, state);
       if (!reading.next) continue;
       const { read, total } = courseProgress({ ...book, lessons: sectionsOf(book).filter((item) => !item.reference) }, state);
-      if (read) for (const count of document.querySelectorAll(`[data-course-progress="${book.id}"]`)) count.textContent = `${read} of ${total} sections read`;
+      if (read) for (const count of document.querySelectorAll(`[data-course-progress="${book.id}"]`)) { count.textContent = `${read} of ${total} sections read`; count.dataset.started = ''; }
       for (const begin of document.querySelectorAll(`[data-begin="${book.id}"]`)) {
-        begin.href = reading.next.url;
-        if (reading.read) begin.textContent = 'Continue reading';
+        const place = resumeLink(places, book.id);
+        begin.href = place ?? reading.next.url;
+        if (place || reading.read) begin.textContent = 'Continue reading';
       }
     }
     if (course?.href === location.pathname) markContents(course, state);
