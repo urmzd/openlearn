@@ -15,7 +15,6 @@ const read = (name) => fs.readFileSync(path.join(SRC, name), 'utf8');
 test('no chevrons: an eye shows and hides, and an arrow has a shaft', () => {
 	const chevron = /m6 9 6 6 6-6|m9 18 6-6-6-6|m15 18-6-6 6-6|m18 15-6-6-6 6|(?:right|left|up|down)-caret|[▸▾▶›»]/;
 	for (const file of files) assert.doesNotMatch(fs.readFileSync(file, 'utf8'), chevron, path.relative(SRC, file));
-	assert.match(read('styles/custom.css'), /#starlight__sidebar \.caret \{ display: none; \}/, "Starlight's own caret is hidden");
 });
 
 test('Previous comes first and Next last, in the bar and at the end of a page', () => {
@@ -44,9 +43,9 @@ test('the page is the text: no frames, chips, lines or progress strip on it', ()
 	assert.match(reader, /\.previews \.sl-markdown-content details\.concepts \{ display: none; \}/, 'a tap on a term replaces the list of concepts');
 	assert.doesNotMatch(reader, /level-h2[^{]*\{[^}]*border-top/, 'white space opens a section');
 	for (const file of files) assert.doesNotMatch(fs.readFileSync(file, 'utf8'), /reading-progress/, path.relative(SRC, file));
-	const phone = read('styles/bars.css').split('@media screen and (width < 50rem) {')[1];
-	assert.match(phone, /\.reader-bar \.control \{[^}]*border: 0; background: none;/, 'the bar has no boxes');
-	assert.match(phone, /\.js:not\(\.controls\) \.reader-bar/, 'the bar waits for a tap');
+	const bars = read('styles/bars.css');
+	assert.match(bars, /\.reader-bar \.control \{[^}]*border: 0; background: none;/, 'the bar has no boxes');
+	assert.match(bars, /\.js:not\(\.controls\) \.reader-bar/, 'the bar waits for a tap');
 });
 
 test('a saved text size maps to a step, and the normal size is one', () => {
@@ -63,4 +62,26 @@ test('a saved text size maps to a step, and the normal size is one', () => {
 test('a book cover and a covered practice answer do not share a class', () => {
 	assert.match(read('styles/languages.css'), /^\.cover \{/m, 'the practice answer keeps .cover');
 	assert.doesNotMatch(read('styles/custom.css'), /(?<![\w-])\.cover(?![\w-])/, 'a book uses .book-cover');
+});
+
+test('one paper and one frame: a book does not change the colours, and nothing stands beside the text', () => {
+	const site = read('styles/custom.css');
+	for (const name of ['paper', 'ink', 'muted', 'rule', 'card']) {
+		assert.equal(site.match(new RegExp(`--book-${name}: `, 'g')).length, 2, `--book-${name} is set once for light and once for dark`);
+		assert.doesNotMatch(read('styles/reader.css'), new RegExp(`--book-${name}:`), `a book page does not set its own --book-${name}`);
+	}
+	const [light, dark] = read('components/Head.astro').match(/light: '(#\w+)', dark: '(#\w+)'/).slice(1);
+	assert.ok(site.includes(`--book-paper: ${light};`) && site.includes(`--book-paper: ${dark};`), "the browser's bars match the page");
+	assert.match(read('styles/bars.css'), /\.sidebar \{ display: none; \}/);
+	for (const file of files) assert.doesNotMatch(fs.readFileSync(file, 'utf8'), /chapter-rail|hide-rail|reading-location|book-context/, path.relative(SRC, file));
+});
+
+test('only a table or formula that scrolls gets a shade', () => {
+	const site = read('styles/custom.css');
+	assert.match(site, /:is\(table, \.katex-display\)\[tabindex\] \{\n\s*background:/);
+	assert.equal(site.match(/var\(--book-shade\)/g).length, 2);
+});
+
+test('a cover picture fills its cover', () => {
+	assert.match(read('styles/custom.css'), /\.sl-markdown-content \.book-cover img \{ position: absolute; inset: 0; margin: 0;/, "Starlight's space above a picture would leave a band");
 });

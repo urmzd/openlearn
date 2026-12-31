@@ -174,7 +174,8 @@ test('a section has Previous and Next without a script, and a book counts its se
     const prev = bar.indexOf(`href="${sections[index - 1].url}"`);
     const next = bar.indexOf(`href="${sections[index + 1].url}"`);
     assert.ok(prev > 0 && next > prev, `${sections[index].url}: Previous, then Next`);
-    assert.doesNotMatch(page, /sl-menu-button|mobile-starlight-toc/, 'a phone has one navigation system');
+    assert.doesNotMatch(page, /sl-menu-button|mobile-starlight-toc|chapter-rail/, 'there is one navigation system');
+    assert.equal(page.match(/type="search"/g).length, 1, 'and one search');
   }
 });
 

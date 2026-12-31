@@ -1,15 +1,9 @@
 ---
 import library from '../generated/library.json';
 import { findPlace, splitTitle } from '../lib/book-nav.mjs';
-const path = Astro.url.pathname;
-const { course } = findPlace(library.courses, path);
+const { course } = findPlace(library.courses, Astro.url.pathname);
 const { label, name, join } = splitTitle(Astro.locals.starlightRoute.entry.data.title);
-// On a phone the header's back link does this job.
 ---
 <div class="book-heading" data-book-title={course?.title}>
-{course && <nav class="book-context" aria-label="Book">
-  <a href="/">Library</a>
-  {course.href !== path && <><span aria-hidden="true">/</span><a href={course.href} data-book-link data-pagefind-meta="book">{course.title}</a></>}
-</nav>}
 <h1 id="_top">{label && <span class="title-label">{label}<span class="sr-only">{join}</span></span>}{name}</h1>
 </div>

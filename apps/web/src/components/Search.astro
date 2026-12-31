@@ -4,10 +4,8 @@ import SearchField from './SearchField.astro';
 const atShelf = Astro.url.pathname === '/';
 ---
 {!atShelf && <div class="search-open">
-  <button class="search-button" type="button" aria-label="Search" aria-keyshortcuts="Meta+K Control+K" aria-haspopup="dialog">
+  <button class="control search-button" type="button" aria-label="Search" title="Search" aria-keyshortcuts="Meta+K Control+K" aria-haspopup="dialog">
     <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></svg>
-    <span aria-hidden="true">Search</span>
-    <kbd aria-hidden="true">⌘K</kbd>
   </button>
   <dialog class="search-dialog" aria-label="Search the library">
     <div class="search-dialog-top">
