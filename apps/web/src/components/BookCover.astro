@@ -1,7 +1,7 @@
 ---
 // The words are text over the picture, so they stay sharp, can be searched and
 // are read aloud. A title without a picture yet has a plain cover.
-import { Image } from 'astro:assets';
+import { Picture } from 'astro:assets';
 import { covers } from '../lib/covers.mjs';
 const pictures = import.meta.glob<{ default: ImageMetadata }>('../assets/covers/*.webp', { eager: true });
 const { id, title, eager = false } = Astro.props as { id: string; title: string; eager?: boolean };
@@ -9,6 +9,8 @@ const cover = covers[id as keyof typeof covers];
 const picture = pictures[`../assets/covers/${id}.webp`]?.default;
 ---
 <span class:list={['book-cover', cover?.ink === 'dark' && 'book-cover-dark']} style={cover && `--ground: ${cover.ground}`}>
-  {picture && <Image src={picture} alt="" widths={[240, 360, 480]} sizes="(width < 50rem) 45vw, 12rem" loading={eager ? 'eager' : 'lazy'} />}
+  {/* A phone gets two pixels to a point, which is sharp for a picture this small.
+      The page's own words come before any cover. */}
+  {picture && <Picture src={picture} alt="" formats={['avif', 'webp']} quality={60} widths={[180, 270, 360, 480]} sizes="(width < 50rem) 30vw, 12rem" loading={eager ? 'eager' : 'lazy'} fetchpriority="low" />}
   <span class="book-cover-title">{title}</span>
 </span>

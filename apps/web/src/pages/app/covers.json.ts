@@ -5,7 +5,7 @@ const pictures = import.meta.glob<{ default: ImageMetadata }>('../../assets/cove
 export const GET: APIRoute = async () => {
 	const rows = await Promise.all(Object.entries(pictures).map(async ([path, { default: src }]) => [
 		path.split('/').at(-1)!.replace('.webp', ''),
-		(await getImage({ src, width: 120 })).src,
+		(await getImage({ src, width: 120, quality: 60 })).src,
 	]));
 	return new Response(JSON.stringify(Object.fromEntries(rows)), { headers: { 'Content-Type': 'application/json' } });
 };

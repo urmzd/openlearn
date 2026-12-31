@@ -34,7 +34,7 @@ export default defineConfig({
 				Search: './src/components/Search.astro',
 				Footer: './src/components/Footer.astro',
 				SiteTitle: './src/components/SiteTitle.astro',
-				SocialIcons: './src/components/SocialIcons.astro',
+				SocialIcons: './src/components/Empty.astro',
 				ThemeSelect: './src/components/HeaderSettings.astro',
 				MobileMenuToggle: './src/components/Empty.astro',
 				MobileMenuFooter: './src/components/Empty.astro',

@@ -5,20 +5,22 @@
 @import "./bars.css";
 @import "./search.css";
 
-/* Openlearn follows the urmzd.com appearance: Instrument Sans, IBM Plex Mono,
-   achromatic surfaces and the green accent. The values come from
-   urmzd.com/src/styles/global.css and its docs-site stylesheets. Dark is the
-   base; Starlight sets data-theme on the root before the first paint. */
+/* One paper for the whole site. The shelf and the books share these colours, so
+   nothing changes when a reader opens a book. The type and the green come from
+   urmzd.com. Dark is the base; Starlight sets data-theme before the first
+   paint. */
 :root,
 ::backdrop {
-  --book-paper: oklch(0.145 0 0);
-  --book-ink: oklch(0.985 0 0);
-  --book-muted: oklch(0.708 0 0);
-  --book-rule: #282828;
-  --book-panel: oklch(0.205 0 0);
-  --book-card: #101010;
-  --book-hover: #181818;
-  --book-chip: #1b1b1b;
+  --book-paper: #191a1c;
+  --book-ink: #e3e1dc;
+  --book-heading: #f5f3ee;
+  --book-link: #8bbce0;
+  --book-muted: #aaa9a3;
+  --book-rule: #393b40;
+  --book-panel: #232528;
+  --book-card: #202225;
+  --book-hover: #292c30;
+  --book-chip: #303237;
   --book-green: oklch(0.72 0.15 145);
   --book-gold: oklch(0.86 0.18 87);
   --book-focus: oklch(0.86 0.18 87);
@@ -49,14 +51,16 @@
 }
 :root[data-theme='light'],
 [data-theme='light'] ::backdrop {
-  --book-paper: #fff;
-  --book-ink: oklch(0.145 0 0);
-  --book-muted: oklch(0.46 0 0);
-  --book-rule: oklch(0.922 0 0);
-  --book-panel: oklch(0.97 0 0);
-  --book-card: #fafafa;
-  --book-hover: #f5f5f5;
-  --book-chip: #f2f2f2;
+  --book-paper: #faf9f6;
+  --book-ink: #292824;
+  --book-heading: #171715;
+  --book-link: #275d82;
+  --book-muted: #686761;
+  --book-rule: #dedbd3;
+  --book-panel: #f0efea;
+  --book-card: #f6f5f1;
+  --book-hover: #eeede7;
+  --book-chip: #eae8e1;
   --book-green: oklch(0.5 0.15 145);
   --book-gold: oklch(0.84 0.18 87);
   --book-focus: oklch(0.46 0.13 145);
@@ -108,12 +112,9 @@ img.figure-light { display: none; }
   .sl-markdown-content .figure-frame img { width: min(var(--figure-w), max(100%, calc(var(--figure-w) * .6))); }
 }
 
-/* Header: the urmzd mark, the site name and bordered icon controls. */
+/* The mark and the name on the shelf, and the controls that have an edge. */
 .site-title { align-items: center; gap: .75rem; min-width: 0; font-size: 1.125rem; font-weight: 700; letter-spacing: -.02em; color: var(--book-ink); text-decoration: none; white-space: nowrap; }
 .site-mark { flex: none; width: 1.75rem; height: 1.75rem; }
-.header .social-icons, .header .right-group, .mobile-preferences .social-icons { gap: .5rem; }
-.header .social-icons::after { content: none; }
-:root:not([data-has-sidebar]) .header .right-group { display: flex; }
 .control { display: inline-grid; place-items: center; width: 2.3rem; height: 2.3rem; padding: 0; border: 1px solid var(--book-rule); border-radius: .5rem; background: var(--book-paper); color: var(--book-ink); box-shadow: 0 1px 3px #0001; cursor: pointer; }
 .control:hover { background: var(--book-hover); }
 .control svg { width: 1rem; height: 1rem; }
@@ -123,6 +124,7 @@ theme-toggle { display: inline-flex; }
 /* A heading's own link shows for a pointer or the keyboard. A finger gets the
    heading alone. */
 @media (hover: none) { .sl-markdown-content .sl-anchor-link:not(:focus-visible) { display: none; } }
+.sl-markdown-content .sl-anchor-link { color: var(--book-muted); }
 
 /* Headings and reading text. */
 h1, h2, h3, h4, .reader-title { font-weight: 600; letter-spacing: -.02em; text-wrap: pretty; }
@@ -146,10 +148,11 @@ h1 { font-size: clamp(2rem, 4vw, 2.25rem); font-weight: 700; letter-spacing: -.0
 .sl-markdown-content pre code { font-size: inherit; overflow-wrap: normal; }
 .sl-markdown-content .expressive-code { font-size: .85rem; max-width: 100%; }
 .sl-markdown-content :is(pre, .expressive-code) { min-width: 0; }
-/* A table wider than the column scrolls sideways. A shade at an edge says there
-   is more; it goes when that edge is reached. */
-.sl-markdown-content table {
-  display: block; max-width: 100%; overflow-x: auto; font-size: .9em; line-height: 1.6;
+/* A table or formula wider than the column scrolls sideways. A shade at an edge
+   says there is more, and goes when that edge is reached. The script marks the
+   ones that scroll, so nothing is drawn on the rest. */
+.sl-markdown-content table { display: block; max-width: 100%; overflow-x: auto; font-size: .9em; line-height: 1.6; }
+.sl-markdown-content :is(table, .katex-display)[tabindex] {
   background:
     linear-gradient(to right, var(--book-paper) 40%, transparent) left / 2rem 100% local,
     linear-gradient(to left, var(--book-paper) 40%, transparent) right / 2rem 100% local,
@@ -159,15 +162,6 @@ h1 { font-size: clamp(2rem, 4vw, 2.25rem); font-weight: 700; letter-spacing: -.0
 }
 .sl-markdown-content :is(th,td) { padding: .7rem .85rem; }
 .sl-markdown-content th { font-weight: 700; }
-/* A wide formula scrolls and shows the same shade as a wide table. */
-.sl-markdown-content .katex-display {
-  background:
-    linear-gradient(to right, var(--book-paper) 40%, transparent) left / 2rem 100% local,
-    linear-gradient(to left, var(--book-paper) 40%, transparent) right / 2rem 100% local,
-    linear-gradient(to right, var(--book-shade), transparent) left / .75rem 100% scroll,
-    linear-gradient(to left, var(--book-shade), transparent) right / .75rem 100% scroll;
-  background-repeat: no-repeat;
-}
 .sl-markdown-content .katex-display { max-width: 100%; overflow-x: auto; overflow-y: hidden; padding-block: .6rem; }
 .sl-markdown-content .katex-scroll { display: inline-block; max-width: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: bottom; padding-block: .15em; }
 .sl-markdown-content blockquote { padding-inline-start: 1.25rem; border-inline-start: 2px solid var(--book-rule); color: var(--book-muted); }
@@ -199,20 +193,6 @@ h1 { font-size: clamp(2rem, 4vw, 2.25rem); font-weight: 700; letter-spacing: -.0
 .check-prompt:hover { color: var(--book-ink); }
 .check-prompt svg { width: 1.125rem; height: 1.125rem; }
 
-/* Menu: the current section carries the green marker. */
-#starlight__sidebar { scrollbar-width: thin; }
-#starlight__sidebar :is(a, summary .large) { font-size: .875rem; font-weight: 400; line-height: 1.5; }
-#starlight__sidebar a { padding-block: .5rem; border-radius: .4rem; }
-#starlight__sidebar a[aria-current='page'] {
-  font-weight: 500; background: var(--sl-color-accent-low); color: var(--book-green);
-  box-shadow: inset 2px 0 var(--book-green);
-}
-.shelf-link { margin-bottom: 1rem; }
-/* A group shows and hides with the same eye as every other disclosure. */
-#starlight__sidebar .caret { display: none; }
-#starlight__sidebar summary::after { content: ''; flex: none; width: 1.125rem; height: 1.125rem; background: var(--book-muted); mask: var(--icon-show) center / contain no-repeat; }
-#starlight__sidebar details[open] > summary::after { mask-image: var(--icon-hide); }
-
 /* Shelf: a wall of covers. The title is on the cover, and the first line of
    the book says the rest. */
 .shelf { max-width: 64rem; margin-inline: auto; }
@@ -239,8 +219,8 @@ h1 { font-size: clamp(2rem, 4vw, 2.25rem); font-weight: 700; letter-spacing: -.0
 
 .book-cover { position: relative; display: block; overflow: hidden; aspect-ratio: 2 / 3; container-type: inline-size; border-radius: .25rem; background: var(--ground, #2b3a33); color: #fbf3e2; box-shadow: 0 1px 2px rgb(0 0 0 / .2), 0 6px 16px rgb(0 0 0 / .12); }
 .book-cover-dark { color: #221c14; }
-.book-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.book-cover-title { position: absolute; inset: 9cqi 8cqi auto; font: 600 11.5cqi/1.12 'Source Serif 4 Variable', Georgia, serif; letter-spacing: -.01em; text-wrap: balance; }
+.sl-markdown-content .book-cover img { position: absolute; inset: 0; margin: 0; width: 100%; height: 100%; object-fit: cover; }
+.book-cover-title { position: absolute; inset: 9cqi 8cqi auto; font: 600 11.5cqi/1.12 'Source Serif 4 Variable', 'Book Stand-in', Georgia, serif; letter-spacing: -.01em; text-wrap: balance; }
 :root:not([data-theme='light']) .book-cover img { filter: brightness(.88); }
 .book-link:hover .book-cover { box-shadow: 0 1px 2px rgb(0 0 0 / .2), 0 10px 24px rgb(0 0 0 / .22); }
 /* A thumb's cover sinks a little when pressed. */
@@ -252,19 +232,15 @@ h1 { font-size: clamp(2rem, 4vw, 2.25rem); font-weight: 700; letter-spacing: -.0
 .continue-words :is(small, span) { color: var(--book-muted); font-size: .9375rem; }
 .continue-words strong { font-size: 1.25rem; font-weight: 600; line-height: 1.3; text-wrap: balance; }
 .continue-card:hover strong { text-decoration: underline; }
-.shelf-end { display: none; }
-@media (max-width: 50rem) {
-  .shelf-end { display: block; margin-top: 3rem; font-size: .9375rem; }
-  .shelf-end a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--book-muted); }
-}
+.shelf-end { margin-top: 3rem; font-size: .9375rem; }
+.sl-markdown-content .shelf-end a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--book-muted); }
 
 /* A book's front page and its reader. */
-.book-context { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .6rem; color: var(--book-muted); font-size: .875rem; }
-.book-context a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--book-muted); text-underline-offset: .17em; }
-.book-context a:hover { color: var(--book-ink); }
 .sl-markdown-content .book-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-block: 1.5rem 2.5rem; font-family: var(--sl-font); }
 .sl-markdown-content .book-actions > * { margin: 0; }
 .book-actions p { color: var(--book-muted); font-size: .9375rem; }
+/* A count waits until it says something about the reader. */
+.book-actions [data-course-progress]:not([data-started]) { display: none; }
 .primary { display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; padding: .4rem 1.25rem; font-size: .9375rem; line-height: 1.25; border: 1px solid var(--book-ink); border-radius: .5rem; background: var(--book-ink); color: var(--book-paper) !important; font-weight: 600; text-decoration: none; }
 .primary:hover { background: color-mix(in oklab, var(--book-ink) 88%, var(--book-paper)); }
 
@@ -296,8 +272,6 @@ a[data-read]::after { content: ''; flex: none; width: 1.25rem; height: 1.25rem; 
   .content-panel:has(.book-heading) { padding-bottom: .25rem; }
   .sl-markdown-content .expressive-code { font-size: .78rem; }
   .book-actions > .primary { flex: 1 0 100%; min-height: 3rem; font-size: 1rem; }
-  /* A count waits until it says something about the reader. */
-  .book-actions [data-course-progress]:not([data-started]) { display: none; }
   /* The shelf: two covers to a row. The tabs share the width of the page. */
   .shelf-browse { justify-content: space-between; gap: .5rem; margin-top: 1.75rem; }
   .continue-card { margin-top: 1.75rem; }

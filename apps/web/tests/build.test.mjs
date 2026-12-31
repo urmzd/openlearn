@@ -174,7 +174,8 @@ test('a section has Previous and Next without a script, and a book counts its se
     const prev = bar.indexOf(`href="${sections[index - 1].url}"`);
     const next = bar.indexOf(`href="${sections[index + 1].url}"`);
     assert.ok(prev > 0 && next > prev, `${sections[index].url}: Previous, then Next`);
-    assert.doesNotMatch(page, /sl-menu-button|mobile-starlight-toc/, 'a phone has one navigation system');
+    assert.doesNotMatch(page, /sl-menu-button|mobile-starlight-toc|chapter-rail/, 'there is one navigation system');
+    assert.equal(page.match(/type="search"/g).length, 1, 'and one search');
   }
 });
 
@@ -209,21 +210,12 @@ test('every title is a cover: its own picture, with the title as text', async ()
   for (const course of library.courses) {
     const row = home.slice(home.indexOf(`data-course="${course.id}"`)).split('</li>')[0];
     const picture = row.match(/<img src="([^"]+)"/)?.[1];
+    assert.match(row, /<source[^>]+type="image\/avif"/, `${course.title}: a phone gets the small format`);
     assert.ok(picture, `${course.title} has no cover. Add one with design/covers/README.md`);
     assert.ok(!seen.has(picture), `${course.title} shares a cover`);
     seen.add(picture);
     assert.ok(row.includes(`<span class="book-cover-title">${course.title.replaceAll('&', '&amp;')}</span>`), course.title);
   }
-});
-
-test('a page appears in its own typeface, and the shelf does not wait for its covers', async () => {
-  // A reading font that starts late moves every paragraph when it arrives.
-  const lesson = (await json('app/catalog.json')).courses.flatMap((course) => course.lessons)[1];
-  const page = (await read(`${lesson.url.slice(1)}index.html`)).toString();
-  assert.match(page, /<link rel="preload" href="[^"]*source-serif-4-latin-wght-normal[^"]*" as="font"/, lesson.url);
-  // Covers that load at once compete with the stylesheet on a slow phone.
-  const shelf = (await read('index.html')).toString();
-  assert.ok((shelf.match(/loading="eager"/g) ?? []).length <= 2, 'only the covers a phone shows first load at once');
 });
 
 test('there is one search: on the shelf, and in a dialog everywhere else', async () => {
@@ -237,4 +229,22 @@ test('there is one search: on the shelf, and in a dialog everywhere else', async
   const covers = await json('app/covers.json');
   for (const course of library.courses) assert.ok(covers[course.id], `${course.title} has no picture for search results`);
   assert.match((await read('pagefind/pagefind.js')).toString(), /debouncedSearch/, 'the text index is published');
+});
+
+test('a phone downloads little for the shelf, and a book asks for its typeface first', async () => {
+  const library = await json('app/catalog.json');
+  const home = (await read('index.html')).toString();
+  let total = 0;
+  for (const [, set] of home.matchAll(/<source srcset="([^"]+)"[^>]*type="image\/avif"/g)) {
+    const file = set.split(', ').find((entry) => entry.endsWith(' 360w'))?.split(' ')[0];
+    const bytes = (await read(file.slice(1))).length;
+    assert.ok(bytes < 45_000, `${file} is ${Math.round(bytes / 1024)} KB`);
+    total += bytes;
+  }
+  assert.ok(total > 0 && total < library.courses.length * 32_000, `the covers weigh ${Math.round(total / 1024)} KB on a phone`);
+  const page = (await read(library.courses[0].lessons.at(-1).url.slice(1) + 'index.html')).toString();
+  const face = page.match(/<link rel="preload" href="([^"]*source-serif[^"]*)"/)?.[1];
+  assert.ok(face, 'a book page preloads the book face');
+  const styles = (await Promise.all((await fs.readdir(new URL('_astro/', dist))).filter((name) => name.endsWith('.css')).map((name) => read(`_astro/${name}`)))).join('');
+  assert.ok(styles.includes(face.split('/').at(-1)), 'and it is the file that the stylesheet uses');
 });
