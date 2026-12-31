@@ -40,9 +40,9 @@ from pathlib import Path
 from course_catalog import catalog, publication, select
 
 # Markdown inline image:  ![alt](target "title")
-# Alt text may hold one level of brackets, as in "the array [1, 2, 3]", or a
-# lone one, as in "the interval [0, 1)".
-IMAGE_RE = re.compile(r"(!\[(?:[^\[\]]|\[[^\[\]]*\]|\[)*\]\()([^)\s]+)([^)]*\))")
+# Alt text may hold one level of brackets, as in "the array [1, 2, 3]". The
+# website reads it the same way (apps/web/scripts/figures.mjs).
+IMAGE_RE = re.compile(r"(!\[(?:[^\[\]]|\[[^\[\]]*\])*\]\()([^)\s]+)([^)]*\))")
 
 # Emoji that LaTeX text fonts (DejaVu Serif) can't render. The check/cross
 # code points aren't in DejaVu Serif either, so map to plain words -- legible
