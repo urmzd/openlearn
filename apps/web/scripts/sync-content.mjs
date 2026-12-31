@@ -392,7 +392,7 @@ for (const { course, chapters } of outlines) {
 	const contents = chapterParts(numbered).map((part) => `${part.title ? `\n\n### ${part.title}\n\n` : ''}${part.chapters.map((c) => {
 		const level = part.title ? '####' : '###';
 		if (c.files.length === 1) return `<div class="contents-chapter">\n\n${level} [${chapterLabel(c)}](${routeOf(c.files[0])})\n\n</div>`;
-		const sections = c.files.map((file) => `- [${isOpening(c, file) ? 'Introduction' : titles.get(file)}](${routeOf(file)})`).join('\n');
+		const sections = c.files.map((file) => `- [${isOpening(c, file) ? 'Overview' : titles.get(file)}](${routeOf(file)})`).join('\n');
 		return `<details class="contents-chapter">\n<summary>\n\n${level} ${chapterLabel(c)}\n\n</summary>\n\n${sections}\n\n</details>`;
 	}).join('\n\n')}`);
 	landing.set(home, {
@@ -488,9 +488,9 @@ for (const [f, { title, body: original }] of pages) {
 }
 
 // The sidebar uses the same ordered chapter outline as the front pages.
-// Inside a chapter's group the opening page is its introduction; the group
+// Inside a chapter's group the opening page is its overview; the group
 // label already carries the chapter number and title.
-const pageLabel = (section, file) => (isOpening(section, file) ? 'Introduction' : titles.get(file));
+const pageLabel = (section, file) => (isOpening(section, file) ? 'Overview' : titles.get(file));
 const sectionItem = (section) => section.files.length === 1
 	? { label: chapterLabel(section), link: navOf(section.files[0]) }
 	: { label: chapterLabel(section), collapsed: true, items: section.files.map((file) => ({ label: pageLabel(section, file), link: navOf(file) })) };

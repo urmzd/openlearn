@@ -177,8 +177,8 @@ export function startContents(course, chapter, sections, isRead = () => false) {
 		if (event.target === sheet && event.clientY < sheet.getBoundingClientRect().top) sheet.close();
 	};
 
-	// A phone opens the sheet from the reading bar. A wide screen shows the
-	// rail, and its header button hides it.
+	// A phone opens the sheet from the reading bar, or from the header when it
+	// is on its side. A wide screen shows the rail, and its header button hides it.
 	place.setAttribute('role', 'button');
 	place.setAttribute('aria-haspopup', 'dialog');
 	const openSheet = () => { sheet.showModal(); showChapters(false); };
@@ -192,14 +192,16 @@ export function startContents(course, chapter, sections, isRead = () => false) {
 		event.preventDefault();
 		openSheet();
 	});
-	const desktop = matchMedia('(min-width: 50rem)');
+	const desktop = matchMedia('(min-width: 50rem) and (min-height: 30rem)');
 	function layout() {
 		sheet.close();
-		toggle.setAttribute('aria-expanded', String(!root.classList.contains('hide-rail')));
+		toggle.setAttribute('aria-controls', desktop.matches ? rail.id : sheet.id);
+		if (desktop.matches) toggle.setAttribute('aria-expanded', String(!root.classList.contains('hide-rail')));
+		else toggle.removeAttribute('aria-expanded');
 		if (desktop.matches) reveal(rail, outline.querySelector('[aria-current]'));
 	}
-	toggle.setAttribute('aria-controls', rail.id);
 	toggle.onclick = () => {
+		if (!desktop.matches) { openSheet(); return; }
 		root.classList.toggle('hide-rail');
 		layout();
 	};

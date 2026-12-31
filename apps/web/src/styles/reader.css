@@ -77,6 +77,5 @@
   [data-has-sidebar] .sl-markdown-content :is(th, td):first-child { padding-inline-start: 0; }
   /* A fourth column is often a note. Squeezed, it makes every row tall. */
   [data-has-sidebar] .sl-markdown-content td:nth-child(n + 4):last-child { min-width: 11rem; }
-  [data-has-sidebar] .expressive-code .copy button { width: 2.75rem; height: 2.75rem; }
   [data-has-sidebar] .content-panel + .content-panel { padding-top: 1rem; }
 }

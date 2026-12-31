@@ -100,7 +100,7 @@
 @media screen and (min-width: 50rem) {
   .has-contents { --sl-sidebar-width: 18rem; }
   .has-contents.hide-rail { --sl-content-inline-start: 0px; }
-  .has-contents div.header { grid-template-columns: minmax(0, 1fr) minmax(10rem, 26rem) auto; }
+  .has-contents div.header { grid-template-columns: minmax(0, 1fr) minmax(9rem, 26rem) auto; }
   .has-contents:not(.hide-rail) #chapter-rail {
     display: block;
     position: fixed;
@@ -116,4 +116,15 @@
 @media screen and (width < 50rem) {
   /* The reading bar opens the sheet and says where the reader is. */
   :is(.contents-toggle, .reading-location) { display: none; }
+}
+/* The place needs room beside the steps before search does. */
+@media screen and (min-width: 50rem) and (width < 70rem) {
+  .has-contents div.header { grid-template-columns: minmax(0, 1fr) 12rem auto; }
+}
+/* A phone on its side: the text gets the width, and Contents opens the sheet. */
+@media screen and (min-width: 50rem) and (height < 30rem) {
+  :root[data-has-sidebar] { --sl-content-inline-start: 0px; }
+  .sidebar, .has-contents:not(.hide-rail) #chapter-rail { display: none; }
+  #chapter-sheet[open] { max-height: 92dvh; }
+  .book-heading { padding-top: 0; }
 }

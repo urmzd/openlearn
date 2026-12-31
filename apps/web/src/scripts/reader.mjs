@@ -89,6 +89,19 @@ async function diagrams(root) {
 	await drawDiagrams(blocks);
 }
 
+// A table wider than the column scrolls sideways, so the keyboard needs to
+// reach it. A table that fits is not a stop.
+function reachTables(root) {
+	const fit = () => {
+		for (const table of root.querySelectorAll('table')) {
+			if (table.scrollWidth > table.clientWidth) table.tabIndex = 0;
+			else table.removeAttribute('tabindex');
+		}
+	};
+	fit();
+	addEventListener('resize', fit, { passive: true });
+}
+
 // An inline formula cannot wrap inside a long product or list, so on a phone
 // it can run past the screen. Only a formula wider than its line becomes its
 // own sideways scroll; every other formula keeps its normal inline flow.
@@ -106,6 +119,7 @@ function containMath(root) {
 
 export function enhance(root) {
 	containMath(root);
+	reachTables(root);
 	diagrams(root);
 	startExercises(root);
 }

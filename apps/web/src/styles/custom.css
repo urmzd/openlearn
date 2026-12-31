@@ -90,7 +90,7 @@
 body { -webkit-font-smoothing: antialiased; }
 .sl-container { margin-inline: auto; width: 100%; }
 .content-panel + .content-panel { border-top: 0; }
-:is(a, button, input, summary):focus-visible { outline: 3px solid var(--book-focus); outline-offset: 3px; }
+:is(a, button, input, summary, table):focus-visible { outline: 3px solid var(--book-focus); outline-offset: 3px; }
 mark { background: var(--book-gold); color: oklch(0.2 0.04 87); }
 
 /* Figures drawn for both themes. sync-content emits the light and the dark
