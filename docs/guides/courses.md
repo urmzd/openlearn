@@ -164,7 +164,7 @@ Rules for a figure:
 1. Write its curriculum or study plan only where it adds information beyond existing lessons.
 2. Create `content/courses/<id>/openlearn.json`, referencing existing lessons and any new chapters.
 3. Register the manifest in the root `openlearn.json` and add its PDF/zip names to `sr.yaml`.
-4. Run catalogue validation, assemble the PDF, and inspect an exported source pack. The web reader discovers the new course from the catalogue. Refresh `apps/web/release-assets.json` after publishing its PDF; see the [reader README](../../apps/web/README.md).
+4. Run catalogue validation, assemble the PDF, and inspect an exported source pack. The web reader discovers the new course from the catalogue. The PDF name in `sr.yaml` also gives the book its download link. The link works after the first release that has the PDF.
 
 ## Consolidated subject ownership
 
@@ -174,4 +174,4 @@ Programming and Algorithms combines language primers, type systems, algorithms, 
 
 The root `course_aliases` maps retired publication IDs to their new book for CLI selection. The generator uses `source-migrations.json` through `legacy-source-paths.mjs` to retain chapter URLs, image URLs, and device reading-progress keys. Retired book home pages and `/learn/<old-id>/` redirect to the consolidated home. Competitive Programming retains its former home URL as the competitive-programming chapter. Each canonical chapter appears once, and new exports use the consolidated ID.
 
-The verified PDF snapshot lists one PDF for each book, published under the consolidated ID. Refresh `apps/web/release-assets.json` after each release so the download links point at the current edition. Source packs and independent website builds already use the new manifests.
+`sr.yaml` declares one PDF for each book, published under the consolidated ID. The download links point to the latest release, so they always open the current edition. Source packs and independent website builds already use the new manifests.
