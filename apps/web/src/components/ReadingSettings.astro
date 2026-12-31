@@ -1,32 +1,57 @@
 ---
-import { icon } from '../lib/icons.mjs';
+// Text size and theme for a book page. The panel does not dim the page, so the
+// reader sees the text change. Head.astro applies a saved size before the
+// first paint.
+import ThemeSelect from './ThemeSelect.astro';
 ---
-<dialog id="reading-settings" class="sheet" aria-labelledby="settings-title">
-  <div class="sheet-handle">
-    <h2 id="settings-title">Reading settings</h2>
-    <button class="control sheet-close" type="button" aria-label="Close reading settings" set:html={icon('close')} />
-  </div>
+<button class="control" type="button" popovertarget="reading-settings" aria-label="Reading settings" title="Reading settings"><span class="aa" aria-hidden="true">Aa</span></button>
+<div id="reading-settings" popover role="dialog" aria-label="Reading settings">
   <div class="setting">
-    <span id="setting-size">Text size</span>
-    <div class="stepper" role="group" aria-labelledby="setting-size">
-      <button class="button" type="button" data-size="-1" aria-label="Smaller text"><span class="small-a" aria-hidden="true">A</span></button>
-      <output id="text-size" aria-live="polite">100%</output>
-      <button class="button" type="button" data-size="1" aria-label="Larger text"><span class="large-a" aria-hidden="true">A</span></button>
+    <span id="text-size">Text size</span>
+    <div class="setting-size" role="group" aria-labelledby="text-size">
+      <button class="control" type="button" data-size="-1" aria-label="Smaller text"><span aria-hidden="true">A</span></button>
+      <output>100%</output>
+      <button class="control" type="button" data-size="1" aria-label="Larger text"><span aria-hidden="true">A</span></button>
     </div>
   </div>
-  <div class="setting">
-    <span id="setting-face">Typeface</span>
-    <div class="segments" role="group" aria-labelledby="setting-face">
-      <button type="button" data-face="serif" aria-pressed="true">Serif</button>
-      <button type="button" data-face="sans" aria-pressed="false">Sans</button>
-    </div>
-  </div>
-  <div class="setting">
-    <span id="setting-theme">Theme</span>
-    <div class="segments" role="group" aria-labelledby="setting-theme">
-      <button type="button" data-theme-choice="" aria-pressed="true">System</button>
-      <button type="button" data-theme-choice="light" aria-pressed="false">Light</button>
-      <button type="button" data-theme-choice="dark" aria-pressed="false">Dark</button>
-    </div>
-  </div>
-</dialog>
+  <div class="setting"><span>Theme</span><ThemeSelect /></div>
+</div>
+<script>
+  import { showBars } from '../scripts/bars.mjs';
+  import { SIZE_KEY, SIZES, nearestSize } from '../lib/text-size.mjs';
+  const panel = document.querySelector('#reading-settings');
+  const root = document.documentElement;
+  const value = panel?.querySelector('output');
+  const buttons = [...panel?.querySelectorAll<HTMLButtonElement>('[data-size]') ?? []];
+  let index = nearestSize(Number(root.style.getPropertyValue('--reader-scale')) || 1);
+  function show() {
+    if (value) value.textContent = `${Math.round(SIZES[index] * 100)}%`;
+    for (const button of buttons) button.disabled = !SIZES[index + Number(button.dataset.size)];
+  }
+  // The text reflows, so hold the first block that starts on the screen where
+  // it is. Inside a block taller than the screen, hold the same share of it.
+  function keepPlace(change: () => void) {
+    const top = 64;
+    const blocks = scrollY > 80 ? [...document.querySelectorAll('.sl-markdown-content > *')].filter((node) => node.getClientRects().length) : [];
+    const starts = blocks.find((node) => { const box = node.getBoundingClientRect(); return box.top >= top && box.top < innerHeight; });
+    const block = starts ?? blocks.find((node) => node.getBoundingClientRect().bottom > top);
+    const at = (box: DOMRect, share: number) => box.top + box.height * share;
+    const before = block?.getBoundingClientRect();
+    const share = !before || starts ? 0 : (top - before.top) / before.height;
+    root.style.overflowAnchor = 'none';
+    change();
+    if (block && before) scrollBy({ top: at(block.getBoundingClientRect(), share) - at(before, share), behavior: 'instant' });
+    requestAnimationFrame(() => root.style.removeProperty('overflow-anchor'));
+    showBars();
+  }
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      index += Number(button.dataset.size);
+      keepPlace(() => root.style.setProperty('--reader-scale', String(SIZES[index])));
+      try { localStorage.setItem(SIZE_KEY, String(SIZES[index])); } catch { /* The size lasts for this page only. */ }
+      show();
+      dispatchEvent(new Event('resize'));
+    });
+  }
+  show();
+</script>

@@ -12,23 +12,23 @@ The interface supports that method: code, equations, and definitions remain visi
 
 The library lists books alphabetically. **Find a book** filters titles and descriptions on the device. The header's **Search** searches the published text and links directly to matching sections. Full-text search requires a production build; use the preview server to test it.
 
-Open a book for its introduction, Start or Continue link, and numbered chapters with their reading times. The control at the top left of a phone goes up one level: from a section to its book, and from a book to the library. On a wide screen the logo opens the library and the chapter list links to the book.
+Each result names its book. Open a book for its Start or Continue reading button, its introduction, and its contents. The contents have one row for each chapter. A chapter with sections opens in place, and a check marks each section you finished. The chapter you are reading is already open.
 
 ## Read and check your understanding
 
-A chapter reads as one page. When you near the end of a section, the next section of the same chapter loads below it. The address bar, title, and contents follow the section on screen. A chapter ends with a card that opens the next chapter. A thin line at the top shows reading progress; reaching a section's end marks it read.
+A chapter reads as one page. When you near the end of a section, the next section of the same chapter loads below it. The address bar, title, and menu follow the section on screen. A chapter ends with Previous at the left and a wide Next at the right. A thin line at the top shows reading progress; reaching a section's end marks it read.
 
-On a phone, held either way, and on an upright tablet, the reading bar at the bottom holds Contents on the left, then the position in the chapter, Previous, and Next on the right. Next moves one section forward from anywhere in the text, and a section skipped this way is not marked read. The header and the bar leave the screen while you read down the page and return when you scroll up. On a wide screen the same controls are in the header.
+On a phone, a bar at the bottom holds Previous, the current section and Next. Press the section to open the contents. The header goes back to the book. Both bars leave as you read down the page, and a short scroll up brings them back. On a wide screen, Previous and Next are in the header and the contents stay beside the text.
 
-**Contents** lists the sections of the chapter with a reading time and a mark for each one read, or all chapters of the book. **Reading settings** (the Aa control) changes the text size, the typeface, and the theme. The choice stays on the device and applies before the page is drawn.
+The **Aa** button sets the text size and the theme. Both choices stay on the device, and the page keeps your place when the size changes.
 
 Work each review question on paper before you open its answer. **Copy check prompt** copies the question and the book's answer as a prompt: add your answer and send it to an AI assistant to confirm your reasoning. Before revealing a review answer, commit to your prediction and explain why it follows. Use the worked solution to check your reasoning, then identify a test, counterexample, or changed assumption that could challenge it. Compare the evidence with the requirement, including what remains untested.
 
-Without JavaScript, each section remains available as its own page. The reading bar is part of the page, so Next, Previous and Contents still work as links. Wide code listings, tables, and display equations scroll within the reading column on small screens.
+Without JavaScript, each section remains available as its own page with previous and next links. Wide code listings, tables, and display equations scroll within the reading column on small screens.
 
 ## PDFs and device storage
 
-A PDF link appears on the shelf, on the book opening and in Contents when `apps/web/release-assets.json` contains a matching published asset. Links point to a specific release rather than assuming a file exists in the latest release. Refresh the snapshot after publishing PDFs using the command in the [reader README](../../apps/web/README.md). Download a PDF to read offline; source packs remain available from [releases](https://github.com/urmzd/openlearn/releases/latest).
+A PDF link appears on the book's front page, and on the shelf on a wide screen, when `apps/web/release-assets.json` contains a matching published asset. Links point to a specific release rather than assuming a file exists in the latest release. Refresh the snapshot after publishing PDFs using the command in the [reader README](../../apps/web/README.md). Download a PDF to read offline; source packs remain available from [releases](https://github.com/urmzd/openlearn/releases/latest).
 
 Reading position and completion markers stay in browser storage, with no account or synchronization server. Clearing site data removes them. The current reader has no offline-course download, note editor, or progress import/export controls. Existing stored records are retained when progress is updated.
 
@@ -55,17 +55,16 @@ Select one course with `OPENLEARN_COURSE=mathematics pnpm build`, or omit the va
 | `release-assets.json` | Records verified PDF filenames and release URLs used to generate download links |
 | `src/components/Shelf.astro` | Renders the library, local book filter, reading links, and PDF links |
 | `src/scripts/app.mjs` | Filters books, restores reading position, and connects the continuous reader to local progress |
-| `src/scripts/reader.mjs` | Loads subsequent sections, moves between them, renders diagrams, and records reading progress |
-| `src/scripts/chrome.mjs` | Hides and returns the header and the reading bar, and keeps Previous and Next current |
-| `src/scripts/contents.mjs` | Follows the active section in the chapter list and in the contents sheet |
-| `src/scripts/settings.mjs` | Applies and saves the text size, typeface, and theme |
-| `src/lib/book.mjs` | Finds a page's book, chapter, position, and neighbours, for the server and the reader |
-| `src/lib/contents.mjs` | Renders the contents rows, for the server and the reader |
-| `src/components/ReaderBar.astro`, `ReaderSteps.astro` | Render the reading bar and its Previous and Next controls |
+| `src/lib/book-nav.mjs` | Decides a page's book, its Previous and Next, and its place, for the built pages and the scripts |
+| `src/components/ReaderBar.astro`, `Pagination.astro`, `SiteTitle.astro` | Render the reading bar, the end of a page and the header's back link and steps |
+| `src/scripts/bars.mjs` | Hides both bars on the way down and shows them on the way up |
+| `src/scripts/contents.mjs` | Fills the contents rail and sheet, and keeps the steps on the section on screen |
+| `src/scripts/reader.mjs` | Loads subsequent sections, renders diagrams, follows the active section, and records reading progress |
 | `src/lib/learning.mjs` | Validates and merges stored records and calculates reading progress |
-| `src/routeData.ts` | Gives the reader only to pages that belong to a book |
-| `src/styles/custom.css` | Defines the palette, shelf, code and table containment, and print styling |
-| `src/styles/navigation.css` | Defines the header, chapter list, sheets, and reading bar |
-| `src/styles/reader.css` | Defines the reading palette, column, and type sizes |
+| `src/routeData.ts` | Limits the menu to the book being read |
+| `src/styles/custom.css` | Defines the palette, the shelf, book pages, code and table containment, and print styling |
+| `src/styles/reader.css`, `contents.css`, `bars.css` | Define reading typography, the contents, and the bars and settings |
+
+The interface rules, and the tests that check them, are in [AGENTS.md](../../AGENTS.md).
 
 The build still generates the web manifest, icons, and offline-worker assets through `scripts/build-pwa.mjs`. The current client does not register that worker or expose its course-download controls. The worker and its tests remain as compatibility infrastructure; they are separate from the active reading interface.

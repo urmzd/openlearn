@@ -2,9 +2,11 @@
 import starlight from '@astrojs/starlight';
 import { defineConfig } from 'astro/config';
 import rehypeLanguide from './src/lib/rehype-languide.mjs';
+import rehypeSearch from './src/lib/rehype-search.mjs';
 import rehypeKatex from 'rehype-katex';
 import remarkMath from 'remark-math';
 import starlightLlmsTxt from 'starlight-llms-txt';
+import sidebar from './src/generated/sidebar.json' with { type: 'json' };
 import course from './src/generated/course.json' with { type: 'json' };
 import redirects from './src/generated/redirects.json' with { type: 'json' };
 
@@ -17,7 +19,7 @@ export default defineConfig({
 	// The READMEs write LaTeX as $...$ and $$...$$, the way GitHub renders it.
 	markdown: {
 		remarkPlugins: [remarkMath],
-		rehypePlugins: [rehypeKatex, rehypeLanguide],
+		rehypePlugins: [rehypeKatex, rehypeSearch, rehypeLanguide],
 	},
 	integrations: [
 		starlight({
@@ -25,20 +27,17 @@ export default defineConfig({
 			favicon: '/favicon.svg',
 			description: course.description,
 			social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/urmzd/openlearn' }],
-			// The reader paints to the edges of a phone; navigation.css keeps controls clear of them.
-			head: [{ tag: 'meta', attrs: { name: 'viewport', content: 'width=device-width, initial-scale=1, viewport-fit=cover' } }],
 			customCss: ['katex/dist/katex.min.css', './src/styles/custom.css'],
 			components: {
 				Head: './src/components/Head.astro',
 				PageTitle: './src/components/PageTitle.astro',
-				PageFrame: './src/components/PageFrame.astro',
-				Header: './src/components/Header.astro',
-				Sidebar: './src/components/Sidebar.astro',
-				Pagination: './src/components/Pagination.astro',
 				Footer: './src/components/Footer.astro',
 				SiteTitle: './src/components/SiteTitle.astro',
 				SocialIcons: './src/components/SocialIcons.astro',
-				ThemeSelect: './src/components/ThemeSelect.astro',
+				ThemeSelect: './src/components/HeaderSettings.astro',
+				MobileMenuToggle: './src/components/Empty.astro',
+				MobileMenuFooter: './src/components/Empty.astro',
+				MobileTableOfContents: './src/components/Empty.astro',
 			},
 			// Code blocks take their surfaces from the site palette in custom.css.
 			expressiveCode: {
@@ -48,10 +47,9 @@ export default defineConfig({
 			},
 			plugins: [starlightLlmsTxt()],
 			routeMiddleware: './src/routeData.ts',
-			// Contents lists the headings of the section being read.
+			// Sections read top to bottom; the menu already lists them.
 			tableOfContents: false,
-			// The reader renders its own chapter list; see src/components/Sidebar.astro.
-			sidebar: [{ label: 'Library', link: '/' }],
+			sidebar,
 		}),
 	],
 });

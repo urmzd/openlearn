@@ -1,7 +1,11 @@
 ---
-import DefaultFooter from '@astrojs/starlight/components/Footer.astro';
+import EditLink from '@astrojs/starlight/components/EditLink.astro';
+import Pagination from './Pagination.astro';
+import ReaderBar from './ReaderBar.astro';
+import ReaderContents from './ReaderContents.astro';
 ---
-<DefaultFooter />
-{!Astro.locals.starlightRoute.hasSidebar && (
-  <p class="site-footer">Free and open source. <a href="https://github.com/urmzd/openlearn">View the source on GitHub</a></p>
-)}
+<footer>
+  <Pagination />
+  <div class="page-meta"><EditLink /></div>
+</footer>
+{Astro.locals.starlightRoute.hasSidebar && <><ReaderBar /><ReaderContents /></>}

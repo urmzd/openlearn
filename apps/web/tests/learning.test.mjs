@@ -34,14 +34,6 @@ test('continue reading follows lesson order and does not skip an unread lesson',
   assert.equal(courseProgress(course, state).next.key, 'b');
 });
 
-test('continue reading moves on from the last section instead of back to a skipped one', () => {
-  const course = { lessons: ['a', 'b', 'c'].map((key) => ({ key, url: `/${key}/` })) };
-  const state = emptyState(); state.entries.b = note(1, { read: true }); state.lastOpened = { key: 'b', at: 10 };
-  assert.equal(courseProgress(course, state).next.key, 'c');
-  state.entries.c = note(2, { read: true });
-  assert.equal(courseProgress(course, state).next.key, 'a');
-});
-
 test('shared readings do not implicitly start every course that references them', () => {
   const a = emptyState(); a.enrolled = ['mathematics'];
   const b = emptyState(); b.enrolled = ['systems'];

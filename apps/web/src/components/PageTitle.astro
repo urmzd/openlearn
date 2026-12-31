@@ -1,12 +1,15 @@
 ---
 import DefaultTitle from '@astrojs/starlight/components/PageTitle.astro';
-import { duration, positionOf } from '../lib/book.mjs';
-import { bookPage } from '../lib/page';
-const { course, lesson, chapter, position } = bookPage(Astro.url.pathname);
-const place = lesson && positionOf(course, { lesson, chapter, position });
+import library from '../generated/library.json';
+import { findPlace } from '../lib/book-nav.mjs';
+const path = Astro.url.pathname;
+const { course } = findPlace(library.courses, path);
+// On a phone the header's back link does this job.
 ---
 <div class="book-heading" data-book-title={course?.title}>
-  {course && course.href !== Astro.url.pathname && <a class="book-context" href={course.href} data-pagefind-ignore data-pagefind-meta="book">{course.title}</a>}
-  <DefaultTitle />
-  {place && <p class="lesson-meta" data-pagefind-ignore>{place.unit} {place.at} of {place.of} · {duration(lesson.minutes ?? 1)}</p>}
+{course && <nav class="book-context" aria-label="Book">
+  <a href="/">Library</a>
+  {course.href !== path && <><span aria-hidden="true">/</span><a href={course.href} data-book-link data-pagefind-meta="book">{course.title}</a></>}
+</nav>}
+<DefaultTitle />
 </div>

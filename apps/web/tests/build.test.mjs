@@ -64,8 +64,6 @@ test('books provide ordered contents and only verified PDF downloads', async () 
     }
     if (course.lessons.some((lesson) => /^Chapter [0-9]+:/.test(lesson.title))) {
       assert.match(html, /contents-chapter/, course.title);
-      const rows = html.split('class="contents-chapter"').slice(1);
-      for (const row of rows) assert.match(row, /^>\s*<div class="row-mark"[\s\S]*?<h[34][\s\S]*?class="chapter-size"/, `${course.title}: a chapter row is a mark, a title and a time`);
     }
   }
 });
@@ -164,22 +162,36 @@ test('the full shelf includes all language paths, practice tables and scripts', 
   }
 });
 
-// These rules are in AGENTS.md. A page that breaks one fails here.
-test('Next is the last control on the right of every section, and no page has a chevron', async () => {
+test('a section has Previous and Next without a script, and a book counts its sections once', async () => {
   const library = await json('app/catalog.json');
-  const chevron = /[‹›▸▾▶▼⌄]|<(?:path|polyline) (?:d|points)="(?:m6 9 6 6 6-6|m9 18 6-6-6-6|m15 18-6-6 6-6|m18 15-6-6-6 6|6 9 12 15 18 9|9 18 15 12 9 6)"/i;
-  const last = (html) => [...html.matchAll(/<a [^>]*class="([^"]*)"/g)].at(-1)?.[1] ?? '';
-  for (const course of library.courses) for (const lesson of course.lessons) {
-    const page = (await read(lesson.url.slice(1) + 'index.html')).toString();
-    const chrome = page.replace(/<div class="sl-markdown-content">[\s\S]*?<footer/, '');
-    assert.doesNotMatch(chrome, chevron, lesson.url);
-    if (lesson.url === course.href) continue;
-    const bar = page.match(/<nav id="reader-bar"[\s\S]*?<\/nav>/)?.[0] ?? '';
-    const header = page.match(/<div class="masthead"[\s\S]*?<\/header>/)?.[0] ?? '';
-    assert.match(last(bar), /step-next/, `${lesson.url}: Next closes the reading bar`);
-    assert.match(last(header), /step-next/, `${lesson.url}: Next closes the header`);
-    assert.doesNotMatch(chrome, /<nav id="reader-bar"[\s\S]*step-next[\s\S]*step-prev/, lesson.url);
+  const home = (await read('index.html')).toString();
+  for (const course of library.courses) {
+    const sections = course.lessons.filter((lesson) => lesson.url !== course.href);
+    const count = sections.filter((lesson) => !lesson.reference).length;
+    const front = (await read(course.href.slice(1) + 'index.html')).toString();
+    for (const [name, html] of [['shelf', home], ['front page', front]]) {
+      assert.match(html, new RegExp(`data-course-progress="${course.id}"[^>]*>${count} sections<`), `${course.title}: ${name}`);
+    }
+    // A shared section is built under one of its books. Take one that is not shared.
+    const index = sections.findIndex((lesson, i) => i && sections[i + 1] && library.courses.filter((item) => item.lessons.some(({ url }) => url === lesson.url)).length === 1);
+    if (index < 0) continue;
+    const page = (await read(sections[index].url.slice(1) + 'index.html')).toString();
+    const bar = page.slice(page.indexOf('class="reader-bar"'));
+    const prev = bar.indexOf(`href="${sections[index - 1].url}"`);
+    const next = bar.indexOf(`href="${sections[index + 1].url}"`);
+    assert.ok(prev > 0 && next > prev, `${sections[index].url}: Previous, then Next`);
+    assert.doesNotMatch(page, /sl-menu-button|mobile-starlight-toc/, 'a phone has one navigation system');
   }
-  const styles = await fs.readFile(new URL('../src/styles/navigation.css', import.meta.url), 'utf8');
-  assert.doesNotMatch(styles, /row-reverse|[{;]\s*order:/, 'the order on screen is the order in the page');
+});
+
+test('search does not quote TeX source', async (t) => {
+  const library = await json('app/catalog.json');
+  const book = library.courses.find((course) => course.id === 'mathematics');
+  if (!book) { t.skip('Mathematics is outside this publication'); return; }
+  let formulas = 0;
+  for (const lesson of book.lessons) {
+    const page = (await read(lesson.url.slice(1) + 'index.html')).toString();
+    for (const [tag] of page.matchAll(/<span class="katex-mathml"[^>]*>/g)) { formulas++; if (!/<span class="katex-display" data-pagefind-ignore/.test(page)) assert.match(tag, /data-pagefind-ignore="all"/, lesson.url); }
+  }
+  assert.ok(formulas > 0, 'Mathematics has formulas');
 });

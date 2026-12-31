@@ -1,8 +1,13 @@
-/* Head.astro loads these faces only in the guides that use them. */
+@import "@fontsource-variable/noto-sans/wght.css";
+@import "@fontsource-variable/noto-sans-arabic/wght.css";
+@import "@fontsource-variable/noto-sans-jp/wght.css";
+@import "@fontsource-variable/noto-sans-sc/wght.css";
+
 .sl-markdown-content :lang(ja) { font-family: 'Noto Sans JP Variable', sans-serif; }
 .sl-markdown-content :lang(zh-Hans) { font-family: 'Noto Sans SC Variable', sans-serif; }
 .sl-markdown-content :is(:lang(ar), :lang(fa)) { font-family: 'Noto Sans Arabic Variable', sans-serif; }
 .sl-markdown-content :is(:lang(tg), :lang(ru)) { font-family: 'Noto Sans Variable', sans-serif; }
+#languages { scroll-margin-top: 6rem; }
 .sl-markdown-content :lang(ja), .sl-markdown-content :lang(zh-Hans) { font-size: 1.1em; }
 .sl-markdown-content :is(:lang(ar), :lang(fa)) { font-size: 1.25em; line-height: 1.6; }
 .sl-markdown-content :is(h2, h3, h4) :is(:lang(ja), :lang(zh-Hans), :lang(ar), :lang(fa)) { font-size: 1em; }
@@ -17,15 +22,16 @@
 .sl-markdown-content .stage h3 { margin: 0; font-size: 1.125rem; line-height: 1.5; }
 .sl-markdown-content .stage p { margin: .25rem 0 0; color: var(--book-muted); font-size: .9375rem; line-height: 1.55; }
 .sl-markdown-content .stage .stage-read { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .75rem; }
-.stage-read a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: .17rem 1rem; border: 1px solid var(--book-rule); border-radius: 2rem; background: var(--book-chip); color: var(--book-ink) !important; font-size: .9375rem; text-decoration: none; }
-.stage-read a:hover { background: var(--book-hover); text-decoration: underline; }
+.sl-markdown-content .stage-read a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: .25rem 1rem; border: 1px solid var(--book-rule); border-radius: .5rem; background: var(--book-paper); box-shadow: 0 1px 2px #0000000d; color: var(--book-ink); font: 500 .9375rem/1.25 var(--sl-font); text-decoration: none; }
+.sl-markdown-content .stage-read a:hover { background: var(--book-hover); }
+.sl-markdown-content .stage-read a[data-read]::after { width: 1rem; height: 1rem; margin-inline-start: .5rem; }
 
 /* Practice: the answer column starts covered. One tap uncovers one answer.
    A covered answer keeps its space, so the table does not move. */
-.sl-markdown-content .practice-bar { display: flex; align-items: center; justify-content: flex-end; gap: .75rem; margin-bottom: .5rem; font-size: .9375rem; font-weight: 500; }
-.sl-markdown-content table.practice td:last-child { position: relative; }
+.sl-markdown-content .practice-bar { margin-bottom: .75rem; }
+.sl-markdown-content table.practice td:last-child { position: relative; height: 3.25rem; }
 .answer[data-covered] { visibility: hidden; }
-.cover { position: absolute; inset: .35rem .5rem; display: flex; align-items: center; padding: 0 .65rem; border: 1px solid var(--book-rule); border-radius: .4rem; background: var(--book-chip); color: var(--book-muted); cursor: pointer; }
+.cover { position: absolute; inset: .2rem .5rem; display: flex; align-items: center; padding: 0 .65rem; border: 1px solid var(--book-rule); border-radius: .4rem; background: var(--book-chip); color: var(--book-muted); cursor: pointer; }
 .cover:hover { background: var(--book-hover); color: var(--book-ink); }
-.cover svg { width: 1rem; height: 1rem; }
+.cover svg { width: 1.125rem; height: 1.125rem; }
 .answer:focus { outline: none; }

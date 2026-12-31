@@ -31,14 +31,11 @@ export function mergeState(current, incoming) {
   return next;
 }
 
-// Continue where the reader stopped: the last opened section if it is unread,
-// or the next unread one after it. Sections skipped earlier come last.
 export function courseProgress(course, state) {
   const lessons = course.lessons;
-  const unread = (lesson) => !state.entries[lesson.key]?.read;
-  const at = lessons.findIndex((lesson) => lesson.key === state.lastOpened?.key);
-  return { read: lessons.filter((lesson) => !unread(lesson)).length, total: lessons.length,
-    next: lessons.slice(Math.max(0, at)).find(unread) ?? lessons.find(unread) ?? lessons[0] };
+  const read = lessons.filter((l) => state.entries[l.key]?.read).length;
+  const last = lessons.find((l) => l.key === state.lastOpened?.key);
+  return { read, total: lessons.length, next: last && !state.entries[last.key]?.read ? last : lessons.find((l) => !state.entries[l.key]?.read) ?? lessons[0] };
 }
 export function isCurrentDownload(saved, build) {
   return Boolean(saved && typeof build === 'string' && saved.build === build);

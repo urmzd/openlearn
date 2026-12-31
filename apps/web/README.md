@@ -1,6 +1,6 @@
 # Book reader
 
-A mobile book reader built with Astro and Starlight. Course manifests and Markdown lessons are shared with the PDF publisher. The reader provides chapter contents, Previous and Next within reach of a thumb, reading settings, continuous reading, inline code and mathematics, full-text search, and published PDF downloads. Reading position stays on the device.
+A mobile book reader built with Astro and Starlight. Course manifests and Markdown lessons are shared with the PDF publisher. The reader provides chapter contents, continuous reading, inline code and mathematics, full-text search, and published PDF downloads. Reading position and text size stay on the device.
 
 ## Reading principle
 
@@ -17,7 +17,7 @@ The reader follows the [urmzd.com](https://urmzd.com/) appearance. Change a valu
 | Logo mark and favicon | `docs-site/public/brand/` at `bd622bf` (since removed) | `src/assets/logo-mark.svg`, `public/favicon.svg` |
 | Header controls and Lucide icons | `docs-site/public/` at `bd622bf` (since removed) | `src/components/SocialIcons.astro`, `src/components/ThemeSelect.astro` |
 
-The theme starts with the system setting. The header button saves a light or dark choice on the device. `public/icon.svg` is the install icon; it keeps the book and uses the same palette. See the [asset credits and licenses](public/brand/CREDITS.txt).
+The theme starts with the system setting. The header button on the shelf, and the **Aa** settings in a book, save a light or dark choice on the device. `public/icon.svg` is the install icon; it keeps the book and uses the same palette. See the [asset credits and licenses](public/brand/CREDITS.txt).
 
 ## Develop
 

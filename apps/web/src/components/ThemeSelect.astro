@@ -9,13 +9,45 @@
   </button>
 </theme-toggle>
 <script>
-  import { chooseTheme, currentTheme, onTheme } from '../scripts/theme.mjs';
-  for (const button of document.querySelectorAll<HTMLButtonElement>('theme-toggle button')) {
-    button.addEventListener('click', () => chooseTheme(currentTheme() === 'dark' ? 'light' : 'dark'));
-    onTheme(() => {
-      const text = currentTheme() === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
+  // Starlight's ThemeProvider reads this key before the first paint.
+  const storageKey = 'starlight-theme';
+  const root = document.documentElement;
+  const system = matchMedia('(prefers-color-scheme: dark)');
+  const saved = () => {
+    try {
+      const theme = localStorage.getItem(storageKey);
+      return theme === 'light' || theme === 'dark' ? theme : null;
+    } catch { return null; }
+  };
+  const current = () => (root.dataset.theme === 'light' ? 'light' : 'dark');
+  function label() {
+    const text = current() === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
+    for (const button of document.querySelectorAll('theme-toggle button')) {
       button.setAttribute('aria-label', text);
-      button.title = text;
-    });
+      button.setAttribute('title', text);
+    }
   }
+  // The browser's own bars follow the choice, not only the system setting.
+  function tint() {
+    for (const meta of document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')) meta.content = meta.dataset[current()] ?? meta.content;
+  }
+  system.addEventListener('change', () => {
+    if (saved()) return;
+    root.dataset.theme = system.matches ? 'dark' : 'light';
+    label();
+    tint();
+  });
+  class ThemeToggle extends HTMLElement {
+    connectedCallback() {
+      this.querySelector('button')?.addEventListener('click', () => {
+        root.dataset.theme = current() === 'dark' ? 'light' : 'dark';
+        try { localStorage.setItem(storageKey, root.dataset.theme); } catch { /* The choice lasts for this page only. */ }
+        label();
+        tint();
+      });
+      label();
+      tint();
+    }
+  }
+  customElements.define('theme-toggle', ThemeToggle);
 </script>

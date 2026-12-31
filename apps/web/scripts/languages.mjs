@@ -7,8 +7,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { icon } from '../src/lib/icons.mjs';
-import { readingMinutes } from '../src/lib/reading-time.mjs';
 
 const SITE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ROOT = path.resolve(SITE, '../../packs/languide');
@@ -67,7 +65,7 @@ const frontmatter = (fields) => `---\n${Object.entries(fields).map(([key, value]
 const write = (file, text) => { fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, text); };
 const escape = (text) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-export function syncLanguages(library) {
+export function syncLanguages(library, sidebar) {
 	const figures = {};
 	const slugs = fs.readdirSync(path.join(ROOT, 'languages'))
 		.filter((slug) => fs.existsSync(path.join(ROOT, 'languages', slug, 'guide.json'))).sort();
@@ -77,7 +75,7 @@ export function syncLanguages(library) {
 		const meta = JSON.parse(fs.readFileSync(path.join(dir, 'guide.json'), 'utf8'));
 		const href = `/languages/${slug}/`;
 		const chapters = fs.readdirSync(path.join(dir, 'chapters')).filter((file) => /^\d+-.+\.md$/.test(file)).sort()
-			.map((file) => ({ file, source: `languages/${slug}/chapters/${file}`, title: chapterTitle(file), url: `${href}${chapterSlug(file)}/`, minutes: readingMinutes(fs.readFileSync(path.join(dir, 'chapters', file), 'utf8')) }));
+			.map((file) => ({ file, source: `languages/${slug}/chapters/${file}`, title: chapterTitle(file), url: `${href}${chapterSlug(file)}/` }));
 		const stages = parsePath(fs.readFileSync(path.join(ROOT, 'paths', slug, 'path.tsv'), 'utf8')).map((stage) => ({
 			...stage,
 			chapters: stage.files.map((source) => {
@@ -105,14 +103,16 @@ export function syncLanguages(library) {
 		write(path.join(DOCS, slug, 'index.md'), frontmatter({
 			title: guide.title,
 			description: `${guide.title} phrase guide: ${guide.varieties}. ${stages.length} stages in 30-minute sessions.`,
+			tableOfContents: false,
 			prev: false,
 			next: neighbor(1),
-		}) + `${readme.lead}
-
-<div class="book-actions">
+		}) + `<div class="book-actions">
 <a class="primary" data-begin="language-${slug}" href="${first.chapters[0].url}">Start stage 1: ${escape(first.title)}</a>
-<a class="button" href="${guide.pdf}">${icon('download')}Download PDF</a>
+<a class="button" href="${guide.pdf}">Download PDF</a>
+<p data-course-progress="language-${slug}">${chapters.length} sections</p>
 </div>
+
+${readme.lead}
 
 ${readme.rest}
 
@@ -155,12 +155,16 @@ ${readme.after}
 
 	write(path.join(GENERATED, 'languages.json'), JSON.stringify({ guides, figures }));
 	for (const guide of guides) {
+		sidebar.push({
+			label: guide.title,
+			items: [{ label: 'Path', link: guide.href }, ...guide.chapters.map(({ title, url }) => ({ label: title, link: url }))],
+		});
 		library.courses.push({
 			id: 'language-' + guide.slug, kind: 'language', title: guide.title,
 			description: guide.varieties + '. ' + guide.script + '.',
 			href: guide.href, pdf: guide.pdf,
-			lessons: guide.chapters.map(({ source, title, url, minutes }, chapter) => ({
-				key: 'packs/languide/' + source, title, url, chapter, chapterTitle: title, minutes,
+			lessons: guide.chapters.map(({ source, title, url }, chapter) => ({
+				key: 'packs/languide/' + source, title, url, chapter, chapterTitle: title,
 			})),
 		});
 	}

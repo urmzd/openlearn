@@ -1,41 +1,23 @@
 ---
 import DefaultHead from '@astrojs/starlight/components/Head.astro';
-import readingFont from '@fontsource-variable/source-serif-4/files/source-serif-4-latin-wght-normal.woff2?url';
-import arabicFonts from '@fontsource-variable/noto-sans-arabic/wght.css?url&no-inline';
-import japaneseFonts from '@fontsource-variable/noto-sans-jp/wght.css?url&no-inline';
-import chineseFonts from '@fontsource-variable/noto-sans-sc/wght.css?url&no-inline';
-import wideLatinFonts from '@fontsource-variable/noto-sans/wght.css?url&no-inline';
-
-// Fonts for other scripts load only in the guides that use them. Their
-// stylesheets are large, and every page would otherwise wait for them.
-const FONTS: Record<string, string[]> = {
-  arabic: [arabicFonts, wideLatinFonts],
-  japanese: [japaneseFonts],
-  mandarin: [chineseFonts, wideLatinFonts],
-  russian: [wideLatinFonts],
-  tajik: [wideLatinFonts, arabicFonts],
-};
-const fonts = FONTS[Astro.url.pathname.match(/^\/languages\/([a-z]+)\//)?.[1] ?? ''] ?? [];
-const inBook = Astro.locals.starlightRoute.hasSidebar;
-const [light, dark] = inBook ? ['#faf9f6', '#191a1c'] : ['#ffffff', '#0a0a0a'];
+// The browser's own bars take the page colour. Book pages are warmer than the
+// shelf; the values match reader.css and custom.css.
+const paper = Astro.locals.starlightRoute.hasSidebar ? { light: '#faf9f6', dark: '#191a1c' } : { light: '#ffffff', dark: '#0a0a0a' };
 ---
 <DefaultHead />
 <link rel="manifest" href="/manifest.webmanifest" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-<meta name="theme-color" content={light} data-light={light} data-dark={dark} media="(prefers-color-scheme: light)" />
-<meta name="theme-color" content={dark} data-light={light} data-dark={dark} media="(prefers-color-scheme: dark)" />
+<meta name="theme-color" content={paper.light} data-light={paper.light} data-dark={paper.dark} media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content={paper.dark} data-light={paper.light} data-dark={paper.dark} media="(prefers-color-scheme: dark)" />
 <link rel="preload" href="/fonts/instrument-sans-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin />
-{inBook && <link rel="preload" href={readingFont} as="font" type="font/woff2" crossorigin />}
-{fonts.map((href) => <link rel="stylesheet" href={href} />)}
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-{/* The reader's text size and typeface apply before the first paint. */}
 <script is:inline>
+  // Apply the saved text size before the first paint, so the page never jumps.
   try {
-    const saved = JSON.parse(localStorage.getItem('openlearn-reading') || '{}');
-    if (saved.scale >= 0.8 && saved.scale <= 1.6) document.documentElement.style.setProperty('--reader-scale', saved.scale);
-    if (saved.face === 'sans') document.documentElement.dataset.face = 'sans';
-  } catch { /* The defaults remain. */ }
+    const size = Number(localStorage.getItem('openlearn-text-size'));
+    if (size >= 0.9 && size <= 1.5) document.documentElement.style.setProperty('--reader-scale', size);
+  } catch { /* The normal size needs no storage. */ }
 </script>
 <script>
   import '../scripts/app.mjs';

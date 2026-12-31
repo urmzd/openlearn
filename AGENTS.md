@@ -1,25 +1,31 @@
-# Working on Openlearn
+# Openlearn
 
-Openlearn publishes technical books and language guides as a website, PDFs and source packs. The web reader is in `apps/web`; its behaviour is described in [the reader guide](docs/guides/pwa.md) and its commands in [the reader README](apps/web/README.md).
+Free technical books and language guides, published as a website, PDFs and source packs from one set of Markdown files.
 
-## Interface rules
+- Content and manifests: `content/`, `packs/`, `openlearn.json`. See [course authoring](docs/guides/courses.md).
+- Website: `apps/web` (Astro and Starlight). See [the web reader](docs/guides/pwa.md).
+- `apps/web/src/content/docs`, `apps/web/src/generated` and `apps/web/public/app` are generated. Change `apps/web/scripts/` instead.
 
-The reader exists for ease, readability and focus, on a phone first. These rules hold on every screen.
+## Check the website
 
-- **Forward is on the right.** Next is the last control on the right and the strongest one, within reach of a thumb on a phone or an upright tablet and at the top right on a wide screen. It is never on the left, and never only at the end of a scroll. An arrow that means forward points right and sits at the right edge of its control.
-- **No chevrons and no disclosure arrows**, on any control, list, menu or summary. The glyphs in `apps/web/src/lib/icons.mjs` are the ones to use.
-- **Show and hide are an eye and a struck eye**, never a button with a word.
-- **A control looks like something to press.** It has a border or a fill and at least a 44 pixel target on a phone. Coloured words alone are not a control.
-- **Two buttons, one under the other, have the same width**, and the left edges, marks and counts of a list line up. A list keeps the same columns at every depth, and the current row does not change weight.
-- **Categories are pills.** They are not a run of words in a sentence.
-- **One name for each thing.** The list of chapters is Contents everywhere, and the opening page of a chapter is Introduction.
-- **The text comes first.** Bars leave the screen while the reader reads down the page. Do not add a control to the reading view when Contents or Reading settings can hold it.
-- **Content is never grey.** Objectives, quotations and answers use the ink colour. Muted text is for positions, times and captions.
+```bash
+cd apps/web
+pnpm test
+pnpm build
+node --test tests/build.test.mjs
+```
 
-## Before you finish a change to the reader
+Then open the build at 390 and 1440 pixels wide, in light and dark, and read the screenshots.
 
-- Run `pnpm test`, `pnpm build` and `node --test tests/build.test.mjs` in `apps/web`. `OPENLEARN_COURSE=data-engineering pnpm build` builds one book in seconds.
-- Look at a library page, a book's front page and a section at 320, 390 and 1280 pixels, in light and dark, and at a section on a phone held sideways (844 by 390). Check alignment before you show a screenshot.
-- `tests/build.test.mjs` fails if Next stops being the last control or a chevron appears. When a rule above is corrected, add a check for it there.
-- Keep the links in the header, the reading bar and the page end working without JavaScript.
-- Reading progress records position. Do not present it as mastery.
+## Reader interface rules
+
+The reader is for ease, readability and focus, on a phone first. `apps/web/tests/reader-ui.test.mjs` and `build.test.mjs` fail when a rule marked **checked** is broken.
+
+- **Next is at the right edge, Previous at the left. Checked.** This holds in the reading bar, at the end of a chapter and in the desktop header. The owner, 2026-12-31: "a next page shouldn't be located on the left side of the scroll bar".
+- **The page is the text.** On a phone both bars leave on the way down and return on a short move up. Nothing else stays fixed. **Checked** for the scroll rule.
+- **One navigation system on a phone. Checked.** The header goes back one level, the reading bar opens the contents. Do not add a menu button or a second fixed bar.
+- **No chevrons. Checked.** An eye shows and a slashed eye hides, last in its row. An arrow has a shaft.
+- **Main action first.** A book opens with Start or Continue, above its introduction.
+- **One count.** A book's sections come from `sectionsOf` in `src/lib/book-nav.mjs`, without references. **Checked.**
+- **Touch targets are at least 44 by 44 pixels.** Text size steps are in `src/lib/text-size.mjs`.
+- **The title, the text and Next share two edges**, set by `--sl-content-width`.

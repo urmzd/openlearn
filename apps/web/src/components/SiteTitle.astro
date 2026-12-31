@@ -1,8 +1,23 @@
 ---
 import Mark from '../assets/logo-mark.svg';
-const { siteTitle, siteTitleHref } = Astro.locals.starlightRoute;
+import library from '../generated/library.json';
+import { findPlace, parentOf, stepsFrom } from '../lib/book-nav.mjs';
+import Arrow from './Arrow.astro';
+import Steps from './Steps.astro';
+const { siteTitle, siteTitleHref, hasSidebar } = Astro.locals.starlightRoute;
+const { course, lesson } = findPlace(library.courses, Astro.url.pathname);
+const parent = parentOf(course, Astro.url.pathname);
 ---
-<a href={siteTitleHref} class="site-title" aria-label={siteTitle}>
+<a href={siteTitleHref} class="site-title sl-flex">
   <Mark class="site-mark" width="28" height="28" aria-hidden="true" />
   <span translate="no">{siteTitle}</span>
 </a>
+{hasSidebar && <a class="book-back" href={parent.url} data-book-link={lesson && ""}><Arrow to="left" /><span>{parent.title}</span></a>}
+<button class="contents-toggle" type="button" hidden>
+  <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+    <path d="M2 4h2m3 0h11M2 10h2m3 0h11M2 16h2m3 0h11"/>
+  </svg>
+  Contents
+</button>
+<a class="reading-location" hidden><small></small><strong></strong></a>
+{lesson && <nav class="header-steps" aria-label="Sections"><Steps steps={stepsFrom(course, lesson)} /></nav>}

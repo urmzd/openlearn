@@ -10,8 +10,8 @@
 //    everything else (code, configs) -> the file on GitHub. An image `x.svg`
 //    with a tracked sibling `x-dark.svg` becomes one image per theme.
 // 3. Turns ```mermaid fences into <pre class="mermaid"> for the client renderer.
-// 4. Builds the course inventory (src/generated/library.json) in learning order,
-//    with reading times, and appends a generated stage table to each role path.
+// 4. Builds the sidebar (src/generated/sidebar.json) in learning order, and
+//    appends a generated stage table to each role path from its path.tsv.
 //
 // Usage: node scripts/sync-content.mjs   (run from apps/web/, wired into dev/build)
 
@@ -24,9 +24,6 @@ import { courseOutlines, chapterNeighbors, chapterParts } from './course-navigat
 import { stableSourcePath } from './legacy-source-paths.mjs';
 import { buildIndex, conceptsBox, harvest, linkConcepts, withConcepts } from './concepts.mjs';
 import { darkSibling, svgSize, themedFigures } from './figures.mjs';
-import { duration, sizeOf } from '../src/lib/book.mjs';
-import { icon } from '../src/lib/icons.mjs';
-import { readingMinutes } from '../src/lib/reading-time.mjs';
 
 const SITE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ROOT = path.resolve(SITE, '../..');
@@ -37,6 +34,8 @@ const BASE = '';
 const GITHUB = 'https://github.com/urmzd/openlearn';
 // Verified release assets: omit downloads for books without a published PDF.
 const releaseAssets = JSON.parse(fs.readFileSync(path.join(SITE, 'release-assets.json'), 'utf8'));
+// The Lucide download glyph, as in the shelf and the book menu.
+const DOWNLOAD_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path><path d="M12 15V3"></path></svg>';
 const pdfOf = (id) => releaseAssets.find((asset) => asset.name === `openlearn-${id}.pdf`)?.url;
 
 const selected = process.env.OPENLEARN_COURSE;
@@ -211,7 +210,7 @@ function escapeLoneDollars(line) {
 function transform(repoPath, text) {
 	if (repoPath === 'README.md') {
 		// The GitHub header block is replaced by the site's own home page.
-		text = text.replace(/^(?:<p align="center">[\s\S]*?\n<\/p>\s*\n)+/, '');
+		text = text.replace(/^<p align="center">[\s\S]*?\n<\/p>\n/, '');
 	}
 	const lines = text.split('\n');
 	const out = [];
@@ -312,7 +311,6 @@ const pages = new Map();
 for (const f of sources) {
 	const page = transform(f, fs.readFileSync(path.join(ROOT, f), 'utf8'));
 	titles.set(f, page.title);
-	page.minutes = readingMinutes(page.body);
 	pages.set(f, page);
 }
 
@@ -381,34 +379,36 @@ for (const { course, chapters } of outlines) {
 	bookHome.set(course.id, home);
 	const numbered = chapters.filter((c) => c.number);
 	const first = numbered[0]?.files[0];
-	const files = (course.guided ? publications.find((p) => p.manifest === course).reading : chapters)
-		.flatMap((section) => section.files).filter((file) => pages.has(file) && file !== home);
-	const minutes = (list) => list.reduce((n, file) => n + (pages.get(file)?.minutes ?? 0), 0);
+	const total = chapters.reduce((n, c) => n + c.files.filter((file) => file !== home).length, 0);
 	const actions = [
 		`<section class="book-actions" data-course="${course.id}" aria-label="This book">`,
-		`<p>${files.length > 1 ? `<span data-course-progress="${course.id}">${files.length} sections</span> · about` : 'About'} ${duration(minutes(files.length ? files : [home]))} of reading</p>`,
 		...(first ? [`<a class="primary" data-begin="${course.id}" href="${routeOf(first)}">Start reading</a>`] : []),
-		...(pdfOf(course.id) ? [`<a class="button" href="${pdfOf(course.id)}">${icon('download')}Download PDF</a>`] : []),
+		...(pdfOf(course.id) ? [`<a class="button" href="${pdfOf(course.id)}">${DOWNLOAD_ICON}Download PDF</a>`] : []),
+		`<p data-course-progress="${course.id}">${total} sections</p>`,
 		'</section>',
 	].join('');
-	// A phone has room for the time only, so the count is its own element.
-	const chapterSize = (c) => sizeOf(c.files.length, minutes(c.files)).replace(/^(.* · )/, '<span class="chapter-count">$1</span>');
-	const contents = chapterParts(numbered).map((part) => `${part.title ? `\n\n### ${part.title}\n\n` : ''}<div class="contents-part">\n\n${part.chapters.map((c) => {
-		const sections = c.files.slice(1).map((file) => `- [${titles.get(file)}](${routeOf(file)})`).join('\n');
-		return `<div class="contents-chapter">\n<div class="row-mark" aria-hidden="true"></div>\n\n${part.title ? '####' : '###'} [${chapterLabel(c)}](${routeOf(c.files[0])})\n\n<p class="chapter-size">${chapterSize(c)}</p>\n\n${sections}\n\n</div>`;
-	}).join('\n\n')}\n\n</div>`);
+	// One row for each chapter. A chapter with sections opens in place and lists
+	// its opening page first; a chapter of one page is a link.
+	const contents = chapterParts(numbered).map((part) => `${part.title ? `\n\n### ${part.title}\n\n` : ''}${part.chapters.map((c) => {
+		const level = part.title ? '####' : '###';
+		if (c.files.length === 1) return `<div class="contents-chapter">\n\n${level} [${chapterLabel(c)}](${routeOf(c.files[0])})\n\n</div>`;
+		const sections = c.files.map((file) => `- [${isOpening(c, file) ? 'Overview' : titles.get(file)}](${routeOf(file)})`).join('\n');
+		return `<details class="contents-chapter">\n<summary>\n\n${level} ${chapterLabel(c)}\n\n</summary>\n\n${sections}\n\n</details>`;
+	}).join('\n\n')}`);
 	landing.set(home, {
 		actions,
 		contents: contents.length ? `\n\n## Contents\n\n${contents.join('\n\n')}\n` : '',
 	});
 }
 const homeOf = (id) => routeOf(bookHome.get(id) ?? 'README.md');
-// Actions go after the opening paragraph, so the pitch comes first.
-function withActions(body, actions) {
+// Actions come first: the shelf already gave the pitch, and on a phone the
+// opening paragraph would push Start reading off the screen. The contents
+// follow that paragraph.
+function withLanding(body, { actions, contents }) {
 	const blocks = body.split(/\n\s*\n/);
 	const i = blocks.findIndex((b) => b.trim());
-	blocks.splice(i + 1, 0, actions);
-	return blocks.join('\n\n');
+	blocks.splice(i + 1, 0, contents);
+	return [actions, ...blocks].join('\n\n');
 }
 
 // Each book's glossary: every term it defines, A to Z, with the section that
@@ -434,7 +434,7 @@ for (const { manifest: course, documents } of publications) {
 		'',
 		'<div class="glossary-filter">',
 		`<label for="glossary-filter">Find a term</label>`,
-		`<input id="glossary-filter" type="search" autocomplete="off" spellcheck="false" placeholder="Term…" />`,
+		`<input id="glossary-filter" type="search" autocomplete="off" spellcheck="false" placeholder="e.g. eigenvalue, KV cache" />`,
 		`<p id="glossary-count" aria-live="polite">${entries.length} terms</p>`,
 		'</div>',
 		'',
@@ -458,12 +458,12 @@ for (const { manifest: course, documents } of publications) {
 }
 for (const [id, { route }] of glossaries) {
 	const book = landing.get(bookHome.get(id));
-	if (book) book.actions = book.actions.replace('</section>', `<a class="button" href="${route}">Glossary</a></section>`);
+	if (book) book.actions = book.actions.replace('<p data-course-progress', `<a class="button" href="${route}">Glossary</a><p data-course-progress`);
 }
 
 for (const [f, { title, body: original }] of pages) {
 	const book = landing.get(f);
-	const body = book ? withActions(original, book.actions + book.contents) : original;
+	const body = book ? withLanding(original, book) : original;
 	const extra = publications.some((p) => p.manifest.paths && f.startsWith(`${p.manifest.paths}/`)) && path.posix.basename(f) === 'README.md' ? stageTable(path.posix.dirname(f)) : '';
 	const owners = chapterNavigation.get(f) ?? [];
 	// A shared page has no single next chapter. Return readers to their course
@@ -487,6 +487,14 @@ for (const [f, { title, body: original }] of pages) {
 	fs.writeFileSync(dest, front + body + extra + returnLinks);
 }
 
+// The sidebar uses the same ordered chapter outline as the front pages.
+// Inside a chapter's group the opening page is its overview; the group
+// label already carries the chapter number and title.
+const pageLabel = (section, file) => (isOpening(section, file) ? 'Overview' : titles.get(file));
+const sectionItem = (section) => section.files.length === 1
+	? { label: chapterLabel(section), link: navOf(section.files[0]) }
+	: { label: chapterLabel(section), collapsed: true, items: section.files.map((file) => ({ label: pageLabel(section, file), link: navOf(file) })) };
+const courseGroups = [];
 const redirects = { '/my-learning/': '/' };
 const retiredHomes = {
  'ai-engineering': ['ml', 'courses/build-an-llm', 'ai-platform-engineering', 'responsible-ai'],
@@ -501,8 +509,6 @@ for (const [id, homes] of Object.entries(retiredHomes)) {
 for (const [oldId, id] of Object.entries(aliases)) {
  if (bookHome.has(id)) redirects[`/learn/${oldId}/`] = homeOf(id);
 }
-// Old course pages point at the book's front page.
-for (const { course } of outlines) redirects[`/learn/${course.id}/`] = homeOf(course.id);
 if (pages.has('content/references/worked-projects.md')) {
  redirects['/case-studies/'] = routeOf('content/references/worked-projects.md');
  redirects['/learn/case-studies/'] = routeOf('content/references/worked-projects.md');
@@ -510,6 +516,19 @@ if (pages.has('content/references/worked-projects.md')) {
 if (bookHome.has('systems')) {
 	redirects['/infrastructure/'] = homeOf('systems');
 	redirects['/learn/infrastructure/'] = homeOf('systems');
+}
+for (const { course, chapters, references } of outlines) {
+	courseGroups.push({
+		label: course.title,
+		collapsed: false,
+		items: [
+			...chapterParts(chapters).flatMap((part) => part.title ? [{ label: part.title, collapsed: true, items: part.chapters.map(sectionItem) }] : part.chapters.map(sectionItem)),
+			...(references.length ? [{ label: 'References', collapsed: true, items: references.map(sectionItem) }] : []),
+			...(glossaries.has(course.id) ? [{ label: 'Glossary', link: glossaries.get(course.id).route }] : []),
+		],
+	});
+	// Old course pages point at the book's front page.
+	redirects[`/learn/${course.id}/`] = homeOf(course.id);
 }
 // A book's one-line description: the first sentences of its front matter.
 function blurb(file, enough = 90) {
@@ -531,11 +550,10 @@ function blurb(file, enough = 90) {
 	}
 	return undefined;
 }
-// Pages a book lists after its chapters. A guided path is made of such pages.
-const referencesOf = (course) => new Set(course.guided ? [] : outlines.find((outline) => outline.course === course).references.flatMap(({ files }) => files));
+const referenceFiles = new Map(outlines.map(({ course, references }) => [course.id, new Set(references.flatMap((section) => section.files))]));
 const library = {
 	title: manifest.title,
-	courses: [...publications].sort((a, b) => a.manifest.title.localeCompare(b.manifest.title, 'en', { sensitivity: 'base' })).map(({ manifest: course, reading, references = referencesOf(course) }) => ({
+	courses: [...publications].sort((a, b) => a.manifest.title.localeCompare(b.manifest.title, 'en', { sensitivity: 'base' })).map(({ manifest: course, reading }) => ({
 		id: course.id,
 		kind: course.kind ?? 'book',
 		title: course.title,
@@ -545,14 +563,15 @@ const library = {
 		glossary: glossaries.get(course.id)?.route,
 		// `chapter` groups lessons so the reader can scroll through one chapter
 		// and pause at the next chapter's opening.
+		// A reference is not part of the count of sections to read.
 		lessons: reading.flatMap((section, i) => section.files.filter((f) => sources.includes(f)).map((f) => ({
-			key: stableSourcePath(f), title: titles.get(f), url: routeOf(f), chapter: i, chapterTitle: chapterLabel(section), minutes: pages.get(f).minutes,
-			...(references.has(f) && { reference: true }),
+			key: stableSourcePath(f), title: titles.get(f), url: routeOf(f), chapter: i, chapterTitle: chapterLabel(section),
+			...(referenceFiles.get(course.id)?.has(f) ? { reference: true } : {}),
 		}))),
 	})),
 };
 fs.mkdirSync(GENERATED, { recursive: true });
-if (!selected) syncLanguages(library);
+if (!selected) syncLanguages(library, courseGroups);
 else fs.writeFileSync(path.join(GENERATED, 'languages.json'), JSON.stringify({ guides: [], figures: {} }));
 fs.writeFileSync(path.join(GENERATED, 'library.json'), JSON.stringify(library));
 fs.mkdirSync(path.join(SITE, 'public/app'), { recursive: true });
@@ -563,21 +582,12 @@ const home = [
 	"import Shelf from '../../components/Shelf.astro';", '', '<Shelf />', '',
 ];
 fs.writeFileSync(path.join(DOCS, 'index.mdx'), home.join('\n'));
-fs.writeFileSync(path.join(DOCS, '404.md'), `---
-title: Page not found
-description: This address has no page.
-editUrl: false
-prev: false
-next: false
-pagefind: false
----
 
-The page may have moved. Search for it, or choose a book from the library.
-
-<a class="primary" href="${BASE}/">Go to the library</a>
-`);
-
+// One group per book; src/routeData.ts shows only the group of the book
+// being read.
+const sidebar = courseGroups;
 fs.mkdirSync(GENERATED, { recursive: true });
 fs.writeFileSync(path.join(GENERATED, 'redirects.json'), JSON.stringify(redirects));
+fs.writeFileSync(path.join(GENERATED, 'sidebar.json'), `${JSON.stringify(sidebar, null, '\t')}\n`);
 fs.writeFileSync(path.join(GENERATED, 'course.json'), JSON.stringify({ title: manifest.title, description: manifest.tagline ?? manifest.title }));
 console.log(`synced ${pages.size} unique source pages for ${publications.length} courses, ${conceptIndex.byAlias.size} concept names, ${linkedConcepts} concept links`);
