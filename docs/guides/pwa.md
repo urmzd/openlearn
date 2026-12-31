@@ -32,7 +32,7 @@ Without JavaScript, each section remains available as its own page with previous
 
 ## PDFs and device storage
 
-A PDF link appears after a book's contents when `apps/web/release-assets.json` contains a matching published asset. Links point to a specific release rather than assuming a file exists in the latest release. Refresh the snapshot after publishing PDFs using the command in the [reader README](../../apps/web/README.md). Download a PDF to read offline; source packs remain available from [releases](https://github.com/urmzd/openlearn/releases/latest).
+A PDF link appears after a book's contents when `sr.yaml` declares a PDF for that book. A release cannot start without every declared file, so the link points to the latest release and needs no update. A release is public for about a minute before its last file is uploaded, and a download can fail in that minute. Download a PDF to read offline; source packs remain available from [releases](https://github.com/urmzd/openlearn/releases/latest).
 
 Reading position and completion markers stay in browser storage, with no account or synchronization server. Clearing site data removes them. The current reader has no offline-course download, note editor, or progress import/export controls. Existing stored records are retained when progress is updated.
 
@@ -55,8 +55,7 @@ Select one course with `OPENLEARN_COURSE=mathematics pnpm build`, or omit the va
 
 | File | Responsibility |
 |---|---|
-| `scripts/sync-content.mjs` | Generates lesson pages, numbered book contents, navigation, and the course inventory from canonical sources |
-| `release-assets.json` | Records verified PDF filenames and release URLs used to generate download links |
+| `scripts/sync-content.mjs` | Generates lesson pages, numbered book contents, navigation, PDF links, and the course inventory from canonical sources |
 | `src/components/Shelf.astro` | Renders the library, local book filter, reading links, and PDF links |
 | `src/lib/search.mjs`, `src/scripts/search.mjs` | Match titles and names, read the text index, and draw the results |
 | `src/scripts/app.mjs` | Restores the last book, and connects the continuous reader to local progress |

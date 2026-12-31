@@ -33,10 +33,10 @@ const ASSETS = path.join(SITE, 'public/repo');
 const GENERATED = path.join(SITE, 'src/generated');
 const BASE = '';
 const GITHUB = 'https://github.com/urmzd/openlearn';
-// Verified release assets: omit downloads for books without a published PDF.
-const releaseAssets = JSON.parse(fs.readFileSync(path.join(SITE, 'release-assets.json'), 'utf8'));
+// Every release publishes the PDFs that sr.yaml declares, so a book links its file in the latest one. A book without a PDF there gets no link.
+const releasePdfs = new Set(fs.readFileSync(path.join(ROOT, 'sr.yaml'), 'utf8').match(/openlearn-[a-z-]+\.pdf/g));
 // The Lucide download glyph, as in the shelf and the book menu.
-const pdfOf = (id) => releaseAssets.find((asset) => asset.name === `openlearn-${id}.pdf`)?.url;
+const pdfOf = (id) => releasePdfs.has(`openlearn-${id}.pdf`) ? `${GITHUB}/releases/latest/download/openlearn-${id}.pdf` : undefined;
 
 const selected = process.env.OPENLEARN_COURSE;
 const courseArgs = ['scripts/course_catalog.py', 'index', ...(selected ? ['--course', selected] : [])];
