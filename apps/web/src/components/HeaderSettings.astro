@@ -1,0 +1,7 @@
+---
+// Book pages have reading settings, which hold the theme. The shelf has the
+// theme alone.
+import ReadingSettings from './ReadingSettings.astro';
+import ThemeSelect from './ThemeSelect.astro';
+---
+{Astro.locals.starlightRoute.hasSidebar ? <ReadingSettings /> : <ThemeSelect />}

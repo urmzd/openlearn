@@ -2,13 +2,14 @@
 //
 // When the reader nears the end of a section, the next section of the same
 // chapter is fetched and appended below it, and the address bar follows
-// whichever section is on screen. A chapter ends with a card that links to
-// the next chapter, so a break between chapters is a choice, not a click per
-// section. Reaching the end of a section marks it read.
+// whichever section is on screen. A chapter ends with Previous at the left and
+// a wide Next at the right, so a break between chapters is a choice, not a
+// click per section. Reaching the end of a section marks it read.
 //
 // Everything here enhances server-rendered pages: without JavaScript each
 // section is still its own page with previous and next links.
 
+import { stepsFrom } from '../lib/book-nav.mjs';
 import { startContents } from './contents.mjs';
 import { startExercises } from './exercises.mjs';
 
@@ -88,6 +89,19 @@ async function diagrams(root) {
 	await drawDiagrams(blocks);
 }
 
+// A table wider than the column scrolls sideways, so the keyboard needs to
+// reach it. A table that fits is not a stop.
+function reachTables(root) {
+	const fit = () => {
+		for (const table of root.querySelectorAll('table')) {
+			if (table.scrollWidth > table.clientWidth) table.tabIndex = 0;
+			else table.removeAttribute('tabindex');
+		}
+	};
+	fit();
+	addEventListener('resize', fit, { passive: true });
+}
+
 // An inline formula cannot wrap inside a long product or list, so on a phone
 // it can run past the screen. Only a formula wider than its line becomes its
 // own sideways scroll; every other formula keeps its normal inline flow.
@@ -105,13 +119,14 @@ function containMath(root) {
 
 export function enhance(root) {
 	containMath(root);
+	reachTables(root);
 	diagrams(root);
 	startExercises(root);
 }
 
 // ---------- continuous reading ----------
 
-export function startReader({ course, lesson, markRead, onSection, onAppend }) {
+export function startReader({ course, lesson, isRead, markRead, onSection, onAppend }) {
 	const first = document.querySelector('.sl-markdown-content');
 	if (!first) return;
 	enhance(first);
@@ -128,7 +143,7 @@ export function startReader({ course, lesson, markRead, onSection, onAppend }) {
 	document.body.append(bar);
 
 	const sections = [{ lesson, node: first }];
-	const trackContents = startContents(course, chapter, sections);
+	const trackContents = startContents(course, chapter, sections, isRead);
 	const flow = el('div', 'reader-flow');
 	first.after(flow);
 
@@ -160,25 +175,31 @@ export function startReader({ course, lesson, markRead, onSection, onAppend }) {
 		if (!done && markers.length) nearEnd.observe(markers[markers.length - 1]);
 	};
 
-	function endCard(next) {
+	// The page was built with links to the next section. Now that the chapter
+	// is all here, they point past it.
+	const end = document.querySelector('.page-end');
+	function finish(step) {
 		done = true;
 		nearEnd.disconnect();
-		const card = el('a', 'chapter-break');
-		if (next) {
-			card.href = next.url;
-			card.append(el('span', 'eyebrow', 'Next chapter'), el('strong', '', next.chapterTitle));
-		} else {
-			card.href = '/';
-			card.append(el('span', 'eyebrow', `You finished ${course.title}`), el('strong', '', 'Back to your books'));
-		}
-		flow.append(card);
+		if (!end) return;
+		const link = end.querySelector('[data-end="next"]');
+		link.href = step?.url ?? course.href;
+		link.querySelector('small').textContent = step?.label ?? 'End of the book';
+		link.querySelector('strong').textContent = step?.title ?? 'Back to the contents';
+		end.classList.add('ready');
+		// The reading bar steps aside while the same choice is on the page.
+		new IntersectionObserver(([entry]) => {
+			document.documentElement.classList.toggle('at-end', entry.isIntersecting);
+		}).observe(end);
+		// The next chapter opens at once: ask for it while this one is finished.
+		if (step && !navigator.connection?.saveData) fetch(step.url, { priority: 'low' }).catch(() => {});
 	}
 
 	async function loadNext() {
 		if (loading || done) return;
 		const current = sections.at(-1).lesson;
 		const next = lessons[lessons.indexOf(current) + 1];
-		if (!next || next.chapter !== current.chapter) { endCard(next); return; }
+		if (!next || next.chapter !== current.chapter) { finish(stepsFrom(course, current).next); return; }
 		loading = true;
 		try {
 			const response = await fetch(next.url);
@@ -200,11 +221,7 @@ export function startReader({ course, lesson, markRead, onSection, onAppend }) {
 			onAppend?.();
 		} catch {
 			// Offline without a saved copy, or the page moved: link to it instead.
-			const card = el('a', 'chapter-break');
-			card.href = next.url;
-			card.append(el('span', 'eyebrow', 'Continue'), el('strong', '', next.title));
-			flow.append(card);
-			done = true;
+			finish(stepsFrom(course, current).next);
 		} finally {
 			loading = false;
 			watchEnd();

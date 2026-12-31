@@ -161,3 +161,37 @@ test('the full shelf includes all language paths, practice tables and scripts', 
     }
   }
 });
+
+test('a section has Previous and Next without a script, and a book counts its sections once', async () => {
+  const library = await json('app/catalog.json');
+  const home = (await read('index.html')).toString();
+  for (const course of library.courses) {
+    const sections = course.lessons.filter((lesson) => lesson.url !== course.href);
+    const count = sections.filter((lesson) => !lesson.reference).length;
+    const front = (await read(course.href.slice(1) + 'index.html')).toString();
+    for (const [name, html] of [['shelf', home], ['front page', front]]) {
+      assert.match(html, new RegExp(`data-course-progress="${course.id}"[^>]*>${count} sections<`), `${course.title}: ${name}`);
+    }
+    // A shared section is built under one of its books. Take one that is not shared.
+    const index = sections.findIndex((lesson, i) => i && sections[i + 1] && library.courses.filter((item) => item.lessons.some(({ url }) => url === lesson.url)).length === 1);
+    if (index < 0) continue;
+    const page = (await read(sections[index].url.slice(1) + 'index.html')).toString();
+    const bar = page.slice(page.indexOf('class="reader-bar"'));
+    const prev = bar.indexOf(`href="${sections[index - 1].url}"`);
+    const next = bar.indexOf(`href="${sections[index + 1].url}"`);
+    assert.ok(prev > 0 && next > prev, `${sections[index].url}: Previous, then Next`);
+    assert.doesNotMatch(page, /sl-menu-button|mobile-starlight-toc/, 'a phone has one navigation system');
+  }
+});
+
+test('search does not quote TeX source', async (t) => {
+  const library = await json('app/catalog.json');
+  const book = library.courses.find((course) => course.id === 'mathematics');
+  if (!book) { t.skip('Mathematics is outside this publication'); return; }
+  let formulas = 0;
+  for (const lesson of book.lessons) {
+    const page = (await read(lesson.url.slice(1) + 'index.html')).toString();
+    for (const [tag] of page.matchAll(/<span class="katex-mathml"[^>]*>/g)) { formulas++; if (!/<span class="katex-display" data-pagefind-ignore/.test(page)) assert.match(tag, /data-pagefind-ignore="all"/, lesson.url); }
+  }
+  assert.ok(formulas > 0, 'Mathematics has formulas');
+});

@@ -1,21 +1,14 @@
 import { STORAGE_KEY, emptyState, validateState, mergeState, courseProgress } from '../lib/learning.mjs';
+import { findPlace, sectionsOf } from '../lib/book-nav.mjs';
+import { startBars } from './bars.mjs';
+import { markContents } from './front.mjs';
 import { enhance, startReader } from './reader.mjs';
 import { startConcepts, startGlossary } from './concepts.mjs';
 
 startConcepts();
 startGlossary();
 
-// The book menu closes on Escape, on a choice and on a press outside it.
-for (const menu of document.querySelectorAll('details.menu')) {
-  const close = () => { menu.open = false; };
-  menu.addEventListener('keydown', (event) => {
-    if (event.key !== 'Escape' || !menu.open) return;
-    close();
-    menu.querySelector('summary').focus();
-  });
-  menu.addEventListener('focusout', (event) => { if (!menu.contains(event.relatedTarget)) close(); });
-  document.addEventListener('pointerdown', (event) => { if (!menu.contains(event.target)) close(); });
-}
+startBars();
 
 let state = emptyState();
 try {
@@ -51,16 +44,13 @@ async function init() {
     if (!response.ok) throw new Error('Catalog unavailable');
     const library = await response.json();
     const lessons = new Map(library.courses.flatMap((course) => course.lessons.map((lesson) => [lesson.key, lesson])));
-    const lesson = [...lessons.values()].find((item) => item.url === location.pathname);
-    const course = library.courses.find((item) => item.href === location.pathname)
-      ?? library.courses.find((item) => item.id === state.activeCourse && item.lessons.some((item) => item.key === lesson?.key))
-      ?? library.courses.find((item) => item.lessons.some((item) => item.key === lesson?.key));
+    const { course, lesson } = findPlace(library.courses, location.pathname, state.activeCourse);
     const opened = (item) => {
       state.lastOpened = { key: item.key, at: Date.now() };
       persist();
     };
     if (course) { state.activeCourse = course.id; persist(); }
-    if (lesson && location.pathname !== course?.href) opened(lesson);
+    if (lesson) opened(lesson);
     const resume = lessons.get(state.lastOpened?.key);
     const card = document.querySelector('#continue-card');
     if (resume && card) {
@@ -74,15 +64,18 @@ async function init() {
       card.hidden = false;
     }
     for (const book of library.courses) {
-      const reading = courseProgress({ ...book, lessons: book.lessons.filter((item) => item.url !== book.href) }, state);
+      const reading = courseProgress({ ...book, lessons: sectionsOf(book) }, state);
       if (!reading.next) continue;
+      const { read, total } = courseProgress({ ...book, lessons: sectionsOf(book).filter((item) => !item.reference) }, state);
+      if (read) for (const count of document.querySelectorAll(`[data-course-progress="${book.id}"]`)) count.textContent = `${read} of ${total} sections read`;
       for (const begin of document.querySelectorAll(`[data-begin="${book.id}"]`)) {
         begin.href = reading.next.url;
         if (reading.read) begin.textContent = 'Continue reading';
       }
     }
-    const current = course?.lessons.find((item) => item.url === location.pathname);
-    startReader({ course, lesson: location.pathname === course?.href ? undefined : current,
+    if (course?.href === location.pathname) markContents(course, state);
+    startReader({ course, lesson,
+      isRead: (key) => Boolean(state.entries[key]?.read),
       markRead: (key) => {
         if (state.entries[key]?.read) return;
         state.entries[key] = { bookmarked: false, note: '', ...state.entries[key], read: true, updatedAt: Date.now() };

@@ -106,12 +106,13 @@ export function syncLanguages(library, sidebar) {
 			tableOfContents: false,
 			prev: false,
 			next: neighbor(1),
-		}) + `${readme.lead}
-
-<div class="book-actions">
-<a class="primary" href="${first.chapters[0].url}">Start stage 1: ${escape(first.title)}</a>
+		}) + `<div class="book-actions">
+<a class="primary" data-begin="language-${slug}" href="${first.chapters[0].url}">Start stage 1: ${escape(first.title)}</a>
 <a class="button" href="${guide.pdf}">Download PDF</a>
+<p data-course-progress="language-${slug}">${chapters.length} sections</p>
 </div>
+
+${readme.lead}
 
 ${readme.rest}
 
@@ -144,7 +145,6 @@ ${readme.after}
 			});
 			write(path.join(DOCS, slug, `${chapterSlug(chapter.file)}.md`), frontmatter({
 				title: chapter.title,
-				tableOfContents: { minHeadingLevel: 2, maxHeadingLevel: 2 },
 				description: `${chapter.title} in the ${guide.title} phrase guide.`,
 				editUrl: `${REPO}/edit/main/packs/languide/${chapter.source}`,
 				prev: neighbor(index),

@@ -379,17 +379,21 @@ for (const { course, chapters } of outlines) {
 	bookHome.set(course.id, home);
 	const numbered = chapters.filter((c) => c.number);
 	const first = numbered[0]?.files[0];
-	const total = chapters.reduce((n, c) => n + c.files.length, 0);
+	const total = chapters.reduce((n, c) => n + c.files.filter((file) => file !== home).length, 0);
 	const actions = [
 		`<section class="book-actions" data-course="${course.id}" aria-label="This book">`,
-		`<p><span data-course-progress="${course.id}">${total} sections</span></p>`,
 		...(first ? [`<a class="primary" data-begin="${course.id}" href="${routeOf(first)}">Start reading</a>`] : []),
 		...(pdfOf(course.id) ? [`<a class="button" href="${pdfOf(course.id)}">${DOWNLOAD_ICON}Download PDF</a>`] : []),
+		`<p data-course-progress="${course.id}">${total} sections</p>`,
 		'</section>',
 	].join('');
+	// One row for each chapter. A chapter with sections opens in place and lists
+	// its opening page first; a chapter of one page is a link.
 	const contents = chapterParts(numbered).map((part) => `${part.title ? `\n\n### ${part.title}\n\n` : ''}${part.chapters.map((c) => {
-		const sections = c.files.slice(1).map((file) => `- [${titles.get(file)}](${routeOf(file)})`).join('\n');
-		return `<div class="contents-chapter">\n\n${part.title ? '####' : '###'} [${chapterLabel(c)}](${routeOf(c.files[0])})\n\n${sections}\n\n</div>`;
+		const level = part.title ? '####' : '###';
+		if (c.files.length === 1) return `<div class="contents-chapter">\n\n${level} [${chapterLabel(c)}](${routeOf(c.files[0])})\n\n</div>`;
+		const sections = c.files.map((file) => `- [${isOpening(c, file) ? 'Overview' : titles.get(file)}](${routeOf(file)})`).join('\n');
+		return `<details class="contents-chapter">\n<summary>\n\n${level} ${chapterLabel(c)}\n\n</summary>\n\n${sections}\n\n</details>`;
 	}).join('\n\n')}`);
 	landing.set(home, {
 		actions,
@@ -397,12 +401,14 @@ for (const { course, chapters } of outlines) {
 	});
 }
 const homeOf = (id) => routeOf(bookHome.get(id) ?? 'README.md');
-// Actions go after the opening paragraph, so the pitch comes first.
-function withActions(body, actions) {
+// Actions come first: the shelf already gave the pitch, and on a phone the
+// opening paragraph would push Start reading off the screen. The contents
+// follow that paragraph.
+function withLanding(body, { actions, contents }) {
 	const blocks = body.split(/\n\s*\n/);
 	const i = blocks.findIndex((b) => b.trim());
-	blocks.splice(i + 1, 0, actions);
-	return blocks.join('\n\n');
+	blocks.splice(i + 1, 0, contents);
+	return [actions, ...blocks].join('\n\n');
 }
 
 // Each book's glossary: every term it defines, A to Z, with the section that
@@ -452,12 +458,12 @@ for (const { manifest: course, documents } of publications) {
 }
 for (const [id, { route }] of glossaries) {
 	const book = landing.get(bookHome.get(id));
-	if (book) book.actions = book.actions.replace('</section>', `<a class="button" href="${route}">Glossary</a></section>`);
+	if (book) book.actions = book.actions.replace('<p data-course-progress', `<a class="button" href="${route}">Glossary</a><p data-course-progress`);
 }
 
 for (const [f, { title, body: original }] of pages) {
 	const book = landing.get(f);
-	const body = book ? withActions(original, book.actions + book.contents) : original;
+	const body = book ? withLanding(original, book) : original;
 	const extra = publications.some((p) => p.manifest.paths && f.startsWith(`${p.manifest.paths}/`)) && path.posix.basename(f) === 'README.md' ? stageTable(path.posix.dirname(f)) : '';
 	const owners = chapterNavigation.get(f) ?? [];
 	// A shared page has no single next chapter. Return readers to their course
@@ -482,9 +488,9 @@ for (const [f, { title, body: original }] of pages) {
 }
 
 // The sidebar uses the same ordered chapter outline as the front pages.
-// Inside a chapter's group the opening page is its introduction; the group
+// Inside a chapter's group the opening page is its overview; the group
 // label already carries the chapter number and title.
-const pageLabel = (section, file) => (isOpening(section, file) ? 'Introduction' : titles.get(file));
+const pageLabel = (section, file) => (isOpening(section, file) ? 'Overview' : titles.get(file));
 const sectionItem = (section) => section.files.length === 1
 	? { label: chapterLabel(section), link: navOf(section.files[0]) }
 	: { label: chapterLabel(section), collapsed: true, items: section.files.map((file) => ({ label: pageLabel(section, file), link: navOf(file) })) };
@@ -544,6 +550,7 @@ function blurb(file, enough = 90) {
 	}
 	return undefined;
 }
+const referenceFiles = new Map(outlines.map(({ course, references }) => [course.id, new Set(references.flatMap((section) => section.files))]));
 const library = {
 	title: manifest.title,
 	courses: [...publications].sort((a, b) => a.manifest.title.localeCompare(b.manifest.title, 'en', { sensitivity: 'base' })).map(({ manifest: course, reading }) => ({
@@ -556,8 +563,10 @@ const library = {
 		glossary: glossaries.get(course.id)?.route,
 		// `chapter` groups lessons so the reader can scroll through one chapter
 		// and pause at the next chapter's opening.
+		// A reference is not part of the count of sections to read.
 		lessons: reading.flatMap((section, i) => section.files.filter((f) => sources.includes(f)).map((f) => ({
 			key: stableSourcePath(f), title: titles.get(f), url: routeOf(f), chapter: i, chapterTitle: chapterLabel(section),
+			...(referenceFiles.get(course.id)?.has(f) ? { reference: true } : {}),
 		}))),
 	})),
 };

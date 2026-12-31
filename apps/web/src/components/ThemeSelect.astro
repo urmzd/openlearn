@@ -27,10 +27,15 @@
       button.setAttribute('title', text);
     }
   }
+  // The browser's own bars follow the choice, not only the system setting.
+  function tint() {
+    for (const meta of document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')) meta.content = meta.dataset[current()] ?? meta.content;
+  }
   system.addEventListener('change', () => {
     if (saved()) return;
     root.dataset.theme = system.matches ? 'dark' : 'light';
     label();
+    tint();
   });
   class ThemeToggle extends HTMLElement {
     connectedCallback() {
@@ -38,8 +43,10 @@
         root.dataset.theme = current() === 'dark' ? 'light' : 'dark';
         try { localStorage.setItem(storageKey, root.dataset.theme); } catch { /* The choice lasts for this page only. */ }
         label();
+        tint();
       });
       label();
+      tint();
     }
   }
   customElements.define('theme-toggle', ThemeToggle);
