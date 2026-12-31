@@ -96,20 +96,47 @@ async function diagrams(root) {
 // it can run past the screen. Only a formula wider than its line becomes its
 // own sideways scroll; every other formula keeps its normal inline flow.
 // Whatever scrolls sideways can take the focus, so the arrow keys reach it.
+// Blocks the browser is skipping have no size yet; each is fitted as it nears
+// the screen.
+const WIDE_BLOCKS = 'table, pre, .figure-frame, .katex-display, .katex-scroll';
+const INLINE_MATH = '.katex:not(.katex-display .katex)';
+const isLaidOut = (node) => node.checkVisibility?.({ contentVisibilityAuto: true }) ?? true;
 function containWide(root) {
-	const fit = () => {
-		for (const math of root.querySelectorAll('.katex:not(.katex-display .katex)')) {
-			math.classList.remove('katex-scroll');
+	const fit = (scope) => {
+		const find = (selector) => [...(scope.matches(selector) ? [scope] : []), ...scope.querySelectorAll(selector)].filter(isLaidOut);
+		const formulas = find(INLINE_MATH);
+		for (const math of formulas) math.classList.remove('katex-scroll');
+		const tooWide = formulas.filter((math) => {
 			const line = math.closest('p, li, td, th, dd, blockquote, .sl-markdown-content');
-			if (line && math.getBoundingClientRect().width > line.getBoundingClientRect().width) math.classList.add('katex-scroll');
-		}
-		for (const box of root.querySelectorAll('table, pre, .figure-frame, .katex-display, .katex-scroll')) {
-			if (box.scrollWidth > box.clientWidth + 1) box.tabIndex = 0;
+			return line && math.getBoundingClientRect().width > line.getBoundingClientRect().width;
+		});
+		for (const math of tooWide) math.classList.add('katex-scroll');
+		const boxes = find(WIDE_BLOCKS).map((box) => [box, box.scrollWidth > box.clientWidth + 1]);
+		for (const [box, scrolls] of boxes) {
+			if (scrolls) box.tabIndex = 0;
 			else box.removeAttribute('tabindex');
 		}
 	};
-	fit();
-	addEventListener('resize', fit, { passive: true });
+	fit(root);
+	root.addEventListener('contentvisibilityautostatechange', (event) => { if (!event.skipped) fit(event.target); });
+	addEventListener('resize', () => fit(root), { passive: true });
+}
+
+// Code blocks bring their stylesheet and script inside the text. Each is loaded
+// once: a second copy of the stylesheet restyles the whole page, and a script
+// that came from a parsed page never runs until it is made again.
+const assetURL = (node) => node.getAttribute('href') ?? node.getAttribute('src');
+function adoptAssets(content) {
+	const assets = 'link[rel="stylesheet"], script[src]';
+	const loaded = new Set([...document.querySelectorAll(assets)].map(assetURL));
+	for (const node of content.querySelectorAll(assets)) {
+		node.remove();
+		if (loaded.has(assetURL(node))) continue;
+		loaded.add(assetURL(node));
+		const copy = document.createElement(node.localName);
+		for (const { name, value } of node.attributes) copy.setAttribute(name, value);
+		document.head.append(copy);
+	}
 }
 
 export function enhance(root) {
@@ -200,6 +227,7 @@ export function startReader({ course, lesson, isRead, markRead, onSection }) {
 			const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
 			const content = doc.querySelector('.sl-markdown-content');
 			if (!content) throw new Error('no content');
+			adoptAssets(content);
 			const article = el('article', 'reader-section');
 			article.dataset.key = next.key;
 			const header = el('header', 'reader-section-header');

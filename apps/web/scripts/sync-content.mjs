@@ -432,7 +432,7 @@ for (const { manifest: course, documents } of publications) {
 		'',
 		'<div class="glossary-filter">',
 		`<label for="glossary-filter">Find a term</label>`,
-		`<input id="glossary-filter" type="search" autocomplete="off" spellcheck="false" placeholder="e.g. eigenvalue, KV cache" />`,
+		`<input id="glossary-filter" type="search" autocomplete="off" spellcheck="false" placeholder="Term…" />`,
 		`<p id="glossary-count" aria-live="polite">${entries.length} terms</p>`,
 		'</div>',
 		'',

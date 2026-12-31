@@ -102,3 +102,17 @@
   [data-has-sidebar] .sl-markdown-content :is(ul, ol):not(.stages) { padding-inline-start: 1.35rem; }
   [data-has-sidebar] .sl-markdown-content .sl-anchor-link { display: none; }
 }
+/* A chapter of mathematics holds ten thousand elements, and a tap that touches
+   the page restyles them all. The browser skips the blocks far from the screen
+   until they come near. Only for browsers that hold the reader's place while a
+   skipped block takes its real height. */
+@supports (overflow-anchor: auto) {
+  @media screen and (width < 64rem) {
+    [data-has-sidebar] .sl-markdown-content > :is(p, ul, ol, table, blockquote, details, .katex-display, .expressive-code, .figure-frame) {
+      content-visibility: auto;
+      contain-intrinsic-size: auto 8rem;
+      overflow-clip-margin: .5rem;
+    }
+    [data-has-sidebar] .sl-markdown-content .glossary-letter { content-visibility: auto; contain-intrinsic-size: auto 100rem; overflow-clip-margin: .5rem; }
+  }
+}

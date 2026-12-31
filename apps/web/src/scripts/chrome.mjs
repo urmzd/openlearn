@@ -8,12 +8,20 @@ import { headingOf, positionOf } from '../lib/book.mjs';
 // custom.css change at the same width.
 export const WIDE = '(width >= 64rem)';
 
-// Which way the page is moving, ignoring small wobbles of a finger.
+// Which way the reader is moving, ignoring small wobbles of a finger.
 export function scrollIntent({ y, anchor, hidden }) {
 	if (y < 96) return { hidden: false, anchor: y };
 	const moved = y - anchor;
 	if (!hidden) return moved > 16 ? { hidden: true, anchor: y } : { hidden, anchor: Math.min(anchor, y) };
 	return moved < -16 ? { hidden: false, anchor: y } : { hidden, anchor: Math.max(anchor, y) };
+}
+
+// A block on screen, to measure the reader's own movement against.
+function visibleBlock() {
+	for (let y = 100; y < innerHeight - 80; y += 12) {
+		const block = document.elementFromPoint(innerWidth / 2, y)?.closest('.sl-markdown-content > *');
+		if (block) return block;
+	}
 }
 
 export function startChrome() {
@@ -24,12 +32,33 @@ export function startChrome() {
 		intent = next;
 		root.classList.toggle('is-reading', next.hidden && !wide.matches);
 	}
+	const look = () => {
+		const block = visibleBlock();
+		return { y: scrollY, block, top: block?.getBoundingClientRect().top };
+	};
+	// When a block takes its real height, the browser scrolls to hold the
+	// reader's place: the scroll position changes and what is on screen does
+	// not. Only what moves on screen counts as the reader moving.
+	const movedByPage = () => {
+		if (!last.block?.isConnected) return 0;
+		return scrollY - last.y - (last.top - last.block.getBoundingClientRect().top);
+	};
+	let last = look();
 	let frame = 0;
 	addEventListener('scroll', () => {
-		frame ||= requestAnimationFrame(() => { frame = 0; set(scrollIntent({ y: scrollY, ...intent })); });
+		frame ||= requestAnimationFrame(() => {
+			frame = 0;
+			const anchor = intent.anchor + movedByPage();
+			last = look();
+			set(scrollIntent({ y: last.y, hidden: intent.hidden, anchor }));
+		});
 	}, { passive: true });
-	wide.addEventListener('change', () => set({ hidden: false, anchor: scrollY }));
-	return { reveal: () => set({ hidden: false, anchor: scrollY }) };
+	const reveal = () => {
+		last = look();
+		set({ hidden: false, anchor: last.y });
+	};
+	wide.addEventListener('change', reveal);
+	return { reveal };
 }
 
 export function startSteps({ course, go }) {
