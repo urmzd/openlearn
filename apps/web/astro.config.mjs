@@ -2,6 +2,7 @@
 import starlight from '@astrojs/starlight';
 import { defineConfig } from 'astro/config';
 import rehypeLanguide from './src/lib/rehype-languide.mjs';
+import rehypeSearch from './src/lib/rehype-search.mjs';
 import rehypeKatex from 'rehype-katex';
 import remarkMath from 'remark-math';
 import starlightLlmsTxt from 'starlight-llms-txt';
@@ -18,7 +19,7 @@ export default defineConfig({
 	// The READMEs write LaTeX as $...$ and $$...$$, the way GitHub renders it.
 	markdown: {
 		remarkPlugins: [remarkMath],
-		rehypePlugins: [rehypeKatex, rehypeLanguide],
+		rehypePlugins: [rehypeKatex, rehypeSearch, rehypeLanguide],
 	},
 	integrations: [
 		starlight({
@@ -33,7 +34,10 @@ export default defineConfig({
 				Footer: './src/components/Footer.astro',
 				SiteTitle: './src/components/SiteTitle.astro',
 				SocialIcons: './src/components/SocialIcons.astro',
-				ThemeSelect: './src/components/ThemeSelect.astro',
+				ThemeSelect: './src/components/HeaderSettings.astro',
+				MobileMenuToggle: './src/components/Empty.astro',
+				MobileMenuFooter: './src/components/Empty.astro',
+				MobileTableOfContents: './src/components/Empty.astro',
 			},
 			// Code blocks take their surfaces from the site palette in custom.css.
 			expressiveCode: {

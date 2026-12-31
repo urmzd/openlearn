@@ -1,0 +1,10 @@
+---
+// Previous at the left, Next at the right. The reader updates both links as
+// the section on screen changes.
+import Arrow from './Arrow.astro';
+const { steps } = Astro.props;
+const name = (step) => `${step.label}: ${step.title}`;
+---
+<a class="control step" data-step="prev" rel="prev" href={steps.prev?.url} aria-label={steps.prev && name(steps.prev)} title={steps.prev && name(steps.prev)} hidden={!steps.prev}><Arrow to="left" /></a>
+<slot />
+<a class="control step" data-step="next" rel="next" href={steps.next?.url} aria-label={steps.next && name(steps.next)} title={steps.next && name(steps.next)} hidden={!steps.next}><Arrow to="right" /></a>

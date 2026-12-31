@@ -1,0 +1,17 @@
+---
+// The phone's reading controls, in thumb reach: Previous, where you are, Next.
+// Pressing the place opens the contents. Without JavaScript it links to them.
+import library from '../generated/library.json';
+import { findPlace, placeOf, stepsFrom } from '../lib/book-nav.mjs';
+import Steps from './Steps.astro';
+const { course, lesson } = findPlace(library.courses, Astro.url.pathname);
+const place = lesson && placeOf(course, lesson);
+---
+{lesson && <nav class="reader-bar" aria-label="Sections">
+  <Steps steps={stepsFrom(course, lesson)}>
+    <a class="reader-place" href={course.href}>
+      <strong>{place.title}</strong>
+      <small><span data-within>{place.within}</span><span data-count>{place.count}</span></small>
+    </a>
+  </Steps>
+</nav>}

@@ -1,5 +1,6 @@
 ---
 import library from '../generated/library.json';
+import { sectionsOf } from '../lib/book-nav.mjs';
 const groups = [
   { kind: 'book', title: 'Books' },
   { kind: 'field-guide', title: 'Field guides' },
@@ -8,16 +9,16 @@ const groups = [
 ].map((group) => ({ ...group, courses: library.courses.filter((course) => course.kind === group.kind) }));
 ---
 <div class="shelf">
-  <p class="library-intro">Books on computing, mathematics, and engineering. {library.courses.some((course) => course.kind === 'language') && <a href="#languages">Browse language guides</a>}</p>
-  <label class="book-filter" for="book-filter">Find a book or guide
-    <input id="book-filter" type="search" placeholder="Title or subject…" autocomplete="off" aria-controls="book-list" />
-  </label>
-  <p class="filter-count" id="filter-count" role="status" aria-live="polite">{library.courses.length} titles</p>
   <a class="continue-card" id="continue-card" hidden>
     <span>Continue reading</span>
     <strong id="continue-title"></strong>
     <span id="continue-book" class="continue-book"></span>
   </a>
+  <p class="library-intro">Books on computing, mathematics, and engineering. {library.courses.some((course) => course.kind === 'language') && <a href="#languages">Browse language guides</a>}</p>
+  <label class="book-filter" for="book-filter">Find a book or guide
+    <input id="book-filter" type="search" placeholder="Title or subject…" autocomplete="off" aria-controls="book-list" />
+  </label>
+  <p class="filter-count" id="filter-count" role="status" aria-live="polite">{library.courses.length} titles</p>
   <div id="book-list">
     {groups.filter((group) => group.courses.length).map((group) => (
       <section id={group.kind === 'language' ? 'languages' : undefined} class="shelf-group" data-shelf-group aria-label={group.title}>
@@ -30,7 +31,7 @@ const groups = [
                 <span class="book-description">{course.description}</span>
               </a>
               <div class="book-meta">
-                <span>{course.lessons.length} sections</span>
+                <span data-course-progress={course.id}>{sectionsOf(course).filter((lesson) => !lesson.reference).length} sections</span>
                 {course.pdf && <a href={course.pdf} aria-label={`Download ${course.title} PDF`}><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path><path d="M12 15V3"></path></svg>PDF</a>}
               </div>
             </li>

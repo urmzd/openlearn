@@ -1,0 +1,18 @@
+---
+// The end of a page: a small Previous at the left and a wide Next at the right.
+// The continuous reader hides this until the chapter ends, then points it at
+// the next chapter.
+import library from '../generated/library.json';
+import { findPlace, stepsFrom } from '../lib/book-nav.mjs';
+import Arrow from './Arrow.astro';
+const { course, lesson } = findPlace(library.courses, Astro.url.pathname);
+const inBook = course && (lesson || course.href === Astro.url.pathname);
+const { prev, next } = inBook ? stepsFrom(course, lesson) : {};
+---
+{(prev || next) && <nav class="page-end" aria-label="Previous and next">
+  {prev && <a class="control step" data-end="prev" rel="prev" href={prev.url} aria-label={`${prev.label}: ${prev.title}`} title={`${prev.label}: ${prev.title}`}><Arrow to="left" /></a>}
+  <a class="page-next" data-end="next" rel={next ? 'next' : undefined} href={next?.url ?? course.href}>
+    <span><small>{next?.label ?? 'End of the book'}</small><strong>{next?.title ?? 'Back to the contents'}</strong></span>
+    <Arrow to="right" />
+  </a>
+</nav>}

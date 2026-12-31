@@ -1,5 +1,5 @@
 /* Keep Starlight navigation available until the book catalogue loads. */
-#chapter-rail, #chapter-sheet { display: none; }
+#chapter-rail, #chapter-sheet { display: none; margin: 0; }
 @media screen {
   .has-contents :is(.sidebar, .site-title) { display: none; }
   .has-contents header.header { padding-inline-end: var(--sl-nav-pad-x); }
@@ -26,7 +26,10 @@
     background: var(--book-paper);
   }
   :is(#chapter-rail, #chapter-sheet) a {
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem;
     color: inherit;
     padding: .65rem .75rem;
     border-radius: .5rem;
@@ -59,7 +62,7 @@
   html:has(#chapter-sheet[open]) { overflow: hidden; }
   .sheet-handle {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
     padding-top: .75rem;
     touch-action: none;
@@ -87,8 +90,12 @@
   .contents-options button[aria-pressed='false'] { color: var(--book-muted); }
   .contents-options button[aria-pressed='true'] { border-bottom: 2px solid; }
   #chapter-sheet nav { overflow-y: auto; overscroll-behavior: contain; padding: 4px; }
-  #chapter-sheet nav a { display: flex; gap: .5rem; align-items: center; min-height: 3rem; }
-  #chapter-sheet a[aria-current]::after { content: 'Reading'; margin-inline-start: auto; font-size: .8125rem; }
+  #chapter-sheet nav a { min-height: 3rem; }
+  /* A heading belongs to the section above it. */
+  #chapter-sheet a.heading-link { min-height: 2.75rem; padding-inline-start: 1.75rem; font-size: .9375rem; }
+  #chapter-sheet a.heading-link:not([aria-current]) { color: var(--book-muted); }
+  #chapter-rail > div a.heading-link { padding-inline-start: 1.5rem; font-size: .875rem; }
+  #chapter-sheet a[aria-current]::after { content: 'Reading'; flex: none; width: auto; height: auto; background: none; mask: none; font-size: .8125rem; }
 }
 @media screen and (min-width: 50rem) {
   .has-contents { --sl-sidebar-width: 18rem; }
@@ -107,8 +114,6 @@
   }
 }
 @media screen and (width < 50rem) {
-  .has-contents .title-wrapper { flex-direction: row-reverse; justify-content: space-between; }
-  .contents-toggle svg { display: none; }
-  .compact-header .reading-location small { display: none; }
-  .has-contents.compact-header header.header { height: 46px; }
+  /* The reading bar opens the sheet and says where the reader is. */
+  :is(.contents-toggle, .reading-location) { display: none; }
 }
