@@ -10,6 +10,8 @@
 // section is still its own page with previous and next links.
 
 import { splitTitle, stepsFrom } from '../lib/book-nav.mjs';
+import { CONTINUE, distanceTo, placeIn, readPlaces, savePlace } from '../lib/places.mjs';
+import { showBars } from './bars.mjs';
 import { startContents } from './contents.mjs';
 import { startExercises } from './exercises.mjs';
 
@@ -88,11 +90,11 @@ async function diagrams(root) {
 	await drawDiagrams(blocks);
 }
 
-// A table wider than the column scrolls sideways, so the keyboard needs to
-// reach it. A table that fits is not a stop.
+// A table or formula wider than the column scrolls sideways, so the keyboard
+// needs to reach it. One that fits is not a stop.
 function reachTables(root) {
 	const fit = () => {
-		for (const table of root.querySelectorAll('table')) {
+		for (const table of root.querySelectorAll('table, .katex-display')) {
 			if (table.scrollWidth > table.clientWidth) table.tabIndex = 0;
 			else table.removeAttribute('tabindex');
 		}
@@ -229,13 +231,45 @@ export function startReader({ course, lesson, isRead, markRead, onSection, onApp
 		}
 	}
 
+	// Keep the place, and open at it when the link asks to continue.
+	const blocksOf = ({ node }) => [...(node.matches('.sl-markdown-content') ? node : node.querySelector('.sl-markdown-content')).children];
+	const boxOf = (block) => { const { top, height } = block.getBoundingClientRect(); return { top, height }; };
+	let active = sections[0];
+	let saving = 0;
+	const keep = () => {
+		clearTimeout(saving);
+		savePlace(localStorage, course.id, { url: active.lesson.url, ...placeIn(blocksOf(active).map(boxOf)) });
+	};
+	addEventListener('scroll', () => { clearTimeout(saving); saving = setTimeout(keep, 300); }, { passive: true });
+	addEventListener('pagehide', keep);
+	if (location.hash === CONTINUE) {
+		const place = readPlaces(localStorage)[course.id];
+		history.replaceState(history.state, '', lesson.url);
+		const block = place?.url === lesson.url ? blocksOf(sections[0])[place.block] : undefined;
+		if (block && (place.block || place.share)) {
+			// Fonts and diagrams change heights as they arrive. Hold the place until
+			// the page has loaded, unless the reader moves first.
+			let moved = false;
+			const go = () => {
+				if (moved) return;
+				scrollTo({ top: scrollY + distanceTo(boxOf(block), place.share), behavior: 'instant' });
+				showBars(false);
+			};
+			for (const type of ['wheel', 'touchstart', 'keydown', 'pointerdown']) addEventListener(type, () => { moved = true; }, { once: true, passive: true });
+			go();
+			document.fonts?.ready.then(go);
+			if (document.readyState !== 'complete') addEventListener('load', go, { once: true });
+			setTimeout(go, 800);
+		}
+	}
+
 	// The section whose top has passed the upper third of the screen is the
 	// one being read: it owns the address bar, the title, and the note button.
 	let shown = lesson;
 	let frame = 0;
 	function track() {
 		frame = 0;
-		let active = sections[0];
+		active = sections[0];
 		for (const section of sections) if (section.node.getBoundingClientRect().top < innerHeight * 0.33) active = section;
 		if (active.lesson !== shown) {
 			shown = active.lesson;

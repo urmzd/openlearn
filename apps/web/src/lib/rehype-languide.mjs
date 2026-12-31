@@ -5,7 +5,8 @@
 //      transliteration), each romanized word gets class="roman" and is set
 //      whole in Noto Sans. A word never mixes two faces.
 //   3. Tables under a "Practice" heading get class="practice".
-//   4. A figure that has a dark variant is emitted twice, one for each theme.
+//   4. A phrase table names each cell, so a phone can set a row as an entry.
+//   5. A figure that has a dark variant is emitted twice, one for each theme.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -114,6 +115,30 @@ function markPractice(tree) {
 	}
 }
 
+// "English | Spanish | Pronunciation | Notes" is a phrasebook. The first cell is
+// what you mean, the second is what you say, and a note closes the entry.
+const SOUND = /^(romaji|pinyin|transliteration|pronunciation)$/i;
+export function cellKind(headings, index) {
+	if (index === 0) return 'means';
+	if (index === 1) return 'says';
+	if (SOUND.test(headings[index])) return 'sounds';
+	return index === headings.length - 1 ? 'note' : 'also';
+}
+const rowsOf = (node, name) => (node.children ?? []).flatMap((child) => (child.type !== 'element' ? [] : child.tagName === name ? [child] : rowsOf(child, name)));
+
+function markPhrases(tree) {
+	for (const table of rowsOf(tree, 'table')) {
+		const headings = rowsOf(table, 'th').map((cell) => textOf(cell).trim());
+		if (headings.length < 4 || !/^(english|pattern|politeness|phrase)$/i.test(headings[0])) continue;
+		table.properties = { ...table.properties, className: [...(table.properties?.className ?? []), 'phrases'] };
+		for (const row of rowsOf(table, 'tr')) {
+			rowsOf(row, 'td').forEach((cell, index) => {
+				cell.properties = { ...cell.properties, className: [cellKind(headings, index)], 'data-label': headings[index] };
+			});
+		}
+	}
+}
+
 function themeFigures(node, figures) {
 	if (!node.children) return;
 	node.children = node.children.flatMap((child) => {
@@ -140,6 +165,7 @@ export default function rehypeLanguide() {
 		tagScripts(tree, guide.scripts);
 		if (guide.romanization === 'noto') tagRoman(tree);
 		markPractice(tree);
+		markPhrases(tree);
 		themeFigures(tree, figures);
 	};
 }

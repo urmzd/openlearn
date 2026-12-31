@@ -25,7 +25,7 @@ const groups = [
         <h2>{group.title}</h2>
         <ol class="book-list">
           {group.courses.map((course) => (
-            <li class="book" data-course={course.id}>
+            <li class="book" data-course={course.id} data-words={[course.title, course.description, ...new Set(course.lessons.map((lesson) => lesson.chapterTitle))].join(' ')}>
               <a class="book-link" href={course.href}>
                 <span class="book-title">{course.title}</span>
                 <span class="book-description">{course.description}</span>

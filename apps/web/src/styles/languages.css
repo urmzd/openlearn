@@ -33,3 +33,20 @@
 .cover:hover { background: var(--book-hover); color: var(--book-ink); }
 .cover svg { width: 1.125rem; height: 1.125rem; }
 .answer:focus { outline: none; }
+
+/* On a phone a phrase is an entry, as in a phrasebook: what you mean, what you
+   say, how it sounds, and when. Nothing is off the screen. */
+@media screen and (width < 50rem) {
+  .sl-markdown-content table.phrases { overflow: visible; background: none; font-size: 1em; }
+  table.phrases thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  table.phrases :is(tbody, tr, td) { display: block; }
+  /* The lines of an entry sit together. The space is between entries. */
+  .sl-markdown-content table.phrases :is(tr, td) { margin: 0; }
+  .sl-markdown-content table.phrases tr { padding-block: 0 1.75rem; border: 0; }
+  [data-has-sidebar] .sl-markdown-content table.phrases td { min-width: 0; padding: 0; border: 0; line-height: 1.55; }
+  table.phrases td:empty { display: none !important; }
+  table.phrases .says { font-size: 1.125em; font-weight: 600; }
+  table.phrases :is(.means, .sounds, .note, .also) { color: var(--book-muted); }
+  table.phrases :is(.note, .also) { font-size: .9em; }
+  table.phrases .also::before { content: attr(data-label) ': '; }
+}

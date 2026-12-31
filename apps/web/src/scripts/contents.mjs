@@ -228,9 +228,6 @@ export function startContents(course, chapter, sections, isRead = () => false) {
 		locationLink.querySelector('strong').textContent = selected.title;
 		place.querySelector('strong').textContent = selected.heading ? selected.title : placeOf(course, active.lesson).title;
 		outline.querySelector('[aria-current]')?.removeAttribute('aria-current');
-		try {
-			localStorage.setItem('openlearn-reading-section', selected.url);
-		} catch { /* Storage is optional. */ }
 		const item = outline.children[index];
 		item.setAttribute('aria-current', 'location');
 		reveal(rail, item);
