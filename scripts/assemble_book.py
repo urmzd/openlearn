@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Assemble the whole supersource curriculum into one pandoc-ready markdown file.
 
-This is the preprocessor behind ``scripts/build-book.sh``. It does three things
+This is the preprocessor behind ``scripts/build-book.sh``. It does four things
 that a naive ``cat`` of every README cannot:
 
 1. Orders tracks and topics into a coherent learning sequence (a track's
@@ -12,6 +12,8 @@ that a naive ``cat`` of every README cannot:
    being concatenated into one document in a different directory.
 3. Injects LaTeX ``\\part{...}`` dividers so the PDF has a real
    Part / Chapter hierarchy and a clean table of contents.
+4. Opens every ``<details>`` block, with its summary as a bold label, so a
+   hidden answer prints and stays apart from its question.
 
 Mermaid fenced code blocks are left untouched -- pandoc's ``mermaid-filter``
 renders them downstream (or they fall back to code blocks).
@@ -27,6 +29,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import html
 import json
 import re
 import shutil
@@ -145,6 +148,54 @@ def localize(text: str, base_dir: Path, root: Path) -> str:
     left alone, so the image stays a local file that pandoc can embed.
     """
     return rewrite_links(rewrite_images(text, base_dir), base_dir, root)
+
+
+FENCE_RE = re.compile(r"\s*(`{3,}|~{3,})")
+# The tags that start a line of a hidden answer. A tag inside prose is text.
+ANSWER_LINE_RE = re.compile(r"\s*(?:</?details>|<summary>|<p>)")
+ANSWER_TAG_RE = re.compile(r"</?details>|</?p>|<summary>(.*?)</summary>")
+CODE_TAG_RE = re.compile(r"<code>(.*?)</code>")
+# Keeps a label on the same page as the first line of its answer.
+KEEP_WITH_NEXT = r"`\nopagebreak`{=latex}"
+
+
+def open_answers(text: str) -> str:
+    """Print each ``<details>`` block, with its summary as a bold label.
+
+    Pandoc leaves raw HTML out of a PDF. That removed every summary, and also
+    the whole answer when it sat on the summary's line, because Markdown reads
+    such a line as one HTML block. Blank lines around the answer make it
+    Markdown again. Fence-aware, so an HTML example in a code block stays.
+    """
+
+    def repl(m: re.Match[str]) -> str:
+        if m.group(1) is None:
+            return "\n\n"
+        return f"\n\n**{m.group(1).strip()}**{KEEP_WITH_NEXT}\n\n"
+
+    out: list[str] = []
+    fence = ""
+    for line in text.split("\n"):
+        marker = FENCE_RE.match(line)
+        if fence:
+            if marker and line.strip().strip(fence[0]) == "" and fence in line:
+                fence = ""
+        elif marker:
+            fence = marker.group(1)
+        elif ANSWER_LINE_RE.match(line):
+            indent = line[: len(line) - len(line.lstrip())]
+            line = CODE_TAG_RE.sub(lambda m: f"`{html.unescape(m.group(1))}`", line)
+            opened = ANSWER_TAG_RE.sub(repl, line)
+            parts = [part.strip() for part in opened.split("\n")]
+            out.extend(indent + part if part else "" for part in parts)
+            continue
+        out.append(line)
+    return "\n".join(out)
+
+
+def printable(text: str, base_dir: Path, root: Path) -> str:
+    """Everything a chapter needs after its headings are set."""
+    return substitute_glyphs(localize(open_answers(text), base_dir, root))
 
 
 def latex_escape(title: str) -> str:
@@ -286,7 +337,7 @@ def chapter_text(
                 text = retitle(text, f"{label} {title}", 1 + depth)
         if concepts and concepts.get(rel):
             text = with_concepts(text, concepts_block(rel, concepts[rel]))
-        chunks.append(substitute_glyphs(localize(text, path.parent, root)))
+        chunks.append(printable(text, path.parent, root))
         chunks.append("\n\n")
     return chunks
 
@@ -396,7 +447,7 @@ def stage_text(root: Path, stage: str, files: list[str], note: str) -> list[str]
         text = single_chapter(path.read_text(encoding="utf-8"))
         if i == 0 and note:
             text = after_title(text, note)
-        chunks.append(substitute_glyphs(localize(text, path.parent, root)))
+        chunks.append(printable(text, path.parent, root))
         chunks.append("\n\n")
     return chunks
 
