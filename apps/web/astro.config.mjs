@@ -5,7 +5,6 @@ import rehypeLanguide from './src/lib/rehype-languide.mjs';
 import rehypeKatex from 'rehype-katex';
 import remarkMath from 'remark-math';
 import starlightLlmsTxt from 'starlight-llms-txt';
-import sidebar from './src/generated/sidebar.json' with { type: 'json' };
 import course from './src/generated/course.json' with { type: 'json' };
 import redirects from './src/generated/redirects.json' with { type: 'json' };
 
@@ -30,6 +29,10 @@ export default defineConfig({
 			components: {
 				Head: './src/components/Head.astro',
 				PageTitle: './src/components/PageTitle.astro',
+				PageFrame: './src/components/PageFrame.astro',
+				Header: './src/components/Header.astro',
+				Sidebar: './src/components/Sidebar.astro',
+				Pagination: './src/components/Pagination.astro',
 				Footer: './src/components/Footer.astro',
 				SiteTitle: './src/components/SiteTitle.astro',
 				SocialIcons: './src/components/SocialIcons.astro',
@@ -43,9 +46,10 @@ export default defineConfig({
 			},
 			plugins: [starlightLlmsTxt()],
 			routeMiddleware: './src/routeData.ts',
-			// Sections read top to bottom; the menu already lists them.
+			// Contents lists the headings of the section being read.
 			tableOfContents: false,
-			sidebar,
+			// The reader renders its own chapter list; see src/components/Sidebar.astro.
+			sidebar: [{ label: 'Library', link: '/' }],
 		}),
 	],
 });

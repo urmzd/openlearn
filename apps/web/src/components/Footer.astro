@@ -1,6 +1,7 @@
 ---
-import ReaderContents from './ReaderContents.astro';
 import DefaultFooter from '@astrojs/starlight/components/Footer.astro';
 ---
 <DefaultFooter />
-{Astro.locals.starlightRoute.hasSidebar && <ReaderContents />}
+{!Astro.locals.starlightRoute.hasSidebar && (
+  <p class="site-footer">Free and open source. <a href="https://github.com/urmzd/openlearn">View the source on GitHub</a></p>
+)}

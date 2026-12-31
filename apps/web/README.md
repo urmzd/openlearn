@@ -1,6 +1,6 @@
 # Book reader
 
-A mobile book reader built with Astro and Starlight. Course manifests and Markdown lessons are shared with the PDF publisher. The reader provides chapter contents, continuous reading, inline code and mathematics, full-text search, and published PDF downloads. Reading position stays on the device.
+A mobile book reader built with Astro and Starlight. Course manifests and Markdown lessons are shared with the PDF publisher. The reader provides chapter contents, Previous and Next within reach of a thumb, reading settings, continuous reading, inline code and mathematics, full-text search, and published PDF downloads. Reading position stays on the device.
 
 ## Reading principle
 

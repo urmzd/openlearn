@@ -1,26 +1,42 @@
 ---
 import library from '../generated/library.json';
+import { icon } from '../lib/icons.mjs';
+import { minutesOf, readingOf, sizeOf } from '../lib/book.mjs';
 const groups = [
-  { kind: 'book', title: 'Books' },
-  { kind: 'field-guide', title: 'Field guides' },
-  { kind: 'language', title: 'Languages' },
-  { kind: 'reading-path', title: 'Reading paths' },
-].map((group) => ({ ...group, courses: library.courses.filter((course) => course.kind === group.kind) }));
+  { kind: 'book', id: 'books', title: 'Books' },
+  { kind: 'field-guide', id: 'field-guides', title: 'Field guides' },
+  { kind: 'language', id: 'languages', title: 'Languages' },
+  { kind: 'reading-path', id: 'reading-paths', title: 'Reading paths' },
+].map((group) => ({ ...group, courses: library.courses.filter((course) => course.kind === group.kind) }))
+  .filter((group) => group.courses.length);
+// A reading plan has no sections of its own: its front page is the reading.
+const size = (course: (typeof library.courses)[number]) => {
+  const reading = readingOf(course);
+  return sizeOf(reading.length, minutesOf(reading.length ? reading : course.lessons.filter(({ url }) => url === course.href)));
+};
 ---
 <div class="shelf">
-  <p class="library-intro">Books on computing, mathematics, and engineering. {library.courses.some((course) => course.kind === 'language') && <a href="#languages">Browse language guides</a>}</p>
-  <label class="book-filter" for="book-filter">Find a book or guide
-    <input id="book-filter" type="search" placeholder="Title or subject…" autocomplete="off" aria-controls="book-list" />
-  </label>
-  <p class="filter-count" id="filter-count" role="status" aria-live="polite">{library.courses.length} titles</p>
+  <p class="library-intro">Free books on computing, mathematics, and engineering, explained from first principles.</p>
   <a class="continue-card" id="continue-card" hidden>
-    <span>Continue reading</span>
-    <strong id="continue-title"></strong>
-    <span id="continue-book" class="continue-book"></span>
+    <span class="continue-text">
+      <small>Continue reading</small>
+      <strong id="continue-title"></strong>
+      <span id="continue-book" class="continue-book"></span>
+    </span>
+    <Fragment set:html={icon('arrow-right')} />
   </a>
+  <label class="book-filter" for="book-filter">Find a book or guide
+    <input id="book-filter" type="search" placeholder="Title or subject…" autocomplete="off" enterkeyhint="search" aria-controls="book-list" />
+  </label>
+  {groups.length > 1 && (
+    <nav class="shelf-jump" aria-label="Shelves">
+      {groups.map((group) => <a href={`#${group.id}`}>{group.title} <span>{group.courses.length}</span></a>)}
+    </nav>
+  )}
+  <p class="filter-count sr-only" id="filter-count" role="status" aria-live="polite">{library.courses.length} titles</p>
   <div id="book-list">
-    {groups.filter((group) => group.courses.length).map((group) => (
-      <section id={group.kind === 'language' ? 'languages' : undefined} class="shelf-group" data-shelf-group aria-label={group.title}>
+    {groups.map((group) => (
+      <section id={group.id} class="shelf-group" data-shelf-group aria-label={group.title}>
         <h2>{group.title}</h2>
         <ol class="book-list">
           {group.courses.map((course) => (
@@ -30,9 +46,10 @@ const groups = [
                 <span class="book-description">{course.description}</span>
               </a>
               <div class="book-meta">
-                <span>{course.lessons.length} sections</span>
-                {course.pdf && <a href={course.pdf} aria-label={`Download ${course.title} PDF`}><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path><path d="M12 15V3"></path></svg>PDF</a>}
+                <span class="book-size">{size(course)}</span>
+                {course.pdf && <a href={course.pdf} aria-label={`Download ${course.title} PDF`}><Fragment set:html={icon('download')} />PDF</a>}
               </div>
+              <div class="book-progress" hidden><span></span></div>
             </li>
           ))}
         </ol>

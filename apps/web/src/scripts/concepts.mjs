@@ -6,6 +6,8 @@
 // continuous reader. Without JavaScript, or in a browser without the popover
 // API, a term is an ordinary link to the section that teaches it.
 
+import { icon } from '../lib/icons.mjs';
+
 const supported = typeof HTMLElement !== 'undefined' && Object.hasOwn(HTMLElement.prototype, 'popover');
 
 let card;
@@ -41,12 +43,12 @@ function hideSoon() {
 
 function place(anchor) {
 	if (matchMedia('(max-width: 50rem)').matches) {
-		card.classList.add('sheet');
+		card.classList.add('is-sheet');
 		card.style.removeProperty('top');
 		card.style.removeProperty('left');
 		return;
 	}
-	card.classList.remove('sheet');
+	card.classList.remove('is-sheet');
 	const gap = 8;
 	const box = anchor.getClientRects()[0] ?? anchor.getBoundingClientRect();
 	const { width, height } = card.getBoundingClientRect();
@@ -80,9 +82,9 @@ function open(anchor, item, { hover = false } = {}) {
 	}
 	const close = document.createElement('button');
 	close.type = 'button';
-	close.className = 'concept-close';
+	close.className = 'control concept-close';
 	close.setAttribute('aria-label', 'Close');
-	close.textContent = '×';
+	close.innerHTML = icon('close');
 	close.addEventListener('click', () => card.hidePopover());
 	const definition = document.createElement('div');
 	definition.className = 'concept-definition';
@@ -148,7 +150,7 @@ export function startConcepts() {
 	}
 	// A card floats next to its term on wide screens; scrolling detaches it.
 	addEventListener('scroll', () => {
-		if (card?.matches(':popover-open') && !card.classList.contains('sheet')) card.hidePopover();
+		if (card?.matches(':popover-open') && !card.classList.contains('is-sheet')) card.hidePopover();
 	}, { passive: true });
 }
 

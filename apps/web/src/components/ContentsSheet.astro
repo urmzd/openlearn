@@ -1,0 +1,20 @@
+---
+import { icon } from '../lib/icons.mjs';
+import { bookLinks } from '../lib/contents.mjs';
+import { bookPage } from '../lib/page';
+const { course, lesson } = bookPage(Astro.url.pathname);
+---
+{lesson && (
+  <dialog id="chapter-sheet" class="sheet" aria-labelledby="contents-title">
+    <div class="sheet-handle">
+      <h2 id="contents-title">Contents</h2>
+      <button class="control sheet-close" type="button" aria-label="Close contents" set:html={icon('close')} />
+    </div>
+    <div class="segments" role="group" aria-label="Show">
+      <button type="button" aria-pressed="true">This chapter</button>
+      <button type="button" aria-pressed="false">All chapters</button>
+    </div>
+    <nav class="contents-rows" aria-label="Book contents"></nav>
+    <p class="book-links" set:html={bookLinks(course)} />
+  </dialog>
+)}

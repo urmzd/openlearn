@@ -1,0 +1,14 @@
+---
+import ContentsSheet from './ContentsSheet.astro';
+import ReaderBar from './ReaderBar.astro';
+import ReadingSettings from './ReadingSettings.astro';
+const { hasSidebar } = Astro.locals.starlightRoute;
+---
+<div class="page">
+  <header class="header"><slot name="header" /></header>
+  {hasSidebar && <slot name="sidebar" />}
+  <div class="main-frame"><slot /></div>
+  {hasSidebar && <ReaderBar />}
+</div>
+{hasSidebar && <ContentsSheet />}
+{hasSidebar && <ReadingSettings />}

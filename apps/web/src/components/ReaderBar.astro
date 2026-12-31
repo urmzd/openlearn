@@ -1,0 +1,24 @@
+---
+// The reading bar at the bottom of a phone, within reach of a thumb. It is
+// server-rendered, so its links work before any script runs.
+import ReaderSteps from './ReaderSteps.astro';
+import { icon } from '../lib/icons.mjs';
+import { duration } from '../lib/book.mjs';
+import { bookPage } from '../lib/page';
+const { course, lesson, sections } = bookPage(Astro.url.pathname);
+const front = course.href === Astro.url.pathname;
+const reading = sections.filter((item) => !item.reference);
+const first = reading.find((item) => /^(1\.|Chapter 1)/.test(item.chapterTitle)) ?? reading[0];
+---
+{lesson && (
+  <nav id="reader-bar" class="reader-bar" aria-label="Reading">
+    <a class="button bar-contents" href={course.href}><Fragment set:html={icon('contents')} />Contents</a>
+    <ReaderSteps />
+  </nav>
+)}
+{front && first && (
+  <nav id="reader-bar" class="reader-bar reader-bar-front" aria-label="Reading">
+    <p class="bar-upnext" data-upnext={course.id}><small>Start here · {duration(first.minutes ?? 1)}</small><strong>{first.chapterTitle}</strong></p>
+    <a class="primary step-next" data-begin={course.id} href={first.url}><span>Start</span><Fragment set:html={icon('arrow-right')} /></a>
+  </nav>
+)}

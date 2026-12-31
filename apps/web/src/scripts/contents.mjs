@@ -1,177 +1,106 @@
-// Chapter numbers and lesson order belong to the selected book, including
-// when a shared lesson was reached through a different book.
-export function chapterLinks(course) {
-	const chapters = new Map();
-	for (const lesson of course.lessons) {
-		if (lesson.url === course.href || chapters.has(lesson.chapter)) continue;
-		chapters.set(lesson.chapter, lesson);
-	}
-	return [...chapters.values()];
-}
+// Contents: the chapter list beside the text on wide screens and in a sheet
+// on a phone. Both follow the section and the heading on screen.
+import { bookLinks, chapterRows, sectionRows } from '../lib/contents.mjs';
+import { startSheet } from './sheet.mjs';
 
-export function sectionLinks(chapter, current, headings) {
-	return chapter.flatMap((lesson) => {
-		const title = lesson.title.startsWith('Chapter ') ? 'Overview' : lesson.title;
-		const links = [{ title, url: lesson.url }];
-		if (lesson === current) {
-			for (const heading of headings) {
-				links.push({ title: heading.textContent.trim(), url: lesson.url + '#' + heading.id, heading });
-			}
-		}
-		return links;
-	});
-}
-
-export function startContents(course, chapter, sections) {
+export function startContents({ course, sections, go, isRead }) {
 	const rail = document.querySelector('#chapter-rail');
 	const sheet = document.querySelector('#chapter-sheet');
-	const toggle = document.querySelector('.contents-toggle');
-	const locationLink = document.querySelector('.reading-location');
-	if (!rail || !sheet || !toggle || !locationLink) return;
-	const desktop = matchMedia('(min-width: 50rem)');
-	const rows = sheet.querySelector('nav');
-	const options = sheet.querySelectorAll('.contents-options > button');
+	const toggles = document.querySelectorAll('.contents-toggle, .bar-contents');
+	if (!rail || !sheet) return;
 	const root = document.documentElement;
-	const current = chapter[0];
-	const chapters = chapterLinks(course);
-	const outline = document.createElement('div');
-	const book = document.createElement('a');
-	book.href = course.href;
-	book.textContent = course.title;
-	book.className = 'book-home';
-	rail.append(book);
-	locationLink.href = course.href;
-	locationLink.querySelector('small').textContent = current.chapterTitle;
-	sheet.querySelector('strong').textContent = current.chapterTitle;
+	const desktop = matchMedia('(min-width: 50rem)');
+	const railRows = rail.querySelector('.contents-rows');
+	const rows = sheet.querySelector('.contents-rows');
+	const views = sheet.querySelectorAll('.segments > button');
+	let place;
+	let headings = [];
+	let heading = -1;
+	startSheet(sheet);
 
-	function listChapters(container) {
-		for (const lesson of chapters) {
-			const a = document.createElement('a');
-			a.href = lesson.url;
-			a.textContent = lesson.chapterTitle;
-			container.append(a);
-			if (lesson.chapter === current.chapter) {
-				a.className = 'current-chapter';
-				if (container === rail) container.append(outline);
-				else a.setAttribute('aria-current', 'page');
-			}
-		}
-	}
-	listChapters(rail);
+	// The server lists the first book that holds a shared section. The reader
+	// may have come from another.
+	const home = rail.querySelector('.book-home');
+	home.href = course.href;
+	home.textContent = course.title;
+	for (const links of document.querySelectorAll('.book-links')) links.innerHTML = bookLinks(course);
 
-	let links = [];
-	let selected;
-	let section;
-	let previousY = scrollY;
-	function listSections(container) {
-		for (const link of links) {
-			const a = document.createElement('a');
-			a.href = link.url;
-			a.textContent = link.title;
-			if (link === selected) a.setAttribute('aria-current', 'location');
-			// A fetched lesson can repeat IDs from earlier lessons. Jump to the
-			// actual heading in the live document and keep its canonical URL.
-			a.addEventListener('click', (event) => {
-				if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-				const loaded = sections.find(({ lesson }) => lesson.url === link.url);
-				const target = link.heading ?? loaded?.node.querySelector('.reader-title') ??
-					(loaded && document.querySelector('main h1'));
-				if (!target) return;
-				event.preventDefault();
-				sheet.close();
-				history.replaceState(history.state, '', link.url);
-				target.tabIndex = -1;
-				target.focus({ preventScroll: true });
-				window.scrollTo({ top: scrollY + target.getBoundingClientRect().top - 88, behavior: 'instant' });
-				previousY = scrollY;
-				root.classList.remove('compact-header');
-			});
-			container.append(a);
-		}
-	}
-
-	function reveal(container, item) {
+	function reveal(container, scroller = container) {
+		const item = container.querySelector('[aria-current="location"]') ?? container.querySelector('[aria-current="page"]') ?? container.querySelector('[aria-current]');
 		if (!item) return;
-		const bounds = container.getBoundingClientRect();
-		const rect = item.getBoundingClientRect();
-		if (container === rows || rect.top < bounds.top || rect.bottom > bounds.bottom) {
-			container.scrollTop += rect.top - bounds.top - (bounds.height - rect.height) / 2;
-		}
+		const bounds = scroller.getBoundingClientRect();
+		const box = item.getBoundingClientRect();
+		if (box.top < bounds.top + 48 || box.bottom > bounds.bottom - 48) scroller.scrollTop += box.top - bounds.top - (bounds.height - box.height) / 2;
 	}
+	const outline = () => sectionRows({ chapter: place.chapter, lesson: place.lesson, heading, isRead, headings: headings.map((node) => ({ id: node.id, title: node.textContent.trim() })) });
+	function drawRail() {
+		if (!desktop.matches) return;
+		railRows.innerHTML = chapterRows({ course, lesson: place.lesson, isRead, open: place.chapter.length > 1 || headings.length ? outline() : '' });
+		reveal(railRows, rail);
+	}
+	function drawSheet(all) {
+		views[0].setAttribute('aria-pressed', String(!all));
+		views[1].setAttribute('aria-pressed', String(all));
+		rows.innerHTML = all ? chapterRows({ course, lesson: place.lesson, isRead }) : outline();
+		reveal(rows);
+	}
+	views[0].addEventListener('click', () => drawSheet(false));
+	views[1].addEventListener('click', () => drawSheet(true));
 
-	function showChapters(all) {
-		options[0].setAttribute('aria-pressed', String(!all));
-		options[1].setAttribute('aria-pressed', String(all));
-		rows.replaceChildren();
-		if (all) listChapters(rows);
-		else listSections(rows);
-		reveal(rows, rows.querySelector('[aria-current]'));
-	}
-	options[0].onclick = () => showChapters(false);
-	options[1].onclick = () => showChapters(true);
-	const handle = sheet.querySelector('.sheet-handle');
-	handle.querySelector(':scope > button').onclick = () => sheet.close();
-	let startY;
-	handle.onpointerdown = (event) => {
-		if (event.target.closest('button')) return;
-		startY = event.clientY;
-		handle.setPointerCapture(event.pointerId);
-	};
-	handle.onpointerup = (event) => {
-		if (handle.hasPointerCapture(event.pointerId) && event.clientY - startY > 45) sheet.close();
-	};
-	sheet.onclick = (event) => {
-		if (event.target === sheet && event.clientY < sheet.getBoundingClientRect().top) sheet.close();
-	};
-	function layout() {
+	// Rows are links. Inside the loaded chapter they move the page instead.
+	function press(event) {
+		const link = event.target.closest?.('a.row');
+		if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+		const target = link.dataset.heading !== undefined ? headings[Number(link.dataset.heading)] : undefined;
+		const loaded = sections.find(({ lesson }) => lesson.key === link.dataset.key);
+		if (!target && !loaded) return;
+		event.preventDefault();
 		sheet.close();
-		toggle.setAttribute('aria-controls', desktop.matches ? rail.id : sheet.id);
-		if (desktop.matches) {
-			toggle.setAttribute('aria-expanded', String(!root.classList.contains('hide-rail')));
-			reveal(rail, outline.querySelector('[aria-current]'));
-		} else toggle.removeAttribute('aria-expanded');
+		if (target) go(place.lesson, target);
+		else go(loaded.lesson);
 	}
-	toggle.onclick = () => {
-		if (desktop.matches) {
-			root.classList.toggle('hide-rail');
-			layout();
-		} else {
-			sheet.showModal();
-			showChapters(false);
-		}
-	};
-	desktop.addEventListener('change', layout);
-	layout();
-	root.classList.add('has-contents');
-	toggle.hidden = locationLink.hidden = rail.hidden = false;
+	rail.addEventListener('click', press);
+	rows.addEventListener('click', press);
 
-	// Share the continuous reader's animation frame and active lesson.
-	return (active) => {
-		if (sheet.open) return;
-		if (Math.abs(scrollY - previousY) > 6) {
-			root.classList.toggle('compact-header', scrollY > 100 && scrollY > previousY);
-			previousY = scrollY;
+	function describe() {
+		for (const toggle of toggles) {
+			if (!desktop.matches) { toggle.removeAttribute('aria-expanded'); continue; }
+			toggle.setAttribute('aria-expanded', String(!root.classList.contains('hide-rail')));
 		}
-		if (active !== section) {
-			section = active;
-			const headings = active.node.querySelectorAll('h2[id]');
-			links = sectionLinks(chapter, active.lesson, headings);
-			outline.replaceChildren();
-			listSections(outline);
+	}
+	for (const toggle of toggles) {
+		// Without this script the control is a link to the book's contents page.
+		toggle.setAttribute('role', 'button');
+		toggle.addEventListener('keydown', (event) => { if (event.key === ' ') { event.preventDefault(); toggle.click(); } });
+		toggle.addEventListener('click', (event) => {
+			event.preventDefault();
+			if (desktop.matches) {
+				root.classList.toggle('hide-rail');
+				drawRail();
+				describe();
+			} else {
+				sheet.showModal();
+				drawSheet(false);
+			}
+		});
+	}
+	desktop.addEventListener('change', () => { sheet.close(); describe(); if (place) drawRail(); });
+	describe();
+
+	// Called once a frame while the page moves.
+	function follow(next, node, changed) {
+		if (changed) {
+			place = next;
+			headings = [...node.querySelectorAll('h2[id]')];
 		}
-		let index = links.findIndex((link) => link.url === active.lesson.url);
-		for (let i = index + 1; links[i]?.heading; i++) {
-			if (links[i].heading.getBoundingClientRect().top <= Math.max(100, innerHeight * .22)) index = i;
-		}
-		if (selected === links[index]) return;
-		selected = links[index];
-		locationLink.querySelector('strong').textContent = selected.title;
-		outline.querySelector('[aria-current]')?.removeAttribute('aria-current');
+		let index = -1;
+		headings.forEach((item, i) => { if (item.getBoundingClientRect().top <= Math.max(120, innerHeight * .25)) index = i; });
+		if (!changed && index === heading) return;
+		heading = index;
+		drawRail();
 		try {
-			localStorage.setItem('openlearn-reading-section', selected.url);
+			localStorage.setItem('openlearn-reading-section', place.lesson.url + (headings[heading] ? `#${headings[heading].id}` : ''));
 		} catch { /* Storage is optional. */ }
-		const item = outline.children[index];
-		item.setAttribute('aria-current', 'location');
-		reveal(rail, item);
-	};
+	}
+	return { follow, refresh: () => { if (place) drawRail(); } };
 }

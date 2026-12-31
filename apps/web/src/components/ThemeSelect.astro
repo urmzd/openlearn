@@ -9,38 +9,13 @@
   </button>
 </theme-toggle>
 <script>
-  // Starlight's ThemeProvider reads this key before the first paint.
-  const storageKey = 'starlight-theme';
-  const root = document.documentElement;
-  const system = matchMedia('(prefers-color-scheme: dark)');
-  const saved = () => {
-    try {
-      const theme = localStorage.getItem(storageKey);
-      return theme === 'light' || theme === 'dark' ? theme : null;
-    } catch { return null; }
-  };
-  const current = () => (root.dataset.theme === 'light' ? 'light' : 'dark');
-  function label() {
-    const text = current() === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
-    for (const button of document.querySelectorAll('theme-toggle button')) {
+  import { chooseTheme, currentTheme, onTheme } from '../scripts/theme.mjs';
+  for (const button of document.querySelectorAll<HTMLButtonElement>('theme-toggle button')) {
+    button.addEventListener('click', () => chooseTheme(currentTheme() === 'dark' ? 'light' : 'dark'));
+    onTheme(() => {
+      const text = currentTheme() === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
       button.setAttribute('aria-label', text);
-      button.setAttribute('title', text);
-    }
+      button.title = text;
+    });
   }
-  system.addEventListener('change', () => {
-    if (saved()) return;
-    root.dataset.theme = system.matches ? 'dark' : 'light';
-    label();
-  });
-  class ThemeToggle extends HTMLElement {
-    connectedCallback() {
-      this.querySelector('button')?.addEventListener('click', () => {
-        root.dataset.theme = current() === 'dark' ? 'light' : 'dark';
-        try { localStorage.setItem(storageKey, root.dataset.theme); } catch { /* The choice lasts for this page only. */ }
-        label();
-      });
-      label();
-    }
-  }
-  customElements.define('theme-toggle', ThemeToggle);
 </script>

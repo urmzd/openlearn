@@ -3,12 +3,16 @@
 // When the reader nears the end of a section, the next section of the same
 // chapter is fetched and appended below it, and the address bar follows
 // whichever section is on screen. A chapter ends with a card that links to
-// the next chapter, so a break between chapters is a choice, not a click per
-// section. Reaching the end of a section marks it read.
+// the next chapter, so a break between chapters is a choice. Next in the
+// reading bar moves one section forward from anywhere in the text. Reaching
+// the end of a section marks it read.
 //
 // Everything here enhances server-rendered pages: without JavaScript each
 // section is still its own page with previous and next links.
 
+import { duration, placeOf, positionOf } from '../lib/book.mjs';
+import { icon } from '../lib/icons.mjs';
+import { startChrome, startSteps } from './chrome.mjs';
 import { startContents } from './contents.mjs';
 import { startExercises } from './exercises.mjs';
 
@@ -91,12 +95,17 @@ async function diagrams(root) {
 // An inline formula cannot wrap inside a long product or list, so on a phone
 // it can run past the screen. Only a formula wider than its line becomes its
 // own sideways scroll; every other formula keeps its normal inline flow.
-function containMath(root) {
+// Whatever scrolls sideways can take the focus, so the arrow keys reach it.
+function containWide(root) {
 	const fit = () => {
 		for (const math of root.querySelectorAll('.katex:not(.katex-display .katex)')) {
 			math.classList.remove('katex-scroll');
 			const line = math.closest('p, li, td, th, dd, blockquote, .sl-markdown-content');
 			if (line && math.getBoundingClientRect().width > line.getBoundingClientRect().width) math.classList.add('katex-scroll');
+		}
+		for (const box of root.querySelectorAll('table, .katex-display, .katex-scroll')) {
+			if (box.scrollWidth > box.clientWidth + 1) box.tabIndex = 0;
+			else box.removeAttribute('tabindex');
 		}
 	};
 	fit();
@@ -104,22 +113,23 @@ function containMath(root) {
 }
 
 export function enhance(root) {
-	containMath(root);
+	containWide(root);
 	diagrams(root);
 	startExercises(root);
 }
 
 // ---------- continuous reading ----------
 
-export function startReader({ course, lesson, markRead, onSection, onAppend }) {
+export function startReader({ course, lesson, isRead, markRead, onSection }) {
 	const first = document.querySelector('.sl-markdown-content');
 	if (!first) return;
 	enhance(first);
+	const chrome = startChrome();
 	if (!course || !lesson) return;
 
-	const lessons = course.lessons;
-	const chapter = lessons.filter((l) => l.chapter === lesson.chapter);
 	document.documentElement.classList.add('reader');
+	const placeFor = (item) => placeOf(course, item.url);
+	const sections = [{ lesson, node: first }];
 
 	const bar = el('div', 'reading-progress');
 	bar.setAttribute('aria-hidden', 'true');
@@ -127,18 +137,19 @@ export function startReader({ course, lesson, markRead, onSection, onAppend }) {
 	bar.append(fill);
 	document.body.append(bar);
 
-	const sections = [{ lesson, node: first }];
-	const trackContents = startContents(course, chapter, sections);
 	const flow = el('div', 'reader-flow');
 	first.after(flow);
 
+	// The header covers the top of the page, so a section's end counts only
+	// once it is on the visible part of the screen.
 	const readObserver = new IntersectionObserver((entries) => {
 		for (const entry of entries) {
 			if (!entry.isIntersecting) continue;
 			markRead(entry.target.dataset.key);
+			contents?.refresh();
 			readObserver.unobserve(entry.target);
 		}
-	});
+	}, { rootMargin: '-96px 0px 0px 0px' });
 	const marker = (key) => {
 		const node = el('div', 'read-marker');
 		node.dataset.key = key;
@@ -147,7 +158,6 @@ export function startReader({ course, lesson, markRead, onSection, onAppend }) {
 	};
 	first.append(marker(lesson.key));
 
-	let loading = false;
 	let done = false;
 	const nearEnd = new IntersectionObserver((entries) => {
 		if (entries.some((e) => e.isIntersecting)) loadNext();
@@ -160,26 +170,30 @@ export function startReader({ course, lesson, markRead, onSection, onAppend }) {
 		if (!done && markers.length) nearEnd.observe(markers[markers.length - 1]);
 	};
 
-	function endCard(next) {
+	// One large step forward. The whole card is the control, and its arrow
+	// points the way on the right.
+	function nextCard({ href, eyebrow, title }) {
 		done = true;
 		nearEnd.disconnect();
-		const card = el('a', 'chapter-break');
-		if (next) {
-			card.href = next.url;
-			card.append(el('span', 'eyebrow', 'Next chapter'), el('strong', '', next.chapterTitle));
-		} else {
-			card.href = '/';
-			card.append(el('span', 'eyebrow', `You finished ${course.title}`), el('strong', '', 'Back to your books'));
-		}
+		const card = el('a', 'next-card');
+		card.href = href;
+		const text = el('span');
+		text.append(el('small', '', eyebrow), el('strong', '', title));
+		card.append(text);
+		card.insertAdjacentHTML('beforeend', icon('arrow-right'));
 		flow.append(card);
 	}
+	function endChapter(next) {
+		if (!next) { nextCard({ href: course.href, eyebrow: `End of ${course.title}`, title: 'Back to the contents' }); return; }
+		nextCard({ href: next.url, eyebrow: `Next chapter · ${duration(next.minutes ?? 1)}`, title: next.chapterTitle });
+		// The next chapter opens at once when the reader takes the step.
+		const prefetch = el('link');
+		prefetch.rel = 'prefetch';
+		prefetch.href = next.url;
+		document.head.append(prefetch);
+	}
 
-	async function loadNext() {
-		if (loading || done) return;
-		const current = sections.at(-1).lesson;
-		const next = lessons[lessons.indexOf(current) + 1];
-		if (!next || next.chapter !== current.chapter) { endCard(next); return; }
-		loading = true;
+	async function append(next) {
 		try {
 			const response = await fetch(next.url);
 			if (!response.ok) throw new Error(String(response.status));
@@ -189,7 +203,8 @@ export function startReader({ course, lesson, markRead, onSection, onAppend }) {
 			const article = el('article', 'reader-section');
 			article.dataset.key = next.key;
 			const header = el('header', 'reader-section-header');
-			header.append(el('h2', 'reader-title', next.title));
+			const { unit, at, of } = positionOf(course, placeFor(next));
+			header.append(el('h2', 'reader-title', next.title), el('p', 'lesson-meta', `${unit} ${at} of ${of} · ${duration(next.minutes ?? 1)}`));
 			const body = el('div', 'sl-markdown-content');
 			body.append(...[...content.childNodes].map((n) => document.importNode(n, true)));
 			body.append(marker(next.key));
@@ -197,47 +212,71 @@ export function startReader({ course, lesson, markRead, onSection, onAppend }) {
 			flow.append(article);
 			sections.push({ lesson: next, node: article });
 			enhance(body);
-			onAppend?.();
 		} catch {
 			// Offline without a saved copy, or the page moved: link to it instead.
-			const card = el('a', 'chapter-break');
-			card.href = next.url;
-			card.append(el('span', 'eyebrow', 'Continue'), el('strong', '', next.title));
-			flow.append(card);
-			done = true;
-		} finally {
-			loading = false;
-			watchEnd();
+			nextCard({ href: next.url, eyebrow: 'Continue', title: next.title });
 		}
+	}
+	// One load at a time. A second request waits for the first.
+	let loading;
+	function loadNext() {
+		if (done) return undefined;
+		loading ??= (async () => {
+			const current = sections.at(-1).lesson;
+			const { next } = placeFor(current);
+			if (!next || next.chapter !== current.chapter) endChapter(next);
+			else await append(next);
+		})().finally(() => { loading = undefined; watchEnd(); });
+		return loading;
 	}
 
+	// Move to a section, or to a heading inside it. A section of this chapter
+	// that follows the last loaded one is loaded first; any other is a page.
+	async function go(target, heading) {
+		const find = () => sections.find((section) => section.lesson === target);
+		if (!find() && placeFor(sections.at(-1).lesson).next === target && target.chapter === lesson.chapter) await loadNext();
+		const section = find();
+		if (!section) { location.assign(target.url); return; }
+		const point = heading ?? section.node.querySelector('.reader-title') ?? document.querySelector('main h1');
+		point.tabIndex = -1;
+		point.focus({ preventScroll: true });
+		const top = section.node === first && !heading ? 0 : point.getBoundingClientRect().top + scrollY - 88;
+		scrollTo({ top, behavior: 'instant' });
+		track(section);
+		if (heading) history.replaceState(history.state, '', `${target.url}#${heading.id}`);
+		chrome.reveal();
+	}
+
+	const contents = startContents({ course, sections, go, isRead });
+	const showPlace = startSteps({ course, go });
+
 	// The section whose top has passed the upper third of the screen is the
-	// one being read: it owns the address bar, the title, and the note button.
-	let shown = lesson;
+	// one being read: it owns the address bar, the title and the contents.
+	let shown;
 	let frame = 0;
-	function track() {
+	function track(chosen) {
 		frame = 0;
-		let active = sections[0];
-		for (const section of sections) if (section.node.getBoundingClientRect().top < innerHeight * 0.33) active = section;
-		if (active.lesson !== shown) {
-			shown = active.lesson;
-			history.replaceState(history.state, '', shown.url);
-			document.title = document.title.replace(/^.*?( \| [^|]+)$/, `${shown.title}$1`);
-			// The menu highlights the section on screen.
-			for (const a of document.querySelectorAll('#starlight__sidebar a')) {
-				if (new URL(a.href).pathname === shown.url) a.setAttribute('aria-current', 'page');
-				else a.removeAttribute('aria-current');
+		let active = chosen ?? sections[0];
+		if (!chosen) for (const section of sections) if (section.node.getBoundingClientRect().top < innerHeight * 0.33) active = section;
+		const changed = active.lesson !== shown;
+		const place = placeFor(active.lesson);
+		if (changed) {
+			if (shown) {
+				history.replaceState(history.state, '', active.lesson.url);
+				document.title = document.title.replace(/^.*?( \| [^|]+)$/, `${active.lesson.title}$1`);
+				onSection?.(active.lesson);
 			}
-			onSection?.(shown);
+			shown = active.lesson;
+			showPlace(place);
 		}
-		trackContents?.(active);
+		contents?.follow(place, active.node, changed);
 		const rect = active.node.getBoundingClientRect();
 		const within = clamp(-rect.top / Math.max(1, rect.height - innerHeight));
-		const position = Math.max(0, chapter.indexOf(active.lesson));
-		fill.style.transform = `scaleX(${clamp((position + within) / Math.max(1, chapter.length))})`;
+		fill.style.transform = `scaleX(${clamp((place.position - 1 + within) / Math.max(1, place.chapter.length))})`;
 	}
-	addEventListener('scroll', () => { frame ||= requestAnimationFrame(track); }, { passive: true });
-	addEventListener('resize', () => { frame ||= requestAnimationFrame(track); });
+	const schedule = () => { frame ||= requestAnimationFrame(() => track()); };
+	addEventListener('scroll', schedule, { passive: true });
+	addEventListener('resize', schedule);
 	track();
 	watchEnd();
 }

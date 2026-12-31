@@ -2,12 +2,7 @@
 // assistant to check the answer. The answer stays closed until the reader
 // opens it. Pages work the same without this script, less the button.
 import { checkPrompt } from '../lib/check-prompt.mjs';
-
-const ICONS = {
-	copy: '<rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>',
-	check: '<path d="M20 6 9 17l-5-5"></path>',
-};
-const icon = (name) => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[name]}</svg>`;
+import { icon } from '../lib/icons.mjs';
 
 // Plain text for a prompt: TeX for mathematics, fences for code.
 function textOf(nodes) {
@@ -66,7 +61,7 @@ export function startExercises(root) {
 		const button = document.createElement('button');
 		button.type = 'button';
 		button.className = 'check-prompt';
-		button.innerHTML = `${icon('copy')}<span>Copy check prompt</span>`;
+		button.innerHTML = `<span>Copy check prompt</span>${icon('copy')}`;
 		button.addEventListener('click', async () => {
 			const section = answer.closest('.reader-section')?.querySelector('.reader-title') ?? document.querySelector('h1');
 			const copied = await copy(checkPrompt({
@@ -76,8 +71,8 @@ export function startExercises(root) {
 				question,
 				answer: textOf([...answer.childNodes].filter((node) => node !== summary)),
 			}));
-			button.innerHTML = copied ? `${icon('check')}<span>Copied</span>` : `${icon('copy')}<span>Copy failed</span>`;
-			setTimeout(() => { button.innerHTML = `${icon('copy')}<span>Copy check prompt</span>`; }, 2000);
+			button.innerHTML = copied ? `<span>Copied</span>${icon('check')}` : `<span>Copy failed</span>${icon('copy')}`;
+			setTimeout(() => { button.innerHTML = `<span>Copy check prompt</span>${icon('copy')}`; }, 2000);
 		});
 		answer.before(button);
 		// Say the method once, above the first list of questions in a section.

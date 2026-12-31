@@ -1,0 +1,15 @@
+---
+// The end of a page: one large step forward, with its arrow on the right.
+// The continuous reader replaces this with the next section or chapter.
+import { icon } from '../lib/icons.mjs';
+import { bookPage } from '../lib/page';
+const { course, lesson, next } = bookPage(Astro.url.pathname);
+---
+{lesson && (
+  <div class="pagination-links print:hidden">
+    <a class="next-card" href={next?.url ?? course.href} rel="next">
+      <span><small>{!next ? `End of ${course.title}` : next.chapter === lesson.chapter ? 'Next section' : 'Next chapter'}</small><strong>{next ? (next.chapter === lesson.chapter ? next.title : next.chapterTitle) : 'Back to the contents'}</strong></span>
+      <Fragment set:html={icon('arrow-right')} />
+    </a>
+  </div>
+)}

@@ -22,7 +22,7 @@ A book is a sequence of numbered chapters, and each chapter is a sequence of sec
 
 Work each question with paper and a pen: write the steps, draw the picture, compute the small case. On the website, **Copy check prompt** then copies the question and the book's answer as a prompt for an AI assistant. Add your answer, or a photo of your page, and send it. The assistant checks your reasoning against the book and asks one follow-up question. Open the answer afterwards to compare.
 
-On the website a chapter reads as one long page: keep scrolling and the next section follows. A section counts as read when you reach its end. This records your reading position, not your understanding.
+On the website a chapter reads as one long page: keep scrolling and the next section follows, or press **Next** to move one section forward from anywhere. A section counts as read when you reach its end. This records your reading position, not your understanding.
 
 ## Code, math, and call-outs
 

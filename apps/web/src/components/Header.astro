@@ -1,0 +1,38 @@
+---
+// One header for every page. On a phone the left control goes up one level:
+// from a section to its book, and from a book to the library.
+import Search from 'virtual:starlight/components/Search';
+import ReaderSteps from './ReaderSteps.astro';
+import SiteTitle from './SiteTitle.astro';
+import SocialIcons from './SocialIcons.astro';
+import ThemeSelect from './ThemeSelect.astro';
+import { icon } from '../lib/icons.mjs';
+import { headingOf } from '../lib/book.mjs';
+import { bookPage } from '../lib/page';
+const { course, lesson, chapter } = bookPage(Astro.url.pathname);
+const inBook = course && course.href !== Astro.url.pathname;
+const heading = lesson ? headingOf(course, { lesson, chapter })
+  : inBook ? { over: course.title, title: 'Glossary' }
+  : { over: 'Library', title: course?.title };
+---
+<div class="masthead" data-in-book={course ? '' : undefined}>
+  <div class="masthead-start">
+    {course && <a class="control back" href={inBook ? course.href : '/'} aria-label={inBook ? `Back to ${course.title}` : 'Back to the library'} set:html={icon('arrow-left')} />}
+    <SiteTitle />
+    {lesson && <a class="button contents-toggle" href={course.href}><Fragment set:html={icon('contents')} />Contents</a>}
+    {course && (
+      <p class="reading-location">
+        <small>{heading.over}</small>
+        <strong>{heading.title}</strong>
+      </p>
+    )}
+  </div>
+  <Search />
+  <div class="masthead-actions">
+    <SocialIcons />
+    {course
+      ? <button class="control settings-toggle" type="button" aria-label="Reading settings" title="Reading settings" aria-haspopup="dialog" aria-controls="reading-settings"><span aria-hidden="true">Aa</span></button>
+      : <ThemeSelect />}
+  </div>
+  {lesson && <ReaderSteps />}
+</div>

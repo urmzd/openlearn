@@ -1,0 +1,32 @@
+---
+import { icon } from '../lib/icons.mjs';
+---
+<dialog id="reading-settings" class="sheet" aria-labelledby="settings-title">
+  <div class="sheet-handle">
+    <h2 id="settings-title">Reading settings</h2>
+    <button class="control sheet-close" type="button" aria-label="Close reading settings" set:html={icon('close')} />
+  </div>
+  <div class="setting">
+    <span id="setting-size">Text size</span>
+    <div class="stepper" role="group" aria-labelledby="setting-size">
+      <button class="button" type="button" data-size="-1" aria-label="Smaller text"><span class="small-a" aria-hidden="true">A</span></button>
+      <output id="text-size" aria-live="polite">100%</output>
+      <button class="button" type="button" data-size="1" aria-label="Larger text"><span class="large-a" aria-hidden="true">A</span></button>
+    </div>
+  </div>
+  <div class="setting">
+    <span id="setting-face">Typeface</span>
+    <div class="segments" role="group" aria-labelledby="setting-face">
+      <button type="button" data-face="serif" aria-pressed="true">Serif</button>
+      <button type="button" data-face="sans" aria-pressed="false">Sans</button>
+    </div>
+  </div>
+  <div class="setting">
+    <span id="setting-theme">Theme</span>
+    <div class="segments" role="group" aria-labelledby="setting-theme">
+      <button type="button" data-theme-choice="" aria-pressed="true">System</button>
+      <button type="button" data-theme-choice="light" aria-pressed="false">Light</button>
+      <button type="button" data-theme-choice="dark" aria-pressed="false">Dark</button>
+    </div>
+  </div>
+</dialog>
