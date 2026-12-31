@@ -5,6 +5,7 @@ export function startSearch() {
 	const box = document.querySelector('#starlight__search');
 	if (!box) return;
 	new MutationObserver(() => {
+		box.querySelector('input:not([aria-label])')?.setAttribute('aria-label', 'Search the library');
 		for (const result of box.querySelectorAll('.pagefind-ui__result:not([data-seen])')) {
 			const [title, ...matches] = result.querySelectorAll('.pagefind-ui__result-link');
 			if (!title || !matches.length) continue;

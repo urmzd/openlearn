@@ -136,6 +136,7 @@ site-search button[data-close-modal] { height: 3.6rem; padding: 0 1rem; border: 
 #starlight__search .pagefind-ui__result-nested { padding-block: .5rem; }
 #starlight__search .pagefind-ui__result-nested .pagefind-ui__result-link { font-size: .9375rem; }
 #starlight__search .pagefind-ui__result-excerpt { color: var(--book-muted); font-size: .9375rem; line-height: 1.5; }
+#starlight__search [data-same-title] .pagefind-ui__result-title { font-size: 0; line-height: 0; }
 #starlight__search [data-same-title] .pagefind-ui__result-link { font-size: 0; }
 #starlight__search [data-same-title] { padding-top: 0; }
 /* The book a result belongs to, above its title. */

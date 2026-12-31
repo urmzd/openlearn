@@ -11,25 +11,29 @@ function row({ url, title, note, mark, current, className = '', data = '' }) {
 	return `<a class="row ${className}" href="${escape(url)}"${data}${current ? ` aria-current="${current}"` : ''}>${mark === undefined ? '' : state}<span class="row-title">${escape(title)}</span>${note ? `<span class="row-note">${escape(note)}</span>` : ''}</a>`;
 }
 
+// The headings of the section on screen, one step inside its row.
+export const headingRows = ({ lesson, headings = [], heading = -1 }) => (headings.length
+	? `<ol class="rows row-headings">${headings.map(({ id, title }, i) => `<li>${row({ url: `${lesson.url}#${id}`, title, data: ` data-heading="${i}"`, current: i === heading && 'location' })}</li>`).join('')}</ol>`
+	: '');
+
 // The sections of one chapter. The section on screen also lists its headings.
 export function sectionRows({ chapter, lesson, headings = [], heading = -1, isRead = () => false }) {
 	return `<ol class="rows">${chapter.map((item) => {
 		const here = item === lesson;
-		const inside = here && headings.length
-			? `<ol class="rows row-headings">${headings.map(({ id, title }, i) => `<li>${row({ url: `${item.url}#${id}`, title, data: ` data-heading="${i}"`, current: i === heading && 'location' })}</li>`).join('')}</ol>`
-			: '';
+		const inside = here ? headingRows({ lesson, headings, heading }) : '';
 		return `<li>${row({ url: item.url, title: sectionTitle(item, chapter.length === 1), note: duration(item.minutes ?? 1), mark: isRead(item.key) ? 'read' : 'unread', data: ` data-key="${escape(item.key)}"`, current: here && 'page' })}${inside}</li>`;
 	}).join('')}</ol>`;
 }
 
-// Every chapter of the book. `open` lists the current chapter's sections in place.
+// Every chapter of the book. `open` goes under the current chapter: its
+// sections, or its headings when the chapter is one page and is itself the row.
 export function chapterRows({ course, lesson, open = '', isRead = () => false }) {
 	return `<ol class="rows">${chaptersOf(course).map((chapter) => {
 		const here = chapter.id === lesson?.chapter;
 		const read = chapter.sections.filter((item) => isRead(item.key)).length;
 		const done = read === chapter.sections.length;
 		const note = read && !done ? `${read} of ${chapter.sections.length}` : duration(minutesOf(chapter.sections));
-		return `<li>${row({ url: chapter.url, title: chapter.title, note, mark: done ? 'read' : 'unread', className: 'row-chapter', current: here && 'true' })}${here ? open : ''}</li>`;
+		return `<li>${row({ url: chapter.url, title: chapter.title, note, mark: done ? 'read' : 'unread', className: 'row-chapter', current: here && (chapter.sections.length > 1 ? 'true' : 'page') })}${here ? open : ''}</li>`;
 	}).join('')}</ol>`;
 }
 

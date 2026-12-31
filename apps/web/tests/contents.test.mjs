@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { chaptersOf, duration, findCourse, headingOf, placeOf, positionOf, readingOf, sectionTitle, sizeOf } from '../src/lib/book.mjs';
-import { chapterRows, sectionRows } from '../src/lib/contents.mjs';
+import { chapterRows, headingRows, sectionRows } from '../src/lib/contents.mjs';
 import { readingMinutes } from '../src/lib/reading-time.mjs';
 import { scrollIntent } from '../src/scripts/chrome.mjs';
 import { nextScale, SCALES } from '../src/lib/text-size.mjs';
@@ -64,6 +64,10 @@ test('contents rows mark what is read and where the reader is', () => {
 	const all = chapterRows({ course, lesson: python, isRead: (key) => key === 'intro' });
 	assert.match(all, /href="\/intro\/" aria-current="true".*1 of 2/);
 	assert.match(all, /1 h/);
+	const open = headingRows({ lesson: types, headings: [{ id: 'sets', title: 'Sets' }], heading: 0 });
+	const single = chapterRows({ course, lesson: types, open });
+	assert.equal(single.match(/href="\/types\/"/g).length, 1, 'a chapter of one page is listed once');
+	assert.match(single, /href="\/types\/" aria-current="page".*href="\/types\/#sets"/);
 });
 
 test('reading time counts prose and code, and long times round to hours', () => {

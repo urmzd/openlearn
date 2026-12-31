@@ -386,7 +386,7 @@ for (const { course, chapters } of outlines) {
 	const minutes = (list) => list.reduce((n, file) => n + (pages.get(file)?.minutes ?? 0), 0);
 	const actions = [
 		`<section class="book-actions" data-course="${course.id}" aria-label="This book">`,
-		`<p>${files.length > 1 ? `<span data-course-progress="${course.id}">${files.length} sections</span> · ` : ''}About ${duration(minutes(files.length ? files : [home]))} of reading</p>`,
+		`<p>${files.length > 1 ? `<span data-course-progress="${course.id}">${files.length} sections</span> · about` : 'About'} ${duration(minutes(files.length ? files : [home]))} of reading</p>`,
 		...(first ? [`<a class="primary" data-begin="${course.id}" href="${routeOf(first)}">Start reading</a>`] : []),
 		...(pdfOf(course.id) ? [`<a class="button" href="${pdfOf(course.id)}">${icon('download')}Download PDF</a>`] : []),
 		'</section>',
@@ -561,6 +561,19 @@ const home = [
 	"import Shelf from '../../components/Shelf.astro';", '', '<Shelf />', '',
 ];
 fs.writeFileSync(path.join(DOCS, 'index.mdx'), home.join('\n'));
+fs.writeFileSync(path.join(DOCS, '404.md'), `---
+title: Page not found
+description: This address has no page.
+editUrl: false
+prev: false
+next: false
+pagefind: false
+---
+
+The page may have moved. Search for it, or choose a book from the library.
+
+<a class="primary" href="${BASE}/">Go to the library</a>
+`);
 
 fs.mkdirSync(GENERATED, { recursive: true });
 fs.writeFileSync(path.join(GENERATED, 'redirects.json'), JSON.stringify(redirects));

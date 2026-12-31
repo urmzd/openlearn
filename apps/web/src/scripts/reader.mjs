@@ -103,7 +103,7 @@ function containWide(root) {
 			const line = math.closest('p, li, td, th, dd, blockquote, .sl-markdown-content');
 			if (line && math.getBoundingClientRect().width > line.getBoundingClientRect().width) math.classList.add('katex-scroll');
 		}
-		for (const box of root.querySelectorAll('table, .katex-display, .katex-scroll')) {
+		for (const box of root.querySelectorAll('table, pre, .katex-display, .katex-scroll')) {
 			if (box.scrollWidth > box.clientWidth + 1) box.tabIndex = 0;
 			else box.removeAttribute('tabindex');
 		}

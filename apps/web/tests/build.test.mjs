@@ -161,3 +161,23 @@ test('the full shelf includes all language paths, practice tables and scripts', 
     }
   }
 });
+
+// These rules are in AGENTS.md. A page that breaks one fails here.
+test('Next is the last control on the right of every section, and no page has a chevron', async () => {
+  const library = await json('app/catalog.json');
+  const chevron = /[‹›▸▾▶▼⌄]|<(?:path|polyline) (?:d|points)="(?:m6 9 6 6 6-6|m9 18 6-6-6-6|m15 18-6-6 6-6|m18 15-6-6-6 6|6 9 12 15 18 9|9 18 15 12 9 6)"/i;
+  const last = (html) => [...html.matchAll(/<a [^>]*class="([^"]*)"/g)].at(-1)?.[1] ?? '';
+  for (const course of library.courses) for (const lesson of course.lessons) {
+    const page = (await read(lesson.url.slice(1) + 'index.html')).toString();
+    const chrome = page.replace(/<div class="sl-markdown-content">[\s\S]*?<footer/, '');
+    assert.doesNotMatch(chrome, chevron, lesson.url);
+    if (lesson.url === course.href) continue;
+    const bar = page.match(/<nav id="reader-bar"[\s\S]*?<\/nav>/)?.[0] ?? '';
+    const header = page.match(/<div class="masthead"[\s\S]*?<\/header>/)?.[0] ?? '';
+    assert.match(last(bar), /step-next/, `${lesson.url}: Next closes the reading bar`);
+    assert.match(last(header), /step-next/, `${lesson.url}: Next closes the header`);
+    assert.doesNotMatch(chrome, /<nav id="reader-bar"[\s\S]*step-next[\s\S]*step-prev/, lesson.url);
+  }
+  const styles = await fs.readFile(new URL('../src/styles/navigation.css', import.meta.url), 'utf8');
+  assert.doesNotMatch(styles, /row-reverse|[{;]\s*order:/, 'the order on screen is the order in the page');
+});

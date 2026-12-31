@@ -1,6 +1,6 @@
 // Contents: the chapter list beside the text on wide screens and in a sheet
 // on a phone. Both follow the section and the heading on screen.
-import { bookLinks, chapterRows, sectionRows } from '../lib/contents.mjs';
+import { bookLinks, chapterRows, headingRows, sectionRows } from '../lib/contents.mjs';
 import { startSheet } from './sheet.mjs';
 
 export function startContents({ course, sections, go, isRead }) {
@@ -32,10 +32,10 @@ export function startContents({ course, sections, go, isRead }) {
 		const box = item.getBoundingClientRect();
 		if (box.top < bounds.top + 48 || box.bottom > bounds.bottom - 48) scroller.scrollTop += box.top - bounds.top - (bounds.height - box.height) / 2;
 	}
-	const outline = () => sectionRows({ chapter: place.chapter, lesson: place.lesson, heading, isRead, headings: headings.map((node) => ({ id: node.id, title: node.textContent.trim() })) });
+	const outline = (rowsOf = sectionRows) => rowsOf({ chapter: place.chapter, lesson: place.lesson, heading, isRead, headings: headings.map((node) => ({ id: node.id, title: node.textContent.trim() })) });
 	function drawRail() {
 		if (!desktop.matches) return;
-		railRows.innerHTML = chapterRows({ course, lesson: place.lesson, isRead, open: place.chapter.length > 1 || headings.length ? outline() : '' });
+		railRows.innerHTML = chapterRows({ course, lesson: place.lesson, isRead, open: outline(place.chapter.length > 1 ? sectionRows : headingRows) });
 		reveal(railRows, rail);
 	}
 	function drawSheet(all) {
