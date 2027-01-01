@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { follow } from '../src/scripts/bars.mjs';
 import { canFollow } from '../src/scripts/restyle.mjs';
 import rehypeCodeJoints, { joints } from '../src/lib/rehype-code-joints.mjs';
+import { isEntries } from '../src/lib/rehype-entries.mjs';
 import { SIZES, nearestSize } from '../src/lib/text-size.mjs';
 
 const SRC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../src');
@@ -109,4 +110,20 @@ test('code in a table breaks only where its parts meet', () => {
 	assert.deepEqual(cell.children[0].children.map((child) => child.value ?? child.tagName), ['attention_', 'wbr', 'mask']);
 	assert.equal(line.children[0].children.length, 1, 'code in a line of text is left alone');
 	assert.match(read('styles/custom.css'), /:is\(td, th\) code \{ overflow-wrap: break-word; \}/);
+});
+
+test('a wide table of sentences is a list of entries on a phone, and a table of values is not', () => {
+	const el = (tagName, children, properties = {}) => ({ type: 'element', tagName, properties, children });
+	const table = (head, ...rows) => el('table', [
+		el('thead', [el('tr', head.map((text) => el('th', [{ type: 'text', value: text }])))]),
+		el('tbody', rows.map((row) => el('tr', row.map((text) => el('td', [{ type: 'text', value: text }]))))),
+	]);
+	const words = ['Best quality', 'AWQ or GPTQ with the Marlin kernel', '4 bits, 16 for activations', 'Keeps the salient channels'];
+	assert.equal(isEntries(table(['Goal', 'Use', 'Bits', 'Why'], words)), true);
+	assert.equal(isEntries(table(['n', 'Time', 'Memory', 'Cost'], ['1', '20 ms', '4 GB', '$1'])), false, 'values are for scanning');
+	assert.equal(isEntries(table(['Term', 'Meaning'], ['Batch', 'The examples that one step uses'])), false, 'two columns fit');
+	assert.equal(isEntries(table(['Goal', '', 'Bits', 'Why'], words)), false, 'a cell needs the name of its column');
+	assert.equal(isEntries({ ...table(['English', 'Spanish', 'Sound', 'Notes'], words), properties: { className: ['phrases'] } }), false, 'a phrase has its own form');
+	const styles = read('styles/reader.css');
+	assert.match(styles, /table\.entries td \+ td::before \{ content: attr\(data-label\)/, 'the name shows beside the value');
 });

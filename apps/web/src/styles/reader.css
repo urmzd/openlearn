@@ -67,10 +67,18 @@
   [data-has-sidebar] .sl-markdown-content :is(ul, ol):where(:not([class], .contents-chapter ul)) { padding-inline-start: 1.375rem; }
   [data-has-sidebar] .sl-markdown-content blockquote:not(:has(li)) { padding-inline-start: 1rem; }
   [data-has-sidebar] .sl-markdown-content .expressive-code { font-size: calc(.84rem * var(--reader-scale, 1)); }
-  [data-has-sidebar] .sl-markdown-content :is(th, td) { padding: .6rem .5rem; }
+  [data-has-sidebar] .sl-markdown-content :is(th, td) { padding: .6rem .35rem; }
   [data-has-sidebar] .sl-markdown-content :is(th, td):first-child { padding-inline-start: 0; }
-  /* A fourth column is often a note. Squeezed, it makes every row tall. */
-  [data-has-sidebar] .sl-markdown-content td:nth-child(n + 4):last-child { min-width: 11rem; }
+  /* A table of sentences is a list of entries on a phone, so nothing is off the
+     screen: see rehype-entries.mjs. The lines of an entry sit together. */
+  [data-has-sidebar] .sl-markdown-content table.entries { overflow: visible; background: none; font-size: 1em; }
+  table.entries thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  table.entries :is(tbody, tr, td) { display: block; }
+  [data-has-sidebar] .sl-markdown-content table.entries tr { margin: 0; padding-block: 0 1.5rem; border: 0; background: none; }
+  [data-has-sidebar] .sl-markdown-content table.entries td { min-width: 0; margin: 0; padding: 0; border: 0; line-height: 1.55; text-align: start !important; }
+  table.entries td:empty { display: none !important; }
+  table.entries td:first-child { font-weight: 600; }
+  table.entries td + td::before { content: attr(data-label) ': '; color: var(--book-muted); }
   /* On a phone the copy button covers the ends of lines. Code is there to read. */
   [data-has-sidebar] .expressive-code .copy { display: none; }
 }

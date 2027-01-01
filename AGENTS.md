@@ -27,6 +27,7 @@ Every page reads like an e-reader, on a phone and on a desktop. The owner, 2026-
 - **A definition comes on request.** Tap a dotted term. Do not list definitions on the page as well.
 - **An answer is one quiet line. Checked** for Markdown: its text must render, never show its marks.
 - **A phrase is an entry on a phone.** What you mean, what you say, how it sounds, and when. Never a table cut at the edge.
+- **A row of sentences is an entry on a phone too. Checked.** Its first cell is the title, and each other cell follows its column's name. A table of numbers or letters is for scanning and stays a table. See `src/lib/rehype-entries.mjs`.
 - **One frame. Checked.** A way back, contents, search and settings at the top, and an arrow at each side. No sidebar, breadcrumb, location or second bar on any screen. The contents open on request.
 - **One paper. Checked.** The shelf and the books share one set of colours, in `custom.css`.
 - **A shade means it scrolls. Checked.** Nothing is drawn on a table or formula that fits.
