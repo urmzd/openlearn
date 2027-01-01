@@ -122,6 +122,8 @@ test('a wide table of sentences is a list of entries on a phone, and a table of 
 	assert.equal(isEntries(table(['Goal', 'Use', 'Bits', 'Why'], words)), true);
 	assert.equal(isEntries(table(['n', 'Time', 'Memory', 'Cost'], ['1', '20 ms', '4 GB', '$1'])), false, 'values are for scanning');
 	assert.equal(isEntries(table(['Term', 'Meaning'], ['Batch', 'The examples that one step uses'])), false, 'two columns fit');
+	assert.equal(isEntries(table(['Mistake', 'Symptom', 'Fix'], ['No mask', 'The loss falls far too quickly in training', 'Apply the causal mask before the softmax'])), true);
+	assert.equal(isEntries(table(['Symbol', 'Meaning', 'Type'], ['d', 'width of the model', 'an integer'])), false, 'three short columns fit');
 	assert.equal(isEntries(table(['Goal', '', 'Bits', 'Why'], words)), false, 'a cell needs the name of its column');
 	assert.equal(isEntries({ ...table(['English', 'Spanish', 'Sound', 'Notes'], words), properties: { className: ['phrases'] } }), false, 'a phrase has its own form');
 	const styles = read('styles/reader.css');
