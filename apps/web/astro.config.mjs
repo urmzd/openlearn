@@ -21,7 +21,7 @@ export default defineConfig({
 	// The READMEs write LaTeX as $...$ and $$...$$, the way GitHub renders it.
 	markdown: {
 		remarkPlugins: [remarkMath],
-		rehypePlugins: [rehypeKatex, rehypeSearch, rehypeLanguide, rehypeEntries, rehypeCodeJoints],
+		rehypePlugins: [rehypeKatex, rehypeSearch, rehypeLanguide, rehypeCodeJoints, rehypeEntries],
 	},
 	integrations: [
 		starlight({

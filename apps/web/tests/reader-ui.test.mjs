@@ -109,6 +109,12 @@ test('code in a table breaks only where its parts meet', () => {
 	rehypeCodeJoints()({ type: 'root', children: [cell, line] });
 	assert.deepEqual(cell.children[0].children.map((child) => child.value ?? child.tagName), ['attention_', 'wbr', 'mask']);
 	assert.equal(line.children[0].children.length, 1, 'code in a line of text is left alone');
+
+	const words = { type: 'element', tagName: 'td', children: [{ type: 'text', value: 'Decouple producers/consumers, I/O and 10/12/2026' }] };
+	const formula = { type: 'element', tagName: 'td', children: [{ type: 'element', tagName: 'span', properties: { className: ['katex'] }, children: [{ type: 'text', value: 'distance/duration' }] }] };
+	rehypeCodeJoints()({ type: 'root', children: [words, formula] });
+	assert.deepEqual(words.children.map((child) => child.value ?? child.tagName), ['Decouple producers/', 'wbr', 'consumers, I/O and 10/12/2026']);
+	assert.equal(formula.children[0].children.length, 1, 'a formula is left to KaTeX');
 	assert.match(read('styles/custom.css'), /:is\(td, th\) code \{ overflow-wrap: break-word; \}/);
 });
 
@@ -124,6 +130,7 @@ test('a wide table of sentences is a list of entries on a phone, and a table of 
 	assert.equal(isEntries(table(['Term', 'Meaning'], ['Batch', 'The examples that one step uses'])), false, 'two columns fit');
 	assert.equal(isEntries(table(['Mistake', 'Symptom', 'Fix'], ['No mask', 'The loss falls far too quickly in training', 'Apply the causal mask before the softmax'])), true);
 	assert.equal(isEntries(table(['Symbol', 'Meaning', 'Type'], ['d', 'width of the model', 'an integer'])), false, 'three short columns fit');
+	assert.equal(isEntries(table(['Technique', 'Where it appears', 'Why it matters'], ['Backpropagation', 'recommendation systems', 'one training algorithm'])), true, 'long words hold three columns open');
 	assert.equal(isEntries(table(['Goal', '', 'Bits', 'Why'], words)), false, 'a cell needs the name of its column');
 	assert.equal(isEntries({ ...table(['English', 'Spanish', 'Sound', 'Notes'], words), properties: { className: ['phrases'] } }), false, 'a phrase has its own form');
 	const styles = read('styles/reader.css');
