@@ -119,7 +119,7 @@ img.figure-light { display: none; }
 }
 
 /* The mark and the name on the shelf, and the controls that have an edge. */
-.site-title { align-items: center; gap: .75rem; min-width: 0; font-size: 1.125rem; font-weight: 700; letter-spacing: -.02em; color: var(--book-ink); text-decoration: none; white-space: nowrap; }
+.site-title { align-items: center; gap: .75rem; min-width: 0; min-height: 2.75rem; font-size: 1.125rem; font-weight: 700; letter-spacing: -.02em; color: var(--book-ink); text-decoration: none; white-space: nowrap; }
 .site-mark { flex: none; width: 1.75rem; height: 1.75rem; }
 .control { display: inline-grid; place-items: center; width: 2.3rem; height: 2.3rem; padding: 0; border: 1px solid var(--book-rule); border-radius: .5rem; background: var(--book-paper); color: var(--book-ink); box-shadow: 0 1px 3px #0001; cursor: pointer; }
 .control:hover { background: var(--book-hover); }
@@ -210,6 +210,8 @@ h1 { font-size: clamp(2rem, 4vw, 2.25rem); font-weight: 700; letter-spacing: -.0
 .shelf-browse { display: flex; gap: 1.75rem; margin-top: 2.25rem; border-bottom: 1px solid var(--book-rule); }
 .sl-markdown-content .shelf-browse > * { margin: 0; }
 .shelf-browse button { position: relative; min-height: 2.75rem; padding: 0; border: 0; background: none; color: var(--book-muted); font: 500 1rem var(--sl-font); cursor: pointer; }
+/* A short word is narrow, so its touch target is wider than the word. */
+.shelf-browse button::before { content: ''; position: absolute; inset: 0 -.75rem; }
 .shelf-browse button:hover, .shelf-browse button[aria-pressed='true'] { color: var(--book-ink); }
 .shelf-browse button[aria-pressed='true']::after { content: ''; position: absolute; inset: auto 0 -1px; height: 2px; background: var(--book-ink); }
 .sl-markdown-content .book-list { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2rem 1.5rem; margin: 1.75rem 0 0; padding: 0; list-style: none; }
@@ -316,9 +318,9 @@ a[data-read]::after { content: ''; flex: none; width: 1.25rem; height: 1.25rem; 
 .concept-card.sheet::backdrop { background: rgb(0 0 0 / .25); }
 .concept-card:focus { outline: none; }
 .concept-title { margin: 0 2.5rem .35rem 0; font-size: 1.125rem; font-weight: 600; line-height: 1.4; }
-.concept-definition .concept-source { margin-top: .75rem; font-size: .85rem; }
+.concept-definition .concept-source { margin-top: .55rem; font-size: .85rem; }
 .concept-card a { color: var(--book-green); text-underline-offset: .17em; }
-.concept-definition .concept-source a { display: inline-block; padding-block: .55rem; }
+.concept-definition .concept-source a { display: inline-block; padding-block: .75rem; }
 .concept-definition .katex-display { overflow-x: auto; }
 .concept-close { position: absolute; top: .4rem; right: .4rem; width: 2.75rem; height: 2.75rem; border: 0; background: transparent; color: var(--book-muted); font-size: 1.5rem; line-height: 1; cursor: pointer; }
 .concept-close:hover { color: var(--book-ink); }

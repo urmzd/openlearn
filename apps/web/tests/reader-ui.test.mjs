@@ -129,3 +129,10 @@ test('a wide table of sentences is a list of entries on a phone, and a table of 
 	const styles = read('styles/reader.css');
 	assert.match(styles, /table\.entries td \+ td::before \{ content: attr\(data-label\)/, 'the name shows beside the value');
 });
+
+test('a short control still takes a tap on 44 pixels', () => {
+	const styles = read('styles/custom.css');
+	assert.match(styles, /\.shelf-browse button::before \{ content: ''; position: absolute; inset: 0 -\.75rem; \}/, '"All" is 20 pixels wide');
+	assert.match(styles, /\.site-title \{[^}]*min-height: 2\.75rem/);
+	assert.match(styles, /\.concept-source a \{[^}]*padding-block: \.75rem/);
+});
